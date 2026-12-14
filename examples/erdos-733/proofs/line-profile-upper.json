@@ -1,0 +1,5 @@
+{
+  "explicit-count": "by\n  let cap : Fin n.log2 → ℕ := fun i => dyadicAnalyticCap 2304 n i\n  obtain ⟨hf, hc⟩ := profile_count n cap (fun X h i => bucket_cap n X h i)\n  refine ⟨hf, ?_⟩\n  apply le_trans _ (bucket_product 2304 n.log2 n (by decide))\n  exact_mod_cast hc",
+  "erdos-733": "by\n  exact ⟨dyadicAnalyticConstant 2304, dyadicAnalyticConstant_pos _, explicit_count⟩",
+  "line-profile-upper": "by\n  obtain ⟨D, hD, h⟩ := erdos_733\n  have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)\n  refine ⟨(D + 1) / Real.log 2, by positivity, ?_⟩\n  intro n hn\n  refine ⟨(h n).1, (h n).2.trans_lt ?_⟩\n  rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2), Real.exp_lt_exp,\n    ← mul_assoc, mul_div_cancel₀ _ hlog.ne']\n  exact mul_lt_mul_of_pos_right (by linarith) (by positivity)"
+}

@@ -1,0 +1,6 @@
+'Miner448.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner448.hall_tenenbaum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner448.fixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner448.erdos_448' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner448.negative_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner448.no_zero_density_exception' depends on axioms: [propext, Classical.choice, Quot.sound]

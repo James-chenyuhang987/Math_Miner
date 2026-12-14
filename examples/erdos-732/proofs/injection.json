@@ -1,0 +1,3 @@
+{
+  "injection": "by\n  intro ys hys zs hzs heq\n  have take_head (xs : List ℕ) (hx : AdmissibleHead q xs) :\n      (AlonList q xs).take (q ^ 2 + q + 1) = xs := by\n    rw [← hx.length_eq, AlonList, List.take_left]\n  rw [← take_head ys hys, ← take_head zs hzs, heq]"
+}

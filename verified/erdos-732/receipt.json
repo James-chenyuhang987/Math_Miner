@@ -1,0 +1,15 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "MathMinerErdos732.exact_lower_bound",
+    "MathMinerErdos732.answer",
+    "MathMinerErdos732.upper_bound",
+    "MathMinerErdos732.two_sided"
+  ],
+  "solution_sha256": "2c19aa9e0ef26a0f096b910c5f675578f29ae9a021625ce4ec952cd3848fbb59",
+  "challenge_sha256": "2ddd7fc4a9f9db3fba0b099aac8f5b3571ef91cd54dfd5bb6a585a6411e989ac",
+  "statement_check_sha256": "c4228985139cbb96ce2bf82ea15b09a7a48da96fd6894d7a049595184f301f72",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

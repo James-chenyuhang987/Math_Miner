@@ -1,0 +1,3 @@
+{
+  "upper-bound": "by\n  have hc := MathMinerErdos732.encoding_bound n (n.sqrt + 1) (Nat.lt_succ_sqrt' n)\n  exact (Nat.cast_le.mpr hc).trans (MathMinerErdos732.exponent_bound n hn)"
+}

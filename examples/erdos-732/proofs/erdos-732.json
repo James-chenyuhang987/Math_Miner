@@ -1,0 +1,3 @@
+{
+  "erdos-732": "by\n  obtain ⟨c, hc, H⟩ := MathMinerErdos732.eventual_scale\n  refine ⟨c, hc, ?_⟩\n  filter_upwards [H] with n hn\n  obtain ⟨q, hq, hfit, hlower⟩ := hn\n  have hn2 : 2 ≤ n := by\n    have hq2 := hq.two_le\n    omega\n  have h := (MathMinerErdos732.exact_lower_bound q hq).trans\n    (MathMinerErdos732.monotone_profiles hfit hn2)\n  exact hlower.trans (by exact_mod_cast h)"
+}

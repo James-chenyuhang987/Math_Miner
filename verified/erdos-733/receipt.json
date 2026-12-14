@@ -1,0 +1,35 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Miner733.all_rich_lines",
+    "Miner733.erdos_733",
+    "Miner733.line_profile_upper"
+  ],
+  "solution_sha256": "c90d622092f4faece8936a341ee6c175e32f128ad363c7177bb54f96d187b414",
+  "challenge_sha256": "a21847eaaf6fba0850739e625473aaec951cc9af52732e9d8b978c859c1ad45d",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "179cde5201be5d46c2b18e09e4bfa0f9e42cab91471fd0a5fc382e98ea761366",
+  "target_contracts": {
+    "all-rich-lines": {
+      "spec": "Erdos733Target.rich",
+      "scope": "exact"
+    },
+    "erdos-733": {
+      "spec": "Erdos733Target.exponential",
+      "scope": "exact"
+    },
+    "line-profile-upper": {
+      "spec": "Erdos733Target.binary",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "f3db605fa5bac3684b277120cf22aac3ef5c852248c892aa752097fb2e68d013",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

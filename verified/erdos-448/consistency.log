@@ -1,0 +1,10 @@
+examples/erdos-448/paper 11 nodes, graph matches
+examples/erdos-448 33 nodes, graph matches
+Snapshot and all frozen case inputs match.
+All 4 release hashes match.
+Queue and proof archive agree: 17 blocks, 37 submitted terms
+Solution matches terms regenerated in topological order.
+[('passed', 17, 70.51)]
+Declaration coverage: Counter({'bridge': 20, 'new': 17, 'reuse': 8})
+No placeholder or untrusted proof shortcuts found in final modules.
+Six targets, standard three axioms only.

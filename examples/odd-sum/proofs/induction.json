@@ -1,0 +1,3 @@
+{
+  "sum-formula": "by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    change MathMinerDemo.oddSum (n + 1) = (n + 1) * (n + 1)\n    rw [MathMinerDemo.odd_sum_succ, ih, MathMinerDemo.square_step]"
+}

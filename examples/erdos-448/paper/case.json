@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "title": "Erdős #448 · 1981 年原文的证明路径（数学蓝图）",
+  "sources": [
+    {
+      "id": "paper",
+      "path": "source.txt",
+      "locator": "Erdős–Tenenbaum (1981)，印刷第 18–19、22–32 页，中文分段摘要",
+      "url": "https://numdam.org/articles/10.5802/aif.815/"
+    }
+  ],
+  "targets": [
+    "theorem-1",
+    "negative"
+  ],
+  "nodes": [
+    {
+      "id": "occupancy",
+      "kind": "definition",
+      "source": {
+        "id": "paper",
+        "lines": [
+          2,
+          2
+        ]
+      },
+      "statement": "τ(n) 是正因子数。τ⁺(n) 是与正因子相交的区间 [2^k,2^(k+1)) 的个数。C4 问能否略去一个零密度集合后使两者之比趋零。",
+      "argument": "正因子至少为 1，只需考虑非负桶号。",
+      "statement_dependencies": [],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "lemma-1",
+      "kind": "reference",
+      "source": {
+        "id": "paper",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "引理 1 用欧拉乘积控制非负乘性函数的和。",
+      "argument": "使用 Halberstam–Richert 型均值估计，要求素数幂上的增长率小于 2。",
+      "statement_dependencies": [],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "multiplicative-mean",
+      "kind": "lemma",
+      "source": {
+        "id": "paper",
+        "lines": [
+          4,
+          4
+        ]
+      },
+      "statement": "引理 2 控制带有固定乘数 k 的乘性加权和。",
+      "argument": "把 k 的素因子贡献分离，对余下的乘性函数应用引理 1。",
+      "statement_dependencies": [],
+      "proof_dependencies": [
+        "lemma-1"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "regular-divisors",
+      "kind": "lemma",
+      "source": {
+        "id": "paper",
+        "lines": [
+          4,
+          4
+        ]
+      },
+      "statement": "引理 4 在正常整数上保留至少九成的受限因子。",
+      "argument": "控制小素因子个数偏离的指数矩，在所需尺度上求和。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [
+        "lemma-1"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "prop-1",
+      "kind": "lemma",
+      "source": {
+        "id": "paper",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "命题 1 对筛选后每桶的因子数用柯西不等式，推出式 (5) 的近邻有序对控制。",
+      "argument": "对桶重数求平方和。去除对角线后，同桶对必为近邻因子对。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [
+        "regular-divisors"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "prop-2",
+      "kind": "lemma",
+      "source": {
+        "id": "paper",
+        "lines": [
+          6,
+          6
+        ]
+      },
+      "statement": "命题 2 从近邻因子中提出最大公因数，按剩余大小拆分加权和，得到式 (6)。",
+      "argument": "把近邻对写成 (ma,mb)，其中 a 与 b 互素。用参数 y 给各尺度加权。",
+      "statement_dependencies": [],
+      "proof_dependencies": [
+        "regular-divisors"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "prop-3",
+      "kind": "lemma",
+      "source": {
+        "id": "paper",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "命题 3 将引理 2 应用到乘性权上，控制各尺度平均。",
+      "argument": "在分解后的两个求和层分别使用引理 2，得到单尺度的平均上界。",
+      "statement_dependencies": [],
+      "proof_dependencies": [
+        "prop-2",
+        "multiplicative-mean"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "prop-4",
+      "kind": "lemma",
+      "source": {
+        "id": "paper",
+        "lines": [
+          8,
+          8
+        ]
+      },
+      "statement": "命题 4 通过参数限制保证尺度求和收敛，得到式 (10)。",
+      "argument": "对命题 2 的分解逐项使用命题 3，再对尺度求和。",
+      "statement_dependencies": [],
+      "proof_dependencies": [
+        "prop-2",
+        "prop-3"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "balance",
+      "kind": "lemma",
+      "source": {
+        "id": "paper",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "取 σ=θ=2，在正常整数上控制 τ(n)/τ⁺(n)，用平均界加上异常集上密度，再选择 ξ、y 使指数逼近 1。",
+      "argument": "选内部参数 ε=1/5，令 y 从下方接近 1，平衡异常集与 α 乘平均项。",
+      "statement_dependencies": [],
+      "proof_dependencies": [
+        "prop-1",
+        "prop-4"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "theorem-1",
+      "kind": "theorem",
+      "source": {
+        "id": "paper",
+        "lines": [
+          3,
+          3
+        ]
+      },
+      "statement": "定理 1 给出 τ⁺(n) ≤ ατ(n) 的上密度界 c(η)α^(1−η)，η>0，0≤α≤1。",
+      "argument": "由平衡得到任意 η>0 的幂次界，α=0 时正整数事件为空。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [
+        "balance"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "negative",
+      "kind": "theorem",
+      "source": {
+        "id": "paper",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "对 #448 的推论。取 η=1/2 和足够小的固定正 α，严格事件包含于非严格事件，上密度小于 1，故不可能对每个正阈值都有密度 1。",
+      "argument": "若密度为 1，则上密度也为 1，与选定阈值处的严格上界矛盾。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [
+        "theorem-1"
+      ],
+      "gaps": []
+    }
+  ]
+}

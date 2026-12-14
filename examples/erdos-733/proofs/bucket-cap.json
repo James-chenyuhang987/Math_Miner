@@ -1,0 +1,4 @@
+{
+  "bucket-card": "by\n  rw [lineSizeSequence_toMultiset, dyadicBucket, lineSizeMultiset, Multiset.filter_map,\n    Multiset.card_map]\n  rfl",
+  "bucket-cap": "by\n  obtain ⟨P, rfl, L, _, rfl⟩ := hX\n  rw [bucket_card]\n  let q := dyadicScale i\n  have hq : 2 ≤ q := by\n    unfold q dyadicScale\n    rw [pow_succ]\n    have : 0 < 2 ^ i := by positivity\n    omega\n  let B := L.filter fun l => InDyadicBucket i (lineCount P l)\n  have h := rich_lines P B q hq (fun l hl => (Finset.mem_filter.mp hl).2.1)\n  by_cases hs : q ^ 2 ≤ P.card\n  · rw [dyadicAnalyticCap_of_sq_le hs, Nat.le_div_iff_mul_le (by positivity), mul_comm]\n    exact h.1 hs\n  · rw [dyadicAnalyticCap_of_lt_sq (lt_of_not_ge hs), Nat.le_div_iff_mul_le (by omega), mul_comm]\n    exact h.2 (le_of_not_ge hs)"
+}

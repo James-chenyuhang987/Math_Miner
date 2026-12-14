@@ -1,0 +1,50 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Miner448.theorem_one",
+    "Miner448.hall_tenenbaum",
+    "Miner448.fixed_gap",
+    "Miner448.erdos_448",
+    "Miner448.negative_answer",
+    "Miner448.no_zero_density_exception"
+  ],
+  "solution_sha256": "ecf2de0953f6a3b078b1afe7f18bc33e7c0d4b7a0718bcc81eb782f88087a477",
+  "challenge_sha256": "f0b95bda09a119577da372edab318bf20c5f132127c12f7703cedd936155122b",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "defe280b080fd746517677ebcaa4caf30b94ff948c719ac2c7ff07e6ac78193a",
+  "target_contracts": {
+    "theorem-one": {
+      "spec": "Erdos448Target.theoremOne",
+      "scope": "exact"
+    },
+    "fixed-gap": {
+      "spec": "Erdos448Target.uniformGap",
+      "scope": "exact"
+    },
+    "erdos-448": {
+      "spec": "Erdos448Target.negative",
+      "scope": "exact"
+    },
+    "negative-answer": {
+      "spec": "Erdos448Target.intervalNegative",
+      "scope": "exact"
+    },
+    "no-zero-density-exception": {
+      "spec": "Erdos448Target.negativeC4",
+      "scope": "exact"
+    },
+    "hall-tenenbaum": {
+      "spec": "Erdos448Target.hallTenenbaum",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "1af3001b8a2ce4332fff418be6dd432251bffaa1aeaf2d9b6e8e02ff1408b52f",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

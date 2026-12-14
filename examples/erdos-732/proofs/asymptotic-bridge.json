@@ -1,0 +1,3 @@
+{
+  "asymptotic-bridge": "by\n  refine ⟨1 / 4096, by norm_num, ?_⟩\n  filter_upwards [Filter.eventually_ge_atTop (1024 ^ 2 : ℕ)] with n hn\n  obtain ⟨q, hprime, hq, hfit, hs, hp⟩ := MathMinerErdos732.choose_prime n hn\n  have hnpos : 1 ≤ n := by omega\n  have hpower : PrimePower q := ⟨q, 1, hprime, by decide, by simp⟩\n  exact ⟨q, hpower, hfit, MathMinerErdos732.binomial_growth hnpos hq hs hp⟩"
+}

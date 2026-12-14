@@ -1,0 +1,3 @@
+{
+  "erdos-664-two-fifths": "by\n  rintro ⟨K, hK⟩\n  obtain ⟨n, A, hsize, hlinear, hfail⟩ := Miner664.exists_counterexample K\n  obtain ⟨B, hhit, hbound⟩ := hK n n A hsize hlinear\n  obtain ⟨i, hlt⟩ := hfail B hhit\n  exact (not_lt_of_ge (hbound i)) hlt"
+}

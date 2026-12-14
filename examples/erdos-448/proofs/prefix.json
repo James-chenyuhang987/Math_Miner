@@ -1,0 +1,6 @@
+{
+  "finite-bound": "by\n  obtain ⟨C,hC,hs⟩ := squarefree_finite\n  refine ⟨Real.exp (8 * ∑' k : ℕ, ((k:ℝ)^2)⁻¹) * max C 4, by positivity, ?_⟩\n  exact fun t ht ht' X => finite_transfer hC ht ht' hs X",
+  "bad-pos": "by\n  by_contra! he\n  simp [bad, tauPlus, Nat.eq_zero_of_le_zero he] at hn",
+  "strict-prefix": "by\n  have e : ((bad t ∩ Set.univ) ∩ Set.Iio N) = (initialSegment (bad t) (N-1) : Set ℕ) := by\n    ext n\n    simp only [Set.inter_univ, Set.mem_inter_iff, Set.mem_Iio, Finset.mem_coe,\n      initialSegment, Finset.mem_filter, Finset.mem_Icc]\n    constructor\n    · rintro ⟨hn,hlt⟩\n      exact ⟨⟨bad_pos hn, by omega⟩,hn⟩\n    · rintro ⟨⟨hpos,h⟩,hn⟩\n      exact ⟨hn,by omega⟩\n  simp only [Set.partialDensity, e, Set.ncard_coe_finset, Set.univ_inter, Set.ncard_Iio_nat]",
+  "strict-uniform": "by\n  obtain ⟨K,hK,h⟩ := finite_bound\n  refine ⟨K,hK,?_⟩\n  intro t ht ht' N\n  have hlog : 0 ≤ Real.log (2/t) := Real.log_nonneg (by rw [le_div_iff₀ ht]; linarith)\n  rw [strict_prefix]\n  rcases Nat.eq_zero_or_pos N with rfl|hN\n  · simp only [Nat.cast_zero, div_zero]\n    positivity\n  apply (div_le_iff₀ (by exact_mod_cast hN : (0:ℝ) < N)).mpr\n  apply (h t ht ht' (N-1)).trans\n  rw [mul_comm (K * _)]\n  exact mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.sub_le N 1) (by positivity)"
+}

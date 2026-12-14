@@ -1,0 +1,4 @@
+{
+  "fixed-gap": "by\n  obtain ⟨C,hC,hb⟩ := low_uniform (1/2) (by norm_num)\n  let r := 1 / (2*(C+1))\n  have hr : 0 < r := by unfold r; positivity\n  have hr1 : r ≤ 1 := by unfold r; rw [div_le_iff₀ (by positivity)]; linarith\n  have hs : r^2 ≤ 1 := by nlinarith\n  refine ⟨r^2, by positivity, hs, ?_⟩\n  intro N\n  have sub : bad (r^2) ⊆ low (r^2) := fun n hn => ⟨bad_pos hn, le_of_lt hn⟩\n  apply (prefix_mono sub N).trans\n  apply (hb _ (by positivity) hs N).trans\n  rw [show (1:ℝ)-1/2 = 1/2 by norm_num, ← Real.sqrt_eq_rpow, Real.sqrt_sq hr.le]\n  unfold r\n  rw [← mul_div_assoc, div_le_div_iff₀ (by positivity) (by norm_num)]\n  linarith",
+  "erdos-448": "by\n  intro h\n  obtain ⟨t,ht,_,gap⟩ := fixed_gap\n  have : (1:ℝ) ≤ 1/2 := le_of_tendsto (h t ht) (Eventually.of_forall gap)\n  norm_num at this"
+}

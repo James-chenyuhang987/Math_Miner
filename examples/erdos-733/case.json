@@ -1,0 +1,723 @@
+{
+  "version": 1,
+  "title": "Erdős #733 · 线相容序列的计数上界",
+  "sources": [
+    {
+      "id": "paper",
+      "path": "source.txt",
+      "original_lines": [
+        1,
+        6
+      ],
+      "locator": "Szemerédi–Trotter (1983)，印刷第 382、389、390–391 页",
+      "url": "https://trotter.math.gatech.edu/papers/38.pdf"
+    },
+    {
+      "id": "drawing",
+      "path": "formalization.txt",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/e7541890d7c761fb113ac998c06a319bbdd1c19a/proofs/mo-297505.lean#L1644"
+    },
+    {
+      "id": "dyadic",
+      "path": "formalization.txt",
+      "url": "https://github.com/plby/lean-proofs/tree/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos733"
+    },
+    {
+      "id": "formal",
+      "path": "formalization.txt",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/e5c3d815c566211ed6790b47b921ca8b11902c9b/FormalConjectures/ErdosProblems/733.lean"
+    },
+    {
+      "id": "derivation",
+      "path": "formalization.txt"
+    }
+  ],
+  "targets": [
+    "rich-lines",
+    "exponential-upper",
+    "line-profile-upper"
+  ],
+  "nodes": [
+    {
+      "id": "line-profile",
+      "kind": "definition",
+      "source": {
+        "id": "paper",
+        "lines": [
+          2,
+          2
+        ]
+      },
+      "statement": "平面 n 点与一组不同直线给出各线点数的非降列表。",
+      "argument": "每条选线至少含两点。多重集排序保留相同点数的重数，允许空族。",
+      "statement_dependencies": [],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "planar-drawing",
+      "kind": "reference",
+      "source": {
+        "id": "drawing",
+        "lines": [
+          1,
+          1
+        ]
+      },
+      "statement": "无内部交叉的平面直线段图至多有三倍顶点数的边。",
+      "argument": "将紧致弧图离散到方格网，应用面边界的秩与计数界，再限制到线段。",
+      "statement_dependencies": [],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "rich-dichotomy",
+      "kind": "lemma",
+      "source": {
+        "id": "drawing",
+        "lines": [
+          1,
+          2
+        ]
+      },
+      "statement": "k 富点直线族的大小 t 满足 k³t≤2304n² 或 kt≤24n。",
+      "argument": "连接同线相邻点，交叉数不超过 t²。稠密时用交叉引理，稀疏时直接计边，少于四点时按点对计数。",
+      "statement_dependencies": [],
+      "proof_dependencies": [
+        "planar-drawing"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rich-family",
+      "kind": "lemma",
+      "source": {
+        "id": "paper",
+        "lines": [
+          3,
+          3
+        ]
+      },
+      "statement": "任意 k 富点直线族在 k²≤n 时满足 k³t≤2304n²，在 n≤k² 时满足 kt≤2304n。",
+      "argument": "将直线子类型单射到仿射子空间。用过滤基数等于相交集合的 ncard，把两种估计按 k² 与 n 的大小转换。",
+      "statement_dependencies": [
+        "line-profile"
+      ],
+      "proof_dependencies": [
+        "rich-dichotomy"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rich-lines",
+      "kind": "theorem",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          4,
+          4
+        ]
+      },
+      "statement": "所有 k 富点直线构成有限集且满足上述两段界，k≥2。",
+      "argument": "以两点生成的仿射直线覆盖全体富线，再对这个有限集用直线族界。",
+      "statement_dependencies": [
+        "line-profile"
+      ],
+      "proof_dependencies": [
+        "rich-family"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "dyadic-scale",
+      "kind": "definition",
+      "source": {
+        "id": "paper",
+        "lines": [
+          4,
+          4
+        ]
+      },
+      "statement": "第 i 桶为 [qᵢ,2qᵢ)，其中 qᵢ=2^(i+1)。",
+      "argument": "左闭右开，使用从零开始的坐标。",
+      "statement_dependencies": [],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "bucket-cap",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          8,
+          8
+        ]
+      },
+      "statement": "每个兼容列表的第 i 桶重数不超过分段整数容量 cᵢ(2304,n)。",
+      "argument": "过滤见证直线族后直接应用两段富点界。用 Nat.le_div_iff_mul_le 将乘法界转为容量的自然数除法。",
+      "statement_dependencies": [
+        "dyadic-scale",
+        "line-profile"
+      ],
+      "proof_dependencies": [
+        "rich-family"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bucket-encoding",
+      "kind": "lemma",
+      "source": {
+        "id": "dyadic",
+        "lines": [
+          5,
+          6
+        ]
+      },
+      "statement": "任意受容量约束的多重集可单射到定长桶编码。",
+      "argument": "先减去左端点，用额外标签补位。删除补位并加回偏移，逐值恢复重数，包含实际桶长。",
+      "statement_dependencies": [
+        "dyadic-scale"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "stars-bars",
+      "kind": "lemma",
+      "source": {
+        "id": "dyadic",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "所有受约束多重集的基数至多为 ∏ᵢ C(qᵢ+cᵢ,cᵢ)。",
+      "argument": "每个桶是 qᵢ+1 个符号的 cᵢ 元多重集。对称幂基数公式给出单桶计数，再用函数空间基数公式相乘。",
+      "statement_dependencies": [],
+      "proof_dependencies": [
+        "bucket-encoding"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "profile-count",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          5,
+          7
+        ]
+      },
+      "statement": "若有逐桶容量，则兼容列表有限，列表总数至多为相应组合数乘积。",
+      "argument": "取 b=⌊log₂ n⌋，对每个 x 取桶号 ⌊log₂ x⌋−1。排序保证列表到多重集是单射。n≤1 时没有桶。",
+      "statement_dependencies": [
+        "line-profile"
+      ],
+      "proof_dependencies": [
+        "stars-bars"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "binomial-exponent",
+      "kind": "lemma",
+      "source": {
+        "id": "dyadic",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "对一般 A≥1 的分段容量，组合数乘积至多为逐桶指数和的指数。",
+      "argument": "空桶指数为零。低桶借组合数对称性选择 q 项，高桶选择 c 项，对数分别以 1/8 和 1/4 次幂估计。",
+      "statement_dependencies": [
+        "dyadic-scale"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "bucket-envelope",
+      "kind": "lemma",
+      "source": {
+        "id": "dyadic",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "低桶指数由常数乘 n^(1/4)√q 控制，高桶由常数乘 n^(3/4)/√q 控制。",
+      "argument": "低段使用 q⁴≤n²。高段分离零容量的情形，正容量用 An<(c+1)q≤2cq 控制取整损失。",
+      "statement_dependencies": [
+        "dyadic-scale"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "geometric-sums",
+      "kind": "lemma",
+      "source": {
+        "id": "dyadic",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "分界两侧 √q 与 1/√q 的和分别不超过 4n^(1/4) 与 4n^(−1/4)，后式需 n>0。",
+      "argument": "利用相邻根号尺度比 √2≥4/3，对有限前缀和与尾和分别归纳。",
+      "statement_dependencies": [
+        "dyadic-scale"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "bucket-product",
+      "kind": "lemma",
+      "source": {
+        "id": "paper",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "任意桶数 b 的组合数乘积 ≤ exp(D(A)√n)，A≥1。",
+      "argument": "逐项使用两段估计和几何和，常数只依赖 A，n=0 时乘积为 1。",
+      "statement_dependencies": [],
+      "proof_dependencies": [
+        "binomial-exponent",
+        "bucket-envelope",
+        "geometric-sums"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "explicit-count",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "所有 n 的线相容序列集合有限且基数 ≤ exp(D(2304)√n)。",
+      "argument": "把实际桶长界传给列表编码，再取 A=2304、b=⌊log₂ n⌋ 估计乘积。",
+      "statement_dependencies": [
+        "line-profile"
+      ],
+      "proof_dependencies": [
+        "bucket-cap",
+        "profile-count",
+        "bucket-product"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "exponential-upper",
+      "kind": "theorem",
+      "source": {
+        "id": "formal",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "存在 C>0，对所有自然数 n，线相容列表集合有限且总数 ≤ exp(C√n)。",
+      "argument": "取显式常数 D(2304)，保留集合有限性。",
+      "statement_dependencies": [
+        "line-profile"
+      ],
+      "proof_dependencies": [
+        "explicit-count"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "line-profile-upper",
+      "kind": "theorem",
+      "source": {
+        "id": "paper",
+        "lines": [
+          6,
+          6
+        ]
+      },
+      "statement": "存在 C>0，对所有 n≥1，线相容列表集合有限且总数严格小于 2^(C√n)。",
+      "argument": "填充标签已同时记录序列长度和桶长向量。把指数常数加一并除以 ln 2，由 √n>0 得严格界。",
+      "statement_dependencies": [
+        "line-profile"
+      ],
+      "proof_dependencies": [
+        "exponential-upper"
+      ],
+      "gaps": []
+    }
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "foundation": "foundation.lean",
+    "module_license": "LICENSE.upstream",
+    "statement_check": "statement-check.lean",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "context": "open Erdos733 EuclideanGeometry Miner733",
+    "modules": [
+      "Miner733.Drawings",
+      "Miner733.Profiles",
+      "Miner733.Estimates"
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "all-rich-lines": {
+          "spec": "Erdos733Target.rich",
+          "scope": "exact"
+        },
+        "erdos-733": {
+          "spec": "Erdos733Target.exponential",
+          "scope": "exact"
+        },
+        "line-profile-upper": {
+          "spec": "Erdos733Target.binary",
+          "scope": "exact"
+        }
+      }
+    },
+    "declarations": [
+      {
+        "id": "planar-straight",
+        "node": "planar-drawing",
+        "name": "Miner733.straight_bound",
+        "signature": ": OMA.R_Erdos1069_erdos_1069_R1.H1",
+        "coverage": "reuse",
+        "reuse_from": "OMA.ST105.straight",
+        "term": "OMA.ST105.straight"
+      },
+      {
+        "id": "rich-dichotomy",
+        "node": "rich-dichotomy",
+        "name": "Miner733.rich_dichotomy",
+        "signature": "(Q : Finset Point) (L : Finset (AffineSubspace ℝ Point))\n    (k : ℕ) (hk : 2 ≤ k)\n    (hl : ∀ l ∈ L, IsLine l ∧ k ≤ ((Q : Set Point) ∩ (l : Set Point)).ncard) :\n    k ^ 3 * L.card ≤ 2304 * Q.card ^ 2 ∨ k * L.card ≤ 24 * Q.card",
+        "coverage": "bridge",
+        "references": [
+          "OMA.ST105.rich 的稠密与稀疏分支，OMA.Segments1069.drawing、OMA.Crossing.cubic_crossing_bound"
+        ]
+      },
+      {
+        "id": "line-count-eq",
+        "node": "rich-family",
+        "name": "Miner733.line_count_eq",
+        "signature": "(P : Finset Point) (l : Line) :\n    lineCount P l = ((P : Set Point) ∩ (l.1 : Set Point)).ncard",
+        "coverage": "new",
+        "references": [
+          "Erdos211.determinedLines_eq"
+        ]
+      },
+      {
+        "id": "rich-lines",
+        "node": "rich-family",
+        "name": "Miner733.rich_lines",
+        "signature": "(P : Finset Point) (L : Finset Line) (k : ℕ)\n    (hk : 2 ≤ k) (hl : ∀ l ∈ L, k ≤ lineCount P l) :\n    (k ^ 2 ≤ P.card → k ^ 3 * L.card ≤ 2304 * P.card ^ 2) ∧\n    (P.card ≤ k ^ 2 → k * L.card ≤ 2304 * P.card)",
+        "coverage": "new",
+        "references": [
+          "Erdos211.determinedLines_eq"
+        ],
+        "requires": [
+          "line-count-eq"
+        ]
+      },
+      {
+        "id": "all-rich-lines",
+        "node": "rich-lines",
+        "name": "Miner733.all_rich_lines",
+        "signature": "(P : Finset Point) (k : ℕ) (hk : 2 ≤ k) :\n    let R := {l : Line | k ≤ lineCount P l}\n    R.Finite ∧ (k ^ 2 ≤ P.card → k ^ 3 * R.ncard ≤ 2304 * P.card ^ 2) ∧\n      (P.card ≤ k ^ 2 → k * R.ncard ≤ 2304 * P.card)",
+        "coverage": "new",
+        "references": [
+          "Set.Finite.of_finite_image"
+        ]
+      },
+      {
+        "id": "bucket-card",
+        "node": "bucket-cap",
+        "name": "Miner733.bucket_card",
+        "signature": "(P : Finset Point) (L : Finset Line) (i : ℕ) :\n    (dyadicBucket i (lineSizeSequence P L : Multiset ℕ)).card =\n      (L.filter fun l => InDyadicBucket i (lineCount P l)).card",
+        "coverage": "bridge",
+        "references": [
+          "plby BucketBounds.card_dyadicBucket_lineSizeSequence，Nat.le_div_iff_mul_le"
+        ]
+      },
+      {
+        "id": "bucket-cap",
+        "node": "bucket-cap",
+        "name": "Miner733.bucket_cap",
+        "signature": "(n : ℕ) (X : List ℕ) (hX : LineCompatible n X) (i : ℕ) :\n    (dyadicBucket i (X : Multiset ℕ)).card ≤ dyadicAnalyticCap 2304 n i",
+        "coverage": "bridge",
+        "references": [
+          "plby BucketBounds.card_dyadicBucket_lineSizeSequence，Nat.le_div_iff_mul_le"
+        ],
+        "requires": [
+          "bucket-card"
+        ]
+      },
+      {
+        "id": "encode-capped-dyadic-multiset-injective",
+        "node": "bucket-encoding",
+        "name": "Miner733.encodeCappedDyadicMultiset_injective",
+        "signature": "{b : ℕ} {cap : Fin b → ℕ} :\n    Function.Injective (encodeCappedDyadicMultiset (b := b) (cap := cap))",
+        "coverage": "bridge",
+        "references": [
+          "plby Counting.lean"
+        ]
+      },
+      {
+        "id": "nat-card-dyadic-code-coordinate",
+        "node": "stars-bars",
+        "name": "Miner733.natCard_dyadicCodeCoordinate",
+        "signature": "(i c : ℕ) :\n    Nat.card (Sym (Fin (dyadicScale i + 1)) c) =\n      (dyadicScale i + c).choose c",
+        "coverage": "bridge",
+        "references": [
+          "plby Counting.lean，Lean 4.30 使用 Sym.card_sym_eq_choose"
+        ]
+      },
+      {
+        "id": "nat-card-capped-dyadic-multisets-le",
+        "node": "stars-bars",
+        "name": "Miner733.natCard_cappedDyadicMultisets_le",
+        "signature": "(b : ℕ) (cap : Fin b → ℕ) :\n    Nat.card (CappedDyadicMultisets b cap) ≤\n      ∏ i : Fin b, (dyadicScale i + cap i).choose (cap i)",
+        "coverage": "bridge",
+        "references": [
+          "plby Counting.lean，Lean 4.30 使用 Sym.card_sym_eq_choose"
+        ],
+        "requires": [
+          "nat-card-dyadic-code-coordinate"
+        ]
+      },
+      {
+        "id": "profile-support",
+        "node": "profile-count",
+        "name": "Miner733.profile_support",
+        "signature": "{n : ℕ} {X : List ℕ} (h : LineCompatible n X) :\n    SupportedInDyadicBuckets n.log2 (X : Multiset ℕ)",
+        "coverage": "new",
+        "references": [
+          "plby Encoding.lean，改用 Fin n.log2"
+        ]
+      },
+      {
+        "id": "profile-count",
+        "node": "profile-count",
+        "name": "Miner733.profile_count",
+        "signature": "(n : ℕ) (cap : Fin n.log2 → ℕ)\n    (hc : ∀ X : List ℕ, LineCompatible n X → ∀ i : Fin n.log2,\n      (dyadicBucket i (X : Multiset ℕ)).card ≤ cap i) :\n    (compatibleSequences n).Finite ∧ (compatibleSequences n).ncard ≤\n      ∏ i : Fin n.log2, (dyadicScale i + cap i).choose (cap i)",
+        "coverage": "new",
+        "references": [
+          "plby Encoding.lean，改用 Fin n.log2"
+        ],
+        "requires": [
+          "profile-support"
+        ]
+      },
+      {
+        "id": "choose-dyadic-analytic-cap-le-exp",
+        "node": "binomial-exponent",
+        "name": "Miner733.choose_dyadicAnalyticCap_le_exp",
+        "signature": "(A n i : ℕ) :\n    (((dyadicScale i + dyadicAnalyticCap A n i).choose\n      (dyadicAnalyticCap A n i) : ℕ) : ℝ) ≤\n      Real.exp (dyadicAnalyticExponent A n i)",
+        "coverage": "bridge",
+        "references": [
+          "plby Analytic.lean"
+        ]
+      },
+      {
+        "id": "cast-prod-dyadic-analytic-cap-le-exp-sum",
+        "node": "binomial-exponent",
+        "name": "Miner733.cast_prod_dyadicAnalyticCap_le_exp_sum",
+        "signature": "(A b n : ℕ) :\n    ((∏ i : Fin b,\n      (dyadicScale i + dyadicAnalyticCap A n i).choose\n        (dyadicAnalyticCap A n i) : ℕ) : ℝ) ≤\n      Real.exp (∑ i : Fin b, dyadicAnalyticExponent A n i)",
+        "coverage": "bridge",
+        "references": [
+          "plby Analytic.lean"
+        ],
+        "requires": [
+          "choose-dyadic-analytic-cap-le-exp"
+        ]
+      },
+      {
+        "id": "dyadic-analytic-exponent-le-low",
+        "node": "bucket-envelope",
+        "name": "Miner733.dyadicAnalyticExponent_le_low",
+        "signature": "(A n i : ℕ)\n    (hlo : dyadicScale i ^ 2 ≤ n) :\n    dyadicAnalyticExponent A n i ≤\n      8 * (Real.exp 1 * ((A : ℝ) + 1)) ^ (1 / 8 : ℝ) *\n        (n : ℝ) ^ (1 / 4 : ℝ) * Real.sqrt (dyadicScale i)",
+        "coverage": "bridge",
+        "references": [
+          "plby Analytic.lean"
+        ]
+      },
+      {
+        "id": "dyadic-analytic-exponent-le-high",
+        "node": "bucket-envelope",
+        "name": "Miner733.dyadicAnalyticExponent_le_high",
+        "signature": "(A n i : ℕ) (hA : 1 ≤ A)\n    (hhi : n < dyadicScale i ^ 2) :\n    dyadicAnalyticExponent A n i ≤\n      4 * (A : ℝ) * (3 * Real.exp 1) ^ (1 / 4 : ℝ) *\n        (n : ℝ) ^ (3 / 4 : ℝ) / Real.sqrt (dyadicScale i)",
+        "coverage": "bridge",
+        "references": [
+          "plby Analytic.lean"
+        ]
+      },
+      {
+        "id": "sum-low-sqrt-dyadic-scale",
+        "node": "geometric-sums",
+        "name": "Miner733.sum_low_sqrt_dyadicScale",
+        "signature": "(n b : ℕ) :\n    ∑ i ∈ Finset.range b,\n        (if dyadicScale i ^ 2 ≤ n then Real.sqrt (dyadicScale i : ℝ) else 0) ≤\n      4 * Real.sqrt (Real.sqrt n)",
+        "coverage": "bridge",
+        "references": [
+          "plby AnalyticAlt.lean"
+        ]
+      },
+      {
+        "id": "sum-high-inv-sqrt-dyadic-scale",
+        "node": "geometric-sums",
+        "name": "Miner733.sum_high_inv_sqrt_dyadicScale",
+        "signature": "(n a b : ℕ) (hn : 0 < n) :\n    ∑ j ∈ Finset.range b,\n        (if n < dyadicScale (a + j) ^ 2 then\n          (Real.sqrt (dyadicScale (a + j) : ℝ))⁻¹ else 0) ≤\n      4 * (Real.sqrt (Real.sqrt n))⁻¹",
+        "coverage": "bridge",
+        "references": [
+          "plby AnalyticAlt.lean"
+        ]
+      },
+      {
+        "id": "sum-dyadic-analytic-exponent-le",
+        "node": "bucket-product",
+        "name": "Miner733.sum_dyadicAnalyticExponent_le",
+        "signature": "(A b n : ℕ) (hA : 1 ≤ A) :\n    ∑ i : Fin b, dyadicAnalyticExponent A n i ≤\n      dyadicAnalyticConstant A * Real.sqrt n",
+        "coverage": "bridge",
+        "references": [
+          "plby Analytic.lean，保留显式 D(A)"
+        ]
+      },
+      {
+        "id": "bucket-product",
+        "node": "bucket-product",
+        "name": "Miner733.bucket_product",
+        "signature": "(A b n : ℕ) (hA : 1 ≤ A) :\n    ((∏ i : Fin b, (dyadicScale i + dyadicAnalyticCap A n i).choose\n        (dyadicAnalyticCap A n i) : ℕ) : ℝ) ≤\n      Real.exp (dyadicAnalyticConstant A * Real.sqrt n)",
+        "coverage": "bridge",
+        "references": [
+          "plby Analytic.lean，保留显式 D(A)"
+        ],
+        "requires": [
+          "sum-dyadic-analytic-exponent-le"
+        ]
+      },
+      {
+        "id": "explicit-count",
+        "node": "explicit-count",
+        "name": "Miner733.explicit_count",
+        "signature": "(n : ℕ) :\n    (compatibleSequences n).Finite ∧\n      ((compatibleSequences n).ncard : ℝ) ≤ Real.exp (dyadicAnalyticConstant 2304 * Real.sqrt n)",
+        "coverage": "new"
+      },
+      {
+        "id": "erdos-733",
+        "node": "exponential-upper",
+        "name": "Miner733.erdos_733",
+        "signature": ":\n    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ,\n      (compatibleSequences n).Finite ∧\n        ((compatibleSequences n).ncard : ℝ) ≤ Real.exp (C * Real.sqrt n)",
+        "coverage": "new"
+      },
+      {
+        "id": "line-profile-upper",
+        "node": "line-profile-upper",
+        "name": "Miner733.line_profile_upper",
+        "signature": ":\n    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 1 ≤ n →\n      (compatibleSequences n).Finite ∧\n        ((compatibleSequences n).ncard : ℝ) < (2 : ℝ) ^ (C * Real.sqrt n)",
+        "coverage": "new",
+        "references": [
+          "Real.rpow_def_of_pos"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "rich-dichotomy",
+        "declarations": [
+          "rich-dichotomy"
+        ],
+        "estimated_lines": 40
+      },
+      {
+        "id": "rich-lines",
+        "declarations": [
+          "line-count-eq",
+          "rich-lines",
+          "all-rich-lines"
+        ],
+        "estimated_lines": 41
+      },
+      {
+        "id": "bucket-cap",
+        "declarations": [
+          "bucket-card",
+          "bucket-cap"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "bucket-encoding",
+        "declarations": [
+          "encode-capped-dyadic-multiset-injective",
+          "nat-card-dyadic-code-coordinate",
+          "nat-card-capped-dyadic-multisets-le"
+        ],
+        "estimated_lines": 43
+      },
+      {
+        "id": "profile-count",
+        "declarations": [
+          "profile-support",
+          "profile-count"
+        ],
+        "estimated_lines": 30
+      },
+      {
+        "id": "binomial-exponent",
+        "declarations": [
+          "choose-dyadic-analytic-cap-le-exp",
+          "cast-prod-dyadic-analytic-cap-le-exp-sum"
+        ],
+        "estimated_lines": 22
+      },
+      {
+        "id": "bucket-envelope",
+        "declarations": [
+          "dyadic-analytic-exponent-le-low",
+          "dyadic-analytic-exponent-le-high"
+        ],
+        "estimated_lines": 151
+      },
+      {
+        "id": "geometric-sums",
+        "declarations": [
+          "sum-low-sqrt-dyadic-scale",
+          "sum-high-inv-sqrt-dyadic-scale"
+        ],
+        "estimated_lines": 68
+      },
+      {
+        "id": "bucket-product",
+        "declarations": [
+          "sum-dyadic-analytic-exponent-le",
+          "bucket-product"
+        ],
+        "estimated_lines": 73
+      },
+      {
+        "id": "line-profile-upper",
+        "declarations": [
+          "explicit-count",
+          "erdos-733",
+          "line-profile-upper"
+        ],
+        "estimated_lines": 17
+      }
+    ]
+  }
+}

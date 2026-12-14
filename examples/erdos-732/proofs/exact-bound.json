@@ -1,0 +1,3 @@
+{
+  "exact-bound": "by\n  obtain ⟨π⟩ := MathMinerErdos732.plane_exists hq\n  rw [← MathMinerErdos732.head_count q hq.two_le]\n  apply Set.ncard_le_ncard_of_injOn (ht := MathMinerErdos732.finite_profiles _) (AlonList q)\n  · exact fun ys hys => MathMinerErdos732.complete q π ys hys\n  · exact MathMinerErdos732.injection q"
+}

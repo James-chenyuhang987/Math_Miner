@@ -1,0 +1,6 @@
+'Miner733.all_rich_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner733.erdos_733' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner733.line_profile_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner733.bucket_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner733.profile_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner733.explicit_count' depends on axioms: [propext, Classical.choice, Quot.sound]

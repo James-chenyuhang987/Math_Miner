@@ -1,0 +1,3 @@
+{
+  "two-sided": "by\n  obtain ⟨c, hc, hlower⟩ := MathMinerErdos732.answer\n  refine ⟨c, 21, hc, by norm_num, ?_⟩\n  filter_upwards [hlower, Filter.eventually_ge_atTop (2 : ℕ)] with n hn htwo\n  exact ⟨hn, MathMinerErdos732.upper_bound n htwo⟩"
+}

@@ -1,0 +1,1316 @@
+{
+  "version": 1,
+  "title": "Erdős #448 · 因子分布与零密度例外集",
+  "sources": [
+    {
+      "id": "paper",
+      "path": "paper/source.txt",
+      "locator": "Erdős–Tenenbaum (1981)，印刷第 18–19、22–32 页，中文分段摘要",
+      "url": "https://numdam.org/articles/10.5802/aif.815/"
+    },
+    {
+      "id": "uyar",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/29d2466aae6d2998cb25b94375dd95807fd39687/proofs/Erdos448.erdos_448.variants.hall_tenenbaum_upper_bound.lean",
+      "path": "formalization.txt"
+    },
+    {
+      "id": "formal",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af/FormalConjectures/ErdosProblems/448.lean",
+      "path": "formalization.txt"
+    },
+    {
+      "id": "spring",
+      "url": "https://github.com/SpringSense-Innovation-Institute/ai-for-math-lean/tree/7222fb34e4763dc4609621f0e0e8c3aa5b51a9b6/erdos-problems/erdos448",
+      "path": "formalization.txt"
+    },
+    {
+      "id": "derivation",
+      "path": "formalization.txt"
+    }
+  ],
+  "targets": [
+    "et-upper",
+    "ht-upper",
+    "uniform-gap",
+    "negative",
+    "interval-negative",
+    "c4-negative"
+  ],
+  "nodes": [
+    {
+      "id": "occupancy",
+      "kind": "definition",
+      "source": {
+        "id": "paper",
+        "lines": [
+          2,
+          2
+        ]
+      },
+      "statement": "τ⁺ 是有正因子的二进半开区间数，τ 是正因子数。",
+      "argument": "用 Nat.log 2 的像和正因子集的基数实现，0 的因子集为空。",
+      "statement_dependencies": [],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "events",
+      "kind": "definition",
+      "source": {
+        "id": "formal",
+        "lines": [
+          1,
+          1
+        ]
+      },
+      "statement": "B(t) 使用严格小于，L(t) 使用非严格小于并要求 n>0。",
+      "argument": "前缀密度以 [0,N) 为分母，N=0 时用 Lean 的实数除法约定。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "bins",
+      "kind": "lemma",
+      "source": {
+        "id": "spring",
+        "lines": [
+          2,
+          2
+        ]
+      },
+      "statement": "正整数的实数半开区间占用集合恰等于 Nat.log 2 的像。",
+      "argument": "用 Nat.log_eq_iff 双向转换，取实对数验证每个桶号都在有限枚举范围内。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "powerful",
+      "kind": "lemma",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          3,
+          3
+        ]
+      },
+      "statement": "按互素的强力数部分与无平方因子部分拆分 B(t)。",
+      "argument": "正素因子指数至少为 2 的部分记作 d。乘性给出 τ(dm)=τ(d)τ(m)，桶数随因子集扩张单调。",
+      "statement_dependencies": [
+        "events"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "mass",
+      "kind": "lemma",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          3,
+          3
+        ]
+      },
+      "statement": "强力数 d≤X 上 τ(d)/d 之和有绝对上界。",
+      "argument": "对各素数排除一次项，局部和至多 1+8/p²，再用可求和的平方倒数控制乘积。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "energy",
+      "kind": "lemma",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          4,
+          4
+        ]
+      },
+      "statement": "τ²≤τ⁺E，E 等于同桶有序因子对个数。",
+      "argument": "对桶重数用柯西不等式，按第一项的桶号枚举有序对。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "reduction",
+      "kind": "lemma",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          4,
+          4
+        ]
+      },
+      "statement": "无平方因子 n 上，E/τ 不超过互素近邻对的权重和。",
+      "argument": "以最大公因数约分，枚举提升。约分后的乘积 s 与 n/s 互素，权重为 1/τ(s)。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [
+        "energy"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pair-scale",
+      "kind": "reference",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "一段最大素因子范围中，约分对总权重由单尺度贡献控制。",
+      "argument": "用最大素因子标记并按方向覆盖。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "scales",
+      "kind": "lemma",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "约分对权重和至多为 1 加所有活动尺度的贡献。",
+      "argument": "对角 (1,1) 单独计算，非对角项按最大素因子选择尺度。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [
+        "pair-scale"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pointwise",
+      "kind": "lemma",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "无平方因子且在 B(t) 中的 n 满足 1≤t(1+各尺度贡献之和)。",
+      "argument": "由 τ(n)>0 串联能量界、约分界和尺度界。",
+      "statement_dependencies": [
+        "events"
+      ],
+      "proof_dependencies": [
+        "reduction",
+        "scales"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "prime-means",
+      "kind": "reference",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          6,
+          6
+        ]
+      },
+      "statement": "未剔除异常集时，每个尺度在前 X 个正整数上的总贡献至多常数乘 X。",
+      "argument": "利用短区间素数调和和、乘性积界和 Mertens 估计。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "moment",
+      "kind": "reference",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "小素因子个数的异常事件有指数矩上界。",
+      "argument": "展开素数子集的乘积，逐项计数倍数。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "small-support",
+      "kind": "reference",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          8,
+          8
+        ]
+      },
+      "statement": "小支撑部分受带权素数乘积控制。",
+      "argument": "用 q 的素因子次幂与剩余倍数均值界，再按最大素因子求和。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "rankin",
+      "kind": "reference",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          8,
+          8
+        ]
+      },
+      "statement": "大支撑总和带有 exp(−h log X/2) 因子。",
+      "argument": "对支撑乘积的平方大于 X 的项使用 Rankin 权重。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "cutoffs",
+      "kind": "reference",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "覆盖尺度 M、平衡尺度 J 均存在，活动尺度的 Rankin 误差和有界。",
+      "argument": "最小覆盖尺度约束末项，反序求几何和。选 J 使指数尾不超过 t。",
+      "statement_dependencies": [],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "exceptional",
+      "kind": "lemma",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "每个尺度的异常集大小至多为 X 乘一个几何衰减项。",
+      "argument": "取指数矩参数 5/4，代入指数尺度。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [
+        "moment"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "weighted",
+      "kind": "lemma",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          8,
+          8
+        ]
+      },
+      "statement": "小支撑和随尺度几何衰减。",
+      "argument": "取 q=3/4 和 b=5/4，估计对数指数并证明衰减率为正。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [
+        "small-support"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "means",
+      "kind": "lemma",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          6,
+          8
+        ]
+      },
+      "statement": "早期尺度总和至多常数乘 X，晚期剔除异常项后由小支撑和 Rankin 误差控制。",
+      "argument": "拆分支撑大小，非负性允许扩大求和集合。",
+      "statement_dependencies": [
+        "occupancy"
+      ],
+      "proof_dependencies": [
+        "prime-means",
+        "weighted",
+        "rankin"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "markov",
+      "kind": "lemma",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "有限集合上的坏点数由异常项数和其余点的权重和控制。",
+      "argument": "先去掉晚期异常集的并，再交换有限求和次序。",
+      "statement_dependencies": [],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "squarefree",
+      "kind": "lemma",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "0<t≤1/2 时无平方因子坏点数至多 C X t log(2/t)。",
+      "argument": "将 [1,X] 平移为 range X。用逐点界和 Markov，早期有 O(log(1/t)) 项，晚期误差可求和。",
+      "statement_dependencies": [
+        "events"
+      ],
+      "proof_dependencies": [
+        "cutoffs",
+        "exceptional",
+        "means",
+        "markov",
+        "pointwise"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "transfer",
+      "kind": "lemma",
+      "source": {
+        "id": "uyar",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "若有无平方因子计数界，就能转移到所有正整数。",
+      "argument": "按 d 并集计数，分开处理 tτ(d)>1/2，用强力数权重和统一常数。",
+      "statement_dependencies": [
+        "events"
+      ],
+      "proof_dependencies": [
+        "powerful",
+        "mass"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "finite",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "存在 K>0，对所有 0<t≤1/2 和 X，坏点数至多 KXt log(2/t)。",
+      "argument": "把无平方因子估计传给转移引理，取放大后的正常数。",
+      "statement_dependencies": [],
+      "proof_dependencies": [
+        "squarefree",
+        "transfer"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "prefix",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "对每个 N，B(t) 的前缀比例至多 Kt log(2/t)。",
+      "argument": "0 不属于 B(t)，设 X=N−1，N>0 时使用 X/N≤1。",
+      "statement_dependencies": [
+        "events"
+      ],
+      "proof_dependencies": [
+        "finite"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "density-order",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "前缀比例按集合包含单调，上密度非负。",
+      "argument": "对有限区间用 ncard 单调性，再用比例介于 0 和 1 之间。",
+      "statement_dependencies": [
+        "events"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "ht-upper",
+      "kind": "theorem",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "B(t) 的上密度在 t→0⁺ 时为 O(t log(2/t))。",
+      "argument": "对一致的前缀界取上极限，并用非负性去掉绝对值。",
+      "statement_dependencies": [
+        "events"
+      ],
+      "proof_dependencies": [
+        "prefix",
+        "density-order"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "power",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "每个 η>0 有 C>0，对所有 0≤a≤1 及所有前缀，L(a) 比例 ≤ C a^(1−η)。",
+      "argument": "小正阈值将阈值加倍并控制对数，较大阈值用常数 4，零阈值验证 L(0) 为空。",
+      "statement_dependencies": [
+        "events"
+      ],
+      "proof_dependencies": [
+        "prefix",
+        "density-order"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "et-upper",
+      "kind": "theorem",
+      "source": {
+        "id": "paper",
+        "lines": [
+          3,
+          3
+        ]
+      },
+      "statement": "Erdős–Tenenbaum 定理 1 的非严格事件上密度界。",
+      "argument": "对全前缀幂次界取上极限。",
+      "statement_dependencies": [
+        "events"
+      ],
+      "proof_dependencies": [
+        "power"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "uniform-gap",
+      "kind": "theorem",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "存在一个 0<t≤1，使所有前缀中 B(t) 的比例都不超过 1/2。",
+      "argument": "取 η=1/2 及 t=(1/(2(C+1)))²，用 B(t)⊆L(t)。",
+      "statement_dependencies": [
+        "events"
+      ],
+      "proof_dependencies": [
+        "power"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "negative",
+      "kind": "theorem",
+      "source": {
+        "id": "formal",
+        "lines": [
+          1,
+          1
+        ]
+      },
+      "statement": "否定对每个 ε>0，B(ε) 具有自然密度 1。",
+      "argument": "将全称命题用于固定阈值，取极限得到 1≤1/2。",
+      "statement_dependencies": [
+        "events"
+      ],
+      "proof_dependencies": [
+        "uniform-gap"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "interval-bridge",
+      "kind": "lemma",
+      "source": {
+        "id": "spring",
+        "lines": [
+          2,
+          2
+        ]
+      },
+      "statement": "正整数实数桶写法与 B(t) 事件及其前缀比例逐项一致。",
+      "argument": "代换桶集等式，n=0 单独处理，再比较 range N 与 [1,N−1]。",
+      "statement_dependencies": [
+        "events"
+      ],
+      "proof_dependencies": [
+        "bins",
+        "prefix"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "interval-negative",
+      "kind": "theorem",
+      "source": {
+        "id": "spring",
+        "lines": [
+          2,
+          2
+        ]
+      },
+      "statement": "正整数、实数半开区间版本的 NegativeAnswer。",
+      "argument": "用前缀函数等式将假设传到 Formal Conjectures 版。",
+      "statement_dependencies": [
+        "events"
+      ],
+      "proof_dependencies": [
+        "interval-bridge",
+        "negative"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cover",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "若从 M 起每个整数在 A 或 E 中，两个前缀比例加 M/N 至少为 1，N>0。",
+      "argument": "用 Iio M 和两个截断集合覆盖 Iio N 后应用并集界。",
+      "statement_dependencies": [
+        "events"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "c4-negative",
+      "kind": "theorem",
+      "source": {
+        "id": "paper",
+        "lines": [
+          2,
+          2
+        ]
+      },
+      "statement": "不存在零密度集 E，使 τ⁺/τ 沿 E 的补集趋于 0。",
+      "argument": "在固定阈值处取最终不等式，E 的比例与 M/N 之和最终小于 1/2，与覆盖下界矛盾。",
+      "statement_dependencies": [
+        "events"
+      ],
+      "proof_dependencies": [
+        "uniform-gap",
+        "cover"
+      ],
+      "gaps": []
+    }
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "foundation": "foundation.lean",
+    "module_license": "LICENSE.upstream",
+    "statement_check": "statement-check.lean",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "context": "open Erdos448 Filter Set OMA.HT448 Miner448\nopen scoped Topology Classical",
+    "modules": [
+      "Miner448.Basic",
+      "Miner448.Means",
+      "Miner448.Scales"
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "theorem-one": {
+          "spec": "Erdos448Target.theoremOne",
+          "scope": "exact"
+        },
+        "fixed-gap": {
+          "spec": "Erdos448Target.uniformGap",
+          "scope": "exact"
+        },
+        "erdos-448": {
+          "spec": "Erdos448Target.negative",
+          "scope": "exact"
+        },
+        "negative-answer": {
+          "spec": "Erdos448Target.intervalNegative",
+          "scope": "exact"
+        },
+        "no-zero-density-exception": {
+          "spec": "Erdos448Target.negativeC4",
+          "scope": "exact"
+        },
+        "hall-tenenbaum": {
+          "spec": "Erdos448Target.hallTenenbaum",
+          "scope": "exact"
+        }
+      }
+    },
+    "declarations": [
+      {
+        "id": "scale-pair-bound",
+        "node": "pair-scale",
+        "name": "Miner448.ref_scale_pair_bound",
+        "signature": "{n Y : ℕ} {y : ℝ} (hs : Squarefree n) (hy : 1 < y) :\n    (∑ z ∈ (reducedPairs n).filter (fun z => y < largestFactor z ∧ largestFactor z ≤ Y),\n      pairMass z) ≤ scaleContribution y Y n",
+        "coverage": "reuse",
+        "reuse_from": "OMA.HT448.scale_pair_bound",
+        "term": "OMA.HT448.scale_pair_bound hs hy"
+      },
+      {
+        "id": "scale-mean-uniform",
+        "node": "prime-means",
+        "name": "Miner448.ref_scale_mean_uniform",
+        "signature": "(X Y : ℕ) {y : ℝ} (hy : 1 < y) (hY : 2 ≤ Y)\n    (hlog : Real.log Y ≤ 2*Real.log y) :\n    (∑ i ∈ Finset.range X, scaleContribution y Y (i+1)) ≤\n      X * (8 * Real.log 4 * Real.exp (Mertens.mertens2NatConst + 6 * Real.exp 2))",
+        "coverage": "reuse",
+        "reuse_from": "OMA.HT448.scale_mean_uniform",
+        "term": "OMA.HT448.scale_mean_uniform X Y hy hY hlog"
+      },
+      {
+        "id": "exceptional-count",
+        "node": "moment",
+        "name": "Miner448.ref_exceptional_count",
+        "signature": "(X Y : ℕ) (hY : 2 ≤ Y) {z : ℝ} (hz : 1 < z) (b : ℝ) :\n    (((Finset.range X).filter (fun i =>\n      b * Real.log (Real.log Y) < omegaLE Y (i+1))).card : ℝ) ≤\n      X * Real.exp ((z-1) * Mertens.mertens2NatConst +\n        (z-1-b*Real.log z) * Real.log (Real.log Y))",
+        "coverage": "reuse",
+        "reuse_from": "OMA.HT448.exceptional_count",
+        "term": "OMA.HT448.exceptional_count X Y hY hz b"
+      },
+      {
+        "id": "small-scale-sum",
+        "node": "small-support",
+        "name": "Miner448.ref_small_scale_sum",
+        "signature": "(X Y₀ Y : ℕ) (y b q : ℝ) (hy : 1 < y) (hY : 2 ≤ Y₀)\n    (hlow : (Y₀:ℝ) ≤ y) (hq : 0 < q) (hq1 : q ≤ 1) :\n    (∑ i ∈ Finset.range X, smallScale X Y₀ y Y b (i+1)) ≤\n      ((X * residualCoeff Y₀ b q) * (4 * Real.log 4 / Real.log y)) *\n        ∏ l ∈ Nat.primesLE Y, (1 + (if l ≤ Y₀ then q else 1) / l)",
+        "coverage": "reuse",
+        "reuse_from": "OMA.HT448.small_scale_sum",
+        "term": "OMA.HT448.small_scale_sum X Y₀ Y y b q hy hY hlow hq hq1"
+      },
+      {
+        "id": "large-scale-mean",
+        "node": "rankin",
+        "name": "Miner448.ref_large_scale_mean",
+        "signature": "{X Y : ℕ} {y h : ℝ} (hX : 0 < X) (hY : 2 ≤ Y) (hy : 1 < y)\n    (hh : 0 ≤ h) (ht : h * Real.log Y ≤ 2) (hlog : Real.log Y ≤ 2 * Real.log y) :\n    (∑ i ∈ Finset.range X, largeScale X y Y (i+1)) ≤\n      X * Real.exp (-(h * Real.log X / 2)) *\n        (8 * Real.exp 2 * Real.log 4 * Real.exp (Mertens.mertens2NatConst + 6 * Real.exp 2))",
+        "coverage": "reuse",
+        "reuse_from": "OMA.HT448.large_scale_mean",
+        "term": "OMA.HT448.large_scale_mean hX hY hy hh ht hlog"
+      },
+      {
+        "id": "active-scales",
+        "node": "cutoffs",
+        "name": "Miner448.ref_active_scales",
+        "signature": "(X : ℕ) :\n    ∃ M : ℕ, (X:ℝ) ≤ scaleEdge M ∧ (∀ m, M = m+1 → (2:ℝ)^m ≤ Real.log X)",
+        "coverage": "reuse",
+        "reuse_from": "OMA.HT448.active_scales",
+        "term": "OMA.HT448.active_scales X"
+      },
+      {
+        "id": "choose-cutoff",
+        "node": "cutoffs",
+        "name": "Miner448.ref_choose_cutoff",
+        "signature": "{t d : ℝ} (ht : 0 < t) (ht1 : t ≤ 1/2) (hd : 0 < d) :\n    ∃ J : ℕ, Real.exp (-d)^J ≤ t ∧ (J:ℝ) ≤ Real.log (1/t)/d + 1",
+        "coverage": "reuse",
+        "reuse_from": "OMA.HT448.choose_cutoff",
+        "term": "OMA.HT448.choose_cutoff ht ht1 hd"
+      },
+      {
+        "id": "finite-rankin-sum",
+        "node": "cutoffs",
+        "name": "Miner448.ref_finite_rankin_sum",
+        "signature": "{X : ℕ} {m : ℕ} (hm : (2:ℝ)^m ≤ Real.log X) :\n    (∑ j ∈ Finset.range (m+1), Real.exp (-(Real.log X / (2 * 2^j)))) ≤\n      (1 - Real.exp (-(1/2:ℝ)))⁻¹",
+        "coverage": "reuse",
+        "reuse_from": "OMA.HT448.finite_rankin_sum",
+        "term": "OMA.HT448.finite_rankin_sum hm"
+      },
+      {
+        "id": "occupied-iff",
+        "node": "bins",
+        "name": "Miner448.occupied_iff",
+        "signature": "(n k : ℕ) :\n    k ∈ n.divisors.image (Nat.log 2) ↔\n      ∃ d ∈ n.divisors, (2:ℝ)^k ≤ d ∧ (d:ℝ) < 2^(k+1)",
+        "coverage": "new",
+        "references": [
+          "SpringSense Stage4.occupiedBins, Nat.log_eq_iff"
+        ]
+      },
+      {
+        "id": "bin-limit",
+        "node": "bins",
+        "name": "Miner448.bin_limit",
+        "signature": "(n : Stage4.PosNat) (k : ℕ) (h : Stage4.OccupiesBin n 2 k) :\n    k < Nat.ceil (Real.log n.1 / Real.log 2) + 1",
+        "coverage": "new",
+        "references": [
+          "SpringSense Stage4.occupiedBins, Nat.log_eq_iff"
+        ],
+        "requires": [
+          "occupied-iff"
+        ]
+      },
+      {
+        "id": "bins-eq",
+        "node": "bins",
+        "name": "Miner448.bins_eq",
+        "signature": "(n : Stage4.PosNat) :\n    Stage4.occupiedBins n 2 = n.1.divisors.image (Nat.log 2)",
+        "coverage": "new",
+        "references": [
+          "SpringSense Stage4.occupiedBins, Nat.log_eq_iff"
+        ],
+        "requires": [
+          "occupied-iff",
+          "bin-limit"
+        ]
+      },
+      {
+        "id": "powerful-split",
+        "node": "powerful",
+        "name": "Miner448.powerful_split",
+        "signature": "(n : ℕ) : 0 < n →\n    ∃ d m : ℕ, 0 < d ∧ n = d * m ∧ d.Coprime m ∧ Squarefree m ∧ Powerful d",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.powerful_split"
+        ]
+      },
+      {
+        "id": "bad-subset",
+        "node": "powerful",
+        "name": "Miner448.bad_subset",
+        "signature": "(t : ℝ) : bad t ⊆\n    {n | ∃ d m : ℕ, 0 < d ∧ Powerful d ∧ n = d * m ∧ m ∈ squareBad (t * d.divisors.card)}",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.bad_subset"
+        ],
+        "requires": [
+          "powerful-split"
+        ]
+      },
+      {
+        "id": "powerful-mass",
+        "node": "mass",
+        "name": "Miner448.powerful_mass",
+        "signature": "(D : ℕ) :\n    (∑ n ∈ powerfulCut D, (n.divisors.card : ℝ)/n) ≤\n       Real.exp (8 * ∑' k : ℕ, ((k:ℝ)^2)⁻¹)",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.powerful_mass"
+        ]
+      },
+      {
+        "id": "energy-bound",
+        "node": "energy",
+        "name": "Miner448.energy_bound",
+        "signature": "(n : ℕ) : n.divisors.card ^ 2 ≤ tauPlus n * energy n",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.energy_bound",
+          "Erdős–Tenenbaum 命题 1 的柯西步骤"
+        ]
+      },
+      {
+        "id": "energy-eq-collision-pairs",
+        "node": "energy",
+        "name": "Miner448.energy_eq_collisionPairs",
+        "signature": "(n : ℕ) : energy n = (collisionPairs n).card",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.energy_eq_collisionPairs",
+          "Erdős–Tenenbaum 命题 1 的柯西步骤"
+        ],
+        "requires": [
+          "energy-bound"
+        ]
+      },
+      {
+        "id": "energy-le-lifts",
+        "node": "reduction",
+        "name": "Miner448.energy_le_lifts",
+        "signature": "(n : ℕ) :\n    energy n ≤ ∑ z ∈ reducedPairs n, (n/(z.1*z.2)).divisors.card",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.energy_le_lifts"
+        ]
+      },
+      {
+        "id": "energy-div-le-reduced-sum",
+        "node": "reduction",
+        "name": "Miner448.energy_div_le_reducedSum",
+        "signature": "{n : ℕ} (hn : Squarefree n) :\n    (energy n:ℝ)/n.divisors.card ≤ reducedSum n",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.energy_div_le_reducedSum"
+        ],
+        "requires": [
+          "energy-le-lifts"
+        ]
+      },
+      {
+        "id": "reduced-sum-scales",
+        "node": "scales",
+        "name": "Miner448.reducedSum_scales",
+        "signature": "{n M : ℕ} (hs : Squarefree n) (hM : (n:ℝ) ≤ scaleEdge M) :\n    reducedSum n ≤ 1 + ∑ j ∈ Finset.range M, scaleContribution (scaleEdge j) (scaleEnd j) n",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.reducedSum_scales"
+        ]
+      },
+      {
+        "id": "bad-energy",
+        "node": "pointwise",
+        "name": "Miner448.bad_energy",
+        "signature": "{n : ℕ} {t : ℝ} (hb : n ∈ squareBad t) {M : ℕ}\n    (hM : (n:ℝ) ≤ scaleEdge M) :\n    1 ≤ t * (1 + ∑ j ∈ Finset.range M, actualScale j n)",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.bad_energy"
+        ]
+      },
+      {
+        "id": "exceptional-scale-decay",
+        "node": "exceptional",
+        "name": "Miner448.exceptional_scale_decay",
+        "signature": "(X j : ℕ) :\n    ((exceptionalSet X j).card:ℝ) ≤\n      X * (Real.exp ((1/4)*Mertens.mertens2NatConst) * Real.exp (delta*Real.log 2)) *\n        Real.exp (-(delta*Real.log 2))^j",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.exceptional_scale_decay"
+        ]
+      },
+      {
+        "id": "small-scale-decay",
+        "node": "weighted",
+        "name": "Miner448.small_scale_decay",
+        "signature": "(X j : ℕ) :\n    (∑ i ∈ Finset.range X, smallScale X (scaleStart j) (scaleEdge j) (scaleEnd j) (5/4) (i+1)) ≤\n      X * smallConst * Real.exp (-(eta*Real.log 2))^j",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.small_scale_decay"
+        ]
+      },
+      {
+        "id": "actual-mean",
+        "node": "means",
+        "name": "Miner448.actual_mean",
+        "signature": "(X j : ℕ) :\n    (∑ i ∈ Finset.range X, actualScale j (i+1)) ≤ X * meanConst",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.actual_mean"
+        ]
+      },
+      {
+        "id": "ordinary-mean",
+        "node": "means",
+        "name": "Miner448.ordinary_mean",
+        "signature": "(X j : ℕ) (hX : 0 < X) :\n    (∑ i ∈ Finset.range X \\ exceptionalSet X j, actualScale j (i+1)) ≤\n      X * smallConst * Real.exp (-(eta*Real.log 2))^j +\n      X * Real.exp (-(Real.log X / (2*2^j))) * rankinConst",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.ordinary_mean"
+        ],
+        "requires": [
+          "actual-mean"
+        ]
+      },
+      {
+        "id": "finite-markov",
+        "node": "markov",
+        "name": "Miner448.finite_markov",
+        "signature": "{α : Type*} [DecidableEq α] (U B : Finset α)\n    (sub : B ⊆ U) (E : ℕ → α → ℝ) (A : ℕ → Finset α) (J M : ℕ) {t : ℝ}\n    (ht : 0 ≤ t) (hn : ∀ j x, 0 ≤ E j x)\n    (hb : ∀ x ∈ B, 1 ≤ t * (1 + ∑ j ∈ Finset.range M, E j x)) :\n    (B.card:ℝ) ≤ (∑ j ∈ Finset.Ico J M, ((A j).card:ℝ)) +\n      t * (U.card + (∑ j ∈ Finset.range (min J M), ∑ x ∈ U, E j x) +\n        ∑ j ∈ Finset.Ico J M, ∑ x ∈ U \\ A j, E j x)",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.finite_markov"
+        ]
+      },
+      {
+        "id": "square-bad-count-eq",
+        "node": "squarefree",
+        "name": "Miner448.squareBad_count_eq",
+        "signature": "(t : ℝ) (X : ℕ) :\n    (initialSegment (squareBad t) X).card =\n      ((Finset.range X).filter (fun i => i+1 ∈ squareBad t)).card",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.squareBad_count_eq"
+        ]
+      },
+      {
+        "id": "squarefree-finite",
+        "node": "squarefree",
+        "name": "Miner448.squarefree_finite",
+        "signature": ": ∃ C ≥ (0:ℝ), ∀ t : ℝ, 0 < t → t ≤ 1/2 →\n    ∀ X : ℕ, ((initialSegment (squareBad t) X).card:ℝ) ≤ X * (C * (t * Real.log (2/t)))",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.squarefree_finite"
+        ],
+        "requires": [
+          "square-bad-count-eq"
+        ]
+      },
+      {
+        "id": "finite-transfer",
+        "node": "transfer",
+        "name": "Miner448.finite_transfer",
+        "signature": "{C t : ℝ} (hC : 0 ≤ C) (ht : 0 < t) (ht' : t ≤ 1/2)\n    (hs : ∀ (u : ℝ), 0 < u → u ≤ 1/2 → ∀ X : ℕ,\n      ((initialSegment (squareBad u) X).card:ℝ) ≤ X * (C * (u * Real.log (2/u)))) (X : ℕ) :\n    ((initialSegment (bad t) X).card:ℝ) ≤ X *\n      ((Real.exp (8 * ∑' k : ℕ, ((k:ℝ)^2)⁻¹) * max C 4) * (t * Real.log (2/t)))",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.finite_transfer"
+        ]
+      },
+      {
+        "id": "finite-bound",
+        "node": "finite",
+        "name": "Miner448.finite_bound",
+        "signature": ": ∃ K : ℝ, 0 < K ∧ ∀ t : ℝ, 0 < t → t ≤ 1/2 →\n    ∀ X : ℕ, ((initialSegment (bad t) X).card : ℝ) ≤ X * (K * (t * Real.log (2/t)))",
+        "coverage": "new"
+      },
+      {
+        "id": "bad-pos",
+        "node": "prefix",
+        "name": "Miner448.bad_pos",
+        "signature": "{n : ℕ} {t : ℝ} (hn : n ∈ bad t) : 0 < n",
+        "coverage": "new"
+      },
+      {
+        "id": "strict-prefix",
+        "node": "prefix",
+        "name": "Miner448.strict_prefix",
+        "signature": "(t : ℝ) (N : ℕ) :\n    (bad t).partialDensity univ N = ((initialSegment (bad t) (N-1)).card : ℝ) / N",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.of_squarefree_finite"
+        ],
+        "requires": [
+          "bad-pos"
+        ]
+      },
+      {
+        "id": "strict-uniform",
+        "node": "prefix",
+        "name": "Miner448.strict_uniform",
+        "signature": ": ∃ K : ℝ, 0 < K ∧ ∀ t : ℝ, 0 < t → t ≤ 1/2 →\n    ∀ N : ℕ, (bad t).partialDensity univ N ≤ K * (t * Real.log (2/t))",
+        "coverage": "new",
+        "requires": [
+          "bad-pos",
+          "strict-prefix"
+        ]
+      },
+      {
+        "id": "prefix-mono",
+        "node": "density-order",
+        "name": "Miner448.prefix_mono",
+        "signature": "{A B : Set ℕ} (h : A ⊆ B) (N : ℕ) :\n    A.partialDensity univ N ≤ B.partialDensity univ N",
+        "coverage": "new"
+      },
+      {
+        "id": "density-nonneg",
+        "node": "density-order",
+        "name": "Miner448.density_nonneg",
+        "signature": "(A : Set ℕ) : 0 ≤ A.upperDensity",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.density_nonneg"
+        ],
+        "requires": [
+          "prefix-mono"
+        ]
+      },
+      {
+        "id": "hall-tenenbaum",
+        "node": "ht-upper",
+        "name": "Miner448.hall_tenenbaum",
+        "signature": ":\n    (fun ε : ℝ => ({n : ℕ | (tauPlus n : ℝ) < ε * (n.divisors.card : ℝ)}).upperDensity)\n      =O[𝓝[>] (0 : ℝ)] (fun ε : ℝ => ε * Real.log (2 / ε))",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar / OMA.HT448.of_squarefree_finite"
+        ]
+      },
+      {
+        "id": "small-power",
+        "node": "power",
+        "name": "Miner448.small_power",
+        "signature": "(K a h : ℝ) (hK : 0 < K) (ha : 0 < a) (hh : 0 < h) :\n    K * (2*a * Real.log (2/(2*a))) ≤ (2*K/h) * a ^ (1-h)",
+        "coverage": "new",
+        "references": [
+          "Real.log_le_rpow_div"
+        ]
+      },
+      {
+        "id": "low-uniform",
+        "node": "power",
+        "name": "Miner448.low_uniform",
+        "signature": "(h : ℝ) (hh : 0 < h) :\n    ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 0 ≤ a → a ≤ 1 →\n      ∀ N : ℕ, (low a).partialDensity univ N ≤ C * a ^ (1-h)",
+        "coverage": "new",
+        "references": [
+          "Real.log_le_rpow_div"
+        ],
+        "requires": [
+          "small-power"
+        ]
+      },
+      {
+        "id": "theorem-one",
+        "node": "et-upper",
+        "name": "Miner448.theorem_one",
+        "signature": "(h : ℝ) (hh : 0 < h) :\n    ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 0 ≤ a → a ≤ 1 →\n      (low a).upperDensity ≤ C * a ^ (1-h)",
+        "coverage": "new"
+      },
+      {
+        "id": "fixed-gap",
+        "node": "uniform-gap",
+        "name": "Miner448.fixed_gap",
+        "signature": ": ∃ t : ℝ, 0 < t ∧ t ≤ 1 ∧\n    ∀ N : ℕ, (bad t).partialDensity univ N ≤ 1/2",
+        "coverage": "new",
+        "references": [
+          "SpringSense P120FT 的平方根阈值思路"
+        ]
+      },
+      {
+        "id": "erdos-448",
+        "node": "negative",
+        "name": "Miner448.erdos_448",
+        "signature": ":\n    ¬ ∀ ε : ℝ, 0 < ε →\n      {n : ℕ | (tauPlus n : ℝ) < ε * (n.divisors.card : ℝ)}.HasDensity 1",
+        "coverage": "new"
+      },
+      {
+        "id": "event-eq",
+        "node": "interval-bridge",
+        "name": "Miner448.event_eq",
+        "signature": "(t : ℝ) : Stage4.strictEvent t = bad t",
+        "coverage": "new"
+      },
+      {
+        "id": "density-eq",
+        "node": "interval-bridge",
+        "name": "Miner448.density_eq",
+        "signature": "(t : ℝ) :\n    Stage4.prefixDensity (Stage4.strictEvent t) =\n      fun N : ℕ => (bad t).partialDensity univ N",
+        "coverage": "new",
+        "requires": [
+          "event-eq"
+        ]
+      },
+      {
+        "id": "negative-answer",
+        "node": "interval-negative",
+        "name": "Miner448.negative_answer",
+        "signature": ": Stage4.NegativeAnswer",
+        "coverage": "new"
+      },
+      {
+        "id": "cover-prefix",
+        "node": "cover",
+        "name": "Miner448.cover_prefix",
+        "signature": "{A E : Set ℕ} {M : ℕ} (cover : ∀ n ≥ M, n ∉ E → n ∈ A)\n    (N : ℕ) (hN : 0 < N) :\n    1 ≤ A.partialDensity univ N + E.partialDensity univ N + (M:ℝ)/N",
+        "coverage": "new"
+      },
+      {
+        "id": "no-zero-density-exception",
+        "node": "c4-negative",
+        "name": "Miner448.no_zero_density_exception",
+        "signature": ":\n    ¬ ∃ E : Set ℕ, E.HasDensity 0 ∧\n      Tendsto (fun n : ℕ => (tauPlus n : ℝ) / n.divisors.card)\n        (atTop ⊓ 𝓟 Eᶜ) (𝓝 0)",
+        "coverage": "new"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "bins",
+        "declarations": [
+          "occupied-iff",
+          "bin-limit",
+          "bins-eq"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "powerful",
+        "declarations": [
+          "powerful-split",
+          "bad-subset"
+        ],
+        "estimated_lines": 55
+      },
+      {
+        "id": "mass",
+        "declarations": [
+          "powerful-mass"
+        ],
+        "estimated_lines": 68
+      },
+      {
+        "id": "energy",
+        "declarations": [
+          "energy-bound",
+          "energy-eq-collision-pairs"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "reduction",
+        "declarations": [
+          "energy-le-lifts",
+          "energy-div-le-reduced-sum"
+        ],
+        "estimated_lines": 58
+      },
+      {
+        "id": "scales",
+        "declarations": [
+          "reduced-sum-scales",
+          "bad-energy"
+        ],
+        "estimated_lines": 43
+      },
+      {
+        "id": "weighted",
+        "declarations": [
+          "exceptional-scale-decay",
+          "small-scale-decay"
+        ],
+        "estimated_lines": 59
+      },
+      {
+        "id": "means",
+        "declarations": [
+          "actual-mean",
+          "ordinary-mean"
+        ],
+        "estimated_lines": 47
+      },
+      {
+        "id": "markov",
+        "declarations": [
+          "finite-markov"
+        ],
+        "estimated_lines": 40
+      },
+      {
+        "id": "squarefree",
+        "declarations": [
+          "square-bad-count-eq",
+          "squarefree-finite"
+        ],
+        "estimated_lines": 100
+      },
+      {
+        "id": "transfer",
+        "declarations": [
+          "finite-transfer"
+        ],
+        "estimated_lines": 62
+      },
+      {
+        "id": "prefix",
+        "declarations": [
+          "finite-bound",
+          "bad-pos",
+          "strict-prefix",
+          "strict-uniform"
+        ],
+        "estimated_lines": 31
+      },
+      {
+        "id": "density",
+        "declarations": [
+          "prefix-mono",
+          "density-nonneg",
+          "hall-tenenbaum"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "power",
+        "declarations": [
+          "small-power",
+          "low-uniform",
+          "theorem-one"
+        ],
+        "estimated_lines": 46
+      },
+      {
+        "id": "negative",
+        "declarations": [
+          "fixed-gap",
+          "erdos-448"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "interval",
+        "declarations": [
+          "event-eq",
+          "density-eq",
+          "negative-answer"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "c4",
+        "declarations": [
+          "cover-prefix",
+          "no-zero-density-exception"
+        ],
+        "estimated_lines": 31
+      }
+    ]
+  }
+}

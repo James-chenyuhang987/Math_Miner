@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "title": "前 n 个正奇数的和",
+  "sources": [
+    {"id": "paper", "path": "source.md"}
+  ],
+  "targets": ["odd-sum"],
+  "nodes": [
+    {
+      "id": "sum-def",
+      "kind": "definition",
+      "source": {"id": "paper", "lines": [3, 3]},
+      "statement": "S(0) = 0，S(n + 1) = S(n) + (2n + 1)。",
+      "argument": "S 按 n 递归定义。"
+    },
+    {
+      "id": "unfold-sum",
+      "kind": "lemma",
+      "source": {"id": "paper", "lines": [3, 4]},
+      "statement": "S(n + 1) = S(n) + (2n + 1)。",
+      "argument": "对后继参数展开 S 的递归定义。",
+      "statement_dependencies": ["sum-def"]
+    },
+    {
+      "id": "distributivity",
+      "kind": "reference",
+      "source": {"id": "paper", "lines": [6, 6]},
+      "statement": "a(b + c) = ab + ac。",
+      "argument": "复用自然数乘法分配律。"
+    },
+    {
+      "id": "square-step",
+      "kind": "lemma",
+      "source": {"id": "paper", "lines": [6, 7]},
+      "statement": "(n + 1)² = n² + (2n + 1)。",
+      "argument": "使用左右分配律展开乘积，再用乘法单位元和自然数线性算术合并。",
+      "proof_dependencies": ["distributivity"]
+    },
+    {
+      "id": "odd-sum",
+      "kind": "theorem",
+      "source": {"id": "paper", "lines": [9, 11]},
+      "statement": "对所有自然数 n，S(n) = n²。",
+      "argument": "对 n 归纳。零的情形由定义，后继的情形应用递归展开、归纳假设和平方展开。",
+      "statement_dependencies": ["sum-def"],
+      "proof_dependencies": ["unfold-sum", "square-step"]
+    }
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "foundation": "foundation.lean",
+    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+    "declarations": [
+      {
+        "id": "mul-add",
+        "node": "distributivity",
+        "name": "MathMinerDemo.mul_add",
+        "signature": "(a b c : Nat) : a * (b + c) = a * b + a * c",
+        "coverage": "reuse",
+        "reuse_from": "Nat.mul_add",
+        "term": "Nat.mul_add a b c"
+      },
+      {
+        "id": "square-expansion",
+        "node": "square-step",
+        "name": "MathMinerDemo.square_step",
+        "signature": "(n : Nat) : (n + 1) * (n + 1) = n * n + (2 * n + 1)",
+        "coverage": "bridge",
+        "references": ["Nat.add_mul", "MathMinerDemo.mul_add", "Nat.one_mul", "Nat.mul_one"]
+      },
+      {
+        "id": "sum-recurrence",
+        "node": "unfold-sum",
+        "name": "MathMinerDemo.odd_sum_succ",
+        "signature": "(n : Nat) : MathMinerDemo.oddSum (n + 1) = MathMinerDemo.oddSum n + (2 * n + 1)",
+        "coverage": "new"
+      },
+      {
+        "id": "sum-formula",
+        "node": "odd-sum",
+        "name": "MathMinerDemo.odd_sum_eq_square",
+        "signature": "(n : Nat) : MathMinerDemo.oddSum n = n * n",
+        "coverage": "new"
+      }
+    ],
+    "blocks": [
+      {"id": "arithmetic", "declarations": ["square-expansion"], "estimated_lines": 4},
+      {"id": "recurrence", "declarations": ["sum-recurrence"], "estimated_lines": 2},
+      {"id": "induction", "declarations": ["sum-formula"], "estimated_lines": 8}
+    ]
+  }
+}

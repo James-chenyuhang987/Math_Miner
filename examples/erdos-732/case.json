@@ -1,0 +1,678 @@
+{
+  "version": 1,
+  "title": "Erdős #732：块相容序列的双边计数估计",
+  "sources": [
+    {
+      "id": "alon",
+      "path": "source-notes.md",
+      "url": "https://web.math.princeton.edu/~nalon/PDFS/remark191.pdf"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "design",
+      "kind": "definition",
+      "source": {
+        "id": "alon",
+        "lines": [
+          2,
+          2
+        ]
+      },
+      "statement": "BlockCompatibleSequence 是由两两平衡设计实现的有限非增块大小列表。",
+      "argument": "Alon《Blocking partial designs and block-compatible sequences》PDF 第 1 页，Problem 1.2。有限点集上的每对不同点恰落在一个块内。对一个设计，只计非增排列的块大小列表，条目在 [2,n]。",
+      "statement_dependencies": [],
+      "proof_dependencies": []
+    },
+    {
+      "id": "plane",
+      "kind": "definition",
+      "source": {
+        "id": "alon",
+        "lines": [
+          4,
+          4
+        ]
+      },
+      "statement": "ProjectivePlane q 记录 N=q²+q+1 个点与线、每线 q+1 个点以及点对确定唯一线。",
+      "argument": "同文 Theorems 2.1、2.3，PDF 第 2–3 页。阶 q 射影平面有 N=q²+q+1 个点和同样多的线，每线 q+1 点，每对异点恰在一条线上。2.3 证明开头的“阶 q+1”与这些数据不符，出版章 Theorem 4.5 写作阶 q。",
+      "statement_dependencies": [],
+      "proof_dependencies": []
+    },
+    {
+      "id": "head",
+      "kind": "definition",
+      "source": {
+        "id": "alon",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "AdmissibleHead 与 AlonList 分别记录合法前缀及附加二元块后的列表。",
+      "argument": "同文 Theorem 2.3，PDF 第 3 页。固定前缀为 N 个落在 [3,q+1] 的非增条目。按原文公式，在前缀后追加每条线遗漏的点对数之和个 2。",
+      "statement_dependencies": [],
+      "proof_dependencies": []
+    },
+    {
+      "id": "plane-existence",
+      "kind": "reference",
+      "source": {
+        "id": "alon",
+        "lines": [
+          4,
+          4
+        ]
+      },
+      "statement": "素数幂阶 q 存在相应射影平面。",
+      "argument": "同文 Theorems 2.1、2.3，PDF 第 2–3 页。阶 q 射影平面有 N=q²+q+1 个点和同样多的线，每线 q+1 点，每对异点恰在一条线上。2.3 证明开头的“阶 q+1”与这些数据不符，出版章 Theorem 4.5 写作阶 q。",
+      "statement_dependencies": [
+        "plane"
+      ],
+      "proof_dependencies": []
+    },
+    {
+      "id": "completion",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          6,
+          6
+        ]
+      },
+      "statement": "在阶 q 射影平面上，每个合法前缀经补二元块后给出块相容序列。",
+      "argument": "同文 Theorem 2.3，PDF 第 3 页。按各个前缀条目的大小缩小相应线，为每条线上未被保留块覆盖的每个点对增加一个二元块。唯一过两点的射影线保证覆盖恰一次。",
+      "statement_dependencies": [
+        "plane",
+        "design",
+        "head"
+      ],
+      "proof_dependencies": []
+    },
+    {
+      "id": "prefix-count",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "合法前缀数等于 C(N+q−2,q−2)。",
+      "argument": "同文 Theorem 2.3，PDF 第 3 页证明末段。合法前缀等价于 q−1 种块大小的重数，重数之和为 N，故前缀数为 C(N+q−2,q−2)。",
+      "statement_dependencies": [
+        "head"
+      ],
+      "proof_dependencies": []
+    },
+    {
+      "id": "injection",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          8,
+          8
+        ]
+      },
+      "statement": "AlonList 在合法前缀上是单射。",
+      "argument": "同文 Theorem 2.3，PDF 第 3 页证明末段的隐式注入。取完整列表的前 N 项可恢复前缀，两个不同前缀得到不同的完整列表。",
+      "statement_dependencies": [
+        "head"
+      ],
+      "proof_dependencies": []
+    },
+    {
+      "id": "finite-profiles",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "固定 n 的块相容序列集有限。",
+      "argument": "从 Problem 1.2 的点对唯一性补出的有限性。每块可选一个私有点对，因而块数有上界；每个条目也有上界。Ding 的 Basic 用 n² 作为长度界。",
+      "statement_dependencies": [
+        "design"
+      ],
+      "proof_dependencies": []
+    },
+    {
+      "id": "exact-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "alon",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "素数幂阶 q 下，F(q²+q+1)≥C(q²+2q−1,q−2)。",
+      "argument": "同文 Theorem 2.3，PDF 第 3 页的组合数下界。从素数幂阶平面取得构造，对完整列表取前缀可证注入，再应用有限基数不等式。",
+      "statement_dependencies": [
+        "design"
+      ],
+      "proof_dependencies": [
+        "plane-existence",
+        "completion",
+        "prefix-count",
+        "injection",
+        "finite-profiles"
+      ]
+    },
+    {
+      "id": "monotonicity",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "随点集扩大，块相容序列的数目不减。",
+      "argument": "从 Theorem 2.3 到 Problem 1.2 的补全：加新点并把所有涉及新点的点对补成二元块。在原列表末尾附加固定数目的 2，给出不同列表间的注入。",
+      "statement_dependencies": [
+        "design"
+      ],
+      "proof_dependencies": [
+        "finite-profiles"
+      ]
+    },
+    {
+      "id": "bertrand",
+      "kind": "reference",
+      "source": {
+        "id": "alon",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "在充分大的 n 下可选到满足构造所需几何和数值界的素数 q。",
+      "argument": "从 Theorem 2.3 到 Problem 1.2 的补全：在与 √n 成比例的区间用 Bertrand 公设选素数 q，使 N≤n、q≥64、√n≤64q、n≤q⁴。这组显式界采用 Ding 的实现。",
+      "statement_dependencies": [],
+      "proof_dependencies": []
+    },
+    {
+      "id": "binomial-estimate",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "满足数值界时组合数至少为 exp((1/4096)√n log n)。",
+      "argument": "同文 Theorem 2.3 的组合数渐近估计。为回答 Problem 1.2，只需取固定正系数的指数下界；Ding 的实现给出自然对数下的 c=1/4096。",
+      "statement_dependencies": [],
+      "proof_dependencies": []
+    },
+    {
+      "id": "asymptotic-bridge",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "存在绝对正系数，使充分大 n 都有可用的素数幂阶 q 和指数级组合数下界。",
+      "argument": "从 Theorem 2.3 到 Problem 1.2 的补全。把 Bertrand 选出的 q 代入组合数估计，在 n≥1024² 的尾区间得到所需下界。",
+      "statement_dependencies": [],
+      "proof_dependencies": [
+        "bertrand",
+        "binomial-estimate"
+      ]
+    },
+    {
+      "id": "erdos-732",
+      "kind": "theorem",
+      "source": {
+        "id": "alon",
+        "lines": [
+          3,
+          3
+        ]
+      },
+      "statement": "存在 c>0 使所有充分大的 n 均满足 F(n)≥exp(c√n log n)。",
+      "argument": "同文 PDF 第 1 页 Problem 1.2。目标是存在独立于 n 的 c>0，使所有充分大的 n 的列表数至少为 exp(c√n log n)。",
+      "statement_dependencies": [
+        "design"
+      ],
+      "proof_dependencies": [
+        "exact-bound",
+        "monotonicity",
+        "asymptotic-bridge"
+      ]
+    },
+    {
+      "id": "profile-length",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "相容列表的长度至多为 n²。",
+      "argument": "同文第 3 节，PDF 第 4 页。每个块都含有一对其他块未覆盖的点，故块数至多为点对数。形式化采用已有的较宽长度界 n²，足以得到相同渐近阶。",
+      "statement_dependencies": [
+        "design"
+      ],
+      "proof_dependencies": []
+    },
+    {
+      "id": "pair-overlap",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "两个不同块的交集大小至多为一。",
+      "argument": "同文第 3 节，PDF 第 4–5 页。若两个不同块中有两个公共点，那一对点会被覆盖两次，与设计定义矛盾。",
+      "statement_dependencies": [
+        "design"
+      ],
+      "proof_dependencies": []
+    },
+    {
+      "id": "union-estimate",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "若两两交集大小至多为一，则 k 个块的基数和至多为并集基数加 k²。",
+      "argument": "同文第 3 节，PDF 第 5 页。并集至少等于基数和减去重复项。形式化逐块加入，每次加入所产生的重复点至多为已有块数，累计用 k² 上界。",
+      "statement_dependencies": [],
+      "proof_dependencies": []
+    },
+    {
+      "id": "large-index",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "若 n<s²，则任何大小大于 2s 的块的零基下标小于 s。",
+      "argument": "同文第 3 节，PDF 第 4–5 页。令 s=⌊√n⌋+1，则 n<s²。若非增列表第 s 项（零基下标）或之后仍有大于 2s 的块，则前 s 块的基数和大于 2s²；两两至多交于一点使基数和至多 n+s²，矛盾。",
+      "statement_dependencies": [
+        "design"
+      ],
+      "proof_dependencies": [
+        "pair-overlap",
+        "union-estimate"
+      ]
+    },
+    {
+      "id": "large-prefix",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "每个大尺寸的重数等于它在前 s 项中的重数。",
+      "argument": "同文第 3 节，PDF 第 5 页。任一大小超过 2s 的块都在前 s 项，因此这种大小的重数可以从前缀恢复。",
+      "statement_dependencies": [
+        "design"
+      ],
+      "proof_dependencies": [
+        "large-index"
+      ]
+    },
+    {
+      "id": "encoding-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "若 n<s²，则相容列表数至多为 (n²+1)^(2s+1)(n+2)^s。",
+      "argument": "同文第 3 节，PDF 第 4–5 页。小尺寸用 0 到 2s 的重数表，大尺寸信息用前 s 项（缺失位置以一个独立值编码）。由非增顺序和全部尺寸的重数恢复原列表。",
+      "statement_dependencies": [
+        "design"
+      ],
+      "proof_dependencies": [
+        "profile-length",
+        "large-prefix"
+      ]
+    },
+    {
+      "id": "exponent-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "取 s=⌊√n⌋+1 后，有限编码的规模至多为 exp(21√n log n)。",
+      "argument": "同文第 3 节，PDF 第 4–5 页。由 s≤2√n、n≥2 和对数幂次规则，把有限编码的基数界换为 exp(21√n log n)。",
+      "statement_dependencies": [],
+      "proof_dependencies": []
+    },
+    {
+      "id": "upper-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "alon",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "对所有 n≥2，块相容列表数至多为 exp(21√n log n)。",
+      "argument": "同文第 3 节，PDF 第 4–5 页。组合有限编码和指数估计，可为每个 n≥2 给出相同的上界常数。",
+      "statement_dependencies": [
+        "design"
+      ],
+      "proof_dependencies": [
+        "encoding-bound",
+        "exponent-bound"
+      ]
+    },
+    {
+      "id": "two-sided",
+      "kind": "theorem",
+      "source": {
+        "id": "alon",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "存在 c,C>0，使对充分大的 n 有 exp(c√n log n)≤F(n)≤exp(C√n log n)。",
+      "argument": "同文 Problem 1.2、Theorem 2.3 和第 3 节。下界在充分大的 n 成立，上界在 n≥2 成立；取两者共同适用的尾区间得到双边估计。",
+      "statement_dependencies": [
+        "design"
+      ],
+      "proof_dependencies": [
+        "erdos-732",
+        "upper-bound"
+      ]
+    }
+  ],
+  "targets": [
+    "exact-bound",
+    "erdos-732",
+    "upper-bound",
+    "two-sided"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "foundation": "foundation.lean",
+    "statement_check": "statement-check.lean",
+    "context": "open scoped BigOperators Filter\nopen ErdosProblems.P732",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "modules": [
+      "LeanProject.ErdosProblems.P732.Asymptotics",
+      "LeanProject.ErdosProblems.P732.Basic",
+      "LeanProject.ErdosProblems.P732.Construction",
+      "LeanProject.ErdosProblems.P732.Counting",
+      "LeanProject.ErdosProblems.P732.FiniteFieldCard",
+      "LeanProject.ErdosProblems.P732.Monotonicity",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.Cardinality",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.IndexedLines",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.MathlibGeometry",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.PairUnique",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane",
+      "LeanProject.ErdosProblems.P732.ProjectivePlanePrimePower"
+    ],
+    "declarations": [
+      {
+        "id": "plane-existence",
+        "node": "plane-existence",
+        "name": "MathMinerErdos732.plane_exists",
+        "signature": "{q : ℕ} (hq : PrimePower q) : Nonempty (ProjectivePlane q)",
+        "coverage": "reuse",
+        "reuse_from": "ErdosProblems.P732.projectivePlane_of_primePower",
+        "term": "projectivePlane_of_primePower hq"
+      },
+      {
+        "id": "completion",
+        "node": "completion",
+        "name": "MathMinerErdos732.complete",
+        "signature": "(q : ℕ) (π : ProjectivePlane q) (ys : List ℕ) (hys : AdmissibleHead q ys) : BlockCompatibleSequence (q ^ 2 + q + 1) (AlonList q ys)",
+        "coverage": "reuse",
+        "reuse_from": "ErdosProblems.P732.theorem_2_3",
+        "term": "theorem_2_3 q π ys hys"
+      },
+      {
+        "id": "prefix-count",
+        "node": "prefix-count",
+        "name": "MathMinerErdos732.head_count",
+        "signature": "(q : ℕ) (hq : 2 ≤ q) : Set.ncard {ys : List ℕ | AdmissibleHead q ys} = Nat.choose ((q ^ 2 + q + 1) + q - 2) (q - 2)",
+        "coverage": "reuse",
+        "reuse_from": "ErdosProblems.P732.admissibleHead_ncard",
+        "term": "admissibleHead_ncard q hq"
+      },
+      {
+        "id": "finite-profiles",
+        "node": "finite-profiles",
+        "name": "MathMinerErdos732.finite_profiles",
+        "signature": "(n : ℕ) : {xs : List ℕ | BlockCompatibleSequence n xs}.Finite",
+        "coverage": "reuse",
+        "reuse_from": "ErdosProblems.P732.blockCompatibleSequence_finite",
+        "term": "blockCompatibleSequence_finite n"
+      },
+      {
+        "id": "monotonicity",
+        "node": "monotonicity",
+        "name": "MathMinerErdos732.monotone_profiles",
+        "signature": "{n N : ℕ} (h : n ≤ N) (hN : 2 ≤ N) : Set.ncard {xs : List ℕ | BlockCompatibleSequence n xs} ≤ Set.ncard {xs : List ℕ | BlockCompatibleSequence N xs}",
+        "coverage": "reuse",
+        "reuse_from": "ErdosProblems.P732.blockCompatibleSequence_ncard_mono",
+        "term": "blockCompatibleSequence_ncard_mono h hN"
+      },
+      {
+        "id": "bertrand",
+        "node": "bertrand",
+        "name": "MathMinerErdos732.choose_prime",
+        "signature": "(n : ℕ) (hn : 1024 ^ 2 ≤ n) : ∃ q : ℕ, Nat.Prime q ∧ 64 ≤ q ∧ q ^ 2 + q + 1 ≤ n ∧ Real.sqrt (n : ℝ) ≤ 64 * (q : ℝ) ∧ (n : ℝ) ≤ (q : ℝ) ^ 4",
+        "coverage": "reuse",
+        "reuse_from": "ErdosProblems.P732.prime_for_large_n",
+        "term": "prime_for_large_n n hn"
+      },
+      {
+        "id": "binomial-estimate",
+        "node": "binomial-estimate",
+        "name": "MathMinerErdos732.binomial_growth",
+        "signature": "{n q : ℕ} (hn : 1 ≤ n) (hq : 64 ≤ q) (hs : Real.sqrt (n : ℝ) ≤ 64 * (q : ℝ)) (hp : (n : ℝ) ≤ (q : ℝ) ^ 4) : Real.exp ((1 / 4096 : ℝ) * Real.sqrt (n : ℝ) * Real.log (n : ℝ)) ≤ (Nat.choose ((q ^ 2 + q + 1) + q - 2) (q - 2) : ℝ)",
+        "coverage": "reuse",
+        "reuse_from": "ErdosProblems.P732.binomial_exponential_lower_bound",
+        "term": "binomial_exponential_lower_bound hn hq hs hp"
+      },
+      {
+        "id": "injection",
+        "node": "injection",
+        "name": "MathMinerErdos732.injection",
+        "signature": "(q : ℕ) : Set.InjOn (AlonList q) {ys : List ℕ | AdmissibleHead q ys}",
+        "coverage": "new"
+      },
+      {
+        "id": "exact-bound",
+        "node": "exact-bound",
+        "name": "MathMinerErdos732.exact_lower_bound",
+        "signature": "(q : ℕ) (hq : PrimePower q) : Nat.choose ((q ^ 2 + q + 1) + q - 2) (q - 2) ≤ Set.ncard {xs : List ℕ | BlockCompatibleSequence (q ^ 2 + q + 1) xs}",
+        "coverage": "bridge"
+      },
+      {
+        "id": "asymptotic-bridge",
+        "node": "asymptotic-bridge",
+        "name": "MathMinerErdos732.eventual_scale",
+        "signature": ": ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in Filter.atTop, ∃ q : ℕ, PrimePower q ∧ q ^ 2 + q + 1 ≤ n ∧ Real.exp (c * Real.sqrt (n : ℝ) * Real.log (n : ℝ)) ≤ (Nat.choose ((q ^ 2 + q + 1) + q - 2) (q - 2) : ℝ)",
+        "coverage": "bridge"
+      },
+      {
+        "id": "erdos-732",
+        "node": "erdos-732",
+        "name": "MathMinerErdos732.answer",
+        "signature": ": ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in Filter.atTop, Real.exp (c * Real.sqrt (n : ℝ) * Real.log (n : ℝ)) ≤ (Set.ncard {xs : List ℕ | BlockCompatibleSequence n xs} : ℝ)",
+        "coverage": "new"
+      },
+      {
+        "id": "profile-length",
+        "node": "profile-length",
+        "name": "MathMinerErdos732.profile_length",
+        "signature": "{n : ℕ} {xs : List ℕ}\n    (hx : BlockCompatibleSequence n xs) : xs.length ≤ n * n",
+        "coverage": "reuse",
+        "reuse_from": "ErdosProblems.P732.BlockCompatible.length_le_sq",
+        "term": "hx.2.length_le_sq"
+      },
+      {
+        "id": "pair-overlap",
+        "node": "pair-overlap",
+        "name": "MathMinerErdos732.overlap",
+        "signature": "{α : Type} [Fintype α] [DecidableEq α] {m : ℕ}\n    (D : PairwiseBalancedDesign α m) (i j : Fin m) (hij : i ≠ j) :\n    (D.block i ∩ D.block j).card ≤ 1",
+        "coverage": "new"
+      },
+      {
+        "id": "union-estimate",
+        "node": "union-estimate",
+        "name": "MathMinerErdos732.union_estimate",
+        "signature": "{ι α : Type} [DecidableEq α]\n    (s : Finset ι) (B : ι → Finset α)\n    (h : ∀ i j, i ≠ j → (B i ∩ B j).card ≤ 1) :\n    (∑ i ∈ s, (B i).card) ≤ (s.biUnion B).card + s.card ^ 2",
+        "coverage": "new"
+      },
+      {
+        "id": "large-index",
+        "node": "large-index",
+        "name": "MathMinerErdos732.large_index",
+        "signature": "{n s : ℕ} {xs : List ℕ}\n    (hx : BlockCompatibleSequence n xs) (hs : n < s ^ 2)\n    (i : Fin xs.length) (hb : 2 * s < xs.get i) : i.val < s",
+        "coverage": "new"
+      },
+      {
+        "id": "large-prefix",
+        "node": "large-prefix",
+        "name": "MathMinerErdos732.count_large_in_prefix",
+        "signature": "{n s k : ℕ} {xs : List ℕ}\n    (hx : BlockCompatibleSequence n xs) (hs : n < s ^ 2) (hk : 2 * s < k) :\n    xs.count k = (xs.take s).count k",
+        "coverage": "new"
+      },
+      {
+        "id": "encoding-bound",
+        "node": "encoding-bound",
+        "name": "MathMinerErdos732.encoding_bound",
+        "signature": "(n s : ℕ) (hs : n < s ^ 2) :\n    Set.ncard {xs : List ℕ | BlockCompatibleSequence n xs}\n      ≤ (n * n + 1) ^ (2 * s + 1) * (n + 2) ^ s",
+        "coverage": "new"
+      },
+      {
+        "id": "exponent-bound",
+        "node": "exponent-bound",
+        "name": "MathMinerErdos732.exponent_bound",
+        "signature": "(n : ℕ) (hn : 2 ≤ n) :\n    (((n * n + 1) ^ (2 * (n.sqrt + 1) + 1) * (n + 2) ^ (n.sqrt + 1) : ℕ) : ℝ)\n      ≤ Real.exp (21 * Real.sqrt (n : ℝ) * Real.log (n : ℝ))",
+        "coverage": "new"
+      },
+      {
+        "id": "upper-bound",
+        "node": "upper-bound",
+        "name": "MathMinerErdos732.upper_bound",
+        "signature": "(n : ℕ) (hn : 2 ≤ n) :\n    (Set.ncard {xs : List ℕ | BlockCompatibleSequence n xs} : ℝ)\n      ≤ Real.exp (21 * Real.sqrt (n : ℝ) * Real.log (n : ℝ))",
+        "coverage": "new"
+      },
+      {
+        "id": "two-sided",
+        "node": "two-sided",
+        "name": "MathMinerErdos732.two_sided",
+        "signature": ":\n    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n      ∀ᶠ n : ℕ in Filter.atTop,\n        Real.exp (c * Real.sqrt (n : ℝ) * Real.log (n : ℝ))\n          ≤ (Set.ncard {xs : List ℕ | BlockCompatibleSequence n xs} : ℝ) ∧\n        (Set.ncard {xs : List ℕ | BlockCompatibleSequence n xs} : ℝ)\n          ≤ Real.exp (C * Real.sqrt (n : ℝ) * Real.log (n : ℝ))",
+        "coverage": "new"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "injection",
+        "declarations": [
+          "injection"
+        ],
+        "estimated_lines": 8
+      },
+      {
+        "id": "exact-bound",
+        "declarations": [
+          "exact-bound"
+        ],
+        "estimated_lines": 9
+      },
+      {
+        "id": "asymptotic-bridge",
+        "declarations": [
+          "asymptotic-bridge"
+        ],
+        "estimated_lines": 10
+      },
+      {
+        "id": "erdos-732",
+        "declarations": [
+          "erdos-732"
+        ],
+        "estimated_lines": 11
+      },
+      {
+        "id": "large-blocks",
+        "declarations": [
+          "pair-overlap",
+          "union-estimate",
+          "large-index",
+          "large-prefix"
+        ],
+        "estimated_lines": 85
+      },
+      {
+        "id": "encode-profiles",
+        "declarations": [
+          "encoding-bound"
+        ],
+        "estimated_lines": 45
+      },
+      {
+        "id": "upper-exponent",
+        "declarations": [
+          "exponent-bound"
+        ],
+        "estimated_lines": 40
+      },
+      {
+        "id": "upper-bound",
+        "declarations": [
+          "upper-bound"
+        ],
+        "estimated_lines": 3
+      },
+      {
+        "id": "two-sided",
+        "declarations": [
+          "two-sided"
+        ],
+        "estimated_lines": 5
+      }
+    ],
+    "module_license": "LICENSE.upstream"
+  }
+}

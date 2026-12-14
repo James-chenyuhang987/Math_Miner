@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "title": "Erdős #733 · 线相容序列的计数上界",
+  "sources": [
+    {
+      "id": "paper",
+      "path": "source.txt",
+      "original_lines": [
+        1,
+        6
+      ],
+      "locator": "Szemerédi–Trotter，印刷第 382、390–391 页",
+      "url": "https://trotter.math.gatech.edu/papers/38.pdf"
+    }
+  ],
+  "targets": [
+    "line-profile-upper"
+  ],
+  "nodes": [
+    {
+      "id": "line-profile",
+      "kind": "definition",
+      "source": {
+        "id": "paper",
+        "lines": [
+          2,
+          2
+        ]
+      },
+      "statement": "线相容序列记录某个 n 点配置中选定直线的点数，按非降顺序保留重数。",
+      "argument": "每条参与的直线至少经过两点。配置与选线作为存在性条件。",
+      "statement_dependencies": [],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "rich-lines",
+      "kind": "reference",
+      "source": {
+        "id": "paper",
+        "lines": [
+          3,
+          3
+        ]
+      },
+      "statement": "2 ≤ k ≤ √n 时，k 富点直线数量为 O(n²/k³)。",
+      "argument": "应用原文定理 2。高于 √n 的点数门槛可按不同直线对应不相交的点对集合计数。",
+      "statement_dependencies": [],
+      "proof_dependencies": [],
+      "gaps": [
+        "确认 Lean 中的欧氏点线对象与引用的富点上界签名。"
+      ]
+    },
+    {
+      "id": "bucket-encoding",
+      "kind": "lemma",
+      "source": {
+        "id": "paper",
+        "lines": [
+          4,
+          4
+        ]
+      },
+      "statement": "线相容序列可由各二进制桶的长度及桶内非降列表恢复。",
+      "argument": "按 [2^i,2^(i+1)) 划分点数，按桶号拼接恢复列表。",
+      "statement_dependencies": [
+        "line-profile"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "bucket-product",
+      "kind": "lemma",
+      "source": {
+        "id": "paper",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "所有允许的桶内列表数之乘积可由 2^(C√n) 控制。",
+      "argument": "桶内按带重复组合数计数。以 √n 附近为界，低桶用定理 2，高桶用点对计数。",
+      "statement_dependencies": [],
+      "proof_dependencies": [
+        "rich-lines",
+        "bucket-encoding"
+      ],
+      "gaps": [
+        "补出二进制取整、组合数取整及两段对数和的统一界。"
+      ]
+    },
+    {
+      "id": "line-profile-upper",
+      "kind": "theorem",
+      "source": {
+        "id": "paper",
+        "lines": [
+          6,
+          6
+        ]
+      },
+      "statement": "存在 C > 0，使每个 n ≥ 1 的线相容非降序列总数严格小于 2^(C√n)。",
+      "argument": "先计长度和桶长度向量，再乘桶内编码的选择数，并吸收首项因子。",
+      "statement_dependencies": [
+        "line-profile"
+      ],
+      "proof_dependencies": [
+        "bucket-encoding",
+        "bucket-product"
+      ],
+      "gaps": [
+        "补出长度向量的计数与 n = 1 的边界条件。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,893 @@
+{
+  "version": 1,
+  "title": "Erdős #664：c=2/5 的部分设计反例",
+  "sources": [
+    {
+      "id": "alon",
+      "path": "source-notes.md",
+      "url": "https://web.math.princeton.edu/~nalon/PDFS/remark191.pdf"
+    },
+    {
+      "id": "formal-conjectures",
+      "path": "source-notes.md",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/664.lean"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "plane",
+      "kind": "definition",
+      "source": {
+        "id": "alon",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "阶 q 射影平面有 n=q²+q+1 个点和同样多的线，每线 q+1 个点，点对确定唯一线。",
+      "argument": "沿用 #732 的 ProjectivePlane 接口。",
+      "statement_dependencies": [],
+      "proof_dependencies": []
+    },
+    {
+      "id": "independent-sampling",
+      "kind": "definition",
+      "source": {
+        "id": "alon",
+        "lines": [
+          6,
+          6
+        ]
+      },
+      "statement": "每个线点关联独立保留，概率为 1/2。",
+      "argument": "在 Line → Point → Bool 上取双层有限乘积测度，逐线只保留属于原线的点。",
+      "statement_dependencies": [
+        "plane"
+      ],
+      "proof_dependencies": []
+    },
+    {
+      "id": "plane-existence",
+      "kind": "reference",
+      "source": {
+        "id": "alon",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "素数幂阶 q 存在射影平面。",
+      "argument": "复用 #732 中由有限域构造射影平面的定理。",
+      "statement_dependencies": [
+        "plane"
+      ],
+      "proof_dependencies": []
+    },
+    {
+      "id": "plane-regularity",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "每点在 q+1 条线中，任意不同线交至多一点，且 n≤(q+1)²≤2n。",
+      "argument": "含 p 的线去掉 p 后分割其余各点。每片有 q 个点，计数后可消去正整数 q。点对唯一线也保证线交上界。",
+      "statement_dependencies": [
+        "plane"
+      ],
+      "proof_dependencies": []
+    },
+    {
+      "id": "row-and-point-tails",
+      "kind": "reference",
+      "source": {
+        "id": "alon",
+        "lines": [
+          6,
+          6
+        ]
+      },
+      "statement": "任一短块及任一低度点的并集事件分别由行尾界与点尾界控制。",
+      "argument": "对公平 Bernoulli 和使用 Hoeffding 下尾界。保留度的源坐标来自互异线，故也独立。",
+      "statement_dependencies": [
+        "independent-sampling"
+      ],
+      "proof_dependencies": []
+    },
+    {
+      "id": "thin-lines",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "若总交数至多 8un，则不少于一半的线各交 T 至多 16u 个点。",
+      "argument": "将线依交集大小分为两类，比较交集总和与较厚一类贡献的下界。",
+      "statement_dependencies": [],
+      "proof_dependencies": []
+    },
+    {
+      "id": "incidence-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "对射影平面的 |T|≤4ru，有总交数至多 8un。",
+      "argument": "对线和点双计数，利用点度为 r 和 r²≤2n。",
+      "statement_dependencies": [
+        "plane"
+      ],
+      "proof_dependencies": [
+        "plane-regularity"
+      ]
+    },
+    {
+      "id": "independent-hit-product",
+      "kind": "reference",
+      "source": {
+        "id": "alon",
+        "lines": [
+          8,
+          8
+        ]
+      },
+      "statement": "固定 T 击中指定各块的概率是各线击中概率的乘积。",
+      "argument": "每行独立，T 在线上的 d 个保留位全为 false 的概率为 2⁻ᵈ。",
+      "statement_dependencies": [
+        "independent-sampling"
+      ],
+      "proof_dependencies": []
+    },
+    {
+      "id": "fixed-transversal",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          8,
+          8
+        ]
+      },
+      "statement": "满足总交数上界的固定 T 击中每个块的概率至多 exp(−2⁻¹⁶ᵘn/2)。",
+      "argument": "只检查薄线上的相交事件，用 1−a≤exp(−a) 控制乘积。",
+      "statement_dependencies": [
+        "independent-sampling"
+      ],
+      "proof_dependencies": [
+        "thin-lines",
+        "independent-hit-product"
+      ]
+    },
+    {
+      "id": "small-transversal",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "用 n^(4ru) 个候选的并集界排除全部大小至多 4ru 的击中集。",
+      "argument": "每个候选可扩充到一个长度 4ru 的点序列的像，逐个序列套固定集合的概率界。",
+      "statement_dependencies": [
+        "independent-sampling"
+      ],
+      "proof_dependencies": [
+        "fixed-transversal"
+      ]
+    },
+    {
+      "id": "error-decay",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "固定 u，三个坏事件的上界之和对充分大的 r 小于 1。",
+      "argument": "采用 n≤r²≤2n。平方乘指数和趋零，并用 log r / r → 0 比较候选数和指数惩罚。",
+      "statement_dependencies": [],
+      "proof_dependencies": []
+    },
+    {
+      "id": "good-sample",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "每条块有超过 2r/5 个点，各点保留度超过 r/4，且没有大小至多 4ru 的击中集。",
+      "argument": "逐项比较三个坏事件的概率，再在并集的补集中取样本。",
+      "statement_dependencies": [
+        "plane",
+        "independent-sampling"
+      ],
+      "proof_dependencies": [
+        "row-and-point-tails",
+        "incidence-bound",
+        "small-transversal"
+      ]
+    },
+    {
+      "id": "large-intersection",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "好的样本中，每个击中集 B 与至少一个块的交集超过 K。",
+      "argument": "若所有交集都至多 K，双计数给出 |B|≤4rK；当 u=K+1 时，它落入被排除的大小范围。",
+      "statement_dependencies": [
+        "plane",
+        "independent-sampling"
+      ],
+      "proof_dependencies": [
+        "plane-regularity"
+      ]
+    },
+    {
+      "id": "projective-counterexample",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "对每个 K，存在射影平面产生所需的大块与击中集结论。",
+      "argument": "由误差衰减取足够大的素数阶，选取好样本，再套用大交集引理。",
+      "statement_dependencies": [
+        "plane",
+        "independent-sampling"
+      ],
+      "proof_dependencies": [
+        "plane-existence",
+        "error-decay",
+        "good-sample",
+        "large-intersection"
+      ]
+    },
+    {
+      "id": "finite-counterexample",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "对每个 K，有 n 个定义在 Fin n 上的块满足两个几何条件，且每个击中集至少有一个交集大于 K。",
+      "argument": "重编号点并传递交集、非空性和基数。由 √n≤r 降为题面阈值。",
+      "statement_dependencies": [],
+      "proof_dependencies": [
+        "projective-counterexample",
+        "plane-regularity"
+      ]
+    },
+    {
+      "id": "erdos-664-two-fifths",
+      "kind": "theorem",
+      "source": {
+        "id": "formal-conjectures",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "固定 c=2/5 时，不存在适用于所有部分设计的交集上界 K。",
+      "argument": "假定存在 K，代入该 K 的有限反例，得到相互矛盾的两个交集界。",
+      "statement_dependencies": [],
+      "proof_dependencies": [
+        "finite-counterexample"
+      ]
+    },
+    {
+      "id": "log-degree-tail",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "保留度至多 2/5 原点度的事件有统一的 Hoeffding 指数界。",
+      "argument": "对每点用 Rademacher 和的下尾界，再对点取并集。",
+      "statement_dependencies": [
+        "independent-sampling"
+      ],
+      "proof_dependencies": []
+    },
+    {
+      "id": "log-thin-lines",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "若总交数至多 (4/5)nb，至少 n/5 条线至多交 b 个点。",
+      "argument": "分出交数超过 b 的线并用其总贡献界上界该类的数量。",
+      "statement_dependencies": [],
+      "proof_dependencies": []
+    },
+    {
+      "id": "log-incidence",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "原始射影平面的候选集满足薄线引理的总交数假设。",
+      "argument": "逐点计数得到 |T|(q+1)，再使用 q≥15 时的平方根上界。",
+      "statement_dependencies": [
+        "plane"
+      ],
+      "proof_dependencies": [
+        "plane-regularity"
+      ]
+    },
+    {
+      "id": "log-fixed-transversal",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "一个候选集击中全部块的概率至多 exp(−n^(3/5)/5)。",
+      "argument": "薄线以至少 n^(−2/5) 的概率避开候选集，由独立性相乘。",
+      "statement_dependencies": [
+        "independent-sampling"
+      ],
+      "proof_dependencies": [
+        "log-thin-lines",
+        "independent-hit-product"
+      ]
+    },
+    {
+      "id": "finite-transversal-union",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "对大小至多 s 的候选集取并集，概率乘子至多为 n^s。",
+      "argument": "用长度 s 的点序列的像覆盖候选集，套用固定候选集的概率界。",
+      "statement_dependencies": [
+        "independent-sampling"
+      ],
+      "proof_dependencies": []
+    },
+    {
+      "id": "log-transversal-union",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "使用随 n 增长的 s，存在小击中集的概率至多 n^s exp(−n^(3/5)/5)。",
+      "argument": "取下取整后套用固定候选集概率界及有限并集界。",
+      "statement_dependencies": [
+        "plane",
+        "independent-sampling"
+      ],
+      "proof_dependencies": [
+        "log-incidence",
+        "log-fixed-transversal",
+        "finite-transversal-union"
+      ]
+    },
+    {
+      "id": "log-error-decay",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "对足够大的 n，小击中集并集界小于 1/3。",
+      "argument": "比较 s ln n 和 n^(3/5)，用对数幂与实数幂的渐近估计。",
+      "statement_dependencies": [],
+      "proof_dependencies": []
+    },
+    {
+      "id": "logarithmic-sampling",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "在充分大的素数幂阶平面上，存在同一个好样本。",
+      "argument": "PDF 第 3 页，Theorem 2.1 的好样本。把块太小、保留点度太低、存在小击中集三个坏事件的概率都压到 1/3 以下，然后在其并集的补集中取样本。",
+      "statement_dependencies": [
+        "plane",
+        "independent-sampling"
+      ],
+      "proof_dependencies": [
+        "plane-regularity",
+        "row-and-point-tails",
+        "log-degree-tail",
+        "log-transversal-union",
+        "log-error-decay"
+      ]
+    },
+    {
+      "id": "log-averaging",
+      "kind": "lemma",
+      "source": {
+        "id": "alon",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "每个击中集与某个块的交集不小于 (1/10)log₂ n。",
+      "argument": "总交数同时等于逐点累计的保留点度和逐块累计的交集大小。",
+      "statement_dependencies": [
+        "plane",
+        "independent-sampling"
+      ],
+      "proof_dependencies": [
+        "plane-regularity"
+      ]
+    },
+    {
+      "id": "logarithmic-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "alon",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "Alon 定理 2.1 的显式对数下界。",
+      "argument": "PDF 第 2–3 页，Theorem 2.1 的量词和常数。对充分大的每个素数幂阶 q，选择射影平面并重编号点，取 n=m=q²+q+1。块大小严格超过 (2/5)√n，两两相交至多一点，并保留显式的 (1/10)log₂ n 下界。",
+      "statement_dependencies": [
+        "plane"
+      ],
+      "proof_dependencies": [
+        "plane-existence",
+        "logarithmic-sampling",
+        "log-averaging"
+      ]
+    }
+  ],
+  "targets": [
+    "erdos-664-two-fifths",
+    "logarithmic-bound"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "foundation": "foundation.lean",
+    "context": "open scoped BigOperators ENNReal NNReal Topology\nopen Finset MeasureTheory ProbabilityTheory ErdosProblems.P732 Miner664\nattribute [local instance] Classical.propDecidable",
+    "modules": [
+      "LeanProject.ErdosProblems.P732.Basic",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane",
+      "LeanProject.ErdosProblems.P732.FiniteFieldCard",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.MathlibGeometry",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.Cardinality",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.IndexedLines",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.PairUnique",
+      "LeanProject.ErdosProblems.P732.ProjectivePlanePrimePower",
+      "Miner664.Probability"
+    ],
+    "shared_modules": {
+      "LeanProject.ErdosProblems.P732.Basic": "erdos-732",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane": "erdos-732",
+      "LeanProject.ErdosProblems.P732.FiniteFieldCard": "erdos-732",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.MathlibGeometry": "erdos-732",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.Cardinality": "erdos-732",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.IndexedLines": "erdos-732",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.PairUnique": "erdos-732",
+      "LeanProject.ErdosProblems.P732.ProjectivePlanePrimePower": "erdos-732"
+    },
+    "module_license": "LICENSE.upstream",
+    "statement_check": "statement-check.lean",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "declarations": [
+      {
+        "id": "plane-provider",
+        "node": "plane-existence",
+        "name": "Miner664.plane_provider",
+        "signature": "{q : ℕ} (hq : PrimePower q) : Nonempty (ProjectivePlane q)",
+        "coverage": "reuse",
+        "reuse_from": "ErdosProblems.P732.projectivePlane_of_primePower",
+        "term": "ErdosProblems.P732.projectivePlane_of_primePower hq"
+      },
+      {
+        "id": "plane-inter-le-one",
+        "node": "plane-regularity",
+        "name": "Miner664.plane_inter_le_one",
+        "signature": "{q : ℕ} (π : ProjectivePlane q)\n    {i j : Fin (q ^ 2 + q + 1)} (hij : i ≠ j) :\n    #((π.line i) ∩ (π.line j)) ≤ 1",
+        "coverage": "new",
+        "requires": []
+      },
+      {
+        "id": "plane-degree",
+        "node": "plane-regularity",
+        "name": "Miner664.plane_degree",
+        "signature": "{q : ℕ} (hq : 0 < q) (π : ProjectivePlane q)\n    (p : π.Point) : #(incidenceSet π.line p) = q + 1",
+        "coverage": "new",
+        "requires": []
+      },
+      {
+        "id": "plane-size-bounds",
+        "node": "plane-regularity",
+        "name": "Miner664.plane_size_bounds",
+        "signature": "(q : ℕ) :\n    q ^ 2 + q + 1 ≤ (q + 1) ^ 2 ∧ (q + 1) ^ 2 ≤ 2 * (q ^ 2 + q + 1)",
+        "coverage": "new",
+        "requires": []
+      },
+      {
+        "id": "row-tail",
+        "node": "row-and-point-tails",
+        "name": "Miner664.row_tail",
+        "signature": "{L P : Type*} [Fintype L] [Fintype P] [DecidableEq P] (A : L → Finset P) :\n    (fairMatrixMeasure L P).real\n      {ω | ∃ l, (#(selectedSet A ω l) : ℝ) ≤ (2 / 5 : ℝ) * #(A l)} ≤\n    ∑ l, Real.exp (-(#(A l) : ℝ) / 50)",
+        "coverage": "reuse",
+        "reuse_from": "Miner664.fairMatrix_exists_small_selectedSet",
+        "term": "Miner664.fairMatrix_exists_small_selectedSet A"
+      },
+      {
+        "id": "degree-tail",
+        "node": "row-and-point-tails",
+        "name": "Miner664.degree_tail",
+        "signature": "{L P : Type*} [Fintype L] [Fintype P] [DecidableEq P] (A : L → Finset P) :\n    (fairMatrixMeasure L P).real\n      {ω | ∃ p, (selectedDegree A ω p : ℝ) ≤ (1 / 4 : ℝ) * #(incidenceSet A p)} ≤\n    ∑ p, Real.exp (-(#(incidenceSet A p) : ℝ) / 8)",
+        "coverage": "reuse",
+        "reuse_from": "Miner664.fairMatrix_exists_small_selectedDegree",
+        "term": "Miner664.fairMatrix_exists_small_selectedDegree A"
+      },
+      {
+        "id": "many-thin-rows",
+        "node": "thin-lines",
+        "name": "Miner664.many_thin_rows",
+        "signature": "{L P : Type*} [Fintype L] [DecidableEq P]\n    (A : L → Finset P) (T : Finset P) (u : ℕ)\n    (hsum : ∑ l, #(T ∩ A l) ≤ 8 * u * Fintype.card L) :\n    Fintype.card L ≤ 2 * #(Finset.univ.filter fun l => #(T ∩ A l) ≤ 16 * u)",
+        "coverage": "new",
+        "requires": []
+      },
+      {
+        "id": "plane-small-family-incidence-bound",
+        "node": "incidence-bound",
+        "name": "Miner664.plane_small_family_incidence_bound",
+        "signature": "{q : ℕ} (hq : 0 < q)\n    (π : ProjectivePlane q) (u : ℕ) (T : Finset π.Point)\n    (hT : T.card ≤ 4 * (q + 1) * u) :\n    ∑ l, #(T ∩ π.line l) ≤ 8 * u * Fintype.card (Fin (q ^ 2 + q + 1))",
+        "coverage": "new",
+        "requires": []
+      },
+      {
+        "id": "hit-product",
+        "node": "independent-hit-product",
+        "name": "Miner664.hit_product",
+        "signature": "{L P : Type*} [Fintype L] [Fintype P] [DecidableEq P]\n    (A : L → Finset P) (T : Finset P) (S : Finset L) :\n    (fairMatrixMeasure L P).real {ω | rowsHit A T S ω} =\n      ∏ l ∈ S, (1 - ((1 : ℝ) / 2) ^ #(T ∩ A l))",
+        "coverage": "reuse",
+        "reuse_from": "Miner664.fairMatrix_measure_rowsHit",
+        "term": "Miner664.fairMatrix_measure_rowsHit A T S"
+      },
+      {
+        "id": "fixed-transversal-bound",
+        "node": "fixed-transversal",
+        "name": "Miner664.fixed_transversal_bound",
+        "signature": "{L P : Type*} [Fintype L] [Fintype P]\n    [DecidableEq P] (A : L → Finset P) (T : Finset P) (u : ℕ)\n    (hsum : ∑ l, #(T ∩ A l) ≤ 8 * u * Fintype.card L) :\n    (fairMatrixMeasure L P).real {ω | rowsHit A T Finset.univ ω} ≤\n      Real.exp (-(((1 : ℝ) / 2) ^ (16 * u)) * ((Fintype.card L : ℝ) / 2))",
+        "coverage": "new",
+        "requires": []
+      },
+      {
+        "id": "small-transversal-bound",
+        "node": "small-transversal",
+        "name": "Miner664.small_transversal_bound",
+        "signature": "{L P : Type*} [Fintype L] [Fintype P]\n    [DecidableEq P] [Nonempty P] (A : L → Finset P) (s u : ℕ)\n    (hsum : ∀ T : Finset P, T.card ≤ s → ∑ l, #(T ∩ A l) ≤ 8 * u * Fintype.card L) :\n    (fairMatrixMeasure L P).real {ω | HasSmallTransversal A s ω} ≤\n      (Fintype.card P : ℝ) ^ s *\n        Real.exp (-(((1 : ℝ) / 2) ^ (16 * u)) * ((Fintype.card L : ℝ) / 2))",
+        "coverage": "new",
+        "requires": []
+      },
+      {
+        "id": "quadratic-exponential-decay",
+        "node": "error-decay",
+        "name": "Miner664.quadratic_exponential_decay",
+        "signature": "{c : ℝ} (hc : 0 < c) :\n    Filter.Tendsto (fun r : ℕ => (r : ℝ) ^ 2 * Real.exp (-(r : ℝ) / c))\n      Filter.atTop (nhds 0)",
+        "coverage": "new",
+        "requires": []
+      },
+      {
+        "id": "transversal-error-lt",
+        "node": "error-decay",
+        "name": "Miner664.transversal_error_lt",
+        "signature": "{u r : ℕ} (hr : 1 ≤ r)\n    (hlog : Real.log (r : ℝ) / r <\n      ((1 : ℝ) / 2) ^ (16 * u) / (64 * (u + 1)))\n    (hexp : Real.exp (-(((1 : ℝ) / 2) ^ (16 * u)) * (r : ℝ) / 8) < 1 / 3) :\n    ((r : ℝ) ^ 2) ^ (4 * r * u) *\n      Real.exp (-(((1 : ℝ) / 2) ^ (16 * u)) * (r : ℝ) ^ 2 / 4) < 1 / 3",
+        "coverage": "new",
+        "requires": []
+      },
+      {
+        "id": "error-sum-eventually",
+        "node": "error-decay",
+        "name": "Miner664.error_sum_eventually",
+        "signature": "(u : ℕ) :\n    ∀ᶠ r : ℕ in Filter.atTop,\n      (r : ℝ) ^ 2 * Real.exp (-(r : ℝ) / 50) +\n      (r : ℝ) ^ 2 * Real.exp (-(r : ℝ) / 8) +\n      ((r : ℝ) ^ 2) ^ (4 * r * u) *\n        Real.exp (-(((1 : ℝ) / 2) ^ (16 * u)) * (r : ℝ) ^ 2 / 4) < 1",
+        "coverage": "new",
+        "requires": [
+          "quadratic-exponential-decay",
+          "transversal-error-lt"
+        ]
+      },
+      {
+        "id": "sample-plane",
+        "node": "good-sample",
+        "name": "Miner664.sample_plane",
+        "signature": "{q : ℕ} (hq : 0 < q) (π : ProjectivePlane q) (u : ℕ)\n    (herr :\n      ((q + 1 : ℕ) : ℝ) ^ 2 * Real.exp (-((q + 1 : ℕ) : ℝ) / 50) +\n      ((q + 1 : ℕ) : ℝ) ^ 2 * Real.exp (-((q + 1 : ℕ) : ℝ) / 8) +\n      (((q + 1 : ℕ) : ℝ) ^ 2) ^ (4 * (q + 1) * u) *\n        Real.exp (-(((1 : ℝ) / 2) ^ (16 * u)) * ((q + 1 : ℕ) : ℝ) ^ 2 / 4) < 1) :\n    ∃ ω : Fin (q ^ 2 + q + 1) → π.Point → Bool,\n      (∀ l, (2 / 5 : ℝ) * (q + 1) < #(selectedSet π.line ω l)) ∧\n      (∀ p, (1 / 4 : ℝ) * (q + 1) < selectedDegree π.line ω p) ∧\n      ¬ HasSmallTransversal π.line (4 * (q + 1) * u) ω",
+        "coverage": "new",
+        "requires": []
+      },
+      {
+        "id": "transversal-large-intersection",
+        "node": "large-intersection",
+        "name": "Miner664.transversal_large_intersection",
+        "signature": "{q : ℕ} (π : ProjectivePlane q)\n    (K : ℕ) (ω : Fin (q ^ 2 + q + 1) → π.Point → Bool)\n    (hdegree : ∀ p, (1 / 4 : ℝ) * (q + 1) < selectedDegree π.line ω p)\n    (hsmall : ¬ HasSmallTransversal π.line (4 * (q + 1) * (K + 1)) ω)\n    (B : Finset π.Point) (hB : ∀ l, (B ∩ selectedSet π.line ω l).Nonempty) :\n    ∃ l, K < #(B ∩ selectedSet π.line ω l)",
+        "coverage": "new",
+        "requires": []
+      },
+      {
+        "id": "projective-counterexample",
+        "node": "projective-counterexample",
+        "name": "Miner664.projective_counterexample",
+        "signature": "(K : ℕ) :\n    ∃ (q : ℕ) (π : ProjectivePlane q) (ω : Fin (q ^ 2 + q + 1) → π.Point → Bool),\n      (∀ l, (2 / 5 : ℝ) * (q + 1) < #(selectedSet π.line ω l)) ∧\n      (∀ B : Finset π.Point, (∀ l, (B ∩ selectedSet π.line ω l).Nonempty) →\n        ∃ l, K < #(B ∩ selectedSet π.line ω l))",
+        "coverage": "new",
+        "requires": []
+      },
+      {
+        "id": "exists-counterexample",
+        "node": "finite-counterexample",
+        "name": "Miner664.exists_counterexample",
+        "signature": "(K : ℕ) :\n    ∃ (n : ℕ) (A : Fin n → Finset (Fin n)),\n      (∀ i, (2 / 5 : ℝ) * Real.sqrt n < (A i).card) ∧\n      (∀ i j, i ≠ j → (A i ∩ A j).card ≤ 1) ∧\n      (∀ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) →\n        ∃ i, K < (B ∩ A i).card)",
+        "coverage": "bridge",
+        "requires": []
+      },
+      {
+        "id": "erdos-664-two-fifths",
+        "node": "erdos-664-two-fifths",
+        "name": "Miner664.erdos_664_two_fifths",
+        "signature": ":\n    ¬ ∃ K : ℕ, ∀ (n m : ℕ) (A : Fin m → Finset (Fin n)),\n      (∀ i, (2 / 5 : ℝ) * Real.sqrt n < (A i).card) →\n      (∀ i j, i ≠ j → (A i ∩ A j).card ≤ 1) →\n      ∃ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) ∧\n        ∀ i, (B ∩ A i).card ≤ K",
+        "coverage": "new",
+        "requires": []
+      },
+      {
+        "id": "degree-two-fifths-tail",
+        "node": "log-degree-tail",
+        "name": "Miner664.degree_two_fifths_tail",
+        "signature": "{L P : Type*} [Fintype L] [Fintype P]\n    [DecidableEq P] (A : L → Finset P) :\n    (fairMatrixMeasure L P).real\n        {ω | ∃ p, (selectedDegree A ω p : ℝ) ≤ (2 / 5 : ℝ) * #(incidenceSet A p)} ≤\n      ∑ p, Real.exp (-(#(incidenceSet A p) : ℝ) / 50)",
+        "coverage": "new"
+      },
+      {
+        "id": "thin-rows-fraction",
+        "node": "log-thin-lines",
+        "name": "Miner664.thin_rows_fraction",
+        "signature": "{L P : Type*} [Fintype L] [DecidableEq P]\n    (A : L → Finset P) (T : Finset P) {b : ℝ} (hb : 0 < b)\n    (hsum : (∑ l, (#(T ∩ A l) : ℝ)) ≤ (4 / 5 : ℝ) * b * Fintype.card L) :\n    (Fintype.card L : ℝ) ≤ 5 * (#(Finset.univ.filter\n      fun l => (#(T ∩ A l) : ℝ) ≤ b) : ℝ)",
+        "coverage": "new"
+      },
+      {
+        "id": "logarithmic-rows-hit-bound",
+        "node": "log-fixed-transversal",
+        "name": "Miner664.logarithmic_rows_hit_bound",
+        "signature": "{L P : Type*} [Fintype L] [Fintype P]\n    [DecidableEq P] (A : L → Finset P) (T : Finset P) (n : ℕ)\n    (hn : 1 < n) (hL : Fintype.card L = n)\n    (hsum : (∑ l, (#(T ∩ A l) : ℝ)) ≤\n      (4 / 5 : ℝ) * ((2 / 5 : ℝ) * Real.logb 2 n) * Fintype.card L) :\n    (fairMatrixMeasure L P).real {ω | rowsHit A T Finset.univ ω} ≤\n      Real.exp (-((n : ℝ) ^ (3 / 5 : ℝ)) / 5)",
+        "coverage": "new"
+      },
+      {
+        "id": "transversal-measure-le",
+        "node": "finite-transversal-union",
+        "name": "Miner664.transversal_measure_le",
+        "signature": "{L P : Type*} [Fintype L] [Fintype P]\n    [DecidableEq P] [Nonempty P] (A : L → Finset P) (s : ℕ) (ε : ℝ)\n    (h : ∀ T : Finset P, T.card ≤ s →\n      (fairMatrixMeasure L P).real {ω | rowsHit A T Finset.univ ω} ≤ ε) :\n    (fairMatrixMeasure L P).real {ω | HasSmallTransversal A s ω} ≤\n      (Fintype.card P : ℝ) ^ s * ε",
+        "coverage": "new"
+      },
+      {
+        "id": "logarithmic-incidence-bound",
+        "node": "log-incidence",
+        "name": "Miner664.logarithmic_incidence_bound",
+        "signature": "{q : ℕ} (hq : 15 ≤ q)\n    (π : ProjectivePlane q) (T : Finset π.Point)\n    (hT : (T.card : ℝ) ≤ (3 / 10 : ℝ) * Real.sqrt (q ^ 2 + q + 1 : ℕ) *\n      Real.logb 2 (q ^ 2 + q + 1 : ℕ)) :\n    (∑ l, (#(T ∩ π.line l) : ℝ)) ≤\n      (4 / 5 : ℝ) * ((2 / 5 : ℝ) * Real.logb 2 (q ^ 2 + q + 1 : ℕ)) *\n        Fintype.card (Fin (q ^ 2 + q + 1))",
+        "coverage": "new"
+      },
+      {
+        "id": "logarithmic-transversal-bound",
+        "node": "log-transversal-union",
+        "name": "Miner664.logarithmic_transversal_bound",
+        "signature": "{q : ℕ} (hq : 15 ≤ q) (π : ProjectivePlane q) :\n    let n : ℕ := q ^ 2 + q + 1\n    let s := ⌊(3 / 10 : ℝ) * Real.sqrt n * Real.logb 2 n⌋₊\n    (fairMatrixMeasure (Fin n) π.Point).real {ω | HasSmallTransversal π.line s ω} ≤\n      (n : ℝ) ^ s * Real.exp (-((n : ℝ) ^ (3 / 5 : ℝ)) / 5)",
+        "coverage": "new"
+      },
+      {
+        "id": "logarithmic-error-eventually",
+        "node": "log-error-decay",
+        "name": "Miner664.logarithmic_error_eventually",
+        "signature": ":\n    ∀ᶠ n : ℕ in Filter.atTop,\n      ∀ s : ℕ, (s : ℝ) ≤ (3 / 10 : ℝ) * Real.sqrt n * Real.logb 2 n →\n        (n : ℝ) ^ s * Real.exp (-((n : ℝ) ^ (3 / 5 : ℝ)) / 5) < 1 / 3",
+        "coverage": "new"
+      },
+      {
+        "id": "logarithmic-sampling",
+        "node": "logarithmic-sampling",
+        "name": "Miner664.logarithmic_sampling",
+        "signature": ":\n    ∀ᶠ q : ℕ in Filter.atTop, ∀ π : ProjectivePlane q,\n      let n : ℕ := q ^ 2 + q + 1\n      ∃ ω : Fin n → π.Point → Bool,\n        (∀ l, (2 / 5 : ℝ) * (q + 1) < #(selectedSet π.line ω l)) ∧\n        (∀ p, (2 / 5 : ℝ) * (q + 1) < selectedDegree π.line ω p) ∧\n        (∀ B : Finset π.Point, (∀ l, (B ∩ selectedSet π.line ω l).Nonempty) →\n          (3 / 10 : ℝ) * Real.sqrt n * Real.logb 2 n < B.card)",
+        "coverage": "new",
+        "requires": [
+          "quadratic-exponential-decay"
+        ]
+      },
+      {
+        "id": "logarithmic-intersection",
+        "node": "log-averaging",
+        "name": "Miner664.logarithmic_intersection",
+        "signature": "{q : ℕ} (hq : 0 < q) (π : ProjectivePlane q)\n    (ω : Fin (q ^ 2 + q + 1) → π.Point → Bool) (B : Finset π.Point)\n    (hdegree : ∀ p, (2 / 5 : ℝ) * (q + 1) < selectedDegree π.line ω p)\n    (hB : (3 / 10 : ℝ) * Real.sqrt (q ^ 2 + q + 1 : ℕ) *\n      Real.logb 2 (q ^ 2 + q + 1 : ℕ) < B.card) :\n    ∃ l, (1 / 10 : ℝ) * Real.logb 2 (q ^ 2 + q + 1 : ℕ) ≤ #(B ∩ selectedSet π.line ω l)",
+        "coverage": "new"
+      },
+      {
+        "id": "logarithmic-bound",
+        "node": "logarithmic-bound",
+        "name": "Miner664.logarithmic_bound",
+        "signature": ":\n    ∀ᶠ q : ℕ in Filter.atTop, PrimePower q →\n      let n : ℕ := q ^ 2 + q + 1\n      ∃ A : Fin n → Finset (Fin n),\n        (∀ i, (2 / 5 : ℝ) * Real.sqrt n < (A i).card) ∧\n        (∀ i j, i ≠ j → (A i ∩ A j).card ≤ 1) ∧\n        (∀ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) →\n          ∃ i, (1 / 10 : ℝ) * Real.logb 2 n ≤ (B ∩ A i).card)",
+        "coverage": "new"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "plane-regularity",
+        "declarations": [
+          "plane-inter-le-one",
+          "plane-degree",
+          "plane-size-bounds"
+        ],
+        "estimated_lines": 41
+      },
+      {
+        "id": "thin-lines",
+        "declarations": [
+          "many-thin-rows",
+          "plane-small-family-incidence-bound"
+        ],
+        "estimated_lines": 47
+      },
+      {
+        "id": "transversal-probabilities",
+        "declarations": [
+          "fixed-transversal-bound",
+          "small-transversal-bound"
+        ],
+        "estimated_lines": 56
+      },
+      {
+        "id": "error-decay",
+        "declarations": [
+          "quadratic-exponential-decay",
+          "transversal-error-lt",
+          "error-sum-eventually"
+        ],
+        "estimated_lines": 71
+      },
+      {
+        "id": "good-sample",
+        "declarations": [
+          "sample-plane"
+        ],
+        "estimated_lines": 56
+      },
+      {
+        "id": "large-intersection",
+        "declarations": [
+          "transversal-large-intersection"
+        ],
+        "estimated_lines": 37
+      },
+      {
+        "id": "counterexample",
+        "declarations": [
+          "projective-counterexample",
+          "exists-counterexample"
+        ],
+        "estimated_lines": 37
+      },
+      {
+        "id": "erdos-664",
+        "declarations": [
+          "erdos-664-two-fifths"
+        ],
+        "estimated_lines": 6
+      },
+      {
+        "id": "logarithmic-degree",
+        "declarations": [
+          "degree-two-fifths-tail"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "logarithmic-rows",
+        "declarations": [
+          "thin-rows-fraction",
+          "logarithmic-rows-hit-bound"
+        ],
+        "estimated_lines": 86
+      },
+      {
+        "id": "logarithmic-transversal",
+        "declarations": [
+          "transversal-measure-le",
+          "logarithmic-incidence-bound",
+          "logarithmic-transversal-bound"
+        ],
+        "estimated_lines": 69
+      },
+      {
+        "id": "logarithmic-error",
+        "declarations": [
+          "logarithmic-error-eventually"
+        ],
+        "estimated_lines": 48
+      },
+      {
+        "id": "logarithmic-sampling",
+        "declarations": [
+          "logarithmic-sampling"
+        ],
+        "estimated_lines": 64
+      },
+      {
+        "id": "logarithmic-bound",
+        "declarations": [
+          "logarithmic-intersection",
+          "logarithmic-bound"
+        ],
+        "estimated_lines": 71
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "erdos-664-two-fifths": {
+          "spec": "Erdos664Target.twoFifths",
+          "scope": "specialization",
+          "note": "固定 c=2/5，逐 K 排除统一交集上界。"
+        },
+        "logarithmic-bound": {
+          "spec": "Erdos664Target.logarithmic",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

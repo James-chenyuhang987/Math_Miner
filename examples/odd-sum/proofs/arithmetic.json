@@ -1,0 +1,3 @@
+{
+  "square-expansion": "by\n  simp only [Nat.add_mul, MathMinerDemo.mul_add, Nat.one_mul, Nat.mul_one]\n  omega"
+}

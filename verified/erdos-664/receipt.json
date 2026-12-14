@@ -1,0 +1,31 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Miner664.erdos_664_two_fifths",
+    "Miner664.logarithmic_bound"
+  ],
+  "solution_sha256": "3f6a729dca8f2c00240b725052676d5016c6e3c6a1e34381ec2b057279facaa0",
+  "challenge_sha256": "7fb34e580ad2761b5556d0c91c4a43033948f484c8d552408190208b2601ccf5",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "18272107a48cb52d60fd3412290034127d28cb31d8f7a37d999c0d529fd07eee",
+  "target_contracts": {
+    "erdos-664-two-fifths": {
+      "spec": "Erdos664Target.twoFifths",
+      "scope": "specialization",
+      "note": "固定 c=2/5，逐 K 排除统一交集上界。"
+    },
+    "logarithmic-bound": {
+      "spec": "Erdos664Target.logarithmic",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "445adae315e6b513c5a304c627a2928639a9d5cc1fb3b55d5f863b7ec48a27f0",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

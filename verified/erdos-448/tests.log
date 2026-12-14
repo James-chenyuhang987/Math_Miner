@@ -1,0 +1,13 @@
+test_cycles_and_gap_propagation (test_workflow.PlanTests.test_cycles_and_gap_propagation) ... ok
+test_paper_and_block_dependencies_are_distinct (test_workflow.PlanTests.test_paper_and_block_dependencies_are_distinct) ... ok
+test_paper_draft_keeps_source_lines_without_a_lean_plan (test_workflow.PlanTests.test_paper_draft_keeps_source_lines_without_a_lean_plan) ... ok
+test_concurrent_claims_placeholders_and_final_verification (test_workflow.WorkflowTests.test_concurrent_claims_placeholders_and_final_verification) ... ok
+test_rechecking_an_upstream_block_includes_its_own_prerequisites (test_workflow.WorkflowTests.test_rechecking_an_upstream_block_includes_its_own_prerequisites) ... ok
+test_revision_carries_only_unchanged_proofs_through_lean (test_workflow.WorkflowTests.test_revision_carries_only_unchanged_proofs_through_lean) ... ok
+test_shared_lean_module_is_frozen_with_the_case (test_workflow.WorkflowTests.test_shared_lean_module_is_frozen_with_the_case) ... ok
+test_target_contract_rejects_a_weaker_signature_before_queue_creation (test_workflow.WorkflowTests.test_target_contract_rejects_a_weaker_signature_before_queue_creation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 30.382s
+
+OK

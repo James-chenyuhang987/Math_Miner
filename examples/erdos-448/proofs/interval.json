@@ -1,0 +1,5 @@
+{
+  "event-eq": "by\n  ext n\n  by_cases hn : 0 < n\n  · simp only [Stage4.strictEvent, mem_setOf_eq, dif_pos hn, Stage4.tauPlus, bins_eq,\n      Stage4.tau, Stage4.divisorSet, bad, tauPlus]\n  · simp [Stage4.strictEvent, show n = 0 by omega, bad, tauPlus]",
+  "density-eq": "by\n  funext N\n  rw [event_eq, strict_prefix]\n  have e : (Finset.range N).filter (fun n => 0 < n ∧ n ∈ bad t) =\n      initialSegment (bad t) (N-1) := by\n    ext n\n    simp only [initialSegment, Finset.mem_filter, Finset.mem_range, Finset.mem_Icc]\n    grind\n  unfold Stage4.prefixDensity Stage4.prefixCount\n  rw [e]",
+  "negative-answer": "by\n  intro h\n  apply erdos_448\n  intro ε hε\n  have hden := h ε hε\n  unfold Stage4.HasNaturalDensity at hden\n  rw [density_eq] at hden\n  exact hden"
+}

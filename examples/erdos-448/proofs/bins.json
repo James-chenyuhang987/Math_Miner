@@ -1,0 +1,5 @@
+{
+  "occupied-iff": "by\n  rw [Finset.mem_image]\n  constructor\n  · rintro ⟨d,hd,h⟩\n    have hpos := Nat.pos_of_mem_divisors hd\n    refine ⟨d,hd,?_⟩\n    exact_mod_cast (Nat.log_eq_iff (.inr ⟨by decide, hpos.ne'⟩)).mp h\n  · rintro ⟨d,hd,hl,hu⟩\n    refine ⟨d,hd,Nat.log_eq_of_pow_le_of_lt_pow ?_ ?_⟩\n    · exact_mod_cast hl\n    · exact_mod_cast hu",
+  "bin-limit": "by\n  obtain ⟨d,hd,hpow,_⟩ := h\n  have hle : d ≤ n.1 := Nat.le_of_dvd n.2 (Nat.mem_divisors.mp hd).1\n  have hlog := Real.log_le_log (by positivity : (0:ℝ) < 2^k)\n    (hpow.trans (show (d:ℝ) ≤ n.1 by exact_mod_cast hle))\n  rw [Real.log_pow] at hlog\n  apply Nat.lt_succ_of_le\n  have hk : (k:ℝ) ≤ Real.log n.1 / Real.log 2 :=\n    (le_div_iff₀ (Real.log_pos (by norm_num : (1:ℝ) < 2))).mpr hlog\n  exact_mod_cast hk.trans (Nat.le_ceil _)",
+  "bins-eq": "by\n  ext k\n  rw [Stage4.occupiedBins, if_pos (by norm_num : (1:ℝ) < 2), Finset.mem_filter,\n    Finset.mem_range, occupied_iff]\n  exact ⟨And.right, fun h => ⟨bin_limit n k h, h⟩⟩"
+}
