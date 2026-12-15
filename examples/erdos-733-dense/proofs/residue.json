@@ -1,0 +1,3 @@
+{
+  "mod-recover": "by\n  have hu := congrArg (Multiset.count j) hb\n  rw [bundle_count,bundle_count,if_pos hj,if_pos hj] at hu\n  have hv := congrArg Fin.val (congrFun hr ⟨j,hj⟩)\n  change M.count j % d % (d+1) = N.count j % d % (d+1) at hv\n  rw [Nat.mod_eq_of_lt (lt_trans (Nat.mod_lt _ hd) (Nat.lt_succ_self d)),\n      Nat.mod_eq_of_lt (lt_trans (Nat.mod_lt _ hd) (Nat.lt_succ_self d))] at hv\n  exact (Nat.div_add_mod (M.count j) d).symm.trans\n    (by rw [hu,hv,Nat.div_add_mod])"
+}

@@ -1,0 +1,3533 @@
+{
+  "version": 1,
+  "title": "Erdős #745 · 临界图两模型的整列分布比较",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://cs.nyu.edu/~spencer/papers/pointprocess.pdf#page=3"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://doi.org/10.1214/aop/1024404421"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "对两类图分别取 X 在有限 p≥1 的 ℓᵖ 中的分布。",
+      "argument": "固定有界临界窗，窗内参数允许随 n 变化，要求指定边数与平均边数的差为 o(s)。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "size-coordinates",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "无序边坐标集的大小就是图的边数。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.size_coordinates。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "capacity",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "任意简单图的边数至多为 N = C(n,2)。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.capacity。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "card-graphs",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "含 m 条边的有标号图恰有 C(N,m) 张。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.card_graphs。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "atom",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "单图权重只依赖于边数。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.atom。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mean",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "记 z 为截断到单位区间的边概率，边数均值为 Nz。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.mean。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "var-edges",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "边数方差等于 Nz(1−z)。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.var_edges。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "transfer",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "若一个指数下弱收敛，任一 q>3/2 的配对列亦弱收敛，极限有相同的坐标过程分布。",
+      "argument": "复用 erdos-745-weak 中的 Weak745.transfer。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rs-pos",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "当 n>0 时 u>0。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.rs_pos。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rs-sq",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "u² = s。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.rs_sq。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rs-cube",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "u³ = n。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.rs_cube。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rs-tendsto",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "u 随 n 趋于无穷。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.rs_tendsto。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "near-avg",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "n≥2 且 0≤l≤2 时，边数均值为 (n−1)l/2。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.near_avg。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "threshold",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "正整数 r、k 下，Lᵣ ≥ k 当且仅当大小至少 k 的分量数 ≥ r。",
+      "argument": "复用 erdos-745-ranks 中的 Rank745.threshold。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "path-apply",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "每个坐标等于相应归一化排名，越界取零。",
+      "argument": "复用 erdos-745-tightness 中的 Sequence745.path_apply。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "measurable-path",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "从有限图到分量序列的映射可测。",
+      "argument": "复用 erdos-745-tightness 中的 Sequence745.measurable_path。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "law-prob",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "独立边模型的序列分布为概率测度。",
+      "argument": "复用 erdos-745-tightness 中的 Sequence745.law_prob。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "layer-prob",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "statement": "合法边数层的序列分布为概率测度。",
+      "argument": "复用 erdos-745-tightness 中的 Sequence745.layer_prob。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "coord-continuous",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "statement": "每个坐标取值是连续线性泛函。",
+      "argument": "复用 erdos-745-tightness 中的 Sequence745.coord_continuous。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "separable",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "有限 p≥1 时 ℓᵖ 可分。",
+      "argument": "复用 erdos-745-tightness 中的 Sequence745.separable。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subsequence",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "当 p>3/2 时最终来自这两个窗的任意分布列都有弱收敛子序列。",
+      "argument": "复用 erdos-745-tightness 中的 Sequence745.subsequence。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sequence-map",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "从 ℓᵖ 到实数序列乘积空间的坐标映射连续。",
+      "argument": "复用 erdos-745-weak 中的 Weak745.sequence_map。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "shared-subsequence",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "先抽取一条 ℓ² 子列。对每个 q>3/2 与之配对的序列，同一条子列弱收敛，坐标过程同分布。",
+      "argument": "复用 erdos-745-weak 中的 Weak745.shared_subsequence。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mem-cluster",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "根所在分量的点集恰由可达顶点组成，根的分量阶就是集合大小。",
+      "argument": "同分量的两个根给出同一个连通分量。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "closed-reach",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          37,
+          37
+        ]
+      },
+      "statement": "对旧边封闭且在新边两端等价的性质沿新图可达关系传递。",
+      "argument": "对新图的路归纳，新边两端也直接可达。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "merged",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          38,
+          38
+        ]
+      },
+      "statement": "加边后，端点所在分量等于原来两端分量的并。",
+      "argument": "旧路仍存在，反向用原并集的封闭性。",
+      "proof_dependencies": [
+        "closed-reach",
+        "mem-cluster"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "outside-unchanged",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          39,
+          39
+        ]
+      },
+      "statement": "原并集外的各根分量阶不变。",
+      "argument": "这些根的原分量不含任一端点，不能沿新边离开。",
+      "proof_dependencies": [
+        "closed-reach",
+        "mem-cluster"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "root-pos",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          40,
+          40
+        ]
+      },
+      "statement": "每个根至少含自身，原并集内的每个根现在有相同的分量阶。",
+      "argument": "用新图中根到端点的路。",
+      "proof_dependencies": [
+        "mem-cluster",
+        "merged"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "same-order",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "两端原先连通时所有分量阶不变，否则两端的旧分量不交。",
+      "argument": "分类讨论根是否属于并集。",
+      "proof_dependencies": [
+        "mem-cluster",
+        "root-pos",
+        "outside-unchanged"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "root-sum",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "合并不同分量时，根统计量之和只需减去 a f(a)+b f(b)，加上 (a+b) f(a+b)。",
+      "argument": "a、b 为两端原分量的大小。分开计算并集内外的和。",
+      "proof_dependencies": [
+        "mem-cluster",
+        "same-order",
+        "root-pos",
+        "outside-unchanged"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "total-join",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "记 T 为所有根分量阶的和，合并不同分量使 T 增加 2ab。",
+      "argument": "取 f(x) = x。",
+      "proof_dependencies": [
+        "root-sum"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sum-roots",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "每个分量的统计值在根求和时重复其阶数次，故 T 等于分量阶的平方和。",
+      "argument": "按根到连通分量的映射分纤维求和。",
+      "proof_dependencies": [
+        "mem-cluster",
+        "root-sum"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "count-roots",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "过阈值 k 的分量数等于每个达到阈值的根贡献其分量阶倒数的和。",
+      "argument": "每个入选分量总贡献恰为 1。",
+      "proof_dependencies": [
+        "root-pos",
+        "sum-roots"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "count-join",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "合并对阈值计数的影响为指示量 I(a+b)−I(a)−I(b)。两端已连通时正排名不变。",
+      "argument": "对根求和变化公式取带指示量的倒数函数，然后用排名与计数的等价。",
+      "proof_dependencies": [
+        "count-roots",
+        "root-sum",
+        "root-pos",
+        "same-order",
+        "threshold"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "flag-gap",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          50,
+          50
+        ]
+      },
+      "statement": "计数增加要求两项均小于阈值而和达到阈值，下降要求两项都达到阈值。",
+      "argument": "按三项指示量分类。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "growing",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "statement": "某排名上穿 k 时两旧阶小于 k 且其和至少为 k，排名变小时两旧阶都达到旧排名。",
+      "argument": "分别以所跨阈值和原排名为 k，比较合并前后的计数。",
+      "proof_dependencies": [
+        "count-join",
+        "flag-gap",
+        "threshold"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "square-gain",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          52,
+          52
+        ]
+      },
+      "statement": "若旧值 x 不小于 a、b，且新值 y 至多 a+b，则 y²≤x²+3ab。",
+      "argument": "用较小数的平方不超过 ab。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rank-squared",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          53,
+          53
+        ]
+      },
+      "statement": "每个排名平方的增量都在 [−ab,3ab] 中，含越界与零排名。",
+      "argument": "增长时取旧值加一及新值两个阈值。下降时原值的平方至多 ab。",
+      "proof_dependencies": [
+        "growing",
+        "count-join",
+        "square-gain"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "padded-sum",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          54,
+          54
+        ]
+      },
+      "statement": "降序排列、补零至 n 项后，平方和仍为 T。",
+      "argument": "分量个数至多 n，排序保留多重集求和，补零不影响平方和。",
+      "proof_dependencies": [
+        "sum-roots"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "norm-total",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          55,
+          55
+        ]
+      },
+      "statement": "归一化后 ‖X‖₂² = T/s²。",
+      "argument": "展开 ℓ² 范数的级数，截去 n 项后的零尾。",
+      "proof_dependencies": [
+        "path-apply",
+        "padded-sum"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "zero-rank",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          56,
+          56
+        ]
+      },
+      "statement": "对任意 i，X(i) 都等于 Lᵢ₊₁/s。",
+      "argument": "利用分量列表长度上界处理 i≥n。",
+      "proof_dependencies": [
+        "padded-sum",
+        "path-apply"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "entry-le",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          60,
+          60
+        ]
+      },
+      "statement": "令 v₀=0、vᵣ=x(r−1)，zᵣ=‖x‖₂²+vᵣ|vᵣ|，Sᵣ=zᵣ/(1+zᵣ)。S 在整个实 ℓ² 上连续。",
+      "argument": "任意坐标绝对值不超过范数，故 zᵣ≥0，分母始终为正。",
+      "proof_dependencies": [
+        "coord-continuous"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "signal-injective",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          61,
+          61
+        ]
+      },
+      "statement": "序列 S 唯一决定原序列 x，包括负坐标。",
+      "argument": "先从 S₀ 恢复范数平方，再逐个恢复带符号平方。",
+      "proof_dependencies": [
+        "entry-le"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "total-nonneg",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          62,
+          62
+        ]
+      },
+      "statement": "记 Eᵣ=T+Lᵣ²≥T≥0，有顶点的图上 Sᵣ(X)=Eᵣ/(s²+Eᵣ)。",
+      "argument": "代入归一化坐标与范数公式。",
+      "proof_dependencies": [
+        "zero-rank",
+        "norm-total"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "energy-step",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          63,
+          63
+        ]
+      },
+      "statement": "加一条边使 Eᵣ 增加 0 到 5ab。",
+      "argument": "原端点分离时 T 的增量 2ab 能抵消排名平方的负变化。",
+      "proof_dependencies": [
+        "count-join",
+        "rank-squared",
+        "same-order",
+        "total-join"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "endpoints-mk",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          64,
+          64
+        ]
+      },
+      "statement": "为每条无序边选一个有序代表，得到单射，插入边坐标对应图并上一条边。",
+      "argument": "代表重新取无序对恢复原边，图相等按邻接关系验证。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mass-sum",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          65,
+          65
+        ]
+      },
+      "statement": "对任意边集，端点分量阶乘积之和不超过 T²。",
+      "argument": "用有序代表嵌入全部有序顶点对，再把双和写成乘积。",
+      "proof_dependencies": [
+        "endpoints-mk"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "compress-delta",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          66,
+          66
+        ]
+      },
+      "statement": "当参数增加至多 c、两端均至少为 z≥0 时，函数 x/(d+x) 的增量至多 cd/(d+z)²，其中 d>0。",
+      "argument": "通分并比较两个正分母。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "signal-step",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          67,
+          67
+        ]
+      },
+      "statement": "每个 Sᵣ 加边后的增量在 0 与 5ab s²/(s²+T)² 之间。",
+      "argument": "取 d=s²，z=T，c=5ab。",
+      "proof_dependencies": [
+        "compress-delta",
+        "total-nonneg",
+        "energy-step"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sample-dist",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          68,
+          68
+        ]
+      },
+      "statement": "在任意有限坐标组上，L-Lipschitz 测试的绝对加边变化之和至多 5Ls²。",
+      "argument": "坐标取最大距离不引入维数，乘积总和至多 T²，正好由分母控制。",
+      "proof_dependencies": [
+        "endpoints-mk",
+        "signal-step",
+        "total-nonneg",
+        "mass-sum"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "in-pool",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          72,
+          72
+        ]
+      },
+      "statement": "把所有 m 元子集各加一个缺失元素，每个 m+1 元子集被计 m+1 次。",
+      "argument": "在加元素和删指定元素之间建立双射。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "before-sum",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          73,
+          73
+        ]
+      },
+      "statement": "先求加边前后的差再求和，等于相邻层的均值差乘以当前集合数和可加元素数。",
+      "argument": "加边前每项重复 N−m 次，加边后按上一双计数公式归并。",
+      "proof_dependencies": [
+        "in-pool"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pool-pos",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          74,
+          74
+        ]
+      },
+      "statement": "若逐个 m 元子集的加边绝对变化总量不超过 B，则相邻均值差至多 B/(N−m)。",
+      "argument": "m<N 时本层非空，对总差使用三角不等式后约去层大小。",
+      "proof_dependencies": [
+        "before-sum"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "remaining-edges",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          75,
+          75
+        ]
+      },
+      "statement": "n≥6、m≤n 时，至少还有 n²/4 条可选边，且 s³=n²。",
+      "argument": "展开二项式系数与 u 的平方、立方。",
+      "proof_dependencies": [
+        "rs-cube",
+        "rs-sq"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "expectation-step",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          76,
+          76
+        ]
+      },
+      "statement": "前述测试在相邻边数层的期望差至多 20L/s。",
+      "argument": "代入 B=5Ls² 和剩余边数的下界。",
+      "proof_dependencies": [
+        "sample-dist",
+        "pool-pos",
+        "remaining-edges"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "telescope",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          77,
+          77
+        ]
+      },
+      "statement": "n≥6 且两层 m,k≤n 时，测试期望之差的绝对值至多 20L|m−k|/s。",
+      "argument": "在两层之间逐项相加，交换顺序处理另一方向。",
+      "proof_dependencies": [
+        "expectation-step"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "layer-limit",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          78,
+          78
+        ]
+      },
+      "statement": "当 m、k 最终不超过 n 且差为 o(s)，测试的两层均值差趋零。",
+      "argument": "用显式误差作夹逼。",
+      "proof_dependencies": [
+        "telescope"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "graph-fiber",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          82,
+          82
+        ]
+      },
+      "statement": "均匀边数层均值等于对相同边数的所有简单图求平均。",
+      "argument": "利用图与边集双射传递求和及计数。",
+      "proof_dependencies": [
+        "in-pool",
+        "size-coordinates",
+        "card-graphs"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fixed-integral",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          83,
+          83
+        ]
+      },
+      "statement": "固定边数积分等于图层均值，独立边积分对连续函数等于有限图期望。",
+      "argument": "分别展开有限 Dirac 和与像测度。",
+      "proof_dependencies": [
+        "graph-fiber",
+        "measurable-path"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "expectation-layer",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          84,
+          84
+        ]
+      },
+      "statement": "把图统计量替换为所在边数层的均值，不改变独立边期望。",
+      "argument": "同层每个图的概率相同，在具有正图数的层上消去层大小。",
+      "proof_dependencies": [
+        "atom",
+        "capacity",
+        "card-graphs",
+        "graph-fiber"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mean-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          85,
+          85
+        ]
+      },
+      "statement": "测试绝对值至多 M 且指定层满足 4k≤3n 时，任意 m 层与指定层的均值差至多 (20L+8M)|m−k|/s。",
+      "argument": "m>n 时两层相距至少 n/4，直接用 2M 控制。其余情况用相邻层求和。",
+      "proof_dependencies": [
+        "telescope"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "absolute-deviation",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          86,
+          86
+        ]
+      },
+      "statement": "边数偏离均值的平均绝对值至多为标准差，在 n≥2、0≤l≤2 时至多 √n。",
+      "argument": "有限加权 Cauchy–Schwarz 不等式和边数方差公式。",
+      "proof_dependencies": [
+        "mean",
+        "near-avg",
+        "var-edges"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "expectation-abs",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          87,
+          87
+        ]
+      },
+      "statement": "边数到指定值 m 的平均距离至多 √n+|平均边数−m|。",
+      "argument": "用三角不等式，并证明期望差可由逐图误差的期望控制。",
+      "proof_dependencies": [
+        "absolute-deviation"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "graph-expectation",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          88,
+          88
+        ]
+      },
+      "statement": "独立图的测试期望与指定图层均值之差由平均边数误差乘以 (20L+8M)/s 控制。",
+      "argument": "按边数条件化，对每一层使用统一估计，再取期望。",
+      "proof_dependencies": [
+        "mean-bound",
+        "expectation-abs",
+        "expectation-layer"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "integral-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          89,
+          89
+        ]
+      },
+      "statement": "若 n≥6、4m≤3n 且 0≤l≤2，两种序列分布在该测试上的积分差至多 (√n+|平均边数−m|)(20L+8M)/s。",
+      "argument": "用积分公式把有限图比较翻译为序列分布比较。",
+      "proof_dependencies": [
+        "fixed-integral",
+        "graph-expectation",
+        "entry-le"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "root-error",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          90,
+          90
+        ]
+      },
+      "statement": "√n/s 趋零，有界临界窗内最终有 4m≤3n 和 0≤l≤2。",
+      "argument": "把各误差都写成 u 的负幂，使用 u 趋于无穷。",
+      "proof_dependencies": [
+        "rs-cube",
+        "rs-pos",
+        "rs-sq",
+        "rs-tendsto"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "integral-limit",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          91,
+          91
+        ]
+      },
+      "statement": "窗内且平均边数与指定值相差 o(s) 时，S 的各有限段上任一有界 Lipschitz 测试积分差趋零。",
+      "argument": "用测试振幅加原点值的绝对值作 M，再应用有限比较。",
+      "proof_dependencies": [
+        "integral-bound",
+        "root-error"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "observe-cont",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          95,
+          95
+        ]
+      },
+      "statement": "S 的任意有限组坐标都连续，其全部有限维联合分布唯一决定 ℓ² 上的原分布。",
+      "argument": "投影极限唯一性给出整个 S 的分布。连续单射在可分完备空间上给出可测嵌入。",
+      "proof_dependencies": [
+        "entry-le",
+        "separable",
+        "signal-injective"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "match-by-tests",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          96,
+          96
+        ]
+      },
+      "statement": "在各个有限组上，有界 Lipschitz 测试的期望相等就足以区分两种分布。",
+      "argument": "对有限投影的常值分布列使用弱收敛刻画。",
+      "proof_dependencies": [
+        "observe-cont"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "test-limit",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          97,
+          97
+        ]
+      },
+      "statement": "若两列在同一子列上分别弱收敛，而且这些测试的积分差趋零，则 ℓ² 极限相等。",
+      "argument": "测试与 S 的复合有界连续，传递极限后利用分布唯一性。",
+      "proof_dependencies": [
+        "observe-cont",
+        "match-by-tests"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "compare-models",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          98,
+          98
+        ]
+      },
+      "statement": "满足窗内均值差假设的实际模型满足全部测试，且两列都符合紧性判据。",
+      "argument": "仅要求最终与图模型相等，忽略有限开头。",
+      "proof_dependencies": [
+        "integral-limit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "hilbert-pair",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          99,
+          99
+        ]
+      },
+      "statement": "可为每种指数构造同参数下的配对 ℓ² 概率分布列。",
+      "argument": "若初期图层为空，暂用独立模型填充，不改变最终相等性。",
+      "proof_dependencies": [
+        "law-prob",
+        "layer-prob"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "joint-limits",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          100,
+          100
+        ]
+      },
+      "statement": "在有限指数 p 下，同一子列若两边均弱收敛，极限相同。",
+      "argument": "分别转到 ℓ²，以测试识别极限，再由坐标过程同分布回到原空间。",
+      "proof_dependencies": [
+        "compare-models",
+        "hilbert-pair",
+        "test-limit",
+        "separable",
+        "sequence-map",
+        "transfer"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "joint-subsequence",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          101,
+          101
+        ]
+      },
+      "statement": "有限 p>3/2 时，每条图阶趋于无穷的子列都能再抽到两个模型共同收敛的子列。",
+      "argument": "依次使用紧性两次，再应用极限唯一性。",
+      "proof_dependencies": [
+        "compare-models",
+        "joint-limits",
+        "subsequence"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "metric-limit",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          102,
+          102
+        ]
+      },
+      "statement": "任意有界窗中，平均边数差为 o(s) 时，两列分布的 Lévy–Prokhorov 距离趋零。",
+      "argument": "每条子列中取公共极限，由诱导弱拓扑的距离的连续性得到零。",
+      "proof_dependencies": [
+        "joint-subsequence",
+        "separable"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "all-integrals",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          103,
+          103
+        ]
+      },
+      "statement": "两种模型在 ℓᵖ 上的所有有界连续实函数的期望差趋零。",
+      "argument": "每条子列抽公共弱极限，两个积分趋向相同实数。",
+      "proof_dependencies": [
+        "joint-subsequence"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subsequence-equivalence",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          104,
+          104
+        ]
+      },
+      "statement": "对任意趋于无穷的索引映射及候选概率分布，两种模型沿此映射弱收敛到它的条件等价。",
+      "argument": "逐一比较任意有界连续测试期望。取恒等索引即得全序列版本。",
+      "proof_dependencies": [
+        "all-integrals"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "windows",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          108,
+          108
+        ]
+      },
+      "statement": "若 (lₙ−1)u 和 (2mₙ−n)/s 都趋于 t，两种参数最终落入 |t|+1 的窗，边数合法。",
+      "argument": "两列最终绝对值至多 |t|+1，剩余边计数保证图层非空。",
+      "proof_dependencies": [
+        "remaining-edges",
+        "root-error",
+        "rs-pos"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "parameter-match",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          109,
+          109
+        ]
+      },
+      "statement": "匹配同一 t 蕴含均值差为 o(s)。",
+      "argument": "归一化均值差等于两个参数之差再减去 lₙ/s，整体除以 2。",
+      "proof_dependencies": [
+        "near-avg",
+        "rs-cube",
+        "rs-sq",
+        "root-error",
+        "windows"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "eventual-pair",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          110,
+          110
+        ]
+      },
+      "statement": "对任意指数构造最终等于这两个实际模型的概率列。",
+      "argument": "只在非法图层填充其他测度。",
+      "proof_dependencies": [
+        "law-prob",
+        "layer-prob"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "metric-actual",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          111,
+          111
+        ]
+      },
+      "statement": "同一临界参数下，实际图分布的 Lévy–Prokhorov 距离趋零。",
+      "argument": "代入窗与均值差判据，最后去掉填充。",
+      "proof_dependencies": [
+        "eventual-pair",
+        "metric-limit",
+        "parameter-match"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "half-parameter",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          112,
+          112
+        ]
+      },
+      "statement": "n/2 向下取整时，归一化偏差趋零。",
+      "argument": "分子在 −1 和 0 之间。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "critical-distance",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          113,
+          113
+        ]
+      },
+      "statement": "G(n,1/n) 与 G(n,⌊n/2⌋) 的归一化整列分布距离趋零。",
+      "argument": "取共同参数 0，含奇数图阶。",
+      "proof_dependencies": [
+        "half-parameter",
+        "metric-actual"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "canonical-window",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          114,
+          114
+        ]
+      },
+      "statement": "取 lₙ=1+t/u，得到临界参数 t 和窗宽 |t|。",
+      "argument": "对 n>0 约去 u。",
+      "proof_dependencies": [
+        "rs-pos"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "universal-pair",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          115,
+          115
+        ]
+      },
+      "statement": "固定每个实数 t，存在同一条严格递增子列和坐标过程分布，对所有有限 p>3/2 及趋于 t 的配对参数同时有效。",
+      "argument": "先为标准独立模型选公共子列。将收敛性传给指定固定边数模型，再传回任意匹配的独立模型，极限不变。",
+      "proof_dependencies": [
+        "canonical-window",
+        "law-prob",
+        "parameter-match",
+        "sequence-map",
+        "shared-subsequence",
+        "subsequence-equivalence"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "total-join",
+    "rank-squared",
+    "norm-total",
+    "signal-step",
+    "layer-limit",
+    "integral-bound",
+    "integral-limit",
+    "joint-limits",
+    "joint-subsequence",
+    "metric-limit",
+    "all-integrals",
+    "subsequence-equivalence",
+    "metric-actual",
+    "critical-distance",
+    "universal-pair"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "module_lock": "sources.lock.json",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Filter MeasureTheory Set Erdos745 Fixed745 Rank745 Sequence745 Weak745 Link745\nopen scoped Topology BigOperators Classical ENNReal",
+    "verified_modules": {
+      "PriorWindow": {
+        "case": "erdos-745-window",
+        "declarations": [
+          "shift-big",
+          "enough-volume",
+          "shift-root",
+          "volume-expectation",
+          "u-inter",
+          "u-not",
+          "u-mono",
+          "volume-mono",
+          "sandwich",
+          "near-band",
+          "on-bound",
+          "outside-eq",
+          "near-concentration",
+          "count-eq",
+          "decode-bijective",
+          "decode-size"
+        ],
+        "solution_sha256": "f0caa402db29d1a1a75168e412c0e4848608f7bcb9a6655a20949b0c2f79097c",
+        "sha256": "cce241dc8bd159389a1bbf588c6e5f36da2dbd6d3ef9a34fd80301c5d9b0de2a"
+      },
+      "PriorRanks": {
+        "case": "erdos-745-ranks",
+        "declarations": [
+          "independent-profile",
+          "independent-simultaneous",
+          "fixed-profile",
+          "fixed-simultaneous",
+          "rank-bound",
+          "antitone-rank"
+        ],
+        "solution_sha256": "5845a0ffdfdb0e2d8a1a4ac796a5a4689eaac22445a333500fde0efa925a57c9",
+        "sha256": "d358ed190875d0b29d1a2848effe87af69b0c7cabed82ae496ba13b7f83b453b"
+      },
+      "PriorTight": {
+        "case": "erdos-745-tightness",
+        "declarations": [
+          "coord-continuous",
+          "subsequence",
+          "subseq-iff",
+          "separable",
+          "limit-index",
+          "law-prob",
+          "path-apply",
+          "measurable-path",
+          "layer-apply"
+        ],
+        "solution_sha256": "3ba45e870a0f19b2bae2e546a564a4c159d3c7176ba878378250812404361f95",
+        "sha256": "fa1c0f1246172b95b7bc4a3d9b05004bc8b81c35e708a08c714e2437246cff7e"
+      },
+      "PriorWeak": {
+        "case": "erdos-745-weak",
+        "declarations": [
+          "sequence-map",
+          "transfer",
+          "shared-subsequence"
+        ],
+        "solution_sha256": "a81ab947aea732ec96404bc44e64aa982b1030b0e7cf7b551b3f067cfd7a0392",
+        "sha256": "b45d10d7a06ad98a7ab9b7fc44337291a3d05218f427c97adf4eb3bd9b27ffa2"
+      }
+    },
+    "declarations": [
+      {
+        "id": "size-coordinates",
+        "name": "Link745.ref_size_coordinates",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) :\n    size G = (edgeCoordinates G).card",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.size_coordinates",
+        "term": "Fixed745.size_coordinates G",
+        "references": [
+          "erdos-745-window/size-coordinates"
+        ],
+        "node": "size-coordinates"
+      },
+      {
+        "id": "capacity",
+        "name": "Link745.ref_capacity",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) : size G ≤ n.choose 2",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.capacity",
+        "term": "Fixed745.capacity G",
+        "references": [
+          "erdos-745-window/capacity"
+        ],
+        "node": "capacity"
+      },
+      {
+        "id": "card-graphs",
+        "name": "Link745.ref_card_graphs",
+        "signature": "(n m : ℕ) : (graphs n m).card = (n.choose 2).choose m",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.card_graphs",
+        "term": "Fixed745.card_graphs n m",
+        "references": [
+          "erdos-745-window/card-graphs"
+        ],
+        "node": "card-graphs"
+      },
+      {
+        "id": "atom",
+        "name": "Link745.ref_atom",
+        "signature": "(lam : ℝ) (n : ℕ) (G : SimpleGraph (Fin n)) :\n    atomWeight lam n G = mass lam n (size G)",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.atom",
+        "term": "Fixed745.atom lam n G",
+        "references": [
+          "erdos-745-window/atom"
+        ],
+        "node": "atom"
+      },
+      {
+        "id": "mean",
+        "name": "Link745.ref_mean",
+        "signature": "(lam : ℝ) (n : ℕ) :\n    expectation lam n (fun G ↦ (size G : ℝ)) = avg lam n",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.mean",
+        "term": "Fixed745.mean lam n",
+        "references": [
+          "erdos-745-window/mean"
+        ],
+        "node": "mean"
+      },
+      {
+        "id": "var-edges",
+        "name": "Link745.ref_var_edges",
+        "signature": "(lam : ℝ) (n : ℕ) :\n    variance lam n (fun G ↦ (size G : ℝ)) = avg lam n * (1 - (edgeProbability lam n : ℝ))",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.var_edges",
+        "term": "Fixed745.var_edges lam n",
+        "references": [
+          "erdos-745-window/var-edges"
+        ],
+        "node": "var-edges"
+      },
+      {
+        "id": "transfer",
+        "name": "Link745.ref_transfer",
+        "signature": "{p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]\n    (hq : 3/2 < q.toReal) {A : ℝ} (hA : 0 ≤ A) {s : ℕ → ℕ}\n    {μ : ℕ → Law p} {ν : ℕ → Law q} (h : ∀ᶠ n in atTop, paired p q A (s n) (μ n) (ν n))\n    {ρ : Law p} (hρ : Tendsto μ atTop (𝓝 ρ)) :\n    ∃ σ : Law q, Tendsto ν atTop (𝓝 σ) ∧\n      (ρ : Measure (Seq p)).map (fun x ↦ fun i ↦ x i) =\n      (σ : Measure (Seq q)).map (fun x ↦ fun i ↦ x i)",
+        "coverage": "reuse",
+        "reuse_from": "Weak745.transfer",
+        "term": "Weak745.transfer hq hA h hρ",
+        "references": [
+          "erdos-745-weak/transfer"
+        ],
+        "node": "transfer"
+      },
+      {
+        "id": "rs-pos",
+        "name": "Link745.ref_rs_pos",
+        "signature": "{n : ℕ} (hn : 0 < n) : 0 < rootScale n",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.rs_pos",
+        "term": "Fixed745.rs_pos hn",
+        "references": [
+          "erdos-745-window/rs-pos"
+        ],
+        "node": "rs-pos"
+      },
+      {
+        "id": "rs-sq",
+        "name": "Link745.ref_rs_sq",
+        "signature": "(n : ℕ) : (rootScale n) ^ 2 = criticalScale n",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.rs_sq",
+        "term": "Fixed745.rs_sq n",
+        "references": [
+          "erdos-745-window/rs-sq"
+        ],
+        "node": "rs-sq"
+      },
+      {
+        "id": "rs-cube",
+        "name": "Link745.ref_rs_cube",
+        "signature": "(n : ℕ) : (rootScale n) ^ 3 = n",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.rs_cube",
+        "term": "Fixed745.rs_cube n",
+        "references": [
+          "erdos-745-window/rs-cube"
+        ],
+        "node": "rs-cube"
+      },
+      {
+        "id": "rs-tendsto",
+        "name": "Link745.ref_rs_tendsto",
+        "signature": ": Tendsto rootScale atTop atTop",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.rs_tendsto",
+        "term": "Fixed745.rs_tendsto",
+        "references": [
+          "erdos-745-window/rs-tendsto"
+        ],
+        "node": "rs-tendsto"
+      },
+      {
+        "id": "near-avg",
+        "name": "Link745.ref_near_avg",
+        "signature": "{n : ℕ} (hn : 2 ≤ n) {lam : ℝ} (h0 : 0 ≤ lam) (h2 : lam ≤ 2) :\n    avg lam n = ((n:ℝ) - 1) * lam / 2",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.near_avg",
+        "term": "Fixed745.near_avg hn h0 h2",
+        "references": [
+          "erdos-745-window/near-avg"
+        ],
+        "node": "near-avg"
+      },
+      {
+        "id": "threshold",
+        "name": "Link745.ref_threshold",
+        "signature": "{n r k : ℕ} (G : SimpleGraph (Fin n)) (hr : 0 < r) (hk : 0 < k) :\n    k ≤ order G r ↔ r ≤ largeComponentCount G k",
+        "coverage": "reuse",
+        "reuse_from": "Rank745.threshold",
+        "term": "Rank745.threshold G hr hk",
+        "references": [
+          "erdos-745-ranks/threshold"
+        ],
+        "node": "threshold"
+      },
+      {
+        "id": "path-apply",
+        "name": "Link745.ref_path_apply",
+        "signature": "{n : ℕ} (p : ℝ≥0∞) (G : SimpleGraph (Fin n)) (i : ℕ) :\n    path p G i = if i < n then (Rank745.order G (i+1):ℝ)/criticalScale n else 0",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.path_apply",
+        "term": "Sequence745.path_apply p G i",
+        "references": [
+          "erdos-745-tightness/path-apply"
+        ],
+        "node": "path-apply"
+      },
+      {
+        "id": "measurable-path",
+        "name": "Link745.ref_measurable_path",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] (n : ℕ) :\n    Measurable (path p : SimpleGraph (Fin n) → Seq p)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.measurable_path",
+        "term": "Sequence745.measurable_path p n",
+        "references": [
+          "erdos-745-tightness/measurable-path"
+        ],
+        "node": "measurable-path"
+      },
+      {
+        "id": "law-prob",
+        "name": "Link745.ref_law_prob",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] (lam : ℝ) (n : ℕ) :\n    IsProbabilityMeasure (pathLaw p lam n)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.law_prob",
+        "term": "Sequence745.law_prob p lam n",
+        "references": [
+          "erdos-745-tightness/law-prob"
+        ],
+        "node": "law-prob"
+      },
+      {
+        "id": "layer-prob",
+        "name": "Link745.ref_layer_prob",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] {n m : ℕ} (hm : m ≤ n.choose 2) :\n    IsProbabilityMeasure (fixedLaw p n m)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.layer_prob",
+        "term": "Sequence745.layer_prob p hm",
+        "references": [
+          "erdos-745-tightness/layer-prob"
+        ],
+        "node": "layer-prob"
+      },
+      {
+        "id": "coord-continuous",
+        "name": "Link745.ref_coord_continuous",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] (i : ℕ) :\n    Continuous (fun x : Seq p ↦ x i)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.coord_continuous",
+        "term": "Sequence745.coord_continuous p i",
+        "references": [
+          "erdos-745-tightness/coord-continuous"
+        ],
+        "node": "coord-continuous"
+      },
+      {
+        "id": "separable",
+        "name": "Link745.ref_separable",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤) :\n    TopologicalSpace.SeparableSpace (Seq p)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.separable",
+        "term": "Sequence745.separable hp",
+        "references": [
+          "erdos-745-tightness/separable"
+        ],
+        "node": "separable"
+      },
+      {
+        "id": "subsequence",
+        "name": "Link745.ref_subsequence",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (A : ℝ) (hA : 0 ≤ A) (s : ℕ → ℕ) (μ : ℕ → ProbabilityMeasure (Seq p))\n    (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n)) :\n    ∃ ν : ProbabilityMeasure (Seq p), ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (μ ∘ φ) atTop (𝓝 ν)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.subsequence",
+        "term": "Sequence745.subsequence hp A hA s μ h",
+        "references": [
+          "erdos-745-tightness/subsequence"
+        ],
+        "node": "subsequence"
+      },
+      {
+        "id": "sequence-map",
+        "name": "Link745.ref_sequence_map",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] :\n    Continuous (fun x : Seq p ↦ fun i ↦ x i)",
+        "coverage": "reuse",
+        "reuse_from": "Weak745.sequence_map",
+        "term": "Weak745.sequence_map (p := p)",
+        "references": [
+          "erdos-745-weak/sequence-map"
+        ],
+        "node": "sequence-map"
+      },
+      {
+        "id": "shared-subsequence",
+        "name": "Link745.ref_shared_subsequence",
+        "signature": "{A : ℝ} (hA : 0 ≤ A) {s : ℕ → ℕ}\n    (hs : Tendsto s atTop atTop) (μ : ℕ → Law 2)\n    (h : ∀ᶠ n in atTop, eligible 2 A (s n) (μ n)) :\n    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ ρ : Law 2, Tendsto (μ ∘ φ) atTop (𝓝 ρ) ∧\n      (∀ᵐ x ∂(ρ : Measure (Seq 2)), ∀ q : ℝ, 0 < q →\n        ((Summable fun i ↦ ‖x i‖ ^ q) ↔ 3/2 < q)) ∧\n      ∀ (q : ℝ≥0∞) [Fact (1 ≤ q)], 3/2 < q.toReal →\n        ∀ ν : ℕ → Law q, (∀ᶠ n in atTop, paired 2 q A (s n) (μ n) (ν n)) →\n        ∃ σ : Law q, Tendsto (ν ∘ φ) atTop (𝓝 σ) ∧\n          (ρ : Measure (Seq 2)).map (fun x ↦ fun i ↦ x i) =\n            (σ : Measure (Seq q)).map (fun x ↦ fun i ↦ x i)",
+        "coverage": "reuse",
+        "reuse_from": "Weak745.shared_subsequence",
+        "term": "Weak745.shared_subsequence hA hs μ h",
+        "references": [
+          "erdos-745-weak/shared-subsequence"
+        ],
+        "node": "shared-subsequence"
+      },
+      {
+        "id": "mem-cluster",
+        "name": "Link745.mem_cluster",
+        "signature": "{n : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n} :\n    v ∈ cluster G u ↔ G.Reachable u v",
+        "coverage": "bridge",
+        "node": "mem-cluster",
+        "references": [
+          "SimpleGraph.ConnectedComponent"
+        ]
+      },
+      {
+        "id": "cluster-size",
+        "name": "Link745.cluster_size",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin n) :\n    (cluster G u).card = rootComponentOrder G u",
+        "coverage": "bridge",
+        "node": "mem-cluster",
+        "references": [
+          "SimpleGraph.ConnectedComponent"
+        ]
+      },
+      {
+        "id": "equal-size",
+        "name": "Link745.equal_size",
+        "signature": "{n : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n}\n    (h : G.Reachable u v) : rootComponentOrder G v = rootComponentOrder G u",
+        "coverage": "bridge",
+        "node": "mem-cluster",
+        "references": [
+          "SimpleGraph.ConnectedComponent"
+        ]
+      },
+      {
+        "id": "closed-reach",
+        "name": "Link745.closed_reach",
+        "signature": "{n : ℕ} {G : SimpleGraph (Fin n)} {u v x y : Fin n}\n    {P : Fin n → Prop} (h : ∀ a b, G.Adj a b → P a → P b)\n    (he : P u ↔ P v) (hx : P x) (hr : (joined G u v).Reachable x y) : P y",
+        "coverage": "new",
+        "node": "closed-reach"
+      },
+      {
+        "id": "connected-edge",
+        "name": "Link745.connected_edge",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n) :\n    (joined G u v).Reachable u v",
+        "coverage": "new",
+        "node": "closed-reach"
+      },
+      {
+        "id": "merged",
+        "name": "Link745.merged",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n) :\n    cluster (joined G u v) u = cluster G u ∪ cluster G v",
+        "coverage": "new",
+        "node": "merged",
+        "requires": [
+          "closed-reach",
+          "connected-edge",
+          "mem-cluster"
+        ]
+      },
+      {
+        "id": "outside-unchanged",
+        "name": "Link745.outside_unchanged",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (u v x : Fin n)\n    (hx : x ∉ cluster G u ∪ cluster G v) :\n    rootComponentOrder (joined G u v) x = rootComponentOrder G x",
+        "coverage": "new",
+        "node": "outside-unchanged",
+        "requires": [
+          "closed-reach",
+          "cluster-size",
+          "mem-cluster"
+        ]
+      },
+      {
+        "id": "root-pos",
+        "name": "Link745.root_pos",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (x : Fin n) :\n    0 < rootComponentOrder G x",
+        "coverage": "new",
+        "node": "root-pos",
+        "requires": [
+          "cluster-size",
+          "mem-cluster"
+        ]
+      },
+      {
+        "id": "inside-size",
+        "name": "Link745.inside_size",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (u v x : Fin n)\n    (hx : x ∈ cluster G u ∪ cluster G v) :\n    rootComponentOrder (joined G u v) x = (cluster G u ∪ cluster G v).card",
+        "coverage": "new",
+        "node": "root-pos",
+        "requires": [
+          "cluster-size",
+          "equal-size",
+          "mem-cluster",
+          "merged"
+        ]
+      },
+      {
+        "id": "same-order",
+        "name": "Link745.same_order",
+        "signature": "{n : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n}\n    (h : G.Reachable u v) (x : Fin n) :\n    rootComponentOrder (joined G u v) x = rootComponentOrder G x",
+        "coverage": "new",
+        "node": "same-order",
+        "requires": [
+          "cluster-size",
+          "equal-size",
+          "inside-size",
+          "mem-cluster",
+          "outside-unchanged"
+        ]
+      },
+      {
+        "id": "disjoint-clusters",
+        "name": "Link745.disjoint_clusters",
+        "signature": "{n : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n}\n    (h : ¬ G.Reachable u v) : Disjoint (cluster G u) (cluster G v)",
+        "coverage": "new",
+        "node": "same-order",
+        "requires": [
+          "mem-cluster"
+        ]
+      },
+      {
+        "id": "root-sum",
+        "name": "Link745.root_sum",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin n) (f : ℕ → ℝ) :\n    ∑ x ∈ cluster G u, f (rootComponentOrder G x) =\n      rootComponentOrder G u * f (rootComponentOrder G u)",
+        "coverage": "new",
+        "node": "root-sum",
+        "requires": [
+          "cluster-size",
+          "equal-size",
+          "mem-cluster"
+        ]
+      },
+      {
+        "id": "join-sum",
+        "name": "Link745.join_sum",
+        "signature": "{n : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n}\n    (h : ¬ G.Reachable u v) (f : ℕ → ℝ) :\n    (∑ x, f (rootComponentOrder (joined G u v) x)) +\n        rootComponentOrder G u * f (rootComponentOrder G u) +\n        rootComponentOrder G v * f (rootComponentOrder G v) =\n      (∑ x, f (rootComponentOrder G x)) +\n        (rootComponentOrder G u + rootComponentOrder G v : ℕ) *\n          f (rootComponentOrder G u + rootComponentOrder G v)",
+        "coverage": "new",
+        "node": "root-sum",
+        "requires": [
+          "cluster-size",
+          "disjoint-clusters",
+          "inside-size",
+          "outside-unchanged",
+          "root-sum"
+        ]
+      },
+      {
+        "id": "total-join",
+        "name": "Link745.total_join",
+        "signature": "{n : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n}\n    (h : ¬ G.Reachable u v) :\n    total (joined G u v) = total G + 2 * rootComponentOrder G u * rootComponentOrder G v",
+        "coverage": "new",
+        "node": "total-join",
+        "requires": [
+          "join-sum"
+        ]
+      },
+      {
+        "id": "sum-roots",
+        "name": "Link745.sum_roots",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (f : ℕ → ℝ) :\n    ∑ x : Fin n, f (rootComponentOrder G x) =\n      ∑ C : G.ConnectedComponent, C.supp.ncard * f C.supp.ncard",
+        "coverage": "new",
+        "node": "sum-roots",
+        "requires": [
+          "mem-cluster",
+          "root-sum"
+        ]
+      },
+      {
+        "id": "total-square",
+        "name": "Link745.total_square",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) :\n    total G = ∑ C : G.ConnectedComponent, (C.supp.ncard : ℝ)^2",
+        "coverage": "new",
+        "node": "sum-roots",
+        "requires": [
+          "sum-roots"
+        ]
+      },
+      {
+        "id": "count-roots",
+        "name": "Link745.count_roots",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) :\n    (largeComponentCount G k : ℝ) =\n      ∑ x : Fin n, flag k (rootComponentOrder G x) / (rootComponentOrder G x : ℝ)",
+        "coverage": "new",
+        "node": "count-roots",
+        "requires": [
+          "root-pos",
+          "sum-roots"
+        ]
+      },
+      {
+        "id": "count-join",
+        "name": "Link745.count_join",
+        "signature": "{n : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n}\n    (h : ¬ G.Reachable u v) (k : ℕ) :\n    (largeComponentCount (joined G u v) k : ℝ) +\n      flag k (rootComponentOrder G u) + flag k (rootComponentOrder G v) =\n    (largeComponentCount G k : ℝ) + flag k (rootComponentOrder G u + rootComponentOrder G v)",
+        "coverage": "new",
+        "node": "count-join",
+        "requires": [
+          "count-roots",
+          "join-sum",
+          "root-pos"
+        ]
+      },
+      {
+        "id": "rank-same",
+        "name": "Link745.rank_same",
+        "signature": "{n r : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n}\n    (h : G.Reachable u v) (hr : 0 < r) : order (joined G u v) r = order G r",
+        "coverage": "new",
+        "node": "count-join",
+        "requires": [
+          "count-roots",
+          "same-order",
+          "threshold"
+        ]
+      },
+      {
+        "id": "flag-gap",
+        "name": "Link745.flag_gap",
+        "signature": "{a b k : ℕ} :\n    (flag k a + flag k b < flag k (a+b) ↔ a < k ∧ b < k ∧ k ≤ a + b) ∧\n    (flag k (a+b) < flag k a + flag k b ↔ k ≤ a ∧ k ≤ b)",
+        "coverage": "new",
+        "node": "flag-gap"
+      },
+      {
+        "id": "growing",
+        "name": "Link745.growing",
+        "signature": "{n r k : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n}\n    (h : ¬ G.Reachable u v) (hr : 0 < r)\n    (h1 : order G r < k) (h2 : k ≤ order (joined G u v) r) :\n    rootComponentOrder G u < k ∧ rootComponentOrder G v < k ∧\n      k ≤ rootComponentOrder G u + rootComponentOrder G v",
+        "coverage": "new",
+        "node": "growing",
+        "requires": [
+          "count-join",
+          "flag-gap",
+          "threshold"
+        ]
+      },
+      {
+        "id": "shrinking",
+        "name": "Link745.shrinking",
+        "signature": "{n r : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n}\n    (h : ¬ G.Reachable u v) (hr : 0 < r)\n    (ht : order (joined G u v) r < order G r) :\n    order G r ≤ rootComponentOrder G u ∧ order G r ≤ rootComponentOrder G v",
+        "coverage": "new",
+        "node": "growing",
+        "requires": [
+          "count-join",
+          "flag-gap",
+          "threshold"
+        ]
+      },
+      {
+        "id": "square-gain",
+        "name": "Link745.square_gain",
+        "signature": "{a b x y : ℕ} (ha : a ≤ x) (hb : b ≤ x) (hy : y ≤ a+b) :\n    (y:ℝ)^2 ≤ (x:ℝ)^2 + 3 * a * b",
+        "coverage": "new",
+        "node": "square-gain"
+      },
+      {
+        "id": "rank-squared",
+        "name": "Link745.rank_squared",
+        "signature": "{n r : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n) :\n    let a := (rootComponentOrder G u:ℝ)\n    let b := (rootComponentOrder G v:ℝ)\n    (order G r:ℝ)^2 - a * b ≤ (order (joined G u v) r:ℝ)^2 ∧\n      (order (joined G u v) r:ℝ)^2 ≤ (order G r:ℝ)^2 + 3 * a * b",
+        "coverage": "new",
+        "node": "rank-squared",
+        "requires": [
+          "growing",
+          "rank-same",
+          "shrinking",
+          "square-gain"
+        ]
+      },
+      {
+        "id": "padded-sum",
+        "name": "Link745.padded_sum",
+        "signature": "(l : List ℕ) (f : ℕ → ℝ) (h0 : f 0 = 0)\n    (n : ℕ) (hn : l.length ≤ n) :\n    (∑ i ∈ Finset.range n, f (l.getD i 0)) = (l.map f).sum",
+        "coverage": "new",
+        "node": "padded-sum"
+      },
+      {
+        "id": "list-bound",
+        "name": "Link745.list_bound",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) :\n    (rankedComponentOrders G).length ≤ n",
+        "coverage": "new",
+        "node": "padded-sum"
+      },
+      {
+        "id": "ranks-square",
+        "name": "Link745.ranks_square",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) :\n    ∑ i ∈ Finset.range n, (order G (i+1):ℝ)^2 = total G",
+        "coverage": "new",
+        "node": "padded-sum",
+        "requires": [
+          "list-bound",
+          "padded-sum",
+          "total-square"
+        ]
+      },
+      {
+        "id": "norm-total",
+        "name": "Link745.norm_total",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) :\n    ‖path 2 G‖^2 = total G / (criticalScale n)^2",
+        "coverage": "bridge",
+        "node": "norm-total",
+        "references": [
+          "lp.norm_rpow_eq_tsum"
+        ],
+        "requires": [
+          "path-apply",
+          "ranks-square"
+        ]
+      },
+      {
+        "id": "zero-rank",
+        "name": "Link745.zero_rank",
+        "signature": "{n i : ℕ} (G : SimpleGraph (Fin n)) (hi : n ≤ i) :\n    order G (i+1) = 0",
+        "coverage": "new",
+        "node": "zero-rank",
+        "requires": [
+          "list-bound"
+        ]
+      },
+      {
+        "id": "actual-coordinate",
+        "name": "Link745.actual_coordinate",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (i : ℕ) :\n    path 2 G i = (order G (i+1):ℝ) / criticalScale n",
+        "coverage": "new",
+        "node": "zero-rank",
+        "requires": [
+          "path-apply",
+          "zero-rank"
+        ]
+      },
+      {
+        "id": "entry-le",
+        "name": "Link745.entry_le",
+        "signature": "(x : Seq 2) (r : ℕ) : |entry x r| ≤ ‖x‖",
+        "coverage": "new",
+        "node": "entry-le"
+      },
+      {
+        "id": "score-nonneg",
+        "name": "Link745.score_nonneg",
+        "signature": "(x : Seq 2) (r : ℕ) : 0 ≤ score x r",
+        "coverage": "new",
+        "node": "entry-le",
+        "requires": [
+          "entry-le"
+        ]
+      },
+      {
+        "id": "signal-cont",
+        "name": "Link745.signal_cont",
+        "signature": ": Continuous signal",
+        "coverage": "new",
+        "node": "entry-le",
+        "requires": [
+          "coord-continuous",
+          "score-nonneg"
+        ]
+      },
+      {
+        "id": "signal-injective",
+        "name": "Link745.signal_injective",
+        "signature": ": Function.Injective signal",
+        "coverage": "new",
+        "node": "signal-injective",
+        "requires": [
+          "score-nonneg"
+        ]
+      },
+      {
+        "id": "total-nonneg",
+        "name": "Link745.total_nonneg",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) : 0 ≤ total G",
+        "coverage": "new",
+        "node": "total-nonneg"
+      },
+      {
+        "id": "energy-ge",
+        "name": "Link745.energy_ge",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (r : ℕ) : total G ≤ energy G r",
+        "coverage": "new",
+        "node": "total-nonneg"
+      },
+      {
+        "id": "graph-signal",
+        "name": "Link745.graph_signal",
+        "signature": "{n : ℕ} (hn : 0 < n) (G : SimpleGraph (Fin n)) (r : ℕ) :\n    signal (path 2 G) r = energy G r / (criticalScale n ^ 2 + energy G r)",
+        "coverage": "new",
+        "node": "total-nonneg",
+        "requires": [
+          "actual-coordinate",
+          "energy-ge",
+          "norm-total",
+          "total-nonneg"
+        ]
+      },
+      {
+        "id": "energy-step",
+        "name": "Link745.energy_step",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n) (r : ℕ) :\n    0 ≤ energy (joined G u v) r - energy G r ∧\n    energy (joined G u v) r - energy G r ≤ 5 * rootComponentOrder G u * rootComponentOrder G v",
+        "coverage": "new",
+        "node": "energy-step",
+        "requires": [
+          "rank-same",
+          "rank-squared",
+          "same-order",
+          "total-join"
+        ]
+      },
+      {
+        "id": "endpoints-mk",
+        "name": "Link745.endpoints_mk",
+        "signature": "{n : ℕ} (e : Edge n) :\n    Sym2.mk (endpoints e).1 (endpoints e).2 = e.val",
+        "coverage": "bridge",
+        "node": "endpoints-mk",
+        "references": [
+          "Sym2.mk_surjective"
+        ]
+      },
+      {
+        "id": "endpoints-inj",
+        "name": "Link745.endpoints_inj",
+        "signature": "{n : ℕ} :\n    Function.Injective (endpoints (n := n))",
+        "coverage": "bridge",
+        "node": "endpoints-mk",
+        "references": [
+          "Sym2.mk_surjective"
+        ],
+        "requires": [
+          "endpoints-mk"
+        ]
+      },
+      {
+        "id": "graph-insert",
+        "name": "Link745.graph_insert",
+        "signature": "{n : ℕ} (A : Finset (Edge n)) (e : Edge n) :\n    Erdos746.graphOfEdges (insert e A) =\n      joined (Erdos746.graphOfEdges A) (endpoints e).1 (endpoints e).2",
+        "coverage": "bridge",
+        "node": "endpoints-mk",
+        "references": [
+          "Sym2.mk_surjective"
+        ],
+        "requires": [
+          "endpoints-mk"
+        ]
+      },
+      {
+        "id": "mass-sum",
+        "name": "Link745.mass_sum",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (E : Finset (Edge n)) :\n    ∑ e ∈ E, incidentMass G e ≤ (total G)^2",
+        "coverage": "new",
+        "node": "mass-sum",
+        "requires": [
+          "endpoints-inj"
+        ]
+      },
+      {
+        "id": "compress-delta",
+        "name": "Link745.compress_delta",
+        "signature": "{d z a b c : ℝ} (hd : 0 < d) (hz : 0 ≤ z)\n    (ha : z ≤ a) (hb : z ≤ b) (h1 : 0 ≤ b-a) (h2 : b-a ≤ c) :\n    0 ≤ b/(d+b) - a/(d+a) ∧ b/(d+b) - a/(d+a) ≤ c*d/(d+z)^2",
+        "coverage": "new",
+        "node": "compress-delta"
+      },
+      {
+        "id": "signal-step",
+        "name": "Link745.signal_step",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n) (r : ℕ) :\n    0 ≤ signal (path 2 (joined G u v)) r - signal (path 2 G) r ∧\n    signal (path 2 (joined G u v)) r - signal (path 2 G) r ≤\n      5 * rootComponentOrder G u * rootComponentOrder G v * criticalScale n ^ 2 /\n        (criticalScale n ^ 2 + total G)^2",
+        "coverage": "new",
+        "node": "signal-step",
+        "requires": [
+          "compress-delta",
+          "energy-ge",
+          "energy-step",
+          "graph-signal",
+          "total-nonneg"
+        ]
+      },
+      {
+        "id": "sample-dist",
+        "name": "Link745.sample_dist",
+        "signature": "{n : ℕ} (A : Finset (Edge n)) (e : Edge n) (J : Finset ℕ) :\n    let G := Erdos746.graphOfEdges A\n    dist (sample (insert e A) J) (sample A J) ≤\n      5 * criticalScale n ^ 2 / (criticalScale n ^ 2 + total G)^2 * incidentMass G e",
+        "coverage": "new",
+        "node": "sample-dist",
+        "requires": [
+          "graph-insert",
+          "signal-step",
+          "total-nonneg"
+        ]
+      },
+      {
+        "id": "drift",
+        "name": "Link745.drift",
+        "signature": "{n : ℕ} (A E : Finset (Edge n)) (J : Finset ℕ)\n    (f : (J → ℝ) → ℝ) {L : NNReal} (hf : LipschitzWith L f) :\n    ∑ e ∈ E, |f (sample (insert e A) J) - f (sample A J)| ≤\n      5 * (L:ℝ) * criticalScale n ^ 2",
+        "coverage": "new",
+        "node": "sample-dist",
+        "requires": [
+          "mass-sum",
+          "sample-dist",
+          "total-nonneg"
+        ]
+      },
+      {
+        "id": "in-pool",
+        "name": "Link745.in_pool",
+        "signature": "{α : Type} [Fintype α] {m : ℕ} {A : Finset α} :\n    A ∈ pool α m ↔ A.card = m",
+        "coverage": "new",
+        "node": "in-pool"
+      },
+      {
+        "id": "after-sum",
+        "name": "Link745.after_sum",
+        "signature": "{α : Type} [Fintype α] [DecidableEq α] (m : ℕ) (g : Finset α → ℝ) :\n    (∑ A ∈ pool α m, ∑ e ∈ Aᶜ, g (insert e A)) =\n      ((m:ℝ)+1) * (∑ B ∈ pool α (m+1), g B)",
+        "coverage": "new",
+        "node": "in-pool",
+        "requires": [
+          "in-pool"
+        ]
+      },
+      {
+        "id": "before-sum",
+        "name": "Link745.before_sum",
+        "signature": "{α : Type} [Fintype α] [DecidableEq α] (m : ℕ) (g : Finset α → ℝ) :\n    (∑ A ∈ pool α m, ∑ _ ∈ Aᶜ, g A) =\n      ((Fintype.card α - m : ℕ):ℝ) * (∑ A ∈ pool α m, g A)",
+        "coverage": "new",
+        "node": "before-sum",
+        "requires": [
+          "in-pool"
+        ]
+      },
+      {
+        "id": "mean-diff",
+        "name": "Link745.mean_diff",
+        "signature": "{α : Type} [Fintype α] [DecidableEq α] (m : ℕ) (g : Finset α → ℝ) :\n    (∑ A ∈ pool α m, ∑ e ∈ Aᶜ, (g (insert e A) - g A)) =\n      ((Fintype.card α - m : ℕ):ℝ) * (pool α m).card * (mean (m+1) g - mean m g)",
+        "coverage": "new",
+        "node": "before-sum",
+        "requires": [
+          "after-sum",
+          "before-sum"
+        ]
+      },
+      {
+        "id": "pool-pos",
+        "name": "Link745.pool_pos",
+        "signature": "{α : Type} [Fintype α] {m : ℕ} (h : m ≤ Fintype.card α) :\n    0 < ((pool α m).card:ℝ)",
+        "coverage": "new",
+        "node": "pool-pos"
+      },
+      {
+        "id": "from-drift",
+        "name": "Link745.from_drift",
+        "signature": "{α : Type} [Fintype α] [DecidableEq α] {m : ℕ} (hm : m < Fintype.card α)\n    (g : Finset α → ℝ) (B : ℝ)\n    (h : ∀ A ∈ pool α m, ∑ e ∈ Aᶜ, |g (insert e A) - g A| ≤ B) :\n    |mean (m+1) g - mean m g| ≤ B / ((Fintype.card α - m : ℕ):ℝ)",
+        "coverage": "new",
+        "node": "pool-pos",
+        "requires": [
+          "mean-diff",
+          "pool-pos"
+        ]
+      },
+      {
+        "id": "remaining-edges",
+        "name": "Link745.remaining_edges",
+        "signature": "{n m : ℕ} (hn : 6 ≤ n) (hm : m ≤ n) :\n    m < Fintype.card (Edge n) ∧\n    (n:ℝ)^2 ≤ 4 * ((Fintype.card (Edge n) - m : ℕ):ℝ)",
+        "coverage": "new",
+        "node": "remaining-edges"
+      },
+      {
+        "id": "scale-cube",
+        "name": "Link745.scale_cube",
+        "signature": "(n : ℕ) : criticalScale n ^ 3 = (n:ℝ)^2",
+        "coverage": "new",
+        "node": "remaining-edges",
+        "requires": [
+          "rs-cube",
+          "rs-sq"
+        ]
+      },
+      {
+        "id": "expectation-step",
+        "name": "Link745.expectation_step",
+        "signature": "{n m : ℕ} (hn : 6 ≤ n) (hm : m ≤ n)\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) {L : NNReal} (hf : LipschitzWith L f) :\n    |mean (α := Edge n) (m+1) (fun A ↦ f (sample A J)) -\n     mean (α := Edge n) m (fun A ↦ f (sample A J))| ≤\n       20 * (L:ℝ) / criticalScale n",
+        "coverage": "new",
+        "node": "expectation-step",
+        "requires": [
+          "drift",
+          "from-drift",
+          "remaining-edges",
+          "scale-cube"
+        ]
+      },
+      {
+        "id": "telescope",
+        "name": "Link745.telescope",
+        "signature": "{m k : ℕ} (hm : m ≤ k) (g : ℕ → ℝ) (B : ℝ)\n    (h : ∀ j, j < k → |g (j+1) - g j| ≤ B) :\n    |g k - g m| ≤ ((k:ℝ) - m) * B",
+        "coverage": "new",
+        "node": "telescope"
+      },
+      {
+        "id": "layer-change",
+        "name": "Link745.layer_change",
+        "signature": "{n m k : ℕ} (hn : 6 ≤ n) (hm : m ≤ n) (hk : k ≤ n)\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) {L : NNReal} (hf : LipschitzWith L f) :\n    |mean (α := Edge n) m (fun A ↦ f (sample A J)) -\n     mean (α := Edge n) k (fun A ↦ f (sample A J))| ≤\n       |(m:ℝ)-k| * (20 * (L:ℝ) / criticalScale n)",
+        "coverage": "new",
+        "node": "telescope",
+        "requires": [
+          "expectation-step",
+          "telescope"
+        ]
+      },
+      {
+        "id": "layer-limit",
+        "name": "Link745.layer_limit",
+        "signature": "{m k : ℕ → ℕ}\n    (hm : ∀ᶠ n in atTop, m n ≤ n) (hk : ∀ᶠ n in atTop, k n ≤ n)\n    (h : Tendsto (fun n ↦ ((m n:ℝ) - k n) / criticalScale n) atTop (𝓝 0))\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) {L : NNReal} (hf : LipschitzWith L f) :\n    Tendsto (fun n ↦ mean (α := Edge n) (m n) (fun A ↦ f (sample A J)) -\n      mean (α := Edge n) (k n) (fun A ↦ f (sample A J))) atTop (𝓝 0)",
+        "coverage": "new",
+        "node": "layer-limit",
+        "requires": [
+          "layer-change"
+        ]
+      },
+      {
+        "id": "graph-fiber",
+        "name": "Link745.graph_fiber",
+        "signature": "{n m : ℕ} (F : SimpleGraph (Fin n) → ℝ) :\n    (∑ G ∈ graphs n m, F G) =\n      ∑ A ∈ pool (Edge n) m, F (Erdos746.graphOfEdges A)",
+        "coverage": "new",
+        "node": "graph-fiber",
+        "requires": [
+          "in-pool",
+          "size-coordinates"
+        ]
+      },
+      {
+        "id": "layer-mean",
+        "name": "Link745.layer_mean",
+        "signature": "{n m : ℕ} (F : SimpleGraph (Fin n) → ℝ) :\n    Link745.mean (α := Edge n) m (fun A ↦ F (Erdos746.graphOfEdges A)) =\n      (∑ G ∈ graphs n m, F G) / (graphs n m).card",
+        "coverage": "new",
+        "node": "graph-fiber",
+        "requires": [
+          "card-graphs",
+          "graph-fiber"
+        ]
+      },
+      {
+        "id": "fixed-integral",
+        "name": "Link745.fixed_integral",
+        "signature": "(n m : ℕ) (F : Seq 2 → ℝ) :\n    (∫ x, F x ∂fixedLaw 2 n m) =\n      Link745.mean (α := Edge n) m (fun A ↦ F (path 2 (Erdos746.graphOfEdges A)))",
+        "coverage": "bridge",
+        "node": "fixed-integral",
+        "references": [
+          "MeasureTheory.integral_map_of_stronglyMeasurable"
+        ],
+        "requires": [
+          "layer-mean"
+        ]
+      },
+      {
+        "id": "random-integral",
+        "name": "Link745.random_integral",
+        "signature": "(n : ℕ) (lam : ℝ) (F : Seq 2 → ℝ) (hf : Continuous F) :\n    (∫ x, F x ∂pathLaw 2 lam n) = expectation lam n (fun G ↦ F (path 2 G))",
+        "coverage": "bridge",
+        "node": "fixed-integral",
+        "references": [
+          "MeasureTheory.integral_map_of_stronglyMeasurable"
+        ],
+        "requires": [
+          "measurable-path"
+        ]
+      },
+      {
+        "id": "expectation-layer",
+        "name": "Link745.expectation_layer",
+        "signature": "(n : ℕ) (lam : ℝ) (F : SimpleGraph (Fin n) → ℝ) :\n    expectation lam n F =\n      expectation lam n (fun G ↦ Link745.mean (size G) (fun A ↦ F (Erdos746.graphOfEdges A)))",
+        "coverage": "new",
+        "node": "expectation-layer",
+        "requires": [
+          "atom",
+          "capacity",
+          "card-graphs",
+          "layer-mean"
+        ]
+      },
+      {
+        "id": "mean-bound",
+        "name": "Link745.mean_bound",
+        "signature": "{α : Type} [Fintype α] (m : ℕ) (g : Finset α → ℝ)\n    {M : ℝ} (hM : 0 ≤ M) (h : ∀ A, |g A| ≤ M) :\n    |Link745.mean m g| ≤ M",
+        "coverage": "new",
+        "node": "mean-bound"
+      },
+      {
+        "id": "large-gap",
+        "name": "Link745.large_gap",
+        "signature": "{m k n : ℕ} (hn : 6 ≤ n) (hm : n < m) (hk : 4*k ≤ 3*n) :\n    1 ≤ 4 * |(m:ℝ)-k| / criticalScale n",
+        "coverage": "new",
+        "node": "mean-bound"
+      },
+      {
+        "id": "any-layer",
+        "name": "Link745.any_layer",
+        "signature": "{n m k : ℕ} (hn : 6 ≤ n) (hk : 4*k ≤ 3*n)\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) {L : NNReal} (hf : LipschitzWith L f)\n    {M : ℝ} (hM : 0 ≤ M) (hb : ∀ x, |f x| ≤ M) :\n    |Link745.mean (α := Edge n) m (fun A ↦ f (sample A J)) -\n     Link745.mean (α := Edge n) k (fun A ↦ f (sample A J))| ≤\n       |(m:ℝ)-k| * ((20 * (L:ℝ) + 8 * M) / criticalScale n)",
+        "coverage": "new",
+        "node": "mean-bound",
+        "requires": [
+          "large-gap",
+          "layer-change",
+          "mean-bound"
+        ]
+      },
+      {
+        "id": "absolute-deviation",
+        "name": "Link745.absolute_deviation",
+        "signature": "(lam : ℝ) (n : ℕ) :\n    (expectation lam n (fun G ↦ |(size G:ℝ)-avg lam n|))^2 ≤\n      variance lam n (fun G ↦ (size G:ℝ))",
+        "coverage": "bridge",
+        "node": "absolute-deviation",
+        "references": [
+          "Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul"
+        ],
+        "requires": [
+          "mean"
+        ]
+      },
+      {
+        "id": "deviation-root",
+        "name": "Link745.deviation_root",
+        "signature": "{lam : ℝ} {n : ℕ} (hn : 2 ≤ n)\n    (h0 : 0 ≤ lam) (h2 : lam ≤ 2) :\n    expectation lam n (fun G ↦ |(size G:ℝ)-avg lam n|) ≤ Real.sqrt n",
+        "coverage": "bridge",
+        "node": "absolute-deviation",
+        "references": [
+          "Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul"
+        ],
+        "requires": [
+          "absolute-deviation",
+          "near-avg",
+          "var-edges"
+        ]
+      },
+      {
+        "id": "expectation-abs",
+        "name": "Link745.expectation_abs",
+        "signature": "{n : ℕ} {lam b : ℝ} {X : SimpleGraph (Fin n) → ℝ}\n    (Y : SimpleGraph (Fin n) → ℝ) (h : ∀ G, |X G - b| ≤ Y G) :\n    |expectation lam n X - b| ≤ expectation lam n Y",
+        "coverage": "new",
+        "node": "expectation-abs"
+      },
+      {
+        "id": "distance-mean",
+        "name": "Link745.distance_mean",
+        "signature": "{n : ℕ} {lam : ℝ} (hn : 2 ≤ n) (h0 : 0 ≤ lam) (h2 : lam ≤ 2) (m : ℕ) :\n    expectation lam n (fun G ↦ |(size G:ℝ)-m|) ≤ Real.sqrt n + |avg lam n - m|",
+        "coverage": "new",
+        "node": "expectation-abs",
+        "requires": [
+          "deviation-root"
+        ]
+      },
+      {
+        "id": "graph-expectation",
+        "name": "Link745.graph_expectation",
+        "signature": "{n m : ℕ} {lam : ℝ} (hn : 6 ≤ n) (h0 : 0 ≤ lam)\n    (h2 : lam ≤ 2) (hm : 4*m ≤ 3*n)\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) {L : NNReal} (hf : LipschitzWith L f)\n    {M : ℝ} (hM : 0 ≤ M) (hb : ∀ x, |f x| ≤ M) :\n    |expectation lam n (fun G ↦ f (fun i : J ↦ signal (path 2 G) i)) -\n      Link745.mean (α := Edge n) m (fun A ↦ f (sample A J))| ≤\n    (Real.sqrt n + |avg lam n - m|) * ((20 * (L:ℝ) + 8 * M) / criticalScale n)",
+        "coverage": "new",
+        "node": "graph-expectation",
+        "requires": [
+          "any-layer",
+          "distance-mean",
+          "expectation-abs",
+          "expectation-layer"
+        ]
+      },
+      {
+        "id": "integral-bound",
+        "name": "Link745.integral_bound",
+        "signature": "{n m : ℕ} {lam : ℝ} (hn : 6 ≤ n) (h0 : 0 ≤ lam)\n    (h2 : lam ≤ 2) (hm : 4*m ≤ 3*n)\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) {L : NNReal} (hf : LipschitzWith L f)\n    {M : ℝ} (hM : 0 ≤ M) (hb : ∀ x, |f x| ≤ M) :\n    |(∫ x, f (fun i : J ↦ signal x i) ∂pathLaw 2 lam n) -\n      (∫ x, f (fun i : J ↦ signal x i) ∂fixedLaw 2 n m)| ≤\n    (Real.sqrt n + |avg lam n - m|) * ((20 * (L:ℝ) + 8 * M) / criticalScale n)",
+        "coverage": "new",
+        "node": "integral-bound",
+        "requires": [
+          "fixed-integral",
+          "graph-expectation",
+          "random-integral",
+          "signal-cont"
+        ]
+      },
+      {
+        "id": "root-error",
+        "name": "Link745.root_error",
+        "signature": ":\n    Tendsto (fun n : ℕ ↦ Real.sqrt n / criticalScale n) atTop (𝓝 0)",
+        "coverage": "new",
+        "node": "root-error",
+        "requires": [
+          "rs-cube",
+          "rs-pos",
+          "rs-sq",
+          "rs-tendsto"
+        ]
+      },
+      {
+        "id": "room-eventual",
+        "name": "Link745.room_eventual",
+        "signature": "(A : ℝ) :\n    ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, band A n m → 4*m ≤ 3*n",
+        "coverage": "new",
+        "node": "root-error",
+        "requires": [
+          "rs-cube",
+          "rs-sq",
+          "rs-tendsto"
+        ]
+      },
+      {
+        "id": "unit-eventual",
+        "name": "Link745.unit_eventual",
+        "signature": "(A : ℝ) :\n    ∀ᶠ n : ℕ in atTop, ∀ lam : ℝ, admissible A n lam → 0 ≤ lam ∧ lam ≤ 2",
+        "coverage": "new",
+        "node": "root-error",
+        "requires": [
+          "rs-pos",
+          "rs-tendsto"
+        ]
+      },
+      {
+        "id": "integral-limit",
+        "name": "Link745.integral_limit",
+        "signature": "{A : ℝ} {lam : ℕ → ℝ} {m : ℕ → ℕ}\n    (hw : ∀ᶠ n in atTop, admissible A n (lam n) ∧ band A n (m n))\n    (ha : Tendsto (fun n ↦ (avg (lam n) n - m n)/criticalScale n) atTop (𝓝 0))\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ)\n    (hb : ∃ C : ℝ, ∀ x y, dist (f x) (f y) ≤ C) (hf : ∃ L, LipschitzWith L f) :\n    Tendsto (fun n ↦ (∫ x, f (fun i : J ↦ signal x i) ∂pathLaw 2 (lam n) n) -\n      (∫ x, f (fun i : J ↦ signal x i) ∂fixedLaw 2 n (m n))) atTop (𝓝 0)",
+        "coverage": "new",
+        "node": "integral-limit",
+        "requires": [
+          "integral-bound",
+          "room-eventual",
+          "root-error",
+          "unit-eventual"
+        ]
+      },
+      {
+        "id": "observe-cont",
+        "name": "Link745.observe_cont",
+        "signature": "(J : Finset ℕ) :\n    Continuous (fun x : Seq 2 ↦ fun i : J ↦ signal x i)",
+        "coverage": "bridge",
+        "node": "observe-cont",
+        "references": [
+          "IsProjectiveLimit.unique"
+        ],
+        "requires": [
+          "signal-cont"
+        ]
+      },
+      {
+        "id": "observe-unique",
+        "name": "Link745.observe_unique",
+        "signature": "{μ ν : Law 2}\n    (h : ∀ J : Finset ℕ, (μ : Measure (Seq 2)).map (fun x ↦ fun i : J ↦ signal x i) =\n      (ν : Measure (Seq 2)).map (fun x ↦ fun i : J ↦ signal x i)) : μ = ν",
+        "coverage": "bridge",
+        "node": "observe-cont",
+        "references": [
+          "IsProjectiveLimit.unique"
+        ],
+        "requires": [
+          "separable",
+          "signal-cont",
+          "signal-injective"
+        ]
+      },
+      {
+        "id": "match-by-tests",
+        "name": "Link745.match_by_tests",
+        "signature": "{μ ν : Law 2}\n    (h : ∀ (J : Finset ℕ) (f : (J → ℝ) → ℝ), (∃ C, ∀ x y, dist (f x) (f y) ≤ C) →\n      (∃ L, LipschitzWith L f) →\n      (∫ x, f (fun i : J ↦ signal x i) ∂(μ : Measure (Seq 2))) =\n      (∫ x, f (fun i : J ↦ signal x i) ∂(ν : Measure (Seq 2)))) : μ = ν",
+        "coverage": "bridge",
+        "node": "match-by-tests",
+        "references": [
+          "tendsto_iff_forall_lipschitz_integral_tendsto"
+        ],
+        "requires": [
+          "observe-cont",
+          "observe-unique"
+        ]
+      },
+      {
+        "id": "test-limit",
+        "name": "Link745.test_limit",
+        "signature": "{μ : ℕ → Law 2} {ρ : Law 2} (ht : Tendsto μ atTop (𝓝 ρ))\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) (hb : ∃ C : ℝ, ∀ x y, dist (f x) (f y) ≤ C)\n    (hf : ∃ L, LipschitzWith L f) :\n    Tendsto (fun n ↦ ∫ x, f (fun i : J ↦ signal x i) ∂(μ n : Measure (Seq 2)))\n      atTop (𝓝 (∫ x, f (fun i : J ↦ signal x i) ∂(ρ : Measure (Seq 2))))",
+        "coverage": "new",
+        "node": "test-limit",
+        "requires": [
+          "observe-cont"
+        ]
+      },
+      {
+        "id": "same-limits",
+        "name": "Link745.same_limits",
+        "signature": "{μ ν : ℕ → Law 2} (h : compareTests μ ν)\n    {φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop) {ρ σ : Law 2}\n    (hρ : Tendsto (μ ∘ φ) atTop (𝓝 ρ)) (hσ : Tendsto (ν ∘ φ) atTop (𝓝 σ)) : ρ = σ",
+        "coverage": "new",
+        "node": "test-limit",
+        "requires": [
+          "match-by-tests",
+          "test-limit"
+        ]
+      },
+      {
+        "id": "compare-models",
+        "name": "Link745.compare_models",
+        "signature": "{A : ℝ} {lam : ℕ → ℝ} {m : ℕ → ℕ} (hw : close A lam m)\n    {μ ν : ℕ → Law 2} (h : modelPair 2 lam m μ ν) : compareTests μ ν",
+        "coverage": "new",
+        "node": "compare-models",
+        "requires": [
+          "integral-limit"
+        ]
+      },
+      {
+        "id": "eligible-models",
+        "name": "Link745.eligible_models",
+        "signature": "{A : ℝ} {lam : ℕ → ℝ} {m : ℕ → ℕ} (hw : close A lam m)\n    {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ ν : ℕ → Law p} (h : modelPair p lam m μ ν) :\n    (∀ᶠ n in atTop, eligible p A n (μ n)) ∧ (∀ᶠ n in atTop, eligible p A n (ν n))",
+        "coverage": "new",
+        "node": "compare-models"
+      },
+      {
+        "id": "hilbert-pair",
+        "name": "Link745.hilbert_pair",
+        "signature": "{A : ℝ} {lam : ℕ → ℝ} {m : ℕ → ℕ} (hw : close A lam m)\n    {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ ν : ℕ → Law p} (h : modelPair p lam m μ ν) :\n    ∃ μ₂ ν₂ : ℕ → Law 2, modelPair 2 lam m μ₂ ν₂ ∧\n      (∀ᶠ n in atTop, paired p 2 A n (μ n) (μ₂ n)) ∧\n      (∀ᶠ n in atTop, paired p 2 A n (ν n) (ν₂ n))",
+        "coverage": "new",
+        "node": "hilbert-pair",
+        "requires": [
+          "law-prob",
+          "layer-prob"
+        ]
+      },
+      {
+        "id": "windows",
+        "name": "Link745.windows",
+        "signature": "{lam : ℕ → ℝ} {m : ℕ → ℕ} {t : ℝ}\n    (hl : Tendsto (fun n ↦ (lam n - 1) * rootScale n) atTop (𝓝 t))\n    (hm : Tendsto (fun n ↦ (2 * (m n:ℝ) - n) / criticalScale n) atTop (𝓝 t)) :\n    ∀ᶠ n in atTop, admissible (|t|+1) n (lam n) ∧ m n ≤ n.choose 2 ∧ band (|t|+1) n (m n)",
+        "coverage": "new",
+        "node": "windows",
+        "requires": [
+          "remaining-edges",
+          "room-eventual",
+          "rs-pos"
+        ]
+      },
+      {
+        "id": "parameter-match",
+        "name": "Link745.parameter_match",
+        "signature": "{lam : ℕ → ℝ} {m : ℕ → ℕ} {t : ℝ}\n    (hl : Tendsto (fun n ↦ (lam n - 1) * rootScale n) atTop (𝓝 t))\n    (hm : Tendsto (fun n ↦ (2 * (m n:ℝ) - n) / criticalScale n) atTop (𝓝 t)) :\n    close (|t|+1) lam m",
+        "coverage": "new",
+        "node": "parameter-match",
+        "requires": [
+          "near-avg",
+          "rs-cube",
+          "rs-sq",
+          "unit-eventual",
+          "windows"
+        ]
+      },
+      {
+        "id": "joint-limits",
+        "name": "Link745.joint_limits",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤)\n    {A : ℝ} (hA : 0 ≤ A) {lam : ℕ → ℝ} {m : ℕ → ℕ} (hw : close A lam m)\n    {μ ν : ℕ → Law p} (h : modelPair p lam m μ ν) {φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop)\n    {ρ σ : Law p} (hρ : Tendsto (μ ∘ φ) atTop (𝓝 ρ)) (hσ : Tendsto (ν ∘ φ) atTop (𝓝 σ)) : ρ = σ",
+        "coverage": "new",
+        "node": "joint-limits",
+        "requires": [
+          "compare-models",
+          "hilbert-pair",
+          "same-limits",
+          "separable",
+          "sequence-map",
+          "transfer"
+        ]
+      },
+      {
+        "id": "joint-subsequence",
+        "name": "Link745.joint_subsequence",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    {A : ℝ} (hA : 0 ≤ A) {lam : ℕ → ℝ} {m : ℕ → ℕ} (hw : close A lam m)\n    {μ ν : ℕ → Law p} (h : modelPair p lam m μ ν) {φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop) :\n    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ ρ : Law p, Tendsto (μ ∘ φ ∘ ψ) atTop (𝓝 ρ) ∧\n      Tendsto (ν ∘ φ ∘ ψ) atTop (𝓝 ρ)",
+        "coverage": "new",
+        "node": "joint-subsequence",
+        "requires": [
+          "eligible-models",
+          "joint-limits",
+          "subsequence"
+        ]
+      },
+      {
+        "id": "metric-limit",
+        "name": "Link745.metric_limit",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    {A : ℝ} (hA : 0 ≤ A) {lam : ℕ → ℝ} {m : ℕ → ℕ} (hw : close A lam m)\n    {μ ν : ℕ → Law p} (h : modelPair p lam m μ ν) :\n    Tendsto (fun n ↦ levyProkhorovDist (μ n : Measure (Seq p)) (ν n : Measure (Seq p)))\n      atTop (𝓝 0)",
+        "coverage": "bridge",
+        "node": "metric-limit",
+        "references": [
+          "LevyProkhorov.probabilityMeasureHomeomorph"
+        ],
+        "requires": [
+          "joint-subsequence",
+          "separable"
+        ]
+      },
+      {
+        "id": "all-integrals",
+        "name": "Link745.all_integrals",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    {A : ℝ} (hA : 0 ≤ A) {lam : ℕ → ℝ} {m : ℕ → ℕ} (hw : close A lam m)\n    {μ ν : ℕ → Law p} (h : modelPair p lam m μ ν) (f : BoundedContinuousFunction (Seq p) ℝ) :\n    Tendsto (fun n ↦ (∫ x, f x ∂(μ n : Measure (Seq p))) -\n      (∫ x, f x ∂(ν n : Measure (Seq p)))) atTop (𝓝 0)",
+        "coverage": "bridge",
+        "node": "all-integrals",
+        "references": [
+          "ProbabilityMeasure.tendsto_iff_forall_integral_tendsto"
+        ],
+        "requires": [
+          "joint-subsequence"
+        ]
+      },
+      {
+        "id": "eventual-pair",
+        "name": "Link745.eventual_pair",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)]\n    {A : ℝ} {lam : ℕ → ℝ} {m : ℕ → ℕ} (hw : close A lam m) :\n    ∃ μ ν : ℕ → Law p, modelPair p lam m μ ν",
+        "coverage": "new",
+        "node": "eventual-pair",
+        "requires": [
+          "law-prob",
+          "layer-prob"
+        ]
+      },
+      {
+        "id": "metric-actual",
+        "name": "Link745.metric_actual",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    {lam : ℕ → ℝ} {m : ℕ → ℕ} {t : ℝ}\n    (hl : Tendsto (fun n ↦ (lam n - 1) * rootScale n) atTop (𝓝 t))\n    (hm : Tendsto (fun n ↦ (2 * (m n:ℝ) - n) / criticalScale n) atTop (𝓝 t)) :\n    Tendsto (fun n ↦ levyProkhorovDist (pathLaw p (lam n) n) (fixedLaw p n (m n))) atTop (𝓝 0)",
+        "coverage": "new",
+        "node": "metric-actual",
+        "requires": [
+          "eventual-pair",
+          "metric-limit",
+          "parameter-match"
+        ]
+      },
+      {
+        "id": "subsequence-equivalence",
+        "name": "Link745.subsequence_equivalence",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    {A : ℝ} (hA : 0 ≤ A) {lam : ℕ → ℝ} {m : ℕ → ℕ} (hw : close A lam m)\n    {μ ν : ℕ → Law p} (h : modelPair p lam m μ ν) {φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop) (ρ : Law p) :\n    Tendsto (μ ∘ φ) atTop (𝓝 ρ) ↔ Tendsto (ν ∘ φ) atTop (𝓝 ρ)",
+        "coverage": "new",
+        "node": "subsequence-equivalence",
+        "requires": [
+          "all-integrals"
+        ]
+      },
+      {
+        "id": "half-parameter",
+        "name": "Link745.half_parameter",
+        "signature": ":\n    Tendsto (fun n : ℕ ↦ (2 * ((n / 2 : ℕ) : ℝ) - n) / criticalScale n) atTop (𝓝 0)",
+        "coverage": "new",
+        "node": "half-parameter"
+      },
+      {
+        "id": "critical-distance",
+        "name": "Link745.critical_distance",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal) :\n    Tendsto (fun n ↦ levyProkhorovDist (pathLaw p 1 n) (fixedLaw p n (n / 2))) atTop (𝓝 0)",
+        "coverage": "new",
+        "node": "critical-distance",
+        "requires": [
+          "half-parameter",
+          "metric-actual"
+        ]
+      },
+      {
+        "id": "canonical-window",
+        "name": "Link745.canonical_window",
+        "signature": "(t : ℝ) :\n    Tendsto (fun n ↦ (1 + t / rootScale n - 1) * rootScale n) atTop (𝓝 t) ∧\n    (∀ᶠ n in atTop, admissible |t| n (1 + t / rootScale n))",
+        "coverage": "new",
+        "node": "canonical-window",
+        "requires": [
+          "rs-pos"
+        ]
+      },
+      {
+        "id": "universal-pair",
+        "name": "Link745.universal_pair",
+        "signature": "(t : ℝ) :\n    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ η : Measure (ℕ → ℝ), IsProbabilityMeasure η ∧\n      ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)], 3/2 < p.toReal →\n        ∃ ρ : Law p, η = (ρ : Measure (Seq p)).map (fun x ↦ fun i ↦ x i) ∧\n          ∀ (lam : ℕ → ℝ) (m : ℕ → ℕ),\n            Tendsto (fun n ↦ (lam n - 1) * rootScale n) atTop (𝓝 t) →\n            Tendsto (fun n ↦ (2 * (m n:ℝ) - n) / criticalScale n) atTop (𝓝 t) →\n            ∀ μ ν : ℕ → Law p, modelPair p lam m μ ν →\n              Tendsto (μ ∘ φ) atTop (𝓝 ρ) ∧ Tendsto (ν ∘ φ) atTop (𝓝 ρ)",
+        "coverage": "new",
+        "node": "universal-pair",
+        "requires": [
+          "canonical-window",
+          "law-prob",
+          "parameter-match",
+          "sequence-map",
+          "shared-subsequence",
+          "subsequence-equivalence"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "connected",
+        "declarations": [
+          "mem-cluster",
+          "cluster-size",
+          "equal-size",
+          "closed-reach",
+          "connected-edge"
+        ],
+        "estimated_lines": 36
+      },
+      {
+        "id": "merge",
+        "declarations": [
+          "merged",
+          "outside-unchanged"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "inside",
+        "declarations": [
+          "root-pos",
+          "inside-size",
+          "same-order",
+          "disjoint-clusters"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "roots",
+        "declarations": [
+          "root-sum",
+          "join-sum",
+          "total-join"
+        ],
+        "estimated_lines": 41
+      },
+      {
+        "id": "squares",
+        "declarations": [
+          "sum-roots",
+          "total-square"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "counts",
+        "declarations": [
+          "count-roots",
+          "count-join",
+          "rank-same"
+        ],
+        "estimated_lines": 33
+      },
+      {
+        "id": "crossing",
+        "declarations": [
+          "flag-gap",
+          "growing",
+          "shrinking"
+        ],
+        "estimated_lines": 31
+      },
+      {
+        "id": "movement",
+        "declarations": [
+          "square-gain",
+          "rank-squared"
+        ],
+        "estimated_lines": 40
+      },
+      {
+        "id": "sorted",
+        "declarations": [
+          "padded-sum",
+          "list-bound",
+          "ranks-square"
+        ],
+        "estimated_lines": 33
+      },
+      {
+        "id": "normalized",
+        "declarations": [
+          "norm-total",
+          "zero-rank",
+          "actual-coordinate"
+        ],
+        "estimated_lines": 25
+      },
+      {
+        "id": "encoding",
+        "declarations": [
+          "entry-le",
+          "score-nonneg",
+          "signal-cont",
+          "signal-injective"
+        ],
+        "estimated_lines": 43
+      },
+      {
+        "id": "energy",
+        "declarations": [
+          "total-nonneg",
+          "energy-ge",
+          "graph-signal",
+          "energy-step"
+        ],
+        "estimated_lines": 36
+      },
+      {
+        "id": "coordinates",
+        "declarations": [
+          "endpoints-mk",
+          "endpoints-inj",
+          "graph-insert",
+          "mass-sum"
+        ],
+        "estimated_lines": 34
+      },
+      {
+        "id": "response",
+        "declarations": [
+          "compress-delta",
+          "signal-step"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "drift",
+        "declarations": [
+          "sample-dist",
+          "drift"
+        ],
+        "estimated_lines": 41
+      },
+      {
+        "id": "pair-count",
+        "declarations": [
+          "in-pool",
+          "after-sum",
+          "before-sum",
+          "mean-diff"
+        ],
+        "estimated_lines": 49
+      },
+      {
+        "id": "adjacent",
+        "declarations": [
+          "pool-pos",
+          "from-drift",
+          "expectation-step"
+        ],
+        "estimated_lines": 37
+      },
+      {
+        "id": "capacity-bound",
+        "declarations": [
+          "remaining-edges",
+          "scale-cube"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "layers",
+        "declarations": [
+          "telescope",
+          "layer-change",
+          "layer-limit"
+        ],
+        "estimated_lines": 38
+      },
+      {
+        "id": "fiber",
+        "declarations": [
+          "graph-fiber",
+          "layer-mean"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "integrals",
+        "declarations": [
+          "fixed-integral",
+          "random-integral"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "condition",
+        "declarations": [
+          "expectation-layer"
+        ],
+        "estimated_lines": 25
+      },
+      {
+        "id": "large",
+        "declarations": [
+          "mean-bound",
+          "large-gap",
+          "any-layer"
+        ],
+        "estimated_lines": 44
+      },
+      {
+        "id": "noise",
+        "declarations": [
+          "absolute-deviation",
+          "deviation-root",
+          "expectation-abs",
+          "distance-mean"
+        ],
+        "estimated_lines": 44
+      },
+      {
+        "id": "estimate",
+        "declarations": [
+          "graph-expectation",
+          "integral-bound"
+        ],
+        "estimated_lines": 27
+      },
+      {
+        "id": "window",
+        "declarations": [
+          "root-error",
+          "room-eventual",
+          "unit-eventual"
+        ],
+        "estimated_lines": 30
+      },
+      {
+        "id": "limit",
+        "declarations": [
+          "integral-limit"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "observe",
+        "declarations": [
+          "observe-cont",
+          "observe-unique",
+          "match-by-tests"
+        ],
+        "estimated_lines": 40
+      },
+      {
+        "id": "test",
+        "declarations": [
+          "test-limit",
+          "same-limits"
+        ],
+        "estimated_lines": 21
+      },
+      {
+        "id": "partners",
+        "declarations": [
+          "compare-models",
+          "eligible-models",
+          "hilbert-pair"
+        ],
+        "estimated_lines": 32
+      },
+      {
+        "id": "identify",
+        "declarations": [
+          "joint-limits",
+          "joint-subsequence"
+        ],
+        "estimated_lines": 31
+      },
+      {
+        "id": "metric",
+        "declarations": [
+          "metric-limit",
+          "all-integrals"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "equiv",
+        "declarations": [
+          "subsequence-equivalence"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "parameters",
+        "declarations": [
+          "windows",
+          "parameter-match"
+        ],
+        "estimated_lines": 45
+      },
+      {
+        "id": "actual",
+        "declarations": [
+          "eventual-pair",
+          "metric-actual"
+        ],
+        "estimated_lines": 21
+      },
+      {
+        "id": "center",
+        "declarations": [
+          "half-parameter",
+          "critical-distance"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "common",
+        "declarations": [
+          "canonical-window",
+          "universal-pair"
+        ],
+        "estimated_lines": 39
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "total-join": {
+          "spec": "LinkTarget.merge",
+          "scope": "exact"
+        },
+        "rank-squared": {
+          "spec": "LinkTarget.rankChange",
+          "scope": "exact"
+        },
+        "norm-total": {
+          "spec": "LinkTarget.squareNorm",
+          "scope": "exact"
+        },
+        "signal-step": {
+          "spec": "LinkTarget.signalChange",
+          "scope": "exact"
+        },
+        "layer-limit": {
+          "spec": "LinkTarget.layerLimit",
+          "scope": "exact"
+        },
+        "integral-bound": {
+          "spec": "LinkTarget.finiteComparison",
+          "scope": "exact"
+        },
+        "integral-limit": {
+          "spec": "LinkTarget.asymptoticComparison",
+          "scope": "exact"
+        },
+        "joint-limits": {
+          "spec": "LinkTarget.commonLimit",
+          "scope": "exact"
+        },
+        "joint-subsequence": {
+          "spec": "LinkTarget.jointSubsequence",
+          "scope": "exact"
+        },
+        "metric-limit": {
+          "spec": "LinkTarget.distance",
+          "scope": "exact"
+        },
+        "all-integrals": {
+          "spec": "LinkTarget.allTests",
+          "scope": "exact"
+        },
+        "metric-actual": {
+          "spec": "LinkTarget.matchedDistance",
+          "scope": "exact"
+        },
+        "subsequence-equivalence": {
+          "spec": "LinkTarget.subsequenceEquivalence",
+          "scope": "exact"
+        },
+        "critical-distance": {
+          "spec": "LinkTarget.criticalDistance",
+          "scope": "exact"
+        },
+        "universal-pair": {
+          "spec": "LinkTarget.universalPair",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

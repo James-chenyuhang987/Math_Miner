@@ -1,0 +1,5 @@
+{
+  "strip-height": "by\n  unfold height stripOne\n  rw [Multiset.filter_map, Multiset.card_map, Multiset.filter_filter]\n  congr 1\n  apply Multiset.filter_congr\n  intro a _\n  simp only [Function.comp_apply, Nat.pred_eq_sub_one]\n  omega",
+  "strip-sum": "by\n  induction M using Multiset.induction_on with\n  | empty => simp [stripOne, height]\n  | @cons k s ih =>\n    cases k with\n    | zero => simpa [stripOne, height] using ih\n    | succ k =>\n      simp [stripOne, height] at ih ⊢\n      omega",
+  "strip-card": "by\n  refine ⟨Multiset.card_map _ _, ?_⟩\n  induction M using Multiset.induction_on with\n  | empty => simp [stripOne]\n  | @cons k M ih =>\n    cases k <;> simp [stripOne] at ih ⊢ <;> omega"
+}

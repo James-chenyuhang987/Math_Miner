@@ -1,0 +1,1561 @@
+{
+  "version": 1,
+  "title": "Erdős 1942 · 整数分拆的递推与对数渐近",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://www.renyi.hu/~p_erdos/1942-02.pdf#page=1"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://combinatorica.hu/~p_erdos/1942-02.pdf#page=1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "正整数多重集总和为 n 时即为 n 的整数分拆。",
+      "argument": "求和指标均取自然数，显式排除负的剩余总和。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "p-zero",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "零恰有一个分拆。",
+      "argument": "唯一的多重集是空集。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "one-le",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "任意自然数至少有一个分拆。",
+      "argument": "用单部件分拆，零时用空分拆。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "add-up",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "每个多重集按值乘重数求和，就是各项之和。",
+      "argument": "在给定上界内对多重集归纳。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "count-cost",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "若 j 至少出现 k 次，可删除 k 个 j，剩余和恰为 n−kj。",
+      "argument": "用重数比较得到多重集包含关系，再取和。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "parts-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "每种大小的重数都不超过 n。",
+      "argument": "零部件不出现，其余每项至少贡献 1。",
+      "proof_dependencies": [
+        "count-cost"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "deletion",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "至少含 k 个 j 的分拆数为 p(n−kj)，其中 j>0 且 kj≤n。",
+      "argument": "给出删除与放回这 k 个 j 的互逆映射。",
+      "proof_dependencies": [
+        "count-cost"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "slice",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "将 j 的贡献按是否出现至少 k 次逐层相加。",
+      "argument": "对 k 从 1 到 n 求指示函数之和即为重数，kj>n 时这样的分拆不存在。",
+      "proof_dependencies": [
+        "count-cost",
+        "deletion",
+        "parts-bound"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "nat-recurrence",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "公式 (2) 给出 np(n)=ΣₖΣⱼ j p(n−kj)，只保留 kj≤n 的项。",
+      "argument": "先按分拆累加全部部件，再交换 k、j 的求和次序。",
+      "proof_dependencies": [
+        "add-up",
+        "slice"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "recurrence",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "将递推转到实数。",
+      "argument": "逐项转换强制类型。",
+      "proof_dependencies": [
+        "nat-recurrence"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "beta-pos",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "β>0，β²=π²/6，2β=π√(2/3)。",
+      "argument": "比较两边的平方。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "basel",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "正整数平方倒数之和是 β²。",
+      "argument": "零项在 Lean 中取值为零。",
+      "proof_dependencies": [
+        "beta-pos"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "geometric",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "x>0 时，Σⱼ j exp(−xj)=G(x)。",
+      "argument": "利用公比为 exp(−x) 的几何级数一阶矩。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "geom-upper",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "对 x>0，G(x)≤1/x²。",
+      "argument": "由 sinh(x/2)≥x/2 乘上衰减因子，再平方。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "geom-lower",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "对 x>0，G(x)≥exp(−x)/x²。",
+      "argument": "使用 1−exp(−x)≤x。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "term-nonneg",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "T 非负。k>0 时，对所有 j 求和恰为 0≤j≤n 的有限和。",
+      "argument": "范围外的项为零。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "term-upper",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "T(2β,n,k,j)≤j exp(−βkj/√n)。",
+      "argument": "将 √n−√(n−kj) 与 kj/(2√n) 比较。",
+      "proof_dependencies": [
+        "beta-pos"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "row-upper",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "固定 k>0 后该行之和至多 n/(β²k²)。",
+      "argument": "用几何级数和 G 的上界。",
+      "proof_dependencies": [
+        "beta-pos",
+        "geom-upper",
+        "geometric",
+        "term-nonneg",
+        "term-upper"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mass-upper",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "n>0 时 M(2β,n)≤n。",
+      "argument": "对 k 求和，利用平方倒数级数。",
+      "proof_dependencies": [
+        "basel",
+        "beta-pos",
+        "row-upper"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "normalize",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "将递推式除以 exp(c√n)，得到 p(m)/exp(c√m) 的递推。",
+      "argument": "各项提出 T(c,n,k,j)。",
+      "proof_dependencies": [
+        "recurrence"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "weighted-mono",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "若两个函数在 m<n 时有序，则用 T 加权后仍有序。",
+      "argument": "单独处理 j=0 与 kj>n 两类零权重。",
+      "proof_dependencies": [
+        "term-nonneg"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subsolution",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "若此前所有归一化项至少为 A，则 n 倍当前项至少为 AM(c,n)。",
+      "argument": "在归一化递推中将各项替换为 A。",
+      "proof_dependencies": [
+        "normalize",
+        "weighted-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "p-upper",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "对所有 n，p(n)≤exp(2β√n)。",
+      "argument": "从空分拆出发，以常数 1 作上界强归纳。",
+      "proof_dependencies": [
+        "mass-upper",
+        "normalize",
+        "p-zero",
+        "weighted-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mass-strict",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          37,
+          37
+        ]
+      },
+      "statement": "n>0 时 M(2β,n)<n。",
+      "argument": "平方倒数级数还剩 n+1 处的正项。",
+      "proof_dependencies": [
+        "basel",
+        "beta-pos",
+        "row-upper"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "strict-upper",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          38,
+          38
+        ]
+      },
+      "statement": "n>0 时 p(n)<exp(C√n)。",
+      "argument": "把严格的权重上界用于归一化递推。",
+      "proof_dependencies": [
+        "beta-pos",
+        "mass-strict",
+        "normalize",
+        "p-upper",
+        "weighted-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sqrt-gap",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "若 0≤z≤(1−r²)y，则 (1+r)√y(√y−√(y−z))≤z。",
+      "argument": "利用 r√y≤√(y−z) 和平方差。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "small-term",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "当 c≤b(1+r) 且 kj≤(1−r²)n 时，T(c,n,k,j)≥j exp(−bkj/√n)。",
+      "argument": "对平方根之差应用上一估计。",
+      "proof_dependencies": [
+        "sqrt-gap"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tail-term",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "当 kj≥δn 时，指数衰减可提出 exp(−bδ√n/2)，余下的速率降为 b/2。",
+      "argument": "拆开指数，利用 kj 的下界。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "discounted-row",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "固定 k>0，把速率 b 的几何级数总和用 T 的行和加上尾项控制。",
+      "argument": "取 δ=1−r²，对两段逐项相加。",
+      "proof_dependencies": [
+        "geometric",
+        "small-term",
+        "tail-term",
+        "term-nonneg"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "row-lower",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "第 k 行除以 n 至少为 (exp(−bk/√n)−4exp(−bδ√n/2))/(b²k²)。",
+      "argument": "对主项用 G 的下界，尾项用 G 的上界。",
+      "proof_dependencies": [
+        "discounted-row",
+        "geom-lower",
+        "geom-upper"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cutoff",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          47,
+          47
+        ]
+      },
+      "statement": "若 0<b<β，存在正整数有限集 S 使 Σₖ∈S 1/(b²k²)>1。",
+      "argument": "平方倒数级数极限严格超过 b²，取一个有限部分和。",
+      "proof_dependencies": [
+        "basel"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "limit-rows",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          48,
+          48
+        ]
+      },
+      "statement": "当 0<r<1 时，固定有限集 S 上的下界之和趋于 Σₖ∈S 1/(b²k²)。",
+      "argument": "首项指数趋于 1，误差指数趋于 0。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mass-lower",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "对 0<c<2β，充分大的 n 满足 M(c,n)>n。",
+      "argument": "选 c/2<b<β、r=c/(2b)。利用有限集 S 的严格余量，再用其他行非负。",
+      "proof_dependencies": [
+        "cutoff",
+        "limit-rows",
+        "row-lower",
+        "term-nonneg"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "p-lower",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          50,
+          50
+        ]
+      },
+      "statement": "对 0<c<2β，存在正数 A 使每个 n 满足 p(n)≥A exp(c√n)。",
+      "argument": "先固定控制有限前缀的常数，再对所有更大的 n 强归纳。",
+      "proof_dependencies": [
+        "mass-lower",
+        "one-le",
+        "subsolution"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "exponential-lower",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "statement": "对任意 c<C 成立相同结论。",
+      "argument": "当 c≤0 直接使用 p(n)≥1。",
+      "proof_dependencies": [
+        "beta-pos",
+        "one-le",
+        "p-lower"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "strict-lower",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          52,
+          52
+        ]
+      },
+      "statement": "对每个 ε>0，有 A>0 使 p(n)>exp((C−ε)√n)/A。",
+      "argument": "令常数略小于前一结论中的常数。",
+      "proof_dependencies": [
+        "exponential-lower"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "log-upper",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          56,
+          56
+        ]
+      },
+      "statement": "log p(n)≤C√n。",
+      "argument": "直接取对数。",
+      "proof_dependencies": [
+        "beta-pos",
+        "one-le",
+        "p-upper"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "eventually-log",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          57,
+          57
+        ]
+      },
+      "statement": "对任意 c<C，最终有 c<log p(n)/√n。",
+      "argument": "在 c 与 C 之间另取指数，用常数对数除以 √n 趋零吸收损失。",
+      "proof_dependencies": [
+        "exponential-lower"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "log-limit",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          58,
+          58
+        ]
+      },
+      "statement": "log p(n)/√n→π√(2/3)。",
+      "argument": "对任意严格上下界应用序极限判据。",
+      "proof_dependencies": [
+        "eventually-log",
+        "log-upper"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "log-asymptotic",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          59,
+          59
+        ]
+      },
+      "statement": "log p(n)/(C√n)→1。",
+      "argument": "将极限除以正常数 C。",
+      "proof_dependencies": [
+        "log-limit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "p-zero",
+    "one-le",
+    "deletion",
+    "nat-recurrence",
+    "geom-upper",
+    "strict-upper",
+    "mass-lower",
+    "strict-lower",
+    "log-limit",
+    "log-asymptotic"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Filter Set PartitionGrowth\nopen scoped Topology Classical BigOperators",
+    "declarations": [
+      {
+        "id": "p-zero",
+        "name": "PartitionGrowth.p_zero",
+        "signature": ": p 0 = 1",
+        "coverage": "bridge",
+        "node": "p-zero",
+        "references": [
+          "Fintype.card_unique"
+        ]
+      },
+      {
+        "id": "one-le",
+        "name": "PartitionGrowth.one_le",
+        "signature": "(n : ℕ) : 1 ≤ p n",
+        "coverage": "bridge",
+        "node": "one-le",
+        "references": [
+          "Nat.Partition.indiscrete"
+        ]
+      },
+      {
+        "id": "add-up",
+        "name": "PartitionGrowth.add_up",
+        "signature": "{n : ℕ} (s : Multiset ℕ) (h : ∀ j ∈ s, j ≤ n) :\n    (∑ j ∈ Finset.range (n+1), j * s.count j) = s.sum",
+        "coverage": "new",
+        "node": "add-up"
+      },
+      {
+        "id": "count-cost",
+        "name": "PartitionGrowth.count_cost",
+        "signature": "{n j k : ℕ} (q : n.Partition)\n    (hk : k ≤ q.parts.count j) :\n    Multiset.replicate k j ≤ q.parts ∧\n      (q.parts - Multiset.replicate k j).sum + k*j = n",
+        "coverage": "bridge",
+        "node": "count-cost",
+        "references": [
+          "Multiset.sub_add_cancel"
+        ]
+      },
+      {
+        "id": "parts-bound",
+        "name": "PartitionGrowth.parts_bound",
+        "signature": "{n j : ℕ} (q : n.Partition) :\n    q.parts.count j ≤ n",
+        "coverage": "new",
+        "node": "parts-bound",
+        "requires": [
+          "count-cost"
+        ]
+      },
+      {
+        "id": "deletion",
+        "name": "PartitionGrowth.deletion",
+        "signature": "{n k j : ℕ} (hj : 0 < j) (h : k*j ≤ n) :\n    Fintype.card {q : n.Partition // k ≤ q.parts.count j} =\n      Fintype.card (n-k*j).Partition",
+        "coverage": "bridge",
+        "node": "deletion",
+        "references": [
+          "Fintype.card_congr"
+        ],
+        "requires": [
+          "count-cost"
+        ]
+      },
+      {
+        "id": "slice",
+        "name": "PartitionGrowth.slice",
+        "signature": "{n k j : ℕ} (hj : 0 < j) :\n    ∑ q : n.Partition, (if k ≤ q.parts.count j then (1 : ℕ) else 0) =\n      if k*j ≤ n then Fintype.card (n-k*j).Partition else 0",
+        "coverage": "new",
+        "node": "slice",
+        "requires": [
+          "count-cost",
+          "deletion"
+        ]
+      },
+      {
+        "id": "layers",
+        "name": "PartitionGrowth.layers",
+        "signature": "{n j : ℕ} (q : n.Partition) :\n    ∑ k ∈ Finset.Icc 1 n, (if k ≤ q.parts.count j then (1 : ℕ) else 0) =\n      q.parts.count j",
+        "coverage": "new",
+        "node": "slice",
+        "requires": [
+          "parts-bound"
+        ]
+      },
+      {
+        "id": "frequency",
+        "name": "PartitionGrowth.frequency",
+        "signature": "(n j : ℕ) :\n    ∑ q : n.Partition, j * q.parts.count j =\n      ∑ k ∈ Finset.Icc 1 n, if k*j ≤ n then j * Fintype.card (n-k*j).Partition else 0",
+        "coverage": "new",
+        "node": "slice",
+        "requires": [
+          "layers",
+          "slice"
+        ]
+      },
+      {
+        "id": "nat-recurrence",
+        "name": "PartitionGrowth.nat_recurrence",
+        "signature": "(n : ℕ) :\n    n * Fintype.card n.Partition = ∑ k ∈ Finset.Icc 1 n,\n      ∑ j ∈ Finset.range (n+1), if k*j ≤ n then j * Fintype.card (n-k*j).Partition else 0",
+        "coverage": "new",
+        "node": "nat-recurrence",
+        "requires": [
+          "add-up",
+          "frequency"
+        ]
+      },
+      {
+        "id": "recurrence",
+        "name": "PartitionGrowth.recurrence",
+        "signature": "(n : ℕ) :\n    n * p n = ∑ k ∈ Finset.Icc 1 n,\n      ∑ j ∈ Finset.range (n+1), if k*j ≤ n then (j : ℝ) * p (n-k*j) else 0",
+        "coverage": "new",
+        "node": "recurrence",
+        "requires": [
+          "nat-recurrence"
+        ]
+      },
+      {
+        "id": "beta-pos",
+        "name": "PartitionGrowth.beta_pos",
+        "signature": ": 0 < beta",
+        "coverage": "new",
+        "node": "beta-pos"
+      },
+      {
+        "id": "beta-sq",
+        "name": "PartitionGrowth.beta_sq",
+        "signature": ": beta^2 = Real.pi^2 / 6",
+        "coverage": "new",
+        "node": "beta-pos"
+      },
+      {
+        "id": "constant-eq",
+        "name": "PartitionGrowth.constant_eq",
+        "signature": ": 2 * beta = Real.pi * Real.sqrt (2 / 3)",
+        "coverage": "new",
+        "node": "beta-pos",
+        "requires": [
+          "beta-pos",
+          "beta-sq"
+        ]
+      },
+      {
+        "id": "basel",
+        "name": "PartitionGrowth.basel",
+        "signature": ": HasSum (fun i : ℕ => 1 / (i : ℝ)^2) (beta^2)",
+        "coverage": "bridge",
+        "node": "basel",
+        "references": [
+          "hasSum_zeta_two"
+        ],
+        "requires": [
+          "beta-sq"
+        ]
+      },
+      {
+        "id": "geometric",
+        "name": "PartitionGrowth.geometric",
+        "signature": "{x : ℝ} (h : 0 < x) :\n    HasSum (summand x) (geom x)",
+        "coverage": "bridge",
+        "node": "geometric",
+        "references": [
+          "hasSum_coe_mul_geometric_of_norm_lt_one"
+        ]
+      },
+      {
+        "id": "geom-upper",
+        "name": "PartitionGrowth.geom_upper",
+        "signature": "{x : ℝ} (h : 0 < x) :\n    geom x ≤ 1 / x^2",
+        "coverage": "bridge",
+        "node": "geom-upper",
+        "references": [
+          "Real.self_le_sinh_iff"
+        ]
+      },
+      {
+        "id": "geom-lower",
+        "name": "PartitionGrowth.geom_lower",
+        "signature": "{x : ℝ} (h : 0 < x) :\n    Real.exp (-x) / x^2 ≤ geom x",
+        "coverage": "new",
+        "node": "geom-lower"
+      },
+      {
+        "id": "term-nonneg",
+        "name": "PartitionGrowth.term_nonneg",
+        "signature": "(c : ℝ) (n k j : ℕ) : 0 ≤ term c n k j",
+        "coverage": "bridge",
+        "node": "term-nonneg",
+        "references": [
+          "hasSum_sum_of_ne_finset_zero"
+        ]
+      },
+      {
+        "id": "term-has-sum",
+        "name": "PartitionGrowth.term_hasSum",
+        "signature": "(c : ℝ) (n k : ℕ) (hk : 0 < k) :\n    HasSum (term c n k) (row c n k)",
+        "coverage": "bridge",
+        "node": "term-nonneg",
+        "references": [
+          "hasSum_sum_of_ne_finset_zero"
+        ]
+      },
+      {
+        "id": "term-upper",
+        "name": "PartitionGrowth.term_upper",
+        "signature": "{n : ℕ} (hn : 0 < n) (k j : ℕ) :\n    term (2 * beta) n k j ≤ summand (beta*k / Real.sqrt n) j",
+        "coverage": "new",
+        "node": "term-upper",
+        "requires": [
+          "beta-pos"
+        ]
+      },
+      {
+        "id": "row-upper",
+        "name": "PartitionGrowth.row_upper",
+        "signature": "{n k : ℕ} (hn : 0 < n) (hk : 0 < k) :\n    row (2 * beta) n k ≤ ((n : ℝ) / beta^2) * (1 / (k : ℝ)^2)",
+        "coverage": "new",
+        "node": "row-upper",
+        "requires": [
+          "beta-pos",
+          "geom-upper",
+          "geometric",
+          "term-has-sum",
+          "term-upper"
+        ]
+      },
+      {
+        "id": "mass-upper",
+        "name": "PartitionGrowth.mass_upper",
+        "signature": "{n : ℕ} (hn : 0 < n) :\n    mass (2 * beta) n ≤ n",
+        "coverage": "new",
+        "node": "mass-upper",
+        "requires": [
+          "basel",
+          "beta-pos",
+          "row-upper"
+        ]
+      },
+      {
+        "id": "normalize",
+        "name": "PartitionGrowth.normalize",
+        "signature": "(n : ℕ) (c : ℝ) :\n    n * (p n / Real.exp (c * Real.sqrt n)) = ∑ k ∈ Finset.Icc 1 n,\n      ∑ j ∈ Finset.range (n+1), term c n k j *\n        (p (n-k*j) / Real.exp (c * Real.sqrt (↑(n-k*j) : ℝ)))",
+        "coverage": "new",
+        "node": "normalize",
+        "requires": [
+          "recurrence"
+        ]
+      },
+      {
+        "id": "weighted-mono",
+        "name": "PartitionGrowth.weighted_mono",
+        "signature": "(c : ℝ) (n : ℕ) (f g : ℕ → ℝ)\n    (h : ∀ m < n, f m ≤ g m) :\n    (∑ k ∈ Finset.Icc 1 n, ∑ j ∈ Finset.range (n+1), term c n k j * f (n-k*j)) ≤\n      ∑ k ∈ Finset.Icc 1 n, ∑ j ∈ Finset.range (n+1), term c n k j * g (n-k*j)",
+        "coverage": "new",
+        "node": "weighted-mono",
+        "requires": [
+          "term-nonneg"
+        ]
+      },
+      {
+        "id": "subsolution",
+        "name": "PartitionGrowth.subsolution",
+        "signature": "{n : ℕ} {c A : ℝ}\n    (h : ∀ m : ℕ, m < n → A ≤ p m / Real.exp (c * Real.sqrt m)) :\n    mass c n * A ≤ n * (p n / Real.exp (c * Real.sqrt n))",
+        "coverage": "new",
+        "node": "subsolution",
+        "requires": [
+          "normalize",
+          "weighted-mono"
+        ]
+      },
+      {
+        "id": "p-upper",
+        "name": "PartitionGrowth.p_upper",
+        "signature": "(n : ℕ) :\n    p n ≤ Real.exp (2 * beta * Real.sqrt n)",
+        "coverage": "new",
+        "node": "p-upper",
+        "requires": [
+          "mass-upper",
+          "normalize",
+          "p-zero",
+          "weighted-mono"
+        ]
+      },
+      {
+        "id": "sqrt-gap",
+        "name": "PartitionGrowth.sqrt_gap",
+        "signature": "{r y z : ℝ}\n    (hy : 0 ≤ y) (hz : 0 ≤ z) (hs : z ≤ (1-r^2)*y) :\n    (1+r) * Real.sqrt y * (Real.sqrt y - Real.sqrt (y-z)) ≤ z",
+        "coverage": "new",
+        "node": "sqrt-gap"
+      },
+      {
+        "id": "small-term",
+        "name": "PartitionGrowth.small_term",
+        "signature": "{c b r : ℝ} (hb : 0 < b)\n    (hc : c ≤ b*(1+r)) {n k j : ℕ} (hn : 0 < n)\n    (hs : (k : ℝ)*j ≤ (1-r^2)*n) :\n    summand (b*k / Real.sqrt n) j ≤ term c n k j",
+        "coverage": "new",
+        "node": "small-term",
+        "requires": [
+          "sqrt-gap"
+        ]
+      },
+      {
+        "id": "tail-term",
+        "name": "PartitionGrowth.tail_term",
+        "signature": "{b δ : ℝ} (hb : 0 < b) {n k j : ℕ} (hn : 0 < n)\n    (hs : δ * n ≤ (k : ℝ)*j) :\n    summand (b*k / Real.sqrt n) j ≤\n      Real.exp (-(b*δ/2) * Real.sqrt n) * summand (b*k / Real.sqrt n / 2) j",
+        "coverage": "new",
+        "node": "tail-term"
+      },
+      {
+        "id": "discounted-row",
+        "name": "PartitionGrowth.discounted_row",
+        "signature": "{c b r : ℝ} (hb : 0 < b) (hc : c ≤ b*(1+r))\n    {n k : ℕ} (hn : 0 < n) (hk : 0 < k) :\n    geom (b*k / Real.sqrt n) ≤ row c n k +\n      Real.exp (-(b*(1-r^2)/2) * Real.sqrt n) * geom (b*k / Real.sqrt n / 2)",
+        "coverage": "new",
+        "node": "discounted-row",
+        "requires": [
+          "geometric",
+          "small-term",
+          "tail-term",
+          "term-has-sum",
+          "term-nonneg"
+        ]
+      },
+      {
+        "id": "row-lower",
+        "name": "PartitionGrowth.row_lower",
+        "signature": "{c b r : ℝ} (hb : 0 < b) (hc : c ≤ b*(1+r))\n    {n k : ℕ} (hn : 0 < n) (hk : 0 < k) :\n    (Real.exp (-(b*k / Real.sqrt n)) -\n      4 * Real.exp (-(b*(1-r^2)/2) * Real.sqrt n)) * (1 / (k : ℝ)^2) / b^2 ≤\n        row c n k / n",
+        "coverage": "new",
+        "node": "row-lower",
+        "requires": [
+          "discounted-row",
+          "geom-lower",
+          "geom-upper"
+        ]
+      },
+      {
+        "id": "cutoff",
+        "name": "PartitionGrowth.cutoff",
+        "signature": "{b : ℝ} (hb : 0 < b) (hb' : b < beta) :\n    ∃ S : Finset ℕ, (∀ k ∈ S, 0 < k) ∧\n      1 < ∑ k ∈ S, (1 / (k : ℝ)^2) / b^2",
+        "coverage": "new",
+        "node": "cutoff",
+        "requires": [
+          "basel"
+        ]
+      },
+      {
+        "id": "limit-rows",
+        "name": "PartitionGrowth.limit_rows",
+        "signature": "{b r : ℝ} (hb : 0 < b) (hr : 0 < r) (hr' : r < 1)\n    (S : Finset ℕ) :\n    Tendsto (fun n : ℕ => ∑ k ∈ S,\n      (Real.exp (-(b*k / Real.sqrt n)) -\n        4 * Real.exp (-(b*(1-r^2)/2) * Real.sqrt n)) * (1 / (k : ℝ)^2) / b^2)\n      atTop (𝓝 (∑ k ∈ S, (1 / (k : ℝ)^2) / b^2))",
+        "coverage": "bridge",
+        "node": "limit-rows",
+        "references": [
+          "tendsto_finsetSum"
+        ]
+      },
+      {
+        "id": "mass-lower",
+        "name": "PartitionGrowth.mass_lower",
+        "signature": "{c : ℝ} (h : 0 < c) (h' : c < 2*beta) :\n    ∀ᶠ n : ℕ in atTop, (n : ℝ) < mass c n",
+        "coverage": "new",
+        "node": "mass-lower",
+        "requires": [
+          "cutoff",
+          "limit-rows",
+          "row-lower",
+          "term-nonneg"
+        ]
+      },
+      {
+        "id": "p-lower",
+        "name": "PartitionGrowth.p_lower",
+        "signature": "{c : ℝ} (hc : 0 < c) (hc' : c < 2*beta) :\n    ∃ A : ℝ, 0 < A ∧ ∀ n : ℕ, A * Real.exp (c * Real.sqrt n) ≤ p n",
+        "coverage": "new",
+        "node": "p-lower",
+        "requires": [
+          "mass-lower",
+          "one-le",
+          "subsolution"
+        ]
+      },
+      {
+        "id": "log-upper",
+        "name": "PartitionGrowth.log_upper",
+        "signature": "(n : ℕ) :\n    Real.log (p n) ≤ Real.pi * Real.sqrt (2/3) * Real.sqrt n",
+        "coverage": "new",
+        "node": "log-upper",
+        "requires": [
+          "constant-eq",
+          "one-le",
+          "p-upper"
+        ]
+      },
+      {
+        "id": "exponential-lower",
+        "name": "PartitionGrowth.exponential_lower",
+        "signature": "{c : ℝ} (hc : c < Real.pi * Real.sqrt (2 / 3)) :\n    ∃ A : ℝ, 0 < A ∧ ∀ n : ℕ, A * Real.exp (c * Real.sqrt n) ≤ p n",
+        "coverage": "new",
+        "node": "exponential-lower",
+        "requires": [
+          "constant-eq",
+          "one-le",
+          "p-lower"
+        ]
+      },
+      {
+        "id": "eventually-log",
+        "name": "PartitionGrowth.eventually_log",
+        "signature": "{c : ℝ} (hc : c < Real.pi * Real.sqrt (2 / 3)) :\n    ∀ᶠ n : ℕ in atTop, c < Real.log (p n) / Real.sqrt n",
+        "coverage": "new",
+        "node": "eventually-log",
+        "requires": [
+          "exponential-lower"
+        ]
+      },
+      {
+        "id": "log-limit",
+        "name": "PartitionGrowth.log_limit",
+        "signature": ":\n    Tendsto (fun n : ℕ => Real.log (p n) / Real.sqrt n) atTop\n      (𝓝 (Real.pi * Real.sqrt (2 / 3)))",
+        "coverage": "new",
+        "node": "log-limit",
+        "requires": [
+          "eventually-log",
+          "log-upper"
+        ]
+      },
+      {
+        "id": "log-asymptotic",
+        "name": "PartitionGrowth.log_asymptotic",
+        "signature": ":\n    Tendsto (fun n : ℕ => Real.log (p n) / (Real.pi * Real.sqrt (2/3) * Real.sqrt n))\n      atTop (𝓝 1)",
+        "coverage": "new",
+        "node": "log-asymptotic",
+        "requires": [
+          "log-limit"
+        ]
+      },
+      {
+        "id": "mass-strict",
+        "name": "PartitionGrowth.mass_strict",
+        "signature": "{n : ℕ} (hn : 0 < n) :\n    mass (2 * beta) n < n",
+        "coverage": "new",
+        "node": "mass-strict",
+        "requires": [
+          "basel",
+          "beta-pos",
+          "row-upper"
+        ]
+      },
+      {
+        "id": "strict-upper",
+        "name": "PartitionGrowth.strict_upper",
+        "signature": "{n : ℕ} (hn : 0 < n) :\n    p n < Real.exp (Real.pi * Real.sqrt (2/3) * Real.sqrt n)",
+        "coverage": "new",
+        "node": "strict-upper",
+        "requires": [
+          "constant-eq",
+          "mass-strict",
+          "normalize",
+          "p-upper",
+          "weighted-mono"
+        ]
+      },
+      {
+        "id": "strict-lower",
+        "name": "PartitionGrowth.strict_lower",
+        "signature": "{ε : ℝ} (hε : 0 < ε) :\n    ∃ A : ℝ, 0 < A ∧ ∀ n : ℕ,\n      1 / A * Real.exp ((Real.pi * Real.sqrt (2 / 3) - ε) * Real.sqrt n) < p n",
+        "coverage": "new",
+        "node": "strict-lower",
+        "requires": [
+          "exponential-lower"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "initial",
+        "declarations": [
+          "p-zero",
+          "one-le"
+        ],
+        "estimated_lines": 10
+      },
+      {
+        "id": "weights",
+        "declarations": [
+          "add-up"
+        ],
+        "estimated_lines": 11
+      },
+      {
+        "id": "delete",
+        "declarations": [
+          "count-cost",
+          "parts-bound",
+          "deletion"
+        ],
+        "estimated_lines": 54
+      },
+      {
+        "id": "frequency",
+        "declarations": [
+          "slice",
+          "layers",
+          "frequency"
+        ],
+        "estimated_lines": 37
+      },
+      {
+        "id": "recurrence",
+        "declarations": [
+          "nat-recurrence",
+          "recurrence"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "constants",
+        "declarations": [
+          "beta-pos",
+          "beta-sq",
+          "constant-eq"
+        ],
+        "estimated_lines": 14
+      },
+      {
+        "id": "basel",
+        "declarations": [
+          "basel"
+        ],
+        "estimated_lines": 4
+      },
+      {
+        "id": "geometric",
+        "declarations": [
+          "geometric"
+        ],
+        "estimated_lines": 10
+      },
+      {
+        "id": "upper-kernel",
+        "declarations": [
+          "geom-upper"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "lower-kernel",
+        "declarations": [
+          "geom-lower"
+        ],
+        "estimated_lines": 7
+      },
+      {
+        "id": "support",
+        "declarations": [
+          "term-nonneg",
+          "term-has-sum"
+        ],
+        "estimated_lines": 12
+      },
+      {
+        "id": "upper-row",
+        "declarations": [
+          "term-upper",
+          "row-upper"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "upper-mass",
+        "declarations": [
+          "mass-upper"
+        ],
+        "estimated_lines": 11
+      },
+      {
+        "id": "comparison",
+        "declarations": [
+          "normalize",
+          "weighted-mono"
+        ],
+        "estimated_lines": 30
+      },
+      {
+        "id": "subsolution",
+        "declarations": [
+          "subsolution"
+        ],
+        "estimated_lines": 7
+      },
+      {
+        "id": "upper",
+        "declarations": [
+          "p-upper"
+        ],
+        "estimated_lines": 14
+      },
+      {
+        "id": "strict",
+        "declarations": [
+          "mass-strict",
+          "strict-upper"
+        ],
+        "estimated_lines": 25
+      },
+      {
+        "id": "main",
+        "declarations": [
+          "sqrt-gap",
+          "small-term"
+        ],
+        "estimated_lines": 33
+      },
+      {
+        "id": "tail",
+        "declarations": [
+          "tail-term"
+        ],
+        "estimated_lines": 13
+      },
+      {
+        "id": "discount",
+        "declarations": [
+          "discounted-row",
+          "row-lower"
+        ],
+        "estimated_lines": 31
+      },
+      {
+        "id": "finite",
+        "declarations": [
+          "cutoff",
+          "limit-rows"
+        ],
+        "estimated_lines": 40
+      },
+      {
+        "id": "lower-mass",
+        "declarations": [
+          "mass-lower"
+        ],
+        "estimated_lines": 23
+      },
+      {
+        "id": "lower",
+        "declarations": [
+          "p-lower"
+        ],
+        "estimated_lines": 19
+      },
+      {
+        "id": "general",
+        "declarations": [
+          "exponential-lower",
+          "strict-lower"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "logs",
+        "declarations": [
+          "log-upper",
+          "eventually-log"
+        ],
+        "estimated_lines": 19
+      },
+      {
+        "id": "limit",
+        "declarations": [
+          "log-limit",
+          "log-asymptotic"
+        ],
+        "estimated_lines": 17
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "p-zero": {
+          "spec": "PartitionTarget.emptyPartition",
+          "scope": "exact"
+        },
+        "one-le": {
+          "spec": "PartitionTarget.positive",
+          "scope": "exact"
+        },
+        "deletion": {
+          "spec": "PartitionTarget.deleteCopies",
+          "scope": "exact"
+        },
+        "nat-recurrence": {
+          "spec": "PartitionTarget.formulaTwo",
+          "scope": "exact"
+        },
+        "geom-upper": {
+          "spec": "PartitionTarget.geometricBound",
+          "scope": "exact"
+        },
+        "mass-lower": {
+          "spec": "PartitionTarget.eventualMass",
+          "scope": "exact"
+        },
+        "strict-upper": {
+          "spec": "PartitionTarget.formulaFour",
+          "scope": "exact"
+        },
+        "strict-lower": {
+          "spec": "PartitionTarget.formulaFive",
+          "scope": "exact"
+        },
+        "log-limit": {
+          "spec": "PartitionTarget.normalized",
+          "scope": "exact"
+        },
+        "log-asymptotic": {
+          "spec": "PartitionTarget.formulaThree",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

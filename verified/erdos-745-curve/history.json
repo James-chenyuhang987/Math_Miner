@@ -1,0 +1,364 @@
+[
+  {
+    "id": 1,
+    "block": "grid",
+    "worker": "worker-1",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267311.637706,
+    "started_at": 1797267311.638419,
+    "finished_at": 1797267314.345015,
+    "check_seconds": 2.706347250030376,
+    "declarations": [
+      "inside-independent",
+      "index-param",
+      "rational-subsequence"
+    ],
+    "paper_nodes": [
+      "inside-independent",
+      "rational-subsequence"
+    ]
+  },
+  {
+    "id": 2,
+    "block": "windows",
+    "worker": "worker-2",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267311.638376,
+    "started_at": 1797267311.640668,
+    "finished_at": 1797267314.353467,
+    "check_seconds": 2.7125812920276076,
+    "declarations": [
+      "window-close",
+      "window-count",
+      "eligible-at"
+    ],
+    "paper_nodes": [
+      "window-close"
+    ]
+  },
+  {
+    "id": 3,
+    "block": "inverse",
+    "worker": "worker-3",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267314.354228,
+    "started_at": 1797267314.354663,
+    "finished_at": 1797267316.9801831,
+    "check_seconds": 2.625278832972981,
+    "declarations": [
+      "round-exact"
+    ],
+    "paper_nodes": [
+      "round-exact"
+    ]
+  },
+  {
+    "id": 4,
+    "block": "rounding",
+    "worker": "worker-4",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267314.345994,
+    "started_at": 1797267314.346483,
+    "finished_at": 1797267317.127383,
+    "check_seconds": 2.7807322500739247,
+    "declarations": [
+      "scale-product",
+      "round-interval",
+      "round-valid",
+      "round-error"
+    ],
+    "paper_nodes": [
+      "scale-product",
+      "round-error"
+    ]
+  },
+  {
+    "id": 5,
+    "block": "moving",
+    "worker": "worker-5",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267317.128232,
+    "started_at": 1797267317.12891,
+    "finished_at": 1797267319.9182148,
+    "check_seconds": 2.7890677499817684,
+    "declarations": [
+      "moving-window",
+      "round-limit"
+    ],
+    "paper_nodes": [
+      "moving-window"
+    ]
+  },
+  {
+    "id": 6,
+    "block": "compare",
+    "worker": "worker-6",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267317.12885,
+    "started_at": 1797267317.131043,
+    "finished_at": 1797267320.216953,
+    "check_seconds": 3.0857165419729427,
+    "declarations": [
+      "level-gap",
+      "round-mean"
+    ],
+    "paper_nodes": [
+      "level-gap",
+      "round-mean"
+    ]
+  },
+  {
+    "id": 7,
+    "block": "extract",
+    "worker": "worker-7",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267319.9193149,
+    "started_at": 1797267319.919935,
+    "finished_at": 1797267322.4445848,
+    "check_seconds": 2.5243926249677315,
+    "declarations": [
+      "extract"
+    ],
+    "paper_nodes": [
+      "extract"
+    ]
+  },
+  {
+    "id": 8,
+    "block": "mirror",
+    "worker": "worker-8",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267320.217942,
+    "started_at": 1797267320.218507,
+    "finished_at": 1797267322.7268338,
+    "check_seconds": 2.508122375002131,
+    "declarations": [
+      "mirror",
+      "lift-limit"
+    ],
+    "paper_nodes": [
+      "mirror"
+    ]
+  },
+  {
+    "id": 9,
+    "block": "test",
+    "worker": "worker-9",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267322.445487,
+    "started_at": 1797267322.446146,
+    "finished_at": 1797267325.348533,
+    "check_seconds": 2.902137416996993,
+    "declarations": [
+      "test-round",
+      "test-error",
+      "level-limit"
+    ],
+    "paper_nodes": [
+      "test-round",
+      "test-error"
+    ]
+  },
+  {
+    "id": 10,
+    "block": "lift",
+    "worker": "worker-10",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267322.7277749,
+    "started_at": 1797267322.728343,
+    "finished_at": 1797267325.357315,
+    "check_seconds": 2.6288139580283314,
+    "declarations": [
+      "coords-inj",
+      "line-transfer"
+    ],
+    "paper_nodes": [
+      "coords-inj",
+      "line-transfer"
+    ]
+  },
+  {
+    "id": 11,
+    "block": "bound",
+    "worker": "worker-11",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267325.349546,
+    "started_at": 1797267325.350064,
+    "finished_at": 1797267327.9893608,
+    "check_seconds": 2.639106083079241,
+    "declarations": [
+      "limit-lipschitz"
+    ],
+    "paper_nodes": [
+      "limit-lipschitz"
+    ]
+  },
+  {
+    "id": 12,
+    "block": "unique",
+    "worker": "worker-12",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267327.9902809,
+    "started_at": 1797267327.995605,
+    "finished_at": 1797267331.2633011,
+    "check_seconds": 3.2674260420026258,
+    "declarations": [
+      "extension-unique",
+      "tends-extends"
+    ],
+    "paper_nodes": [
+      "extension-unique",
+      "tends-extends"
+    ]
+  },
+  {
+    "id": 13,
+    "block": "canonical",
+    "worker": "worker-13",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267327.990798,
+    "started_at": 1797267327.992922,
+    "finished_at": 1797267331.3320708,
+    "check_seconds": 3.3389174999902025,
+    "declarations": [
+      "line-independent",
+      "line-specified",
+      "line-lipschitz"
+    ],
+    "paper_nodes": [
+      "line-independent",
+      "line-lipschitz"
+    ]
+  },
+  {
+    "id": 14,
+    "block": "continuous",
+    "worker": "worker-14",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267331.3331149,
+    "started_at": 1797267331.333767,
+    "finished_at": 1797267334.441932,
+    "check_seconds": 3.1079088340047747,
+    "declarations": [
+      "continuous-of-moving",
+      "line-continuous"
+    ],
+    "paper_nodes": [
+      "continuous-of-moving",
+      "line-continuous"
+    ]
+  },
+  {
+    "id": 15,
+    "block": "extend",
+    "worker": "worker-15",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267331.264384,
+    "started_at": 1797267331.265047,
+    "finished_at": 1797267334.514764,
+    "check_seconds": 3.2494905419880524,
+    "declarations": [
+      "extension-exists",
+      "extend-grid"
+    ],
+    "paper_nodes": [
+      "extension-exists",
+      "extend-grid"
+    ]
+  },
+  {
+    "id": 16,
+    "block": "uniform",
+    "worker": "worker-16",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267334.445434,
+    "started_at": 1797267334.446003,
+    "finished_at": 1797267337.137744,
+    "check_seconds": 2.6915489170933142,
+    "declarations": [
+      "uniform-of-moving",
+      "compact-both-models"
+    ],
+    "paper_nodes": [
+      "uniform-of-moving",
+      "compact-both-models"
+    ]
+  },
+  {
+    "id": 17,
+    "block": "combine",
+    "worker": "worker-17",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267337.13871,
+    "started_at": 1797267337.1395001,
+    "finished_at": 1797267340.507515,
+    "check_seconds": 3.3677781659644097,
+    "declarations": [
+      "upgrade",
+      "extract-lines",
+      "universal-lines"
+    ],
+    "paper_nodes": [
+      "upgrade",
+      "extract-lines",
+      "universal-lines"
+    ]
+  },
+  {
+    "id": 18,
+    "block": "near",
+    "worker": "worker-18",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267340.508996,
+    "started_at": 1797267340.511204,
+    "finished_at": 1797267344.817205,
+    "check_seconds": 4.3057434590300545,
+    "declarations": [
+      "compact-test",
+      "asymptotic-equicontinuity"
+    ],
+    "paper_nodes": [
+      "compact-test",
+      "asymptotic-equicontinuity"
+    ]
+  },
+  {
+    "id": 19,
+    "block": "criterion",
+    "worker": "worker-19",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797267340.508502,
+    "started_at": 1797267340.5138829,
+    "finished_at": 1797267344.825361,
+    "check_seconds": 4.311372374999337,
+    "declarations": [
+      "grid-iff-prefix",
+      "criterion",
+      "full-criterion"
+    ],
+    "paper_nodes": [
+      "grid-iff-prefix",
+      "criterion",
+      "full-criterion"
+    ]
+  }
+]

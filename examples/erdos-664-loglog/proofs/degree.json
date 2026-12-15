@@ -1,0 +1,3 @@
+{
+  "tag-neighbors": "by\n  let D := C ∩ linePts i\n  let F := fun x : PG q => univ.filter fun l => x ∈ linePts l\n  have h : CubeHit.near (tags s C) ((lightLines k C).erase i) i ⊆ D.biUnion F := by\n    intro j hj\n    obtain ⟨x,hx,hy⟩ := Finset.not_disjoint_iff.mp (mem_filter.mp hj).2\n    exact mem_biUnion.mpr ⟨x.1,(mem_product.mp hx).1,mem_filter.mpr\n      ⟨mem_univ _,(mem_inter.mp (mem_product.mp hy).1).2⟩⟩\n  refine (card_le_card h).trans (card_biUnion_le.trans ?_)\n  calc\n    _ = ∑ _x ∈ D, (q+1) := sum_congr rfl fun x _ => through x\n    _ = D.card * (q+1) := by simp\n    _ ≤ _ := Nat.mul_le_mul_right _ (mem_filter.mp hi).2"
+}

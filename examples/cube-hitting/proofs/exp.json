@@ -1,0 +1,3 @@
+{
+  "exp-count": "by\n  by_cases h : I.Nonempty\n  · obtain ⟨i,hi⟩ := h\n    have h1 : p ≤ 1 :=\n      (le_mul_of_one_le_right hp (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2))).trans (hs i hi)\n    refine (count hp hU hs hN).trans (mul_le_mul_of_nonneg_right ?_ (by positivity))\n    rw [show -(I.card : ℝ) * p / 2 = I.card * (-(p / 2)) by ring, exp_nat_mul]\n    exact pow_le_pow_left₀ (by linarith) (by linarith [add_one_le_exp (-(p / 2))]) _\n  · have he := not_nonempty_iff_eq_empty.mp h\n    subst I\n    simpa using count hp hU hs hN"
+}

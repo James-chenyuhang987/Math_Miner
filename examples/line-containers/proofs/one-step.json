@@ -1,0 +1,3 @@
+{
+  "one-step": "by\n  obtain ⟨h,p,hh,hn,hp,hb,e,hc⟩ := tuning hq hr hz hu\n  have hy : ∀ E ∈ edges r U J L, E ⊆ U ∧ E.card = r :=\n    fun _ he => mem_powersetCard.mp (mem_filter.mp he).1\n  obtain ⟨A,ha,hw,he⟩ := usable hr hp hb hy\n  have hz' : 1 ≤ z := by\n    have : (1:ℝ) ≤ r := by exact_mod_cast hr\n    nlinarith\n  refine ⟨A,by rw [hc] at ha; exact ha,?_,fun I hi hI => he I hi (thin_free hI)⟩\n  exact fun C hC => ⟨(hw C hC).1,halve hp hr hh hz' e hq hzq hn hj hl hd (hw C hC)⟩"
+}

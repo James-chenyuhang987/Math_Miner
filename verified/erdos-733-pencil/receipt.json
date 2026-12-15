@@ -1,0 +1,95 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Pencil733.build",
+    "Pencil733.cost_bound",
+    "Pencil733.encode_inj",
+    "Pencil733.encoded_realization",
+    "Pencil733.characterize",
+    "Pencil733.image_core",
+    "Pencil733.pencil_count",
+    "Pencil733.full_lower",
+    "Pencil733.pencil_limit",
+    "Pencil733.liminf_bound",
+    "Pencil733.lower_exp",
+    "Pencil733.improvement",
+    "Pencil733.all_subsequences",
+    "Pencil733.ratio_criterion",
+    "Pencil733.equality_criterion"
+  ],
+  "solution_sha256": "471ab3b98103c08b9474a35c1a0c3d3ac0fab07e905f8648b1ba85a278f06ef2",
+  "challenge_sha256": "f7b86ebd904b3a261afb0362f61b5d3a313846a505828a2e01f62c226fa6c816",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "55aac49b579e828912a5976ce01b6ec74efbbfa57fc12d2718169d25d8947f20",
+  "target_contracts": {
+    "build": {
+      "spec": "PencilTarget.construction",
+      "scope": "exact"
+    },
+    "cost-bound": {
+      "spec": "PencilTarget.cost",
+      "scope": "exact"
+    },
+    "encode-inj": {
+      "spec": "PencilTarget.injection",
+      "scope": "exact"
+    },
+    "encoded-realization": {
+      "spec": "PencilTarget.realize",
+      "scope": "exact"
+    },
+    "characterize": {
+      "spec": "PencilTarget.criterion",
+      "scope": "exact"
+    },
+    "image-core": {
+      "spec": "PencilTarget.image",
+      "scope": "exact"
+    },
+    "pencil-count": {
+      "spec": "PencilTarget.exactNumber",
+      "scope": "exact"
+    },
+    "full-lower": {
+      "spec": "PencilTarget.lower",
+      "scope": "exact"
+    },
+    "pencil-limit": {
+      "spec": "PencilTarget.exactLimit",
+      "scope": "exact"
+    },
+    "liminf-bound": {
+      "spec": "PencilTarget.liminfBound",
+      "scope": "exact"
+    },
+    "lower-exp": {
+      "spec": "PencilTarget.exponential",
+      "scope": "exact"
+    },
+    "improvement": {
+      "spec": "PencilTarget.improved",
+      "scope": "exact"
+    },
+    "all-subsequences": {
+      "spec": "PencilTarget.subsequences",
+      "scope": "exact"
+    },
+    "ratio-criterion": {
+      "spec": "PencilTarget.ratio",
+      "scope": "exact"
+    },
+    "equality-criterion": {
+      "spec": "PencilTarget.equality",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "12cd19cb87f5c1a23080c27e2f2997ff76dfde6b62d4fda633cac586764d91a9",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

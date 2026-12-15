@@ -1,0 +1,6 @@
+{
+  "u-nonneg": "by\n  rw [uniform_fixed]\n  exact Erdos746.uniformProbability_nonneg _",
+  "u-mono": "by\n  rw [uniform_fixed, uniform_fixed]\n  exact Erdos746.uniformProbability_mono (fun A ↦ h _)",
+  "u-not": "by\n  have h : ((graphs n m).card : ℝ) ≠ 0 := by\n    rw [card_graphs]\n    exact_mod_cast (Nat.choose_pos hm).ne'\n  rw [eq_sub_iff_add_eq, add_comm, uniform, uniform, ← add_div, ← Nat.cast_add]\n  rw [Finset.card_filter_add_card_filter_not, div_self h]",
+  "u-inter": "by\n  let S := (graphs n m).filter P\n  let T := (graphs n m).filter Q\n  have hi : S ∩ T = (graphs n m).filter (fun G ↦ P G ∧ Q G) := by\n    ext G\n    simp [S,T]\n    tauto\n  have hc := Finset.card_union_add_card_inter S T\n  have hsub : S ∪ T ⊆ graphs n m :=\n    Finset.union_subset (Finset.filter_subset _ _) (Finset.filter_subset _ _)\n  have hle : S.card + T.card ≤ (graphs n m).card + (S ∩ T).card := by\n    rw [← hc]\n    exact Nat.add_le_add_right (Finset.card_le_card hsub) _\n  have h : 0 < ((graphs n m).card : ℝ) := by\n    rw [card_graphs]\n    exact_mod_cast Nat.choose_pos hm\n  rw [sub_le_iff_le_add, add_comm _ (1:ℝ), ← div_self h.ne', uniform, uniform, uniform,\n    ← add_div, ← add_div, div_le_div_iff_of_pos_right h, ← Nat.cast_add, ← Nat.cast_add]\n  rw [hi] at hle\n  apply Nat.cast_le.mpr\n  convert hle using 3\n  ext G\n  simp"
+}

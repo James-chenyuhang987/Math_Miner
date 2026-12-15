@@ -1,0 +1,4 @@
+{
+  "sum-roots": "by\n  rw [← Finset.sum_fiberwise Finset.univ G.connectedComponentMk]\n  refine Finset.sum_congr rfl (fun C _ ↦ ?_)\n  obtain ⟨u,hu⟩ := C.nonempty_supp\n  have he := (C.mem_supp_iff _).mp hu\n  have hf : (Finset.univ.filter (fun x ↦ G.connectedComponentMk x = C)) = cluster G u := by\n    ext v\n    rw [Finset.mem_filter, mem_cluster,← SimpleGraph.ConnectedComponent.eq,he]\n    simp [eq_comm]\n  rw [hf,root_sum,rootComponentOrder,he]",
+  "total-square": "by\n  simpa only [total,pow_two] using sum_roots G (fun a ↦ (a:ℝ))"
+}

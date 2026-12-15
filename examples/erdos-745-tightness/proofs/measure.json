@@ -1,0 +1,5 @@
+{
+  "measurable-path": "by\n  exact fun _ _ ↦ measurableSet_graphEvent _",
+  "law-prob": "by\n  exact Measure.isProbabilityMeasure_map (measurable_path p n).aemeasurable",
+  "law-real": "by\n  rw [Measure.real_def,pathLaw,Measure.map_apply (measurable_path p n) hK]\n  rfl"
+}

@@ -1,0 +1,197 @@
+{
+  "solution_sha256": "6e06996ce2fafbed848e8b9f2dbce212437e4e53abea1c72234fc069f5849bd5",
+  "status": "matched",
+  "targets": [
+    "recover-all",
+    "light-upper",
+    "finite-sum",
+    "cutoff-rate",
+    "room-left",
+    "cost-limit",
+    "gap",
+    "half",
+    "abundance",
+    "same-rate",
+    "limit-transfer",
+    "share-log",
+    "share-lower",
+    "uniform-abundance",
+    "uniform-share"
+  ],
+  "declarations": 55,
+  "edges": 80,
+  "reachable": 55,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "part-log-limit": [],
+    "part-one-le": [],
+    "subset-lists": [],
+    "sandwich": [],
+    "incidence-core": [],
+    "core-inj": [],
+    "evaluate": [],
+    "difference-zero": [],
+    "transfer": [],
+    "g-scale": [],
+    "div-scale": [],
+    "core-sum": [],
+    "bundle-count": [],
+    "bundle-le": [
+      "bundle-count"
+    ],
+    "sum-le": [],
+    "bundle-sum": [
+      "bundle-le",
+      "sum-le"
+    ],
+    "bundle-lower": [
+      "bundle-count"
+    ],
+    "mod-recover": [
+      "bundle-count"
+    ],
+    "long-lower": [],
+    "long-sum": [
+      "core-sum",
+      "subset-lists",
+      "sum-le"
+    ],
+    "long-back": [],
+    "recover-all": [
+      "long-back",
+      "mod-recover"
+    ],
+    "pack": [],
+    "code-exists": [
+      "bundle-lower",
+      "bundle-sum",
+      "incidence-core",
+      "long-lower",
+      "long-sum",
+      "pack"
+    ],
+    "light-upper": [
+      "code-exists",
+      "core-inj",
+      "recover-all",
+      "sandwich",
+      "subset-lists"
+    ],
+    "light-split": [
+      "sandwich"
+    ],
+    "finite-sum": [
+      "light-split",
+      "light-upper",
+      "transfer"
+    ],
+    "cutoff-bounds": [],
+    "cutoff-rate": [],
+    "seed-fraction": [
+      "div-scale"
+    ],
+    "seed-large": [],
+    "budget-fraction": [
+      "div-scale",
+      "seed-fraction"
+    ],
+    "budget-large": [
+      "seed-large"
+    ],
+    "room-left": [
+      "cutoff-rate",
+      "div-scale"
+    ],
+    "combined": [
+      "cutoff-bounds",
+      "finite-sum",
+      "room-left"
+    ],
+    "partition-scale": [
+      "part-log-limit"
+    ],
+    "secondary": [
+      "div-scale",
+      "partition-scale",
+      "seed-fraction",
+      "seed-large"
+    ],
+    "cost-log": [
+      "part-one-le"
+    ],
+    "cost-limit": [
+      "budget-fraction",
+      "budget-large",
+      "cost-log",
+      "cutoff-rate",
+      "partition-scale",
+      "secondary"
+    ],
+    "seed-limit": [],
+    "gap": [
+      "evaluate"
+    ],
+    "pick-size": [
+      "gap"
+    ],
+    "twice-small": [],
+    "half": [
+      "combined",
+      "cost-limit",
+      "cost-log",
+      "g-scale",
+      "pick-size",
+      "sandwich",
+      "seed-fraction",
+      "seed-large",
+      "twice-small"
+    ],
+    "eventual": [
+      "g-scale",
+      "half",
+      "sandwich",
+      "seed-fraction",
+      "seed-large",
+      "seed-limit"
+    ],
+    "abundance": [
+      "eventual",
+      "half"
+    ],
+    "floor-difference": [
+      "eventual"
+    ],
+    "same-rate": [
+      "difference-zero",
+      "floor-difference"
+    ],
+    "limit-transfer": [
+      "same-rate"
+    ],
+    "share-log": [
+      "half",
+      "same-rate",
+      "sandwich"
+    ],
+    "share-lower": [
+      "half",
+      "sandwich",
+      "share-log"
+    ],
+    "extend-zero": [],
+    "uniformize": [
+      "extend-zero"
+    ],
+    "uniform-abundance": [
+      "abundance",
+      "uniformize"
+    ],
+    "uniform-share": [
+      "share-lower",
+      "uniformize"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+# 资料与结论范围
+
+- [David Aldous, 1997，推论 2](https://doi.org/10.1214/aop/1024404421)研究临界独立边图的分量尺度和布朗运动游程。这为本例把序列放入 $\ell^2$ 提供了背景。本例没有调用布朗运动极限定理，也没有证明极限的唯一性。
+- [Svante Janson 与 Joel Spencer，定理 4.1 与第 7 节](https://arxiv.org/pdf/math/0505529#page=10)讨论临界窗的点过程。强度在零点附近的 $x^{-5/2}$ 行为提示排名尺度。本例的起点是[有限图的排名界](../erdos-745-ranks/derivation.md)，无需将点过程当成假设。紧性阈值由级数和下界推出。这里不评价数学优先权。
+- [统一临界窗](../erdos-745-window/README.md)与[全排名估计](../erdos-745-ranks/README.md)提供两个验收过的依赖闭包。前者按 74 条声明重建 `PriorWindow`，后者按 86 条声明重建 `PriorRanks`。本例登记 12 个直接引用的接口，其他旧声明用于它们的依赖或定义。两个闭包各有原归档和生成模块的 SHA-256。
+- 外部图论代码来自 [plby/lean-proofs 的固定提交](https://github.com/plby/lean-proofs/tree/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems)。只用[来源锁](sources.lock.json)记录重建信息，使用限制参见[临界窗来源说明](../erdos-745-window/references.md)。没有将外部源码缓存纳入成品。
+- Mathlib 对应提交的 [lpSpace](https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/Analysis/Normed/Lp/lpSpace.lean) 用于序列范数和坐标， [Tannery](https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/Analysis/Normed/Group/Tannery.lean) 用于支配收敛，[调和数界](https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/NumberTheory/Harmonic/Bounds.lean) 用于端点增长率。
+- Mathlib 的 [Prokhorov 定理](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Prokhorov.html)、[Lévy–Prokhorov 距离](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/LevyProkhorovMetric.html)和 [Portmanteau 定理](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Portmanteau.html)分别用于弱紧性、可度量化与极限事件比较。实际编译使用案例中锁定的 Mathlib 版本。

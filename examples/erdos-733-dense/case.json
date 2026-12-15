@@ -1,0 +1,2128 @@
+{
+  "version": 1,
+  "title": "Erdős #733 · 删去低例外点子族后仍保留归一化对数渐近",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://www.renyi.hu/~p_erdos/1981-16.pdf#page=12"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://trotter.math.gatech.edu/papers/38.pdf#page=10"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "固定 d≥2，在 n 点中留 r=⌊n/d⌋ 个网格点，m=n−r 个点给无例外输入。",
+      "argument": "把每条线的点数减 t 后的正部求和，记为 M(X,t)。先控制 M 小于 b=2m−r 的输入列表数，再把剩余输入与网格拼接。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "part-log-limit",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "log p(n)/√n→π√(2/3)。",
+      "argument": "复用 partition-growth 中的 PartitionGrowth.log_limit。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "part-one-le",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "任意自然数至少有一个分拆。",
+      "argument": "复用 partition-growth 中的 PartitionGrowth.one_le。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subset-lists",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "该子族属于全部确定直线列表。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.subset_lists。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sandwich",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "每个 n 都有 1≤h(n)≤f(n)，且列表族有限。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.sandwich。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "incidence-core",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "去掉二点线后的列表元素之和不超过 2n。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.incidence_core。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "core-inj",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "给定 n 后，完整列表可从 M 唯一恢复。",
+      "argument": "复用 erdos-733-profile 中的 Profile733.core_inj。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "evaluate",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "C√2=2π/√3。",
+      "argument": "复用 erdos-733-degree-two 中的 Square733.evaluate。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "difference-zero",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "e(n)=o(n) 时，log f(n)/√n 与 max(K,log B(n,e(n))/√n) 的差趋于零。",
+      "argument": "复用 erdos-733-grid 中的 Grid733.difference_zero。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "transfer",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "当 6t(⌊√r⌋+1)<r 时，将截断和至少 2n−r 的零例外列表注入 B(n+r,e)。",
+      "argument": "复用 erdos-733-sum 中的 Join733.transfer。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "g-scale",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "若 s(n)→∞ 且 s(n)/n→q，则零例外列表在 s(n) 的对数除以 √n 趋于 (2π/√3)√q。",
+      "argument": "复用 erdos-733-sum 中的 Join733.g_scale。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "div-scale",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "固定正整数 d 时，⌊n/d⌋与 n 的比值趋于 1/d。",
+      "argument": "复用 erdos-733-sum 中的 Join733.div_scale。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "core-sum",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "t≥2 时核心保留了截断和 M。",
+      "argument": "复用 erdos-733-sum 中的 Join733.core_sum。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bundle-count",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "选任意固定正整数 j。",
+      "argument": "对每种长度 i≤t+1，把重数除以 j 取整，得到多重集 U，其他长度不录入。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bundle-le",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "取 j 份 U 合并，所得多重集包含于原核心。",
+      "argument": "逐个长度用向下取整检查。",
+      "proof_dependencies": [
+        "bundle-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sum-le",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "多重集包含推出元素和不增。",
+      "argument": "补上差集，和只会增加。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bundle-sum",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "statement": "若核心的总量至多 2m，则 U 的总量至多 ⌊2m/j⌋。",
+      "argument": "比较 j 份 U 与原核心的总量。",
+      "proof_dependencies": [
+        "bundle-le",
+        "sum-le"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bundle-lower",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "statement": "核心中每项至少为 3 时，U 中每项至少为 2。",
+      "argument": "正商要求原重数非零。",
+      "proof_dependencies": [
+        "bundle-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mod-recover",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "对 i≤t+1，由 U 和记录的除法余数恢复原重数。",
+      "argument": "余数小于 j，可放入 Fin(j+1)。",
+      "proof_dependencies": [
+        "bundle-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "long-lower",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "保留长度至少 t+2 的项并减 t，得到多重集 V。",
+      "argument": "每项至少为 2。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "long-sum",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "t≥2 时，V 的总量不超过截断和。",
+      "argument": "二点线不贡献，去掉长度 t+1 也不会增加总量。",
+      "proof_dependencies": [
+        "core-sum",
+        "subset-lists",
+        "sum-le"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "long-back",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "将 V 各项加 t，恢复全部长线。",
+      "argument": "自然数减法在这个范围内没有截断。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "recover-all",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "V、U 和余数向量可以恢复任意核心。",
+      "argument": "长线由 V 确定，其余重数由商和余数确定。",
+      "proof_dependencies": [
+        "long-back",
+        "mod-recover"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pack",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          37,
+          37
+        ]
+      },
+      "statement": "总量不超过 b 且各项至少为 2 的多重集可编码为 b 的分拆。",
+      "argument": "补若干个 1，解码时全部去掉。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "code-exists",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          38,
+          38
+        ]
+      },
+      "statement": "记 p 为分拆数，截断和小于 b 的无例外列表可保存为两份分拆和 t+2 个余数。",
+      "argument": "长线占用的预算为 b，短线商占用的预算为 ⌊2m/j⌋。",
+      "proof_dependencies": [
+        "bundle-lower",
+        "bundle-sum",
+        "incidence-core",
+        "long-lower",
+        "long-sum",
+        "pack"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "light-upper",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          39,
+          39
+        ]
+      },
+      "statement": "截断和小于 b 的无例外列表数至多 L=p(b)p(⌊2m/j⌋)(j+1)^(t+2)。",
+      "argument": "选择编码，解码核心后可由点对总数恢复完整列表。",
+      "proof_dependencies": [
+        "code-exists",
+        "core-inj",
+        "recover-all",
+        "sandwich",
+        "subset-lists"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "light-split",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          40,
+          40
+        ]
+      },
+      "statement": "无例外列表数等于两类列表数之和。",
+      "argument": "截断和至少 b 的列表恰好构成补集。",
+      "proof_dependencies": [
+        "sandwich"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "finite-sum",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "若 e≤t²、t≥2 且 6t(⌊√r⌋+1)<r，则 g(m)≤L+B(m+r,e)，其中 b=2m−r。",
+      "argument": "第二类输入用上一批的平移拼接单射。",
+      "proof_dependencies": [
+        "light-split",
+        "light-upper",
+        "transfer"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cutoff-bounds",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "取 t=⌊√e⌋+2，则 t≥2 且 e≤t²。",
+      "argument": "用整数平方根的上界。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cutoff-rate",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "若 e(n)=o(n)，则 t/√n→0。",
+      "argument": "分别控制平方根比值和常数偏移。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "seed-fraction",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          47,
+          47
+        ]
+      },
+      "statement": "固定 d≥2 时 m/n→s=1−1/d。",
+      "argument": "代入整除比值极限。",
+      "proof_dependencies": [
+        "div-scale"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "seed-large",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          48,
+          48
+        ]
+      },
+      "statement": "m 趋于无穷。",
+      "argument": "m 至少是 n 的一半。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "budget-fraction",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "b/n→2s−1/d。",
+      "argument": "先验证自然数减法不截断。",
+      "proof_dependencies": [
+        "div-scale",
+        "seed-fraction"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "budget-large",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          50,
+          50
+        ]
+      },
+      "statement": "b 趋于无穷。",
+      "argument": "因 m≥r 有 b≥m。",
+      "proof_dependencies": [
+        "seed-large"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "room-left",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "statement": "固定 d 后，最终满足 6t(⌊√r⌋+1)<r。",
+      "argument": "左侧除 n 后不超过 12t/√n，右侧除 n 后趋于 1/d。",
+      "proof_dependencies": [
+        "cutoff-rate",
+        "div-scale"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "combined",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          52,
+          52
+        ]
+      },
+      "statement": "对固定 d≥2 和 j≥1，最终有 g(m)≤L+B(n,e(n))。",
+      "argument": "代入有限计数式，使用 m+r=n。",
+      "proof_dependencies": [
+        "cutoff-bounds",
+        "finite-sum",
+        "room-left"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "partition-scale",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          56,
+          56
+        ]
+      },
+      "statement": "若整数序列 u→∞ 且 u/n→x，log p(u)/√n→C√x。",
+      "argument": "先除以 √u，再乘 √(u/n)。",
+      "proof_dependencies": [
+        "part-log-limit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "secondary",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          57,
+          57
+        ]
+      },
+      "statement": "log p(⌊2m/j⌋)/√n→C√(2s/j)。",
+      "argument": "对 2m 应用整除比例极限。",
+      "proof_dependencies": [
+        "div-scale",
+        "partition-scale",
+        "seed-fraction",
+        "seed-large"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cost-log",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          58,
+          58
+        ]
+      },
+      "statement": "L 为正，其对数为两份分拆数的对数与 (t+2)log(j+1) 之和。",
+      "argument": "分拆数均至少为 1。",
+      "proof_dependencies": [
+        "part-one-le"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cost-limit",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          59,
+          59
+        ]
+      },
+      "statement": "固定 d、j 时，log L/√n→C√(2s−1/d)+C√(2s/j)。",
+      "argument": "因 t/√n→0，余数向量不影响主项。",
+      "proof_dependencies": [
+        "budget-fraction",
+        "budget-large",
+        "cost-log",
+        "cutoff-rate",
+        "partition-scale",
+        "secondary"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "seed-limit",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          60,
+          60
+        ]
+      },
+      "statement": "d 趋于无穷时 K√s→K。",
+      "argument": "用平方根连续性。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "gap",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          61,
+          61
+        ]
+      },
+      "statement": "对每个固定 d≥2，C√(2s−1/d)<K√s。",
+      "argument": "由 K=C√2 及 1/d>0。",
+      "proof_dependencies": [
+        "evaluate"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pick-size",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          62,
+          62
+        ]
+      },
+      "statement": "对固定 d 可选固定 j 使 L 的归一化指数严格小于 K√s。",
+      "argument": "增大 j 使第二项趋于零。",
+      "proof_dependencies": [
+        "gap"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "twice-small",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          66,
+          66
+        ]
+      },
+      "statement": "若正计数的归一化对数极限有严格差，则较小计数的两倍最终仍小于另一个。",
+      "argument": "log 2 除以平方根后趋于零。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "half",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          67,
+          67
+        ]
+      },
+      "statement": "对任意固定 d≥2，最终 g(m)<2B(n,e(n))。",
+      "argument": "选择合适的 j，使得 2L<g(m)，再代入有限和上界。",
+      "proof_dependencies": [
+        "combined",
+        "cost-limit",
+        "cost-log",
+        "g-scale",
+        "pick-size",
+        "sandwich",
+        "seed-fraction",
+        "seed-large",
+        "twice-small"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "eventual",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          68,
+          68
+        ]
+      },
+      "statement": "对任意 a<K，最终 log B(n,e(n))/√n>a。",
+      "argument": "先取固定 d 使 K√s>a，随后用 g(m)/2 下界。",
+      "proof_dependencies": [
+        "g-scale",
+        "half",
+        "sandwich",
+        "seed-fraction",
+        "seed-large",
+        "seed-limit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "abundance",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          69,
+          69
+        ]
+      },
+      "statement": "对任意 a<K，最终 B(n,e(n))>exp(a√n)。",
+      "argument": "先验证 B 最终为正。",
+      "proof_dependencies": [
+        "eventual",
+        "half"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "floor-difference",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          70,
+          70
+        ]
+      },
+      "statement": "令 u=log B(n,e(n))/√n，则 max(K,u)−u→0。",
+      "argument": "低于 K 的部分最终小于任意给定正数。",
+      "proof_dependencies": [
+        "eventual"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "same-rate",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          71,
+          71
+        ]
+      },
+      "statement": "全体列表与遗漏列表的归一化对数之差趋于零。",
+      "argument": "用网格案例已证明的最大值比较，再移除常数 K。",
+      "proof_dependencies": [
+        "difference-zero",
+        "floor-difference"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "limit-transfer",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          72,
+          72
+        ]
+      },
+      "statement": "两个归一化对数收敛到同一候选极限 L 互为充要条件。",
+      "argument": "相加或相减趋于零的误差。",
+      "proof_dependencies": [
+        "same-rate"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "share-log",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          73,
+          73
+        ]
+      },
+      "statement": "遗漏列表所占比例的对数除以 √n 趋于零。",
+      "argument": "两种计数最终为正，可以合并对数。",
+      "proof_dependencies": [
+        "half",
+        "same-rate",
+        "sandwich"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "share-lower",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          74,
+          74
+        ]
+      },
+      "statement": "任意 a>0，遗漏比例最终大于 exp(−a√n)。",
+      "argument": "对上一结论用指数函数。",
+      "proof_dependencies": [
+        "half",
+        "sandwich",
+        "share-log"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "extend-zero",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          78,
+          78
+        ]
+      },
+      "statement": "若 u 严格递增且 v(i)/u(i)→0，则把 v(i) 放在 u(i) 上，其他项补零，得到次线性序列。",
+      "argument": "大下标在像集内对应的大下标也趋于无穷。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "uniformize",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          79,
+          79
+        ]
+      },
+      "statement": "若对所有次线性例外上限最终成立，则存在某个固定 δ>0，对充分大的 n 和所有 e≤δn 统一成立。",
+      "argument": "否则递增地选取违反结论的点数，保证 e/n≤1/(i+1)，再用补零序列得矛盾。",
+      "proof_dependencies": [
+        "extend-zero"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "uniform-abundance",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          80,
+          80
+        ]
+      },
+      "statement": "每个 a<K 都存在 δ>0，使充分大的 n 和所有 e≤δn 有 B(n,e)>exp(a√n)。",
+      "argument": "对指数下界用统一化引理。",
+      "proof_dependencies": [
+        "abundance",
+        "uniformize"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "uniform-share",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          81,
+          81
+        ]
+      },
+      "statement": "每个 a>0 都存在 δ>0，使充分大的 n 和所有 e≤δn 有 B(n,e)/f(n)>exp(−a√n)。",
+      "argument": "将统一化引理用于比例下界。",
+      "proof_dependencies": [
+        "share-lower",
+        "uniformize"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "recover-all",
+    "light-upper",
+    "finite-sum",
+    "cutoff-rate",
+    "room-left",
+    "cost-limit",
+    "gap",
+    "half",
+    "abundance",
+    "same-rate",
+    "limit-transfer",
+    "share-log",
+    "share-lower",
+    "uniform-abundance",
+    "uniform-share"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "modules": [
+      "Miner733.Drawings",
+      "Miner733.Profiles",
+      "Miner733.Estimates"
+    ],
+    "module_license": "LICENSE.upstream",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Filter Set EuclideanGeometry Erdos733 Erdos211 Miner733 Lower733 Profile733 Pencil733 Cross733 Square733 Sparse733 Grid733 Join733 Dense733\nopen scoped Topology Classical",
+    "verified_modules": {
+      "PriorUpper": {
+        "case": "erdos-733",
+        "declarations": [
+          "all-rich-lines",
+          "erdos-733"
+        ],
+        "solution_sha256": "c90d622092f4faece8936a341ee6c175e32f128ad363c7177bb54f96d187b414",
+        "sha256": "9004d39befaa886ace5363da6256b37b5eb5099ff3eb6fc7f5becaa3c1cde5ba"
+      },
+      "PriorLower": {
+        "case": "erdos-733-lower",
+        "declarations": [
+          "extend",
+          "recover",
+          "one-le",
+          "finite-both",
+          "envelope",
+          "rate-lower"
+        ],
+        "solution_sha256": "7114bee7a25543aa076830ff988bb40193c943b16d923c0cc434b74ba0b82537",
+        "sha256": "aadbf831aa5f3ecb5075cb2e575b4f1766ba47f2a112eeffa8e875242296c37a"
+      },
+      "PriorGrowth": {
+        "case": "partition-growth",
+        "declarations": [
+          "log-limit",
+          "one-le"
+        ],
+        "solution_sha256": "2c190f475de3e2af1a4e10a977578200f479be187dfb0a30cd980830108b4ae5",
+        "sha256": "eb3ce00f4f430aa52870e8fb47f772f874eb4f68ad04227d20ffec1c9421e461"
+      },
+      "PriorProfile": {
+        "case": "erdos-733-profile",
+        "declarations": [
+          "core-inj",
+          "limit-interval",
+          "bound"
+        ],
+        "solution_sha256": "1cf0f4643c46f870e1d8bcbfb8ec86350cadc8245b24fd20eecac52d4fec8ade",
+        "sha256": "624fb357c7b11a50116d82f22981b638df4c162b00354bc63cfa842fb99d5e46"
+      },
+      "PriorPencil": {
+        "case": "erdos-733-pencil",
+        "declarations": [
+          "pencil-limit",
+          "encode-inj",
+          "fresh-ray",
+          "add-ray",
+          "log-ratio-eq"
+        ],
+        "solution_sha256": "471ab3b98103c08b9474a35c1a0c3d3ac0fab07e905f8648b1ba85a278f06ef2",
+        "sha256": "e7c4577fa83e8e827d27e4e70c01c4e6f8886414c4f27d1a81f9867347999414"
+      },
+      "PriorCross": {
+        "case": "erdos-733-crossings",
+        "declarations": [
+          "pair-count",
+          "upper",
+          "sandwich",
+          "pad"
+        ],
+        "solution_sha256": "404a9bd0148d1e16a9730719516e46f47877ff8dbd4f5d20087061a43f357ee0",
+        "sha256": "5841b32c3093fce558b61df0fa29930b23918546eb39d355f2859faa1d535e1d"
+      },
+      "PriorSquare": {
+        "case": "erdos-733-degree-two",
+        "declarations": [
+          "value",
+          "value-bound"
+        ],
+        "solution_sha256": "9e8f0034775131cc4b29f8a8060e03bda338d97374bf2770dc906758d249facb",
+        "sha256": "437d06467e00a9b07f718ab059fcc9746626ebcbd3679f9291355e88a9927142"
+      },
+      "PriorSparse": {
+        "case": "erdos-733-sparse",
+        "declarations": [
+          "bad-set",
+          "compare-counts",
+          "sparse-limit"
+        ],
+        "solution_sha256": "28d96661680abd2250fe57184e62d91b91e55e09d10c638a9e73e5d4299d733d",
+        "sha256": "667125a79136711562dea3302e0846dcf4cc1907edc62953d024ba34c6d1d747"
+      },
+      "PriorGrid": {
+        "case": "erdos-733-grid",
+        "declarations": [
+          "grid-mass",
+          "mass-upper",
+          "place",
+          "difference-zero"
+        ],
+        "solution_sha256": "6f7bfc353a7be49c7eba3bc05138411da8a697c90cab5ac25106d60049f4a42a",
+        "sha256": "8a1257faa2b73f8320f0127e33853f6d9f32a6d374167702027a511bc65f8ab0"
+      },
+      "PriorJoin": {
+        "case": "erdos-733-sum",
+        "declarations": [
+          "transfer",
+          "div-scale",
+          "g-scale",
+          "core-sum"
+        ],
+        "solution_sha256": "6890b52929504f6fa0884c708afa06d69d89c54dcab3f9802a824c0239b33a2a",
+        "sha256": "348b07ed4a8ee8cb15175c5698bf77231c372fc2ff4fed96f77063c9c50a728a"
+      }
+    },
+    "shared_modules": {
+      "Miner733.Drawings": "erdos-733",
+      "Miner733.Profiles": "erdos-733",
+      "Miner733.Estimates": "erdos-733"
+    },
+    "declarations": [
+      {
+        "id": "part-log-limit",
+        "name": "Dense733.use_part_log_limit",
+        "signature": ":\n    Tendsto (fun n : ℕ => Real.log (PartitionGrowth.p n) / Real.sqrt n) atTop\n      (𝓝 (Real.pi * Real.sqrt (2 / 3)))",
+        "coverage": "reuse",
+        "reuse_from": "PartitionGrowth.log_limit",
+        "term": "PartitionGrowth.log_limit",
+        "references": [
+          "partition-growth/log-limit"
+        ],
+        "node": "part-log-limit"
+      },
+      {
+        "id": "part-one-le",
+        "name": "Dense733.use_part_one_le",
+        "signature": "(n : ℕ) : 1 ≤ PartitionGrowth.p n",
+        "coverage": "reuse",
+        "reuse_from": "PartitionGrowth.one_le",
+        "term": "PartitionGrowth.one_le n",
+        "references": [
+          "partition-growth/one-le"
+        ],
+        "node": "part-one-le"
+      },
+      {
+        "id": "subset-lists",
+        "name": "Dense733.use_subset_lists",
+        "signature": "(n : ℕ) : boundedLists n ⊆ allLinesSequences n",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.subset_lists",
+        "term": "Cross733.subset_lists n",
+        "references": [
+          "erdos-733-crossings/subset-lists"
+        ],
+        "node": "subset-lists"
+      },
+      {
+        "id": "sandwich",
+        "name": "Dense733.use_sandwich",
+        "signature": "(n : ℕ) :\n    (boundedLists n).Finite ∧ 1 ≤ g n ∧ g n ≤ f n",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.sandwich",
+        "term": "Cross733.sandwich n",
+        "references": [
+          "erdos-733-crossings/sandwich"
+        ],
+        "node": "sandwich"
+      },
+      {
+        "id": "incidence-core",
+        "name": "Dense733.use_incidence_core",
+        "signature": "{n : ℕ} {X : List ℕ} (hX : X ∈ boundedLists n) :\n    (core X).sum ≤ 2*n",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.incidence_core",
+        "term": "Cross733.incidence_core hX",
+        "references": [
+          "erdos-733-crossings/incidence-core"
+        ],
+        "node": "incidence-core"
+      },
+      {
+        "id": "core-inj",
+        "name": "Dense733.use_core_inj",
+        "signature": "(n : ℕ) : Set.InjOn core (allLinesSequences n)",
+        "coverage": "reuse",
+        "reuse_from": "Profile733.core_inj",
+        "term": "Profile733.core_inj n",
+        "references": [
+          "erdos-733-profile/core-inj"
+        ],
+        "node": "core-inj"
+      },
+      {
+        "id": "evaluate",
+        "name": "Dense733.use_evaluate",
+        "signature": ": constant * Real.sqrt 2 = 2 * Real.pi / Real.sqrt 3",
+        "coverage": "reuse",
+        "reuse_from": "Square733.evaluate",
+        "term": "Square733.evaluate",
+        "references": [
+          "erdos-733-degree-two/evaluate"
+        ],
+        "node": "evaluate"
+      },
+      {
+        "id": "difference-zero",
+        "name": "Dense733.use_difference_zero",
+        "signature": "{e : ℕ → ℕ}\n    (he : Tendsto (fun n : ℕ => (e n : ℝ) / n) atTop (𝓝 0)) :\n    Tendsto (fun n : ℕ => rate n - max (2*Real.pi/Real.sqrt 3)\n      (Real.log (missed n (e n)).ncard / Real.sqrt n)) atTop (𝓝 0)",
+        "coverage": "reuse",
+        "reuse_from": "Grid733.difference_zero",
+        "term": "Grid733.difference_zero he",
+        "references": [
+          "erdos-733-grid/difference-zero"
+        ],
+        "node": "difference-zero"
+      },
+      {
+        "id": "transfer",
+        "name": "Dense733.use_transfer",
+        "signature": "{n r t e : ℕ} (ht : 2 ≤ t) (he : e ≤ t^2)\n    (hr : t*(6*(r.sqrt+1)) < r) :\n    (saturated n t (2*n-r)).ncard ≤ (missed (n+r) e).ncard",
+        "coverage": "reuse",
+        "reuse_from": "Join733.transfer",
+        "term": "Join733.transfer ht he hr",
+        "references": [
+          "erdos-733-sum/transfer"
+        ],
+        "node": "transfer"
+      },
+      {
+        "id": "g-scale",
+        "name": "Dense733.use_g_scale",
+        "signature": "{s : ℕ → ℕ} {q : ℝ} (hs : Tendsto s atTop atTop)\n    (hq : Tendsto (fun n : ℕ => (s n : ℝ)/n) atTop (𝓝 q)) :\n    Tendsto (fun n : ℕ => Real.log (g (s n)) / Real.sqrt n)\n      atTop (𝓝 (2*Real.pi/Real.sqrt 3 * Real.sqrt q))",
+        "coverage": "reuse",
+        "reuse_from": "Join733.g_scale",
+        "term": "Join733.g_scale hs hq",
+        "references": [
+          "erdos-733-sum/g-scale"
+        ],
+        "node": "g-scale"
+      },
+      {
+        "id": "div-scale",
+        "name": "Dense733.use_div_scale",
+        "signature": "(d : ℕ) (hd : 0 < d) :\n    Tendsto (fun n : ℕ => ((n/d : ℕ) : ℝ) / n) atTop (𝓝 (1/(d:ℝ)))",
+        "coverage": "reuse",
+        "reuse_from": "Join733.div_scale",
+        "term": "Join733.div_scale d hd",
+        "references": [
+          "erdos-733-sum/div-scale"
+        ],
+        "node": "div-scale"
+      },
+      {
+        "id": "core-sum",
+        "name": "Dense733.use_core_sum",
+        "signature": "{n : ℕ} {X : List ℕ} (hx : X ∈ allLinesSequences n)\n    {t : ℕ} (ht : 2 ≤ t) :\n    mass X t = ((core X).map (·-t)).sum",
+        "coverage": "reuse",
+        "reuse_from": "Join733.core_sum",
+        "term": "Join733.core_sum hx ht",
+        "references": [
+          "erdos-733-sum/core-sum"
+        ],
+        "node": "core-sum"
+      },
+      {
+        "id": "bundle-count",
+        "name": "Dense733.bundle_count",
+        "signature": "(M : Multiset ℕ) (t d j : ℕ) :\n    (bundles M t d).count j = if j < t+2 then M.count j / d else 0",
+        "coverage": "bridge",
+        "node": "bundle-count",
+        "references": [
+          "Multiset.count_sum'"
+        ]
+      },
+      {
+        "id": "bundle-le",
+        "name": "Dense733.bundle_le",
+        "signature": "(M : Multiset ℕ) (t d : ℕ) :\n    d • bundles M t d ≤ M",
+        "coverage": "new",
+        "node": "bundle-le",
+        "requires": [
+          "bundle-count"
+        ]
+      },
+      {
+        "id": "sum-le",
+        "name": "Dense733.sum_le",
+        "signature": "{M N : Multiset ℕ} (h : M ≤ N) : M.sum ≤ N.sum",
+        "coverage": "bridge",
+        "node": "sum-le",
+        "references": [
+          "Multiset.le_iff_exists_add"
+        ]
+      },
+      {
+        "id": "bundle-sum",
+        "name": "Dense733.bundle_sum",
+        "signature": "{M : Multiset ℕ} {n d : ℕ} (h : M.sum ≤ 2*n) (t : ℕ)\n    (hd : 0 < d) : (bundles M t d).sum ≤ 2*n/d",
+        "coverage": "new",
+        "node": "bundle-sum",
+        "requires": [
+          "bundle-le",
+          "sum-le"
+        ]
+      },
+      {
+        "id": "bundle-lower",
+        "name": "Dense733.bundle_lower",
+        "signature": "{M : Multiset ℕ} (hm : ∀ j ∈ M, 3 ≤ j)\n    (t d : ℕ) (j : ℕ) (hj : j ∈ bundles M t d) : 2 ≤ j",
+        "coverage": "new",
+        "node": "bundle-lower",
+        "requires": [
+          "bundle-count"
+        ]
+      },
+      {
+        "id": "mod-recover",
+        "name": "Dense733.mod_recover",
+        "signature": "{M N : Multiset ℕ} {t d : ℕ} (hd : 0 < d)\n    (hb : bundles M t d = bundles N t d) (hr : residues M t d = residues N t d)\n    {j : ℕ} (hj : j < t+2) : M.count j = N.count j",
+        "coverage": "new",
+        "node": "mod-recover",
+        "requires": [
+          "bundle-count"
+        ]
+      },
+      {
+        "id": "long-lower",
+        "name": "Dense733.long_lower",
+        "signature": "(M : Multiset ℕ) (t : ℕ) (j : ℕ) (hj : j ∈ long M t) :\n    2 ≤ j",
+        "coverage": "new",
+        "node": "long-lower"
+      },
+      {
+        "id": "long-sum",
+        "name": "Dense733.long_sum",
+        "signature": "{X : List ℕ} {n t : ℕ} (hx : X ∈ boundedLists n) (ht : 2 ≤ t) :\n    (long (core X) t).sum ≤ mass X t",
+        "coverage": "new",
+        "node": "long-sum",
+        "requires": [
+          "core-sum",
+          "subset-lists",
+          "sum-le"
+        ]
+      },
+      {
+        "id": "long-back",
+        "name": "Dense733.long_back",
+        "signature": "(M : Multiset ℕ) (t : ℕ) :\n    (long M t).map (·+t) = M.filter (t+2 ≤ ·)",
+        "coverage": "new",
+        "node": "long-back"
+      },
+      {
+        "id": "recover-all",
+        "name": "Dense733.recover_all",
+        "signature": "{M N : Multiset ℕ} {t d : ℕ} (hd : 0 < d)\n    (hl : long M t = long N t) (hb : bundles M t d = bundles N t d)\n    (hr : residues M t d = residues N t d) : M = N",
+        "coverage": "new",
+        "node": "recover-all",
+        "requires": [
+          "long-back",
+          "mod-recover"
+        ]
+      },
+      {
+        "id": "pack",
+        "name": "Dense733.pack",
+        "signature": "{M : Multiset ℕ} {b : ℕ} (hm : ∀ j ∈ M, 2 ≤ j) (hb : M.sum ≤ b) :\n    ∃ p : b.Partition, p.parts.filter (2 ≤ ·) = M",
+        "coverage": "new",
+        "node": "pack"
+      },
+      {
+        "id": "code-exists",
+        "name": "Dense733.code_exists",
+        "signature": "{X : List ℕ} {n t b d : ℕ} (ht : 2 ≤ t) (hd : 0 < d)\n    (hx : X ∈ light n t b) :\n    ∃ z : b.Partition × (2*n/d).Partition × (Fin (t+2) → Fin (d+1)),\n      z.1.parts.filter (2 ≤ ·) = long (core X) t ∧\n      z.2.1.parts.filter (2 ≤ ·) = bundles (core X) t d ∧\n      z.2.2 = residues (core X) t d",
+        "coverage": "new",
+        "node": "code-exists",
+        "requires": [
+          "bundle-lower",
+          "bundle-sum",
+          "incidence-core",
+          "long-lower",
+          "long-sum",
+          "pack"
+        ]
+      },
+      {
+        "id": "light-upper",
+        "name": "Dense733.light_upper",
+        "signature": "{n t b d : ℕ} (ht : 2 ≤ t) (hd : 0 < d) :\n    (light n t b).ncard ≤ cost n t b d",
+        "coverage": "new",
+        "node": "light-upper",
+        "requires": [
+          "code-exists",
+          "core-inj",
+          "recover-all",
+          "sandwich",
+          "subset-lists"
+        ]
+      },
+      {
+        "id": "light-split",
+        "name": "Dense733.light_split",
+        "signature": "(n t b : ℕ) :\n    g n = (light n t b).ncard + (saturated n t b).ncard",
+        "coverage": "new",
+        "node": "light-split",
+        "requires": [
+          "sandwich"
+        ]
+      },
+      {
+        "id": "finite-sum",
+        "name": "Dense733.finite_sum",
+        "signature": "{m r t e d : ℕ} (hd : 0 < d) (ht : 2 ≤ t) (he : e ≤ t^2)\n    (hr : t*(6*(r.sqrt+1)) < r) :\n    g m ≤ cost m t (2*m-r) d + (missed (m+r) e).ncard",
+        "coverage": "new",
+        "node": "finite-sum",
+        "requires": [
+          "light-split",
+          "light-upper",
+          "transfer"
+        ]
+      },
+      {
+        "id": "cutoff-bounds",
+        "name": "Dense733.cutoff_bounds",
+        "signature": "(e : ℕ → ℕ) (n : ℕ) :\n    2 ≤ cutoff e n ∧ e n ≤ cutoff e n ^ 2",
+        "coverage": "new",
+        "node": "cutoff-bounds"
+      },
+      {
+        "id": "cutoff-rate",
+        "name": "Dense733.cutoff_rate",
+        "signature": "{e : ℕ → ℕ}\n    (he : Tendsto (fun n : ℕ => (e n : ℝ)/n) atTop (𝓝 0)) :\n    Tendsto (fun n : ℕ => (cutoff e n : ℝ)/Real.sqrt n) atTop (𝓝 0)",
+        "coverage": "new",
+        "node": "cutoff-rate"
+      },
+      {
+        "id": "seed-fraction",
+        "name": "Dense733.seed_fraction",
+        "signature": "{d : ℕ} (hd : 2 ≤ d) :\n    Tendsto (fun n : ℕ => (seed n d : ℝ) / n) atTop (𝓝 (scale d))",
+        "coverage": "new",
+        "node": "seed-fraction",
+        "requires": [
+          "div-scale"
+        ]
+      },
+      {
+        "id": "seed-large",
+        "name": "Dense733.seed_large",
+        "signature": "{d : ℕ} (hd : 2 ≤ d) :\n    Tendsto (fun n => seed n d) atTop atTop",
+        "coverage": "new",
+        "node": "seed-large"
+      },
+      {
+        "id": "budget-fraction",
+        "name": "Dense733.budget_fraction",
+        "signature": "{d : ℕ} (hd : 2 ≤ d) :\n    Tendsto (fun n : ℕ => (budget n d : ℝ) / n) atTop (𝓝 (2*scale d - 1/d))",
+        "coverage": "new",
+        "node": "budget-fraction",
+        "requires": [
+          "div-scale",
+          "seed-fraction"
+        ]
+      },
+      {
+        "id": "budget-large",
+        "name": "Dense733.budget_large",
+        "signature": "{d : ℕ} (hd : 2 ≤ d) :\n    Tendsto (fun n => budget n d) atTop atTop",
+        "coverage": "new",
+        "node": "budget-large",
+        "requires": [
+          "seed-large"
+        ]
+      },
+      {
+        "id": "room-left",
+        "name": "Dense733.room_left",
+        "signature": "{e : ℕ → ℕ} {d : ℕ} (hd : 2 ≤ d)\n    (he : Tendsto (fun n : ℕ => (e n : ℝ)/n) atTop (𝓝 0)) :\n    ∀ᶠ n : ℕ in atTop, cutoff e n * (6*((n/d).sqrt+1)) < n/d",
+        "coverage": "new",
+        "node": "room-left",
+        "requires": [
+          "cutoff-rate",
+          "div-scale"
+        ]
+      },
+      {
+        "id": "combined",
+        "name": "Dense733.combined",
+        "signature": "{e : ℕ → ℕ} {d j : ℕ} (hd : 2 ≤ d) (hj : 0 < j)\n    (he : Tendsto (fun n : ℕ => (e n : ℝ)/n) atTop (𝓝 0)) :\n    ∀ᶠ n : ℕ in atTop, g (seed n d) ≤\n      cost (seed n d) (cutoff e n) (budget n d) j + (missed n (e n)).ncard",
+        "coverage": "new",
+        "node": "combined",
+        "requires": [
+          "cutoff-bounds",
+          "finite-sum",
+          "room-left"
+        ]
+      },
+      {
+        "id": "partition-scale",
+        "name": "Dense733.partition_scale",
+        "signature": "{s : ℕ → ℕ} {x : ℝ}\n    (hs : Tendsto s atTop atTop) (hx : Tendsto (fun n : ℕ => (s n : ℝ)/n) atTop (𝓝 x)) :\n    Tendsto (fun n : ℕ => Real.log (PartitionGrowth.p (s n)) / Real.sqrt n)\n      atTop (𝓝 (C * Real.sqrt x))",
+        "coverage": "new",
+        "node": "partition-scale",
+        "requires": [
+          "part-log-limit"
+        ]
+      },
+      {
+        "id": "secondary",
+        "name": "Dense733.secondary",
+        "signature": "{d j : ℕ} (hd : 2 ≤ d) (hj : 0 < j) :\n    Tendsto (fun n : ℕ => Real.log (PartitionGrowth.p (2*seed n d / j)) / Real.sqrt n)\n      atTop (𝓝 (C * Real.sqrt (2*scale d / j)))",
+        "coverage": "new",
+        "node": "secondary",
+        "requires": [
+          "div-scale",
+          "partition-scale",
+          "seed-fraction",
+          "seed-large"
+        ]
+      },
+      {
+        "id": "cost-log",
+        "name": "Dense733.cost_log",
+        "signature": "(m t b j : ℕ) :\n    0 < (cost m t b j : ℝ) ∧\n    Real.log (cost m t b j) =\n      Real.log (PartitionGrowth.p b) + Real.log (PartitionGrowth.p (2*m/j)) +\n      ((t:ℝ)+2) * Real.log (j+1 : ℝ)",
+        "coverage": "new",
+        "node": "cost-log",
+        "requires": [
+          "part-one-le"
+        ]
+      },
+      {
+        "id": "cost-limit",
+        "name": "Dense733.cost_limit",
+        "signature": "{e : ℕ → ℕ} {d j : ℕ} (hd : 2 ≤ d) (hj : 0 < j)\n    (he : Tendsto (fun n : ℕ => (e n:ℝ)/n) atTop (𝓝 0)) :\n    Tendsto (fun n : ℕ => Real.log (cost (seed n d) (cutoff e n) (budget n d) j) / Real.sqrt n)\n      atTop (𝓝 (C * Real.sqrt (2 * scale d - 1 / d) + C * Real.sqrt (2 * scale d / j)))",
+        "coverage": "new",
+        "node": "cost-limit",
+        "requires": [
+          "budget-fraction",
+          "budget-large",
+          "cost-log",
+          "cutoff-rate",
+          "partition-scale",
+          "secondary"
+        ]
+      },
+      {
+        "id": "seed-limit",
+        "name": "Dense733.seed_limit",
+        "signature": ":\n    Tendsto (fun d : ℕ => K * Real.sqrt (scale d)) atTop (𝓝 K)",
+        "coverage": "bridge",
+        "node": "seed-limit",
+        "references": [
+          "Real.continuous_sqrt"
+        ]
+      },
+      {
+        "id": "gap",
+        "name": "Dense733.gap",
+        "signature": "{d : ℕ} (hd : 2 ≤ d) :\n    C * Real.sqrt (2 * scale d - 1/(d:ℝ)) < K * Real.sqrt (scale d)",
+        "coverage": "new",
+        "node": "gap",
+        "requires": [
+          "evaluate"
+        ]
+      },
+      {
+        "id": "pick-size",
+        "name": "Dense733.pick_size",
+        "signature": "{d : ℕ} (hd : 2 ≤ d) :\n    ∃ j : ℕ, 0 < j ∧ C * Real.sqrt (2*scale d - 1/d) +\n      C * Real.sqrt (2*scale d/j) < K * Real.sqrt (scale d)",
+        "coverage": "new",
+        "node": "pick-size",
+        "requires": [
+          "gap"
+        ]
+      },
+      {
+        "id": "twice-small",
+        "name": "Dense733.twice_small",
+        "signature": "{u v : ℕ → ℕ} {a b : ℝ} (hab : a < b)\n    (hu : Tendsto (fun n : ℕ => Real.log (u n) / Real.sqrt n) atTop (𝓝 a))\n    (hv : Tendsto (fun n : ℕ => Real.log (v n) / Real.sqrt n) atTop (𝓝 b))\n    (h1 : ∀ n, 0 < (u n : ℝ)) (h2 : ∀ n, 0 < (v n : ℝ)) :\n    ∀ᶠ n : ℕ in atTop, 2 * u n < v n",
+        "coverage": "new",
+        "node": "twice-small"
+      },
+      {
+        "id": "half",
+        "name": "Dense733.half",
+        "signature": "{e : ℕ → ℕ} {d : ℕ} (hd : 2 ≤ d)\n    (he : Tendsto (fun n : ℕ => (e n:ℝ)/n) atTop (𝓝 0)) :\n    ∀ᶠ n : ℕ in atTop, g (seed n d) < 2 * (missed n (e n)).ncard",
+        "coverage": "new",
+        "node": "half",
+        "requires": [
+          "combined",
+          "cost-limit",
+          "cost-log",
+          "g-scale",
+          "pick-size",
+          "sandwich",
+          "seed-fraction",
+          "seed-large",
+          "twice-small"
+        ]
+      },
+      {
+        "id": "eventual",
+        "name": "Dense733.eventual",
+        "signature": "{e : ℕ → ℕ} {a : ℝ} (ha : a < K)\n    (he : Tendsto (fun n : ℕ => (e n:ℝ)/n) atTop (𝓝 0)) :\n    ∀ᶠ n : ℕ in atTop, a < leftRate e n",
+        "coverage": "new",
+        "node": "eventual",
+        "requires": [
+          "g-scale",
+          "half",
+          "sandwich",
+          "seed-fraction",
+          "seed-large",
+          "seed-limit"
+        ]
+      },
+      {
+        "id": "abundance",
+        "name": "Dense733.abundance",
+        "signature": "{e : ℕ → ℕ} {a : ℝ} (ha : a < K)\n    (he : Tendsto (fun n : ℕ => (e n:ℝ)/n) atTop (𝓝 0)) :\n    ∀ᶠ n : ℕ in atTop, Real.exp (a * Real.sqrt n) < ((missed n (e n)).ncard : ℝ)",
+        "coverage": "new",
+        "node": "abundance",
+        "requires": [
+          "eventual",
+          "half"
+        ]
+      },
+      {
+        "id": "floor-difference",
+        "name": "Dense733.floor_difference",
+        "signature": "{e : ℕ → ℕ}\n    (he : Tendsto (fun n : ℕ => (e n:ℝ)/n) atTop (𝓝 0)) :\n    Tendsto (fun n : ℕ => max K (leftRate e n) - leftRate e n) atTop (𝓝 0)",
+        "coverage": "new",
+        "node": "floor-difference",
+        "requires": [
+          "eventual"
+        ]
+      },
+      {
+        "id": "same-rate",
+        "name": "Dense733.same_rate",
+        "signature": "{e : ℕ → ℕ}\n    (he : Tendsto (fun n : ℕ => (e n:ℝ)/n) atTop (𝓝 0)) :\n    Tendsto (fun n : ℕ => rate n - leftRate e n) atTop (𝓝 0)",
+        "coverage": "new",
+        "node": "same-rate",
+        "requires": [
+          "difference-zero",
+          "floor-difference"
+        ]
+      },
+      {
+        "id": "limit-transfer",
+        "name": "Dense733.limit_transfer",
+        "signature": "{e : ℕ → ℕ} {L : ℝ}\n    (he : Tendsto (fun n : ℕ => (e n:ℝ)/n) atTop (𝓝 0)) :\n    Tendsto rate atTop (𝓝 L) ↔ Tendsto (leftRate e) atTop (𝓝 L)",
+        "coverage": "new",
+        "node": "limit-transfer",
+        "requires": [
+          "same-rate"
+        ]
+      },
+      {
+        "id": "share-log",
+        "name": "Dense733.share_log",
+        "signature": "{e : ℕ → ℕ}\n    (he : Tendsto (fun n : ℕ => (e n:ℝ)/n) atTop (𝓝 0)) :\n    Tendsto (fun n : ℕ => Real.log (((missed n (e n)).ncard:ℝ) / f n) / Real.sqrt n)\n      atTop (𝓝 0)",
+        "coverage": "new",
+        "node": "share-log",
+        "requires": [
+          "half",
+          "same-rate",
+          "sandwich"
+        ]
+      },
+      {
+        "id": "share-lower",
+        "name": "Dense733.share_lower",
+        "signature": "{e : ℕ → ℕ} {a : ℝ} (ha : 0 < a)\n    (he : Tendsto (fun n : ℕ => (e n:ℝ)/n) atTop (𝓝 0)) :\n    ∀ᶠ n : ℕ in atTop, Real.exp (-a * Real.sqrt n) < ((missed n (e n)).ncard:ℝ) / f n",
+        "coverage": "new",
+        "node": "share-lower",
+        "requires": [
+          "half",
+          "sandwich",
+          "share-log"
+        ]
+      },
+      {
+        "id": "extend-zero",
+        "name": "Dense733.extend_zero",
+        "signature": "{u v : ℕ → ℕ} (hu : StrictMono u)\n    (hv : Tendsto (fun i : ℕ => (v i : ℝ)/u i) atTop (𝓝 0)) :\n    Tendsto (fun n : ℕ => ((Function.extend u v (fun _ => 0) n : ℕ) : ℝ) / n) atTop (𝓝 0)",
+        "coverage": "bridge",
+        "node": "extend-zero",
+        "references": [
+          "Function.Injective.extend_apply"
+        ]
+      },
+      {
+        "id": "uniformize",
+        "name": "Dense733.uniformize",
+        "signature": "{P : ℕ → ℕ → Prop}\n    (h : ∀ e : ℕ → ℕ, Tendsto (fun n : ℕ => (e n:ℝ)/n) atTop (𝓝 0) →\n      ∀ᶠ n : ℕ in atTop, P n (e n)) :\n    ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, (k:ℝ) ≤ δ*n → P n k",
+        "coverage": "new",
+        "node": "uniformize",
+        "requires": [
+          "extend-zero"
+        ]
+      },
+      {
+        "id": "uniform-abundance",
+        "name": "Dense733.uniform_abundance",
+        "signature": "{a : ℝ} (ha : a < K) :\n    ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, (k:ℝ) ≤ δ*n →\n      Real.exp (a*Real.sqrt n) < ((missed n k).ncard:ℝ)",
+        "coverage": "new",
+        "node": "uniform-abundance",
+        "requires": [
+          "abundance",
+          "uniformize"
+        ]
+      },
+      {
+        "id": "uniform-share",
+        "name": "Dense733.uniform_share",
+        "signature": "{a : ℝ} (ha : 0 < a) :\n    ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, (k:ℝ) ≤ δ*n →\n      Real.exp (-a*Real.sqrt n) < ((missed n k).ncard:ℝ) / f n",
+        "coverage": "new",
+        "node": "uniform-share",
+        "requires": [
+          "share-lower",
+          "uniformize"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "bundle",
+        "declarations": [
+          "bundle-count",
+          "bundle-le",
+          "sum-le"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "cost",
+        "declarations": [
+          "bundle-sum",
+          "bundle-lower"
+        ],
+        "estimated_lines": 16
+      },
+      {
+        "id": "residue",
+        "declarations": [
+          "mod-recover"
+        ],
+        "estimated_lines": 12
+      },
+      {
+        "id": "high",
+        "declarations": [
+          "long-lower",
+          "long-sum",
+          "long-back"
+        ],
+        "estimated_lines": 21
+      },
+      {
+        "id": "decode",
+        "declarations": [
+          "recover-all"
+        ],
+        "estimated_lines": 11
+      },
+      {
+        "id": "pack",
+        "declarations": [
+          "pack"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "encode",
+        "declarations": [
+          "code-exists",
+          "light-upper"
+        ],
+        "estimated_lines": 29
+      },
+      {
+        "id": "classify",
+        "declarations": [
+          "light-split",
+          "finite-sum"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "cutoff",
+        "declarations": [
+          "cutoff-bounds",
+          "cutoff-rate"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "seed",
+        "declarations": [
+          "seed-fraction",
+          "seed-large"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "budget",
+        "declarations": [
+          "budget-fraction",
+          "budget-large"
+        ],
+        "estimated_lines": 16
+      },
+      {
+        "id": "room",
+        "declarations": [
+          "room-left",
+          "combined"
+        ],
+        "estimated_lines": 36
+      },
+      {
+        "id": "part",
+        "declarations": [
+          "partition-scale",
+          "secondary"
+        ],
+        "estimated_lines": 27
+      },
+      {
+        "id": "price",
+        "declarations": [
+          "cost-log",
+          "cost-limit"
+        ],
+        "estimated_lines": 29
+      },
+      {
+        "id": "gap",
+        "declarations": [
+          "seed-limit",
+          "gap",
+          "pick-size"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "compare",
+        "declarations": [
+          "twice-small",
+          "half"
+        ],
+        "estimated_lines": 25
+      },
+      {
+        "id": "abundant",
+        "declarations": [
+          "eventual",
+          "abundance"
+        ],
+        "estimated_lines": 27
+      },
+      {
+        "id": "floor",
+        "declarations": [
+          "floor-difference"
+        ],
+        "estimated_lines": 12
+      },
+      {
+        "id": "transfer",
+        "declarations": [
+          "same-rate",
+          "limit-transfer"
+        ],
+        "estimated_lines": 16
+      },
+      {
+        "id": "ratio",
+        "declarations": [
+          "share-log",
+          "share-lower"
+        ],
+        "estimated_lines": 22
+      },
+      {
+        "id": "extend",
+        "declarations": [
+          "extend-zero"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "uniform",
+        "declarations": [
+          "uniformize",
+          "uniform-abundance",
+          "uniform-share"
+        ],
+        "estimated_lines": 36
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "recover-all": {
+          "spec": "DenseTarget.recovery",
+          "scope": "exact"
+        },
+        "light-upper": {
+          "spec": "DenseTarget.lightCount",
+          "scope": "exact"
+        },
+        "finite-sum": {
+          "spec": "DenseTarget.combine",
+          "scope": "exact"
+        },
+        "cutoff-rate": {
+          "spec": "DenseTarget.cutoff",
+          "scope": "exact"
+        },
+        "room-left": {
+          "spec": "DenseTarget.room",
+          "scope": "exact"
+        },
+        "cost-limit": {
+          "spec": "DenseTarget.cost",
+          "scope": "exact"
+        },
+        "gap": {
+          "spec": "DenseTarget.gap",
+          "scope": "exact"
+        },
+        "half": {
+          "spec": "DenseTarget.half",
+          "scope": "exact"
+        },
+        "abundance": {
+          "spec": "DenseTarget.abundance",
+          "scope": "exact"
+        },
+        "same-rate": {
+          "spec": "DenseTarget.difference",
+          "scope": "exact"
+        },
+        "limit-transfer": {
+          "spec": "DenseTarget.limit",
+          "scope": "exact"
+        },
+        "share-log": {
+          "spec": "DenseTarget.logShare",
+          "scope": "exact"
+        },
+        "share-lower": {
+          "spec": "DenseTarget.lower",
+          "scope": "exact"
+        },
+        "uniform-abundance": {
+          "spec": "DenseTarget.uniform",
+          "scope": "exact"
+        },
+        "uniform-share": {
+          "spec": "DenseTarget.uniformShare",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

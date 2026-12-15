@@ -1,0 +1,4 @@
+{
+  "liminf-bound": "by\n  obtain ⟨C, _, hb⟩ := use_bound\n  have hu := isBoundedUnder_of_eventually_le (f := atTop)\n    (u := rate) (Eventually.of_forall fun n => (hb n).2)\n  rw [← pencil_limit.liminf_eq]\n  exact liminf_le_liminf ((eventually_gt_atTop 0).mono fun _ hn => pencil_rate_le hn)\n    pencil_limit.isBoundedUnder_ge hu.isCoboundedUnder_ge",
+  "lower-exp": "by\n  filter_upwards [eventually_gt_atTop 0, pencil_limit.eventually (lt_mem_nhds hc)] with n hn he\n  have hp : 1 ≤ f n := use_one_le n\n  apply (Real.lt_log_iff_exp_lt (by positivity)).mp\n  exact (lt_div_iff₀ (by positivity : 0 < Real.sqrt n)).mp\n    (he.trans_le (pencil_rate_le hn))"
+}

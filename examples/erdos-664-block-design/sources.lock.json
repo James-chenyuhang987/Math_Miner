@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "repo": "miraleung/formal-conjectures-proofs",
+  "revision": "1c0bc1e398939d7f6bb512efbb0c844a60a33041",
+  "prefix": "erdos-664-block-design/Erdos664",
+  "modules": [
+    {
+      "name": "NieSupport",
+      "path": "Proof.lean",
+      "replace": [
+        [
+          "module\n\npublic import Mathlib",
+          "-- Math Miner adapts this file to Lean 4.30.0. Selected definitions are public.\n\nimport Mathlib"
+        ],
+        [
+          "private inductive PG ",
+          "inductive PG "
+        ],
+        [
+          "private instance instFintypePG ",
+          "instance instFintypePG "
+        ],
+        [
+          "private theorem card_PG ",
+          "theorem card_PG "
+        ],
+        [
+          "private theorem sum_linePts_inter_card ",
+          "theorem sum_linePts_inter_card "
+        ],
+        [
+          "private def inc ",
+          "def inc "
+        ],
+        [
+          "private def linePts ",
+          "def linePts "
+        ],
+        [
+          "private theorem mem_linePts ",
+          "theorem mem_linePts "
+        ],
+        [
+          "private theorem existsUnique_line ",
+          "theorem existsUnique_line "
+        ],
+        [
+          "private theorem linePts_card ",
+          "theorem linePts_card "
+        ],
+        [
+          "private noncomputable def containerCNext ",
+          "noncomputable def containerCNext "
+        ],
+        [
+          "private noncomputable def containerAlpha ",
+          "noncomputable def containerAlpha "
+        ],
+        [
+          "private noncomputable def containerBeta ",
+          "noncomputable def containerBeta "
+        ],
+        [
+          "private noncomputable def containerMinTauN ",
+          "noncomputable def containerMinTauN "
+        ],
+        [
+          "private noncomputable def containerMaxTau ",
+          "noncomputable def containerMaxTau "
+        ],
+        [
+          "private lemma containerAlpha_pos ",
+          "lemma containerAlpha_pos "
+        ],
+        [
+          "private lemma containerAlpha_lt_one ",
+          "lemma containerAlpha_lt_one "
+        ],
+        [
+          "private lemma containerBeta_nonneg ",
+          "lemma containerBeta_nonneg "
+        ],
+        [
+          "private lemma containerMaxTau_pos ",
+          "lemma containerMaxTau_pos "
+        ],
+        [
+          "private theorem iterated_containers ",
+          "theorem iterated_containers "
+        ],
+        [
+          "private lemma card_powerset_split ",
+          "lemma card_powerset_split "
+        ],
+        [
+          "private lemma card_powerset_hit_disjoint ",
+          "lemma card_powerset_hit_disjoint "
+        ],
+        [
+          "private theorem exists_disjoint_light_lines ",
+          "theorem exists_disjoint_light_lines "
+        ],
+        [
+          "private lemma real_log_le_rpow_div ",
+          "lemma real_log_le_rpow_div "
+        ],
+        [
+          "namespace Erdos664BlockDesign\n",
+          "namespace Erdos664BlockDesign\nlocal notation \"ite_eq_left\" => if_pos\nlocal notation \"ite_eq_right\" => if_neg\nlocal notation \"dite_eq_left\" => dif_pos\nlocal notation \"dite_eq_right\" => dif_neg\n"
+        ]
+      ],
+      "keep_lines": [
+        [
+          1,
+          18
+        ],
+        [
+          41,
+          2582
+        ],
+        [
+          2673,
+          2705
+        ],
+        [
+          2720,
+          2928
+        ],
+        [
+          3408,
+          3408
+        ],
+        [
+          3501,
+          3501
+        ]
+      ],
+      "upstream_sha256": "852ca7f824c16b94479d22a466c3d83265e9dc9dca582ebb748f41e4be1547c6",
+      "sha256": "2351d18fcaeca36a3ae75c4a79d20ce0dd148db9dc995927879eebf5b7a16bed"
+    }
+  ]
+}

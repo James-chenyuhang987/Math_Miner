@@ -1,0 +1,5 @@
+{
+  "regular-sum": "by\n  let r := fun (l : Line) (x : Point) => x ∈ l.val\n  change (∑ l ∈ A, (Finset.bipartiteAbove r (P \\ E) l).card) ≤ _\n  rw [Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow]\n  calc\n    _ ≤ ∑ _ ∈ P \\ E, 2 := by\n      apply Finset.sum_le_sum\n      intro x hx\n      apply hc x hx\n      intro l hl\n      obtain ⟨hm,hi⟩ := Finset.mem_filter.mp hl\n      exact ⟨ha l hm,hi⟩\n    _ = 2 * (P \\ E).card := by simp [mul_comm]\n    _ ≤ _ := Nat.mul_le_mul_left _ (Finset.card_le_card Finset.sdiff_subset)",
+  "divide-room": "by\n  unfold room\n  suffices t - 2*n ≤ 2*n/d by omega\n  rw [Nat.le_div_iff_mul_le hd, Nat.sub_mul, mul_comm t, mul_comm (2*n)]\n  rw [add_mul, one_mul] at ht\n  omega",
+  "charge": "by\n  apply divide_room hd\n  rw [lineSizeMultiset, Multiset.map_map, Finset.sum_map_val, Finset.mul_sum]\n  apply le_trans _ (Nat.mul_le_mul_left (d+1) (regular_sum hc ha))\n  rw [Finset.mul_sum]\n  exact Finset.sum_le_sum (fun l hl => hk l hl)"
+}

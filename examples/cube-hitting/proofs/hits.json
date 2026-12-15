@@ -1,0 +1,3 @@
+{
+  "count": "by\n  apply le_trans _ (total hp hU hs hN)\n  have hh : ∀ X ∈ hits U S I, weight p S I X = 1 := by\n    intro X hX\n    apply prod_eq_one\n    intro j hj\n    simp [miss, (mem_filter.mp hX).2 j hj]\n  calc\n    _ = ∑ X ∈ hits U S I, weight p S I X := by\n      rw [sum_congr rfl hh]\n      simp\n    _ ≤ _ := sum_le_sum_of_subset_of_nonneg (filter_subset _ _)\n      (fun X _ _ => (weight_bounds hp hs X).1)"
+}

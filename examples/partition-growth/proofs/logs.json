@@ -1,0 +1,4 @@
+{
+  "log-upper": "by\n  rw [← constant_eq]\n  exact (Real.log_le_iff_le_exp (lt_of_lt_of_le zero_lt_one (one_le n))).mpr (p_upper n)",
+  "eventually-log": "by\n  obtain ⟨b,hcb,hb⟩ := exists_between hc\n  obtain ⟨A,hA,h⟩ := exponential_lower hb\n  have h₀ : Tendsto (fun n : ℕ => Real.log A / Real.sqrt n) atTop (𝓝 0) :=\n    tendsto_const_nhds.div_atTop (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop)\n  filter_upwards [eventually_gt_atTop 0, h₀.eventually\n    (lt_mem_nhds (show c-b < 0 by linarith))] with n hn he\n  have hi := Real.log_le_log (by positivity) (h n)\n  rw [Real.log_mul hA.ne' (Real.exp_pos _).ne', Real.log_exp] at hi\n  have hs : 0 < Real.sqrt n := by positivity\n  rw [lt_div_iff₀ hs] at he ⊢\n  linarith"
+}

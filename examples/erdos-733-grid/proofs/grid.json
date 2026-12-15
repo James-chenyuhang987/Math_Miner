@@ -1,0 +1,5 @@
+{
+  "grid-inj": "by\n  intro a b h\n  have x := congrArg (fun p : Point => p 0) h\n  have y := congrArg (fun p : Point => p 1) h\n  simp [gridMap] at x y\n  apply Prod.ext _ y\n  simpa [y] using x",
+  "board-card": "by\n  rw [board,Finset.card_image_of_injective _ grid_inj,Finset.card_product,Finset.card_range,sq]",
+  "place": "by\n  rw [← board_card] at h\n  exact Finset.exists_subset_card_eq h"
+}

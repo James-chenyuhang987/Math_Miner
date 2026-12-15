@@ -1,0 +1,4 @@
+{
+  "room-upper": "by\n  have hm : (↑(2*n / d) : ℝ) * d ≤ 2 * n := by exact_mod_cast Nat.div_mul_le_self (2*n) d\n  have ht := (le_div_iff₀ (by exact_mod_cast hd : (0:ℝ) < d)).mpr hm\n  unfold room\n  rw [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,add_mul,div_mul_eq_mul_div]\n  gcongr",
+  "money-bound": "by\n  have ht : 0 < room n d := by unfold room; positivity\n  have hx : 0 ≤ Real.log (PartitionGrowth.p (room n d)) :=\n    Real.log_nonneg (use_part_one_le _)\n  have he := Real.sqrt_le_sqrt (room_upper hd n)\n  rw [Real.sqrt_mul (by positivity)] at he\n  rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by positivity), mul_assoc]\n  exact mul_le_mul_of_nonneg_left he hx"
+}

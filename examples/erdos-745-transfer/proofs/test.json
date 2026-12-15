@@ -1,0 +1,4 @@
+{
+  "test-limit": "by\n  obtain ⟨L,hL⟩ := hf\n  obtain ⟨C,hC⟩ := hb\n  let g := fun x : Seq 2 ↦ f (fun i : J ↦ signal x i)\n  have hg : Continuous g := hL.continuous.comp (observe_cont J)\n  let F := BoundedContinuousFunction.mkOfBound ⟨g,hg⟩ C (fun _ _ ↦ hC _ _)\n  exact ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mp ht F",
+  "same-limits": "by\n  apply match_by_tests\n  intro J f hb hf\n  apply sub_eq_zero.mp\n  exact tendsto_nhds_unique ((test_limit hρ J f hb hf).sub (test_limit hσ J f hb hf))\n    ((h J f hb hf).comp hφ)"
+}

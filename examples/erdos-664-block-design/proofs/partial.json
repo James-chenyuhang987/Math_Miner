@@ -1,0 +1,5 @@
+{
+  "partial-of-balanced": "by\n  intro i j hij\n  rw [Finset.card_le_one]\n  intro x hx y hy\n  by_contra hxy\n  obtain ⟨hxi,hxj⟩ := mem_inter.mp hx\n  obtain ⟨hyi,hyj⟩ := mem_inter.mp hy\n  exact hij ((h x y hxy).unique ⟨hxi,hyi⟩ ⟨hxj,hyj⟩)",
+  "no-partial-bound": "by\n  rintro ⟨K,hK⟩\n  exact no_bound hc ⟨K,fun n m A hsize hbal => hK n m A hsize (partial_of_balanced hbal)⟩",
+  "erdos-664": "by\n  intro h\n  exact no_partial_bound (by norm_num : (2:ℝ)/5 < 1) (h _ (by norm_num) (by norm_num))"
+}

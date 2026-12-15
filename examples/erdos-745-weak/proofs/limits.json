@@ -1,0 +1,5 @@
+{
+  "prefix-limit": "by\n  exact ((prefix_cont k).tendsto ν).comp h",
+  "prefix-converse": "by\n  refine tendsto_of_subseq_tendsto ?_\n  intro φ hφ\n  have hn : ∀ᶠ n in atTop, eligible p A ((s ∘ φ) n) ((μ ∘ φ) n) := hφ.eventually h\n  obtain ⟨ρ,ψ,hψ,ht⟩ := ref_subsequence hp A hA _ _ hn\n  have hf : p ≠ ⊤ := by intro he; rw [he,ENNReal.toReal_top] at hp; linarith\n  have he : ρ = ν := by\n    apply law_ext hf\n    intro k\n    exact tendsto_nhds_unique (prefix_limit ht k) ((hν k).comp (hφ.comp hψ.tendsto_atTop))\n  exact ⟨ψ,he ▸ ht⟩",
+  "weak-iff-prefix": "by\n  exact ⟨fun ht ↦ prefix_limit ht,prefix_converse hp A hA s μ h ν⟩"
+}

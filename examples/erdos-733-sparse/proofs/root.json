@@ -1,0 +1,4 @@
+{
+  "sqrt-fraction": "by\n  have ht := Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop\n  refine squeeze_zero' (Eventually.of_forall (fun n => by positivity)) ?_ ht.inv_tendsto_atTop\n  filter_upwards [eventually_gt_atTop 0] with n hn\n  have hx : (n.sqrt : ℝ) ≤ Real.sqrt n := by\n    apply Real.le_sqrt (by positivity) (by positivity) |>.mpr\n    rw [sq]\n    exact_mod_cast Nat.sqrt_le n\n  change _ ≤ (Real.sqrt n)⁻¹\n  rw [← one_div,div_le_div_iff₀ (by positivity) (by positivity),one_mul]\n  exact (mul_le_mul_of_nonneg_right hx (Real.sqrt_nonneg _)).trans_eq\n    (Real.mul_self_sqrt (by positivity))",
+  "sqrt-limit": "by\n  exact sparse_limit (e := Nat.sqrt) sqrt_fraction"
+}

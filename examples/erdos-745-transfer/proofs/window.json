@@ -1,0 +1,5 @@
+{
+  "root-error": "by\n  have h := ref_rs_tendsto.inv_tendsto_atTop.sqrt\n  rw [Real.sqrt_zero] at h\n  refine h.congr' ?_\n  filter_upwards [eventually_ge_atTop 1] with n hn\n  have ht := ref_rs_pos hn\n  have hd := criticalScale_pos hn\n  have he : (rootScale n)⁻¹ = (n:ℝ) / criticalScale n^2 := by\n    rw [← ref_rs_sq,← ref_rs_cube]; field_simp\n  change Real.sqrt (rootScale n)⁻¹ = _\n  rw [he,Real.sqrt_div (by positivity),Real.sqrt_sq hd.le]",
+  "room-eventual": "by\n  filter_upwards [ref_rs_tendsto.eventually_ge_atTop (4*A)] with n hn\n  intro m hm\n  have hw : A * criticalScale n ≤ (n:ℝ)/4 := by\n    rw [← ref_rs_sq,← ref_rs_cube]\n    nlinarith [mul_le_mul_of_nonneg_right hn (sq_nonneg (rootScale n))]\n  have ha := (le_abs_self _).trans (hm.trans hw)\n  exact_mod_cast (show (4:ℝ)*m ≤ 3*n by linarith)",
+  "unit-eventual": "by\n  filter_upwards [ref_rs_tendsto.eventually_ge_atTop A,eventually_ge_atTop 1] with n hn hn'\n  intro lam hl\n  have hu : |lam-1| ≤ 1 := hl.trans (div_le_one_of_le₀ hn (ref_rs_pos hn').le)\n  exact ⟨by linarith [(abs_le.mp hu).1],by linarith [(abs_le.mp hu).2]⟩"
+}

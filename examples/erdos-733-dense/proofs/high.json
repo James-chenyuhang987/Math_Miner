@@ -1,0 +1,5 @@
+{
+  "long-lower": "by\n  obtain ⟨x,hx,rfl⟩ := Multiset.mem_map.mp hj\n  have h : t+2 ≤ x := (Multiset.mem_filter.mp hx).2\n  omega",
+  "long-sum": "by\n  rw [use_core_sum (use_subset_lists n hx) ht]\n  apply sum_le\n  exact Multiset.map_le_map (Multiset.filter_le _ _)",
+  "long-back": "by\n  rw [long,Multiset.map_map]\n  conv_rhs => rw [← Multiset.map_id (M.filter (t+2 ≤ ·))]\n  apply Multiset.map_congr rfl\n  intro j hj\n  have h : t+2 ≤ j := (Multiset.mem_filter.mp hj).2\n  exact Nat.sub_add_cancel (by omega)"
+}

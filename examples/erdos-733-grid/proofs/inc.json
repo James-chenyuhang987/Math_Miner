@@ -1,0 +1,4 @@
+{
+  "incidence-swap": "by\n  exact Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow\n    (fun (l : Line) (x : Point) => x ∈ l.val)",
+  "restricted-incidence": "by\n  have hz : ∑ x ∈ E, excess L x = ∑ x ∈ P, excess L x := by\n    apply Finset.sum_subset he\n    intro x hx hn\n    apply Nat.sub_eq_zero_of_le\n    apply hc x (Finset.mem_sdiff.mpr ⟨hx,hn⟩)\n    intro l h\n    obtain ⟨hm,hi⟩ := Finset.mem_filter.mp h\n    exact ⟨hl l hm,hi⟩\n  rw [incidence_swap]\n  calc\n    _ ≤ ∑ x ∈ P, (2 + excess L x) := by\n      apply Finset.sum_le_sum\n      intro x _\n      unfold excess\n      omega\n    _ = 2*P.card + ∑ x ∈ E, excess L x := by\n      rw [Finset.sum_add_distrib,hz]\n      simp [mul_comm]\n    _ ≤ _ := Nat.add_le_add_left (first_moment L ht) _"
+}

@@ -1,0 +1,3 @@
+{
+  "build": "by\n  letI : Fact q.Prime := ⟨hp⟩\n  obtain ⟨R,hR,hb⟩ := Log664.select (start hs he).1 he hq hub\n  obtain ⟨A,hbal,hbad,hsize⟩ := relabel R hb\n  have hn : R.card ≤ planeN q := (card_le_univ R).trans_eq (pg_size q)\n  refine ⟨R.card,A,hn,total_size hs R hR,hbal,hbad,?_⟩\n  intro i\n  obtain ⟨l,hl⟩ := hsize i\n  apply from_density hp.pos hs hn\n  rw [hl]\n  simpa only [line_size] using preserve hs (hR l)"
+}

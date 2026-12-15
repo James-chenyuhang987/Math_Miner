@@ -1,0 +1,5 @@
+{
+  "weight-power": "by\n  rw [weight, Real.div_rpow hc (criticalScale_nonneg _),criticalScale,\n    ← Real.rpow_mul (by positivity), Nat.cast_add,Nat.cast_one,mul_one_div]\n  exact div_le_div_of_nonneg_left (by positivity) (by positivity)\n    ((Real.rpow_le_rpow_of_exponent_le (by simp) (show (2/3)*p.toReal ≤ 1 by linarith)).trans\n      (Real.rpow_one _).le)",
+  "norm-lower": "by\n  rw [lp.norm_rpow_eq_tsum hp,Finset.mul_sum]\n  refine le_trans (Finset.sum_le_sum ?_) ((lp.hasSum_norm hp x).summable.sum_le_tsum _\n    (fun i _ ↦ by positivity))\n  exact fun i hi ↦ (weight_power hu hc i).trans\n    (Real.rpow_le_rpow (weight_nonneg hc i) (hx i (Finset.mem_range.mp hi)) hp.le)",
+  "norm-threshold": "by\n  have ht := Real.tendsto_sum_range_one_div_nat_succ_atTop\n  obtain ⟨N,hN⟩ := (ht.eventually_gt_atTop ((max M 0) ^ p.toReal / c ^ p.toReal)).exists\n  refine ⟨N,fun x hx ↦ ?_⟩\n  have h := (div_lt_iff₀' (by positivity : 0 < c ^ p.toReal)).mp hN\n  by_contra! h'\n  exact (h.trans_le (norm_lower hp hu hc.le x hx)).not_ge\n    (Real.rpow_le_rpow (norm_nonneg _) (h'.trans (le_max_left _ _)) hp.le)"
+}

@@ -1,0 +1,5 @@
+{
+  "cdf-at": "by\n  exact ref_level_density ratio_approximable hz",
+  "hall-tenenbaum-distribution": "by\n  refine ⟨cdf,cdf_mono,?_,?_,fun _ hz ↦ cdf_at hz⟩\n  · exact tendsto_const_nhds.congr' ((eventually_lt_atBot 0).mono fun _ hx ↦ (cdf_neg hx).symm)\n  · exact tendsto_const_nhds.congr' ((eventually_ge_atTop 1).mono fun _ hx ↦ (cdf_one hx).symm)",
+  "exceptional-countable": "by\n  exact cdf_mono.countable_not_continuousAt.mono\n    (fun z hz hc ↦ hz ⟨cdf z,cdf_at hc⟩)"
+}

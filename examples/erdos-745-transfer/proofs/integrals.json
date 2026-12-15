@@ -1,0 +1,4 @@
+{
+  "fixed-integral": "by\n  rw [fixedLaw,integral_smul_measure,integral_finsetSum_measure,\n    layer_mean (fun G ↦ F (path 2 G))]\n  · simp [integral_dirac,div_eq_mul_inv,mul_comm]\n  exact fun _ _ ↦ integrable_dirac (by finiteness)",
+  "random-integral": "by\n  haveI : MeasurableSingletonClass (SimpleGraph (Fin n)) := ⟨fun _ ↦ measurableSet_graphEvent _⟩\n  rw [pathLaw,integral_map_of_stronglyMeasurable (ref_measurable_path 2 n) hf.stronglyMeasurable,\n    integral_fintype Integrable.of_finite]\n  rfl"
+}

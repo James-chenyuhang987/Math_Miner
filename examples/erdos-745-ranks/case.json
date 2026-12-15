@@ -1,0 +1,2974 @@
+{
+  "version": 1,
+  "title": "Erdős #745 · 临界随机图所有分量排名的同时估计",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://arxiv.org/abs/math/0505529"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://doi.org/10.1214/aop/1024404421"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "分量阈值计数与顶点体积是两个不同统计量。",
+      "argument": "排序保留重数。Lᵣ 随加边未必单调，Vₖ 随加边单调。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "card-graphs",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "无序边集合和简单图逐层双射。",
+      "argument": "使用 Fixed745.card_graphs。先保留任意事件，再取恒真事件，得到层大小为二项式系数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "on-bound",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "若窗口内每层事件概率至多 d，整体概率至多 d 加窗口外质量。",
+      "argument": "使用 Fixed745.on_bound。层概率的加权和用总概率控制，不要求单调。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "outside-eq",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "窗口外恰为离均值至少 w 的事件。",
+      "argument": "使用 Fixed745.outside_eq。全体图的边数都在合法范围。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "u-mono",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "有限均匀概率的非负、单调、补事件和交集下界。",
+      "argument": "使用 Fixed745.u_mono。分母为正时应用有限集容斥。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "u-not",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "有限均匀概率的非负、单调、补事件和交集下界。",
+      "argument": "使用 Fixed745.u_not。分母为正时应用有限集容斥。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "u-inter",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "有限均匀概率的非负、单调、补事件和交集下界。",
+      "argument": "使用 Fixed745.u_inter。分母为正时应用有限集容斥。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rs-pos",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "t = n^(1/3)，t² = s，t³ = n 且 t 趋向正无穷。",
+      "argument": "使用 Fixed745.rs_pos。利用临界尺度恒等式和平方根的极限。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rs-sq",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "t = n^(1/3)，t² = s，t³ = n 且 t 趋向正无穷。",
+      "argument": "使用 Fixed745.rs_sq。利用临界尺度恒等式和平方根的极限。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rs-cube",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "t = n^(1/3)，t² = s，t³ = n 且 t 趋向正无穷。",
+      "argument": "使用 Fixed745.rs_cube。利用临界尺度恒等式和平方根的极限。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rs-tendsto",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "t = n^(1/3)，t² = s，t³ = n 且 t 趋向正无穷。",
+      "argument": "使用 Fixed745.rs_tendsto。利用临界尺度恒等式和平方根的极限。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "near-concentration",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "在 0 ≤ λ ≤ 2 时，X 偏离均值至少 s 的概率至多 1/t。",
+      "argument": "使用 Fixed745.near_concentration。用均值至多 n 与 n/s²=1/t。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sandwich",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "对递增事件，Uₘ 在两种偏移参数的概率之间，误差至多 1/t。",
+      "argument": "使用 Fixed745.sandwich。将边数集中代入分层比较。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "shift-root",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "根所在分量很大时，存在长路径或许多短路径终点。",
+      "argument": "使用 Fixed745.shift_root。把两种事件分别用路径高度界和期望控制。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "volume-expectation",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "出现大小至少 Cs 的分量，概率至多 exp(B)(1/d+1)/C。",
+      "argument": "使用 Fixed745.volume_expectation。对所有根求和，以至少 k 个大分量顶点作 Markov 下界。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "shift-big",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "出现大小至少 Cs 的分量，概率至多 exp(B)(1/d+1)/C。",
+      "argument": "使用 Fixed745.shift_big。对所有根求和，以至少 k 个大分量顶点作 Markov 下界。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "root-mono",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "记 Vₖ 为所在分量大小至少 k 的顶点数，它和最大分量阈值事件随加边递增。",
+      "argument": "使用 Fixed745.root_mono。可达关系随边集扩大，故根的分量支持集也扩大。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "volume-mono",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "statement": "记 Vₖ 为所在分量大小至少 k 的顶点数，它和最大分量阈值事件随加边递增。",
+      "argument": "使用 Fixed745.volume_mono。可达关系随边集扩大，故根的分量支持集也扩大。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "gain-window",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "statement": "当 k ≤ a²s 时，kE[Y] 至少为 g(B)s/a，g(B)>0。",
+      "argument": "使用 Fixed745.gain_window。保留临界均值中的 √k，以 √k ≤ at 和 t³=n 换元。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "volume-likely",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "若 kE[Y] ≥ (2C+4/δ)s，则 P(Vₖ>Cs) ≥ 1−δ。",
+      "argument": "使用 Fixed745.volume_likely。把坏事件包含在 Y 不超过均值一半的事件中。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "enough-volume",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "在固定边数层中，Vₖ>Cs 的概率至少 1−δ−1/t。",
+      "argument": "使用 Fixed745.enough_volume。传递下侧偏移模型里的递增事件。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "decode-size",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "规范有序端点对与无序边一一对应，各层简单图的边数不变。",
+      "argument": "使用 Fixed745.decode_size。对端点的两种次序分类，再把等价映到有限集合。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "decode-bijective",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "规范有序端点对与无序边一一对应，各层简单图的边数不变。",
+      "argument": "使用 Fixed745.decode_bijective。对端点的两种次序分类，再把等价映到有限集合。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "count-eq",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "按阈值统计分量再取上确界给出的第二名与降序列表一致。",
+      "argument": "使用 Fixed745.count_eq。分量与不同支持集双射，两方向分别利用阈值刻画和分量大小上界。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "near-band",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "若 |λ−1| ≤ A/t，边数在均值两侧 s 内就落入宽度 A+2 的固定窗。",
+      "argument": "使用 Fixed745.near_band。展开均值并比较绝对偏差。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "filter-threshold",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          38,
+          38
+        ]
+      },
+      "statement": "降序表中第 i+1 项不小于 k 当且仅当至少 i+1 项达到正阈值 k。",
+      "argument": "归纳剥去表头，处理表为空和表头小于 k 的情形。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "threshold",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          39,
+          39
+        ]
+      },
+      "statement": "Lᵣ ≥ k 当且仅当至少 r 个分量的阶不小于 k。",
+      "argument": "把多重集排序后的过滤长度换成分量个数。",
+      "proof_dependencies": [
+        "filter-threshold"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "antitone-rank",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          40,
+          40
+        ]
+      },
+      "statement": "排名增大时分量阶不增。",
+      "argument": "用原排名对应的阶作为阈值，分出零阶的情形。",
+      "proof_dependencies": [
+        "threshold"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rank-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "简单图的任意排名不超过 n，且与端点对阈值上确界定义相同。",
+      "argument": "对所有正阈值应用计数等价，缺失排名和 0 另算。",
+      "proof_dependencies": [
+        "threshold",
+        "count-eq"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "volume-sum",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "Vₖ 等于达到阈值的分量大小之和。",
+      "argument": "把根所在分量的支持集作不交并。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "volume-lower",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "Vₖ 至少为大分量个数乘 k，且 Vₖ−V⌈s⌉ 至多是该个数乘 s。",
+      "argument": "逐分量比较。后一式允许任意非负实数阈值 s。",
+      "proof_dependencies": [
+        "volume-sum"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "volume-to-rank",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "Vₖ>(C+1)rs 且 V⌈s⌉≤Crs 蕴含 k≤Lᵣ≤Cs。",
+      "argument": "若阶不够大，两个体积之差不够大。若超过上界，排名前 r 会贡献过多顶点。",
+      "proof_dependencies": [
+        "threshold",
+        "volume-lower"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rs-one",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "记 T=t/R，正 n 和正排名下 T²=sᵣ。",
+      "argument": "利用旧案例的平方尺度恒等式。",
+      "proof_dependencies": [
+        "rs-cube",
+        "rs-pos",
+        "rs-sq"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mass-eq",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "r sᵣ=Rs，r sᵣ T=n，sᵣ=(n/r)^(2/3)。",
+      "argument": "按实幂除法换元，实数至少为 2 时向下取整损失至多一半。",
+      "proof_dependencies": [
+        "rs-cube",
+        "rs-pos",
+        "rs-sq"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "edge-budget",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          47,
+          47
+        ]
+      },
+      "statement": "各分量诱导子图的边数之和不超过总边数。",
+      "argument": "把按分量索引的边映入全图，取边的共同端点还原所属分量。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "count-budget",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          48,
+          48
+        ]
+      },
+      "statement": "n 个顶点 m 条边的图至少有 n−m 个分量。",
+      "argument": "分别对各连通诱导图用顶点数不超过边数加一，再求和。",
+      "proof_dependencies": [
+        "edge-budget"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "order-min",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "前 n−m 名至少为 1，且任意正排名满足 r Lᵣ ≤ n。",
+      "argument": "第一项用分量个数，第二项用顶点总数。",
+      "proof_dependencies": [
+        "count-budget",
+        "threshold",
+        "volume-lower"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "path-balance",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          53,
+          53
+        ]
+      },
+      "statement": "上侧偏移模型中 E V⌈sᵣ⌉ ≤ H r sᵣ。",
+      "argument": "把路径高度截断在 T 的整数部分，对每个根使用高度与短路径之和的界，再累加。",
+      "proof_dependencies": [
+        "rs-one",
+        "rs-pos",
+        "shift-root",
+        "mass-eq",
+        "volume-expectation"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "volume-tail",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          54,
+          54
+        ]
+      },
+      "statement": "体积超过 C r sᵣ 的概率至多 δ+1/t，只需 H ≤ δC。",
+      "argument": "独立边上使用 Markov 界，再将递增事件传回 Uₘ。",
+      "proof_dependencies": [
+        "sandwich",
+        "rs-one",
+        "u-mono",
+        "u-not",
+        "path-balance",
+        "volume-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rescale",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          55,
+          55
+        ]
+      },
+      "statement": "取 a 足够小，k 不超过 a²sᵣ 时 Vₖ 大于 (C+1)r sᵣ 的概率至少 1−δ−1/t。",
+      "argument": "把旧均值下界中的 a 换成 a/R，把体积常数改为 (C+1)R。",
+      "proof_dependencies": [
+        "mass-eq",
+        "rs-one",
+        "rs-pos",
+        "rs-sq",
+        "enough-volume"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "finite-rank",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          56,
+          56
+        ]
+      },
+      "statement": "当 a²sᵣ ≥ 2 时，有限 n 下排名失败率至多 2δ+2/t。",
+      "argument": "取 k=⌊a²sᵣ⌋，合并两个体积事件。",
+      "proof_dependencies": [
+        "mass-eq",
+        "rs-one",
+        "u-inter",
+        "u-mono",
+        "rescale",
+        "volume-tail",
+        "volume-to-rank"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "short-scale",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          57,
+          57
+        ]
+      },
+      "statement": "当 a²sᵣ < 2，所有存在的排名在 sᵣ 的两常数倍之间。",
+      "argument": "用 1 与 n/r 代替取整。另选取仅依赖窗宽与误差的常数。",
+      "proof_dependencies": [
+        "rs-one",
+        "order-min",
+        "rank-bound",
+        "mass-eq",
+        "card-graphs"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fixed-ranks",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          58,
+          58
+        ]
+      },
+      "statement": "Uₘ 下同一组常数适用于每个单独选取的 r ≤ n−m。",
+      "argument": "令 δ=ε/4，按 a²sᵣ 是否达到 2 分类。",
+      "proof_dependencies": [
+        "short-scale",
+        "finite-rank",
+        "order-min",
+        "rs-pos",
+        "rs-tendsto",
+        "rs-one",
+        "mass-eq",
+        "u-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "room",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          59,
+          59
+        ]
+      },
+      "statement": "若 α < 1/2，足够大 n 下整个窗内都有 αn ≤ n−m。固定边层的事件估计可传给独立边模型。",
+      "argument": "把窗宽损失控制在 (1/2−α)n 内。对边数在均值附近的层求和，远处概率至多 1/t。",
+      "proof_dependencies": [
+        "rs-tendsto",
+        "near-band",
+        "near-concentration",
+        "on-bound",
+        "outside-eq",
+        "rs-pos",
+        "u-not"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "independent-ranks",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          60,
+          60
+        ]
+      },
+      "statement": "独立边模型中同一组常数适用于每个单独选取的 r ≤ αn。",
+      "argument": "给固定边数层与窗外误差各留 ε/2。",
+      "proof_dependencies": [
+        "fixed-ranks",
+        "room",
+        "rs-pos",
+        "rs-tendsto"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mem-group",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          64,
+          64
+        ]
+      },
+      "statement": "根所在分量可由从根出发的可达性描述。",
+      "argument": "保留所有从该分量出发的邻接关系就能沿原路径逐步传递。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "group-local",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          65,
+          65
+        ]
+      },
+      "statement": "根分量恰为 S 只依赖接触 S 的边。另一个分量可由 S 外部边完整恢复。",
+      "argument": "限制与还原时分别沿路径归纳，S 的补图用内部边表示。",
+      "proof_dependencies": [
+        "mem-group"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "outside-local",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          66,
+          66
+        ]
+      },
+      "statement": "指定根分量与补集上的任意事件独立。",
+      "argument": "两事件依赖互不相交的边坐标。",
+      "proof_dependencies": [
+        "group-local"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "disjoint-root-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          67,
+          67
+        ]
+      },
+      "statement": "给定第一分量后，外部顶点达到阈值的联合概率至多为边缘概率乘积。",
+      "argument": "先限制到外部，再用加边单调性恢复全图。",
+      "proof_dependencies": [
+        "outside-local",
+        "group-local",
+        "root-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "hit-volume",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          68,
+          68
+        ]
+      },
+      "statement": "在根分量等于 S 的事件中，Vₖ 的截取期望至多是事件概率乘 (|S|+E Vₖ)。",
+      "argument": "对 S 内部顶点用平凡界，对外部逐顶点应用乘积界。",
+      "proof_dependencies": [
+        "disjoint-root-bound",
+        "volume-expectation"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "row-window",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          69,
+          69
+        ]
+      },
+      "statement": "将 S 限在阶属于 [k,b) 的集合中，贡献至多为事件概率乘 (b+E Vₖ)。",
+      "argument": "按根分量的可能取值求和。",
+      "proof_dependencies": [
+        "mem-group",
+        "hit-volume"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "chunk-cross",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          70,
+          70
+        ]
+      },
+      "statement": "令 X 为阶在 [k,b) 的分量所含顶点数，则 E[XVₖ] ≤ E[X](b+E Vₖ)。",
+      "argument": "对根求和，用 X+V_b=Vₖ 分离截断误差。",
+      "proof_dependencies": [
+        "row-window"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "chunk-deviation",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          71,
+          71
+        ]
+      },
+      "statement": "E[(X−E Vₖ)²] ≤ (b+E V_b) E Vₖ。",
+      "argument": "展开平方，先用 X² ≤ XVₖ，再代入交叉期望。",
+      "proof_dependencies": [
+        "chunk-cross"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "volume-down",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          72,
+          72
+        ]
+      },
+      "statement": "Vₖ 随 k 不增，没有阶达到 b 的分量时 X=Vₖ。",
+      "argument": "重写期望上界并比较 sᵣ 与 s。",
+      "proof_dependencies": [
+        "chunk-cross",
+        "mass-eq",
+        "path-balance"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "truncated-second",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          73,
+          73
+        ]
+      },
+      "statement": "在上侧偏移模型，取 b=⌈Bs⌉，q=⌈sᵣ⌉，则截断偏差二阶矩至多 (B+1+H)H R s²。",
+      "argument": "V_b 的期望可用 r=1 的界控制。",
+      "proof_dependencies": [
+        "chunk-deviation",
+        "volume-down"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "deviation-tail",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          74,
+          74
+        ]
+      },
+      "statement": "除去特别大的分量，V_q > C R s 的概率至多 δ/R。",
+      "argument": "在平方偏差上施加 Markov 不等式，常数满足 (B+1+H)H ≤ δ(C−H)²。",
+      "proof_dependencies": [
+        "volume-down",
+        "rs-pos",
+        "truncated-second"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "eight-root",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          75,
+          75
+        ]
+      },
+      "statement": "在 r=8^i 时，R=2^i，失败率 δ/R 之和至多 2δ。",
+      "argument": "应用三次幂的严格单调性，再求几何和。",
+      "proof_dependencies": [
+        "rs-cube"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "total-failure",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          76,
+          76
+        ]
+      },
+      "statement": "任意一组每档失败率不超过 δ/R 的事件，其有限并的概率至多 2δ。",
+      "argument": "先对有限指标作并集界，再代入几何和。",
+      "proof_dependencies": [
+        "eight-root"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "dense-prob",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          77,
+          77
+        ]
+      },
+      "statement": "在下侧偏移模型，若 a²sᵣ ≥ 2，则 V⌊a²sᵣ⌋ > 8(C+1)Rs 的失败概率至多 δ/R。",
+      "argument": "把均值估计的阈值调成 a/R，错误容差同时调成 δ/R。",
+      "proof_dependencies": [
+        "gain-window",
+        "mass-eq",
+        "rs-one",
+        "rs-pos",
+        "rs-sq",
+        "volume-likely"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "dense-all",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          78,
+          78
+        ]
+      },
+      "statement": "Uₘ 下所有档位同时满足下界的概率至少 1−2δ−1/t。",
+      "argument": "先在下侧模型求和，再对整组递增事件使用一次夹逼。",
+      "proof_dependencies": [
+        "dense-prob",
+        "sandwich",
+        "total-failure",
+        "volume-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sparse-all",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          79,
+          79
+        ]
+      },
+      "statement": "Uₘ 下所有档位同时满足上界的概率至少 1−3δ−1/t。",
+      "argument": "截断外的大分量仅扣一次 δ。对所有档位的失败并使用一次夹逼。",
+      "proof_dependencies": [
+        "deviation-tail",
+        "sandwich",
+        "shift-big",
+        "total-failure",
+        "u-not",
+        "volume-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "choose-all",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          80,
+          80
+        ]
+      },
+      "statement": "依次存在 B、C、a 使上下两侧的有限参数约束同时成立。",
+      "argument": "B 截去巨分量，C 控制平方偏差，a 调整树的阈值。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ladder-scale",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          81,
+          81
+        ]
+      },
+      "statement": "若 8^i ≤ r ≤ 8^(i+1)，档位尺度与所求尺度相差不超过四倍。",
+      "argument": "用该档的两个体积不等式得到整档的排名估计。低于取整下限时改用顶点预算。",
+      "proof_dependencies": [
+        "eight-root",
+        "rs-sq",
+        "volume-down",
+        "mass-eq",
+        "rank-bound",
+        "rs-one",
+        "short-scale",
+        "volume-to-rank"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "all-rungs",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          82,
+          82
+        ]
+      },
+      "statement": "所有存在的排名同时满足常数倍界。",
+      "argument": "给定 r 取 i=⌊log₈ r⌋。此 i 不超过 n。",
+      "proof_dependencies": [
+        "ladder-scale",
+        "mass-eq"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "profile-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          83,
+          83
+        ]
+      },
+      "statement": "Uₘ 模型中全排名结论的有限失败率至多 5δ+2/t。",
+      "argument": "对上下两类同时事件取交集。",
+      "proof_dependencies": [
+        "all-rungs",
+        "dense-all",
+        "sparse-all",
+        "u-inter",
+        "u-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fixed-profile",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          84,
+          84
+        ]
+      },
+      "statement": "固定边数模型里，所有存在的排名在同一事件上均有 (n/r)^(2/3) 的概率阶。",
+      "argument": "取 δ=ε/7 并统一选定 N。",
+      "proof_dependencies": [
+        "choose-all",
+        "profile-bound",
+        "rs-pos",
+        "rs-tendsto"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fixed-simultaneous",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          85,
+          85
+        ]
+      },
+      "statement": "对 Uₘ，所有 1 ≤ r ≤ n−m 的排名同时成立。",
+      "argument": "这些排名确定存在。",
+      "proof_dependencies": [
+        "fixed-profile",
+        "order-min"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "independent-simultaneous",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          86,
+          86
+        ]
+      },
+      "statement": "对临界窗内独立边图，所有 1 ≤ r ≤ αn 的排名同时成立，α < 1/2。",
+      "argument": "对全体排名使用一次边数条件化。",
+      "proof_dependencies": [
+        "fixed-simultaneous",
+        "room",
+        "rs-pos",
+        "rs-tendsto",
+        "u-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "independent-profile",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          87,
+          87
+        ]
+      },
+      "statement": "临界窗内独立边模型对所有存在的排名有同时估计。",
+      "argument": "传递整个分量阶序列的事件，允许分量个数随机。",
+      "proof_dependencies": [
+        "fixed-profile",
+        "rs-pos",
+        "rs-tendsto",
+        "room"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "joint-count",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          88,
+          88
+        ]
+      },
+      "statement": "端点对与简单图中整条排名序列满足任意指定事件的图数相同。",
+      "argument": "解码双射同时保持边数和每个排名。",
+      "proof_dependencies": [
+        "decode-bijective",
+        "decode-size",
+        "rank-bound"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "joint-distribution",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          89,
+          89
+        ]
+      },
+      "statement": "每个固定边数层的排名序列联合分布一致。",
+      "argument": "分别用计数双射比较分子和分母。",
+      "proof_dependencies": [
+        "joint-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pair-sequence",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          90,
+          90
+        ]
+      },
+      "statement": "若 (2M−n)/s 趋于有限实数，端点对模型中前 n−M 名有同时估计。",
+      "argument": "由收敛选取固定宽度，再应用整序列同分布。",
+      "proof_dependencies": [
+        "fixed-simultaneous",
+        "joint-distribution"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "threshold",
+    "antitone-rank",
+    "count-budget",
+    "fixed-ranks",
+    "independent-ranks",
+    "fixed-profile",
+    "fixed-simultaneous",
+    "independent-simultaneous",
+    "independent-profile",
+    "joint-distribution",
+    "pair-sequence"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "module_lock": "sources.lock.json",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Filter Erdos745 Fixed745 Rank745\nopen scoped Topology BigOperators Classical",
+    "verified_modules": {
+      "PriorWindow": {
+        "case": "erdos-745-window",
+        "declarations": [
+          "shift-big",
+          "enough-volume",
+          "shift-root",
+          "volume-expectation",
+          "u-inter",
+          "u-not",
+          "u-mono",
+          "volume-mono",
+          "sandwich",
+          "near-band",
+          "on-bound",
+          "outside-eq",
+          "near-concentration",
+          "count-eq",
+          "decode-bijective",
+          "decode-size"
+        ],
+        "solution_sha256": "f0caa402db29d1a1a75168e412c0e4848608f7bcb9a6655a20949b0c2f79097c",
+        "sha256": "cce241dc8bd159389a1bbf588c6e5f36da2dbd6d3ef9a34fd80301c5d9b0de2a"
+      }
+    },
+    "declarations": [
+      {
+        "id": "card-graphs",
+        "name": "Rank745.ref_card_graphs",
+        "signature": "(n m : ℕ) : (graphs n m).card = (n.choose 2).choose m",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.card_graphs",
+        "term": "Fixed745.card_graphs n m",
+        "references": [
+          "erdos-745-window/card-graphs"
+        ],
+        "node": "card-graphs"
+      },
+      {
+        "id": "on-bound",
+        "name": "Rank745.ref_on_bound",
+        "signature": "(lam : ℝ) (n : ℕ) (I : Finset ℕ)\n    (P : SimpleGraph (Fin n) → Prop) {d : ℝ} (hd : 0 ≤ d)\n    (h : ∀ m ∈ I, uniform n m P ≤ d) :\n    probability lam n P ≤ d + probability lam n (fun G ↦ size G ∉ I)",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.on_bound",
+        "term": "Fixed745.on_bound lam n I P hd h",
+        "references": [
+          "erdos-745-window/on-bound"
+        ],
+        "node": "on-bound"
+      },
+      {
+        "id": "outside-eq",
+        "name": "Rank745.ref_outside_eq",
+        "signature": "(lam : ℝ) (n : ℕ) (w : ℝ) :\n    (fun G : SimpleGraph (Fin n) ↦ size G ∉ window lam n w) =\n      fun G ↦ w ≤ |(size G : ℝ) - avg lam n|",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.outside_eq",
+        "term": "Fixed745.outside_eq lam n w",
+        "references": [
+          "erdos-745-window/outside-eq"
+        ],
+        "node": "outside-eq"
+      },
+      {
+        "id": "u-mono",
+        "name": "Rank745.ref_u_mono",
+        "signature": "{n m : ℕ} {P Q : SimpleGraph (Fin n) → Prop} (h : ∀ G, P G → Q G) :\n    uniform n m P ≤ uniform n m Q",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.u_mono",
+        "term": "Fixed745.u_mono h",
+        "references": [
+          "erdos-745-window/u-mono"
+        ],
+        "node": "u-mono"
+      },
+      {
+        "id": "u-not",
+        "name": "Rank745.ref_u_not",
+        "signature": "{n m : ℕ} (hm : m ≤ n.choose 2) (P : SimpleGraph (Fin n) → Prop) :\n    uniform n m (fun G ↦ ¬ P G) = 1 - uniform n m P",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.u_not",
+        "term": "Fixed745.u_not hm P",
+        "references": [
+          "erdos-745-window/u-not"
+        ],
+        "node": "u-not"
+      },
+      {
+        "id": "u-inter",
+        "name": "Rank745.ref_u_inter",
+        "signature": "{n m : ℕ} (hm : m ≤ n.choose 2)\n    (P Q : SimpleGraph (Fin n) → Prop) :\n    uniform n m P + uniform n m Q - 1 ≤ uniform n m (fun G ↦ P G ∧ Q G)",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.u_inter",
+        "term": "Fixed745.u_inter hm P Q",
+        "references": [
+          "erdos-745-window/u-inter"
+        ],
+        "node": "u-inter"
+      },
+      {
+        "id": "rs-pos",
+        "name": "Rank745.ref_rs_pos",
+        "signature": "{n : ℕ} (hn : 0 < n) : 0 < rootScale n",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.rs_pos",
+        "term": "Fixed745.rs_pos hn",
+        "references": [
+          "erdos-745-window/rs-pos"
+        ],
+        "node": "rs-pos"
+      },
+      {
+        "id": "rs-sq",
+        "name": "Rank745.ref_rs_sq",
+        "signature": "(n : ℕ) : (rootScale n) ^ 2 = criticalScale n",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.rs_sq",
+        "term": "Fixed745.rs_sq n",
+        "references": [
+          "erdos-745-window/rs-sq"
+        ],
+        "node": "rs-sq"
+      },
+      {
+        "id": "rs-cube",
+        "name": "Rank745.ref_rs_cube",
+        "signature": "(n : ℕ) : (rootScale n) ^ 3 = n",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.rs_cube",
+        "term": "Fixed745.rs_cube n",
+        "references": [
+          "erdos-745-window/rs-cube"
+        ],
+        "node": "rs-cube"
+      },
+      {
+        "id": "rs-tendsto",
+        "name": "Rank745.ref_rs_tendsto",
+        "signature": ": Tendsto rootScale atTop atTop",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.rs_tendsto",
+        "term": "Fixed745.rs_tendsto",
+        "references": [
+          "erdos-745-window/rs-tendsto"
+        ],
+        "node": "rs-tendsto"
+      },
+      {
+        "id": "near-concentration",
+        "name": "Rank745.ref_near_concentration",
+        "signature": "{n : ℕ} (hn : 2 ≤ n)\n    {lam : ℝ} (h0 : 0 ≤ lam) (h2 : lam ≤ 2) :\n    probability lam n (fun G ↦ criticalScale n ≤ |(size G : ℝ) - avg lam n|) ≤ 1 / rootScale n",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.near_concentration",
+        "term": "Fixed745.near_concentration hn h0 h2",
+        "references": [
+          "erdos-745-window/near-concentration"
+        ],
+        "node": "near-concentration"
+      },
+      {
+        "id": "sandwich",
+        "name": "Rank745.ref_sandwich",
+        "signature": "{A : ℝ} {n m : ℕ} (ha : 0 ≤ A) (hn : 2 ≤ n)\n    (ht : 2 * width A ≤ rootScale n) (hm : band A n m) (hcap : m ≤ n.choose 2)\n    (P : SimpleGraph (Fin n) → Prop) (hp : ∀ ⦃G H⦄, G ≤ H → P G → P H) :\n    probability (shifted (-(width A)) n) n P - 1 / rootScale n ≤ uniform n m P ∧\n      uniform n m P ≤ probability (shifted (width A) n) n P + 1 / rootScale n",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.sandwich",
+        "term": "Fixed745.sandwich ha hn ht hm hcap P hp",
+        "references": [
+          "erdos-745-window/sandwich"
+        ],
+        "node": "sandwich"
+      },
+      {
+        "id": "shift-root",
+        "name": "Rank745.ref_shift_root",
+        "signature": "{n k h : ℕ} (hn : 2 ≤ n) (hk : 0 < k)\n    {B : ℝ} (hB : 0 ≤ B) (ht : 2*B ≤ rootScale n)\n    (hh : (h:ℝ) ≤ rootScale n) (r : Fin n) :\n    probability (shifted B n) n (fun G ↦ k ≤ rootComponentOrder G r) ≤\n      Real.exp B * ((1/pathHeightDecay) / ((h:ℝ)+1) + (h:ℝ)/k)",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.shift_root",
+        "term": "Fixed745.shift_root hn hk hB ht hh r",
+        "references": [
+          "erdos-745-window/shift-root"
+        ],
+        "node": "shift-root"
+      },
+      {
+        "id": "volume-expectation",
+        "name": "Rank745.ref_volume_expectation",
+        "signature": "(lam : ℝ) (n k : ℕ) :\n    expectation lam n (volume n k) =\n      ∑ r : Fin n, probability lam n (fun G ↦ k ≤ rootComponentOrder G r)",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.volume_expectation",
+        "term": "Fixed745.volume_expectation lam n k",
+        "references": [
+          "erdos-745-window/volume-expectation"
+        ],
+        "node": "volume-expectation"
+      },
+      {
+        "id": "shift-big",
+        "name": "Rank745.ref_shift_big",
+        "signature": "{n k : ℕ} (hn : 2 ≤ n) {B C : ℝ} (hB : 0 ≤ B)\n    (ht : 2 * B ≤ rootScale n) (hC : 1 ≤ C) (hk : C * criticalScale n ≤ k) :\n    probability (shifted B n) n (big n k) ≤ Real.exp B * ((1/pathHeightDecay + 1) / C)",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.shift_big",
+        "term": "Fixed745.shift_big hn hB ht hC hk",
+        "references": [
+          "erdos-745-window/shift-big"
+        ],
+        "node": "shift-big"
+      },
+      {
+        "id": "root-mono",
+        "name": "Rank745.ref_root_mono",
+        "signature": "{n : ℕ} {G H : SimpleGraph (Fin n)} (h : G ≤ H) (v : Fin n) :\n    rootComponentOrder G v ≤ rootComponentOrder H v",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.root_mono",
+        "term": "Fixed745.root_mono h v",
+        "references": [
+          "erdos-745-window/root-mono"
+        ],
+        "node": "root-mono"
+      },
+      {
+        "id": "volume-mono",
+        "name": "Rank745.ref_volume_mono",
+        "signature": "{n k : ℕ} {G H : SimpleGraph (Fin n)} (h : G ≤ H) :\n    volume n k G ≤ volume n k H",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.volume_mono",
+        "term": "Fixed745.volume_mono h",
+        "references": [
+          "erdos-745-window/volume-mono"
+        ],
+        "node": "volume-mono"
+      },
+      {
+        "id": "gain-window",
+        "name": "Rank745.ref_gain_window",
+        "signature": "{n k : ℕ} (hn : 64 ≤ n) (hk : 2 ≤ k)\n    {B a : ℝ} (hB : 0 ≤ B) (ht : 2*B ≤ rootScale n)\n    (ha : 0 < a) (ha1 : a ≤ 1) (hks : (k:ℝ) ≤ a^2 * criticalScale n) :\n    (Real.exp (-(4*B^2 + 8*B)) * Real.exp (-19) / (4 * Real.sqrt 2)) / a * criticalScale n ≤\n      (k:ℝ) * ∑ j ∈ Finset.Icc k (2*k), treeMean (shifted (-B) n) n j",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.gain_window",
+        "term": "Fixed745.gain_window hn hk hB ht ha ha1 hks",
+        "references": [
+          "erdos-745-window/gain-window"
+        ],
+        "node": "gain-window"
+      },
+      {
+        "id": "volume-likely",
+        "name": "Rank745.ref_volume_likely",
+        "signature": "{n k : ℕ} (hn : 64 ≤ n) (hk : 2 ≤ k)\n    {B C δ : ℝ} (hB : 0 ≤ B) (ht : 2*B ≤ rootScale n)\n    (hC : 1 ≤ C) (hd : 0 < δ) (hks : (k:ℝ) ≤ criticalScale n)\n    (hgain : (2*C + 4/δ) * criticalScale n ≤\n      (k:ℝ) * ∑ j ∈ Finset.Icc k (2*k), treeMean (shifted (-B) n) n j) :\n    1 - δ ≤ probability (shifted (-B) n) n (fun G ↦ C * criticalScale n < volume n k G)",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.volume_likely",
+        "term": "Fixed745.volume_likely hn hk hB ht hC hd hks hgain",
+        "references": [
+          "erdos-745-window/volume-likely"
+        ],
+        "node": "volume-likely"
+      },
+      {
+        "id": "enough-volume",
+        "name": "Rank745.ref_enough_volume",
+        "signature": "{n m k : ℕ} (hn : 64 ≤ n) (hk : 2 ≤ k)\n    {A a C δ : ℝ} (hA : 0 ≤ A) (ht : 2*width A ≤ rootScale n)\n    (hm : band A n m) (hcap : m ≤ n.choose 2) (ha : 0 < a) (ha1 : a ≤ 1)\n    (hC : 1 ≤ C) (hd : 0 < δ) (hks : (k:ℝ) ≤ a^2 * criticalScale n)\n    (hsize : 2*C + 4/δ ≤\n      Real.exp (-(4*(width A)^2 + 8*width A)) * Real.exp (-19) / (4 * Real.sqrt 2) / a) :\n    1 - δ - 1 / rootScale n ≤ uniform n m (fun G ↦ C * criticalScale n < volume n k G)",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.enough_volume",
+        "term": "Fixed745.enough_volume hn hk hA ht hm hcap ha ha1 hC hd hks hsize",
+        "references": [
+          "erdos-745-window/enough-volume"
+        ],
+        "node": "enough-volume"
+      },
+      {
+        "id": "decode-size",
+        "name": "Rank745.ref_decode_size",
+        "signature": "{n : ℕ} (A : PairGraph n) : size (decode A) = A.card",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.decode_size",
+        "term": "Fixed745.decode_size A",
+        "references": [
+          "erdos-745-window/decode-size"
+        ],
+        "node": "decode-size"
+      },
+      {
+        "id": "decode-bijective",
+        "name": "Rank745.ref_decode_bijective",
+        "signature": "(n : ℕ) : Function.Bijective (decode (n := n))",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.decode_bijective",
+        "term": "Fixed745.decode_bijective n",
+        "references": [
+          "erdos-745-window/decode-bijective"
+        ],
+        "node": "decode-bijective"
+      },
+      {
+        "id": "count-eq",
+        "name": "Rank745.ref_count_eq",
+        "signature": "{n : ℕ} (A : PairGraph n) (k : ℕ) :\n    atLeast A k = largeComponentCount (decode A) k",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.count_eq",
+        "term": "Fixed745.count_eq A k",
+        "references": [
+          "erdos-745-window/count-eq"
+        ],
+        "node": "count-eq"
+      },
+      {
+        "id": "near-band",
+        "name": "Rank745.ref_near_band",
+        "signature": "{n m : ℕ} (hn : 2 ≤ n) {A lam : ℝ}\n    (hl : 0 ≤ lam) (hu : lam ≤ 2) (hs : 1 ≤ criticalScale n)\n    (hd : |lam - 1| ≤ A / rootScale n) (hm : m ∈ window lam n (criticalScale n)) :\n    band (A+2) n m",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.near_band",
+        "term": "Fixed745.near_band hn hl hu hs hd hm",
+        "references": [
+          "erdos-745-window/near-band"
+        ],
+        "node": "near-band"
+      },
+      {
+        "id": "filter-threshold",
+        "name": "Rank745.filter_threshold",
+        "signature": "(L : List ℕ) (hl : L.Pairwise (· ≥ ·))\n    {k : ℕ} (hk : 0 < k) (i : ℕ) :\n    k ≤ L.getD i 0 ↔ i+1 ≤ (L.filter (k ≤ ·)).length",
+        "coverage": "new",
+        "node": "filter-threshold"
+      },
+      {
+        "id": "threshold",
+        "name": "Rank745.threshold",
+        "signature": "{n r k : ℕ} (G : SimpleGraph (Fin n)) (hr : 0 < r) (hk : 0 < k) :\n    k ≤ order G r ↔ r ≤ largeComponentCount G k",
+        "coverage": "bridge",
+        "node": "threshold",
+        "references": [
+          "Erdos745.largeComponentCount_eq_filter_length"
+        ],
+        "requires": [
+          "filter-threshold"
+        ]
+      },
+      {
+        "id": "antitone-rank",
+        "name": "Rank745.antitone_rank",
+        "signature": "{n i r : ℕ} (G : SimpleGraph (Fin n)) (hi : 0 < i)\n    (hir : i ≤ r) : order G r ≤ order G i",
+        "coverage": "new",
+        "node": "antitone-rank",
+        "requires": [
+          "threshold"
+        ]
+      },
+      {
+        "id": "rank-bound",
+        "name": "Rank745.rank_bound",
+        "signature": "{n r : ℕ} (G : SimpleGraph (Fin n)) (hr : 0 < r) :\n    order G r ≤ n",
+        "coverage": "bridge",
+        "node": "rank-bound",
+        "references": [
+          "Fixed745.count_eq 与 rank_two 的一般化"
+        ],
+        "requires": [
+          "threshold"
+        ]
+      },
+      {
+        "id": "pair-order",
+        "name": "Rank745.pair_order",
+        "signature": "{n : ℕ} (A : PairGraph n) (r : ℕ) :\n    pairRank A r = order (decode A) r",
+        "coverage": "bridge",
+        "node": "rank-bound",
+        "references": [
+          "Fixed745.count_eq 与 rank_two 的一般化"
+        ],
+        "requires": [
+          "count-eq",
+          "rank-bound",
+          "threshold"
+        ]
+      },
+      {
+        "id": "volume-sum",
+        "name": "Rank745.volume_sum",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) :\n    volume n k G = ∑ C : G.ConnectedComponent,\n      if k ≤ C.supp.ncard then (C.supp.ncard:ℝ) else 0",
+        "coverage": "new",
+        "node": "volume-sum"
+      },
+      {
+        "id": "volume-lower",
+        "name": "Rank745.volume_lower",
+        "signature": "{n j k : ℕ} (G : SimpleGraph (Fin n)) (h : k ≤ j) :\n    (j:ℝ) * largeComponentCount G j ≤ volume n k G",
+        "coverage": "new",
+        "node": "volume-lower",
+        "requires": [
+          "volume-sum"
+        ]
+      },
+      {
+        "id": "volume-gap",
+        "name": "Rank745.volume_gap",
+        "signature": "{n k : ℕ} (G : SimpleGraph (Fin n)) {s : ℝ} (hs : 0 ≤ s) :\n    volume n k G ≤ volume n ⌈s⌉₊ G + (largeComponentCount G k : ℝ) * s",
+        "coverage": "new",
+        "node": "volume-lower",
+        "requires": [
+          "volume-sum"
+        ]
+      },
+      {
+        "id": "volume-to-rank",
+        "name": "Rank745.volume_to_rank",
+        "signature": "{n k r : ℕ} (G : SimpleGraph (Fin n))\n    (hr : 0 < r) (hk : 0 < k) {s C : ℝ} (hs : 0 < s) (hC : 1 ≤ C)\n    (hlo : (C+1) * r * s < volume n k G)\n    (hhi : volume n ⌈s⌉₊ G ≤ C * r * s) :\n    k ≤ order G r ∧ (order G r : ℝ) ≤ C * s",
+        "coverage": "new",
+        "node": "volume-to-rank",
+        "requires": [
+          "threshold",
+          "volume-gap",
+          "volume-lower"
+        ]
+      },
+      {
+        "id": "rs-one",
+        "name": "Rank745.rs_one",
+        "signature": "{r : ℕ} (hr : 0 < r) : 1 ≤ rootScale r",
+        "coverage": "new",
+        "node": "rs-one",
+        "requires": [
+          "rs-cube",
+          "rs-pos"
+        ]
+      },
+      {
+        "id": "length-pos",
+        "name": "Rank745.length_pos",
+        "signature": "{n r : ℕ} (hn : 0 < n) (hr : 0 < r) :\n    0 < lengthScale n r",
+        "coverage": "new",
+        "node": "rs-one",
+        "requires": [
+          "rs-pos"
+        ]
+      },
+      {
+        "id": "scale-pos",
+        "name": "Rank745.scale_pos",
+        "signature": "{n r : ℕ} (hn : 0 < n) (hr : 0 < r) :\n    0 < rankScale n r",
+        "coverage": "new",
+        "node": "rs-one"
+      },
+      {
+        "id": "length-sq",
+        "name": "Rank745.length_sq",
+        "signature": "(n r : ℕ) : (lengthScale n r)^2 = rankScale n r",
+        "coverage": "new",
+        "node": "rs-one",
+        "requires": [
+          "rs-sq"
+        ]
+      },
+      {
+        "id": "mass-eq",
+        "name": "Rank745.mass_eq",
+        "signature": "{n r : ℕ} (hr : 0 < r) :\n    (r:ℝ) * rankScale n r = rootScale r * criticalScale n",
+        "coverage": "new",
+        "node": "mass-eq",
+        "requires": [
+          "rs-cube",
+          "rs-pos",
+          "rs-sq"
+        ]
+      },
+      {
+        "id": "size-eq",
+        "name": "Rank745.size_eq",
+        "signature": "{n r : ℕ} (hr : 0 < r) :\n    (r:ℝ) * rankScale n r * lengthScale n r = n",
+        "coverage": "new",
+        "node": "mass-eq",
+        "requires": [
+          "mass-eq",
+          "rs-cube",
+          "rs-pos",
+          "rs-sq"
+        ]
+      },
+      {
+        "id": "scale-rpow",
+        "name": "Rank745.scale_rpow",
+        "signature": "(n r : ℕ) : rankScale n r = ((n:ℝ)/r)^(2/3:ℝ)",
+        "coverage": "new",
+        "node": "mass-eq"
+      },
+      {
+        "id": "round-scale",
+        "name": "Rank745.round_scale",
+        "signature": "{x : ℝ} (h : 2 ≤ x) :\n    2 ≤ ⌊x⌋₊ ∧ x/2 ≤ (⌊x⌋₊:ℝ)",
+        "coverage": "new",
+        "node": "mass-eq"
+      },
+      {
+        "id": "path-balance",
+        "name": "Rank745.path_balance",
+        "signature": "{k : ℕ} {t : ℝ} (ht : 0 < t) (hk : t^2 ≤ k) :\n    (1/pathHeightDecay) / ((⌊t⌋₊:ℝ)+1) + (⌊t⌋₊:ℝ)/k ≤ (1/pathHeightDecay + 1) / t",
+        "coverage": "new",
+        "node": "path-balance"
+      },
+      {
+        "id": "volume-mean",
+        "name": "Rank745.volume_mean",
+        "signature": "{n r : ℕ} (hn : 2 ≤ n) (hr : 0 < r)\n    {A : ℝ} (hA : 0 ≤ A) (ht : 2*width A ≤ rootScale n) :\n    expectation (shifted (width A) n) n (volume n ⌈rankScale n r⌉₊) ≤\n      high A * r * rankScale n r",
+        "coverage": "new",
+        "node": "path-balance",
+        "requires": [
+          "length-pos",
+          "length-sq",
+          "path-balance",
+          "rs-one",
+          "rs-pos",
+          "scale-pos",
+          "shift-root",
+          "size-eq",
+          "volume-expectation"
+        ]
+      },
+      {
+        "id": "volume-tail",
+        "name": "Rank745.volume_tail",
+        "signature": "{n m r : ℕ} (hn : 2 ≤ n) (hr : 0 < r)\n    {A C δ : ℝ} (hA : 0 ≤ A) (ht : 2*width A ≤ rootScale n)\n    (hm : band A n m) (hcap : m ≤ n.choose 2)\n    (hC : 1 ≤ C) (hlarge : high A ≤ δ*C) :\n    1 - δ - 1 / rootScale n ≤ uniform n m (fun G ↦\n      volume n ⌈rankScale n r⌉₊ G ≤ C * r * rankScale n r)",
+        "coverage": "new",
+        "node": "volume-tail",
+        "requires": [
+          "sandwich",
+          "scale-pos",
+          "u-mono",
+          "u-not",
+          "volume-mean",
+          "volume-mono"
+        ]
+      },
+      {
+        "id": "rescale",
+        "name": "Rank745.rescale",
+        "signature": "{n r : ℕ} (hr : 0 < r)\n    {A a C δ : ℝ} (hd : 0 < δ)\n    (hsize : 2*(C+1) + 4/δ ≤ low A / a) :\n    (a/rootScale r)^2 * criticalScale n = a^2 * rankScale n r ∧\n    (C+1) * r * rankScale n r = ((C+1)*rootScale r) * criticalScale n ∧\n    2*((C+1)*rootScale r) + 4/δ ≤ low A / (a/rootScale r)",
+        "coverage": "new",
+        "node": "rescale",
+        "requires": [
+          "mass-eq",
+          "rs-one",
+          "rs-pos",
+          "rs-sq"
+        ]
+      },
+      {
+        "id": "volume-gain",
+        "name": "Rank745.volume_gain",
+        "signature": "{n m r k : ℕ} (hn : 64 ≤ n) (hr : 0 < r) (hk : 2 ≤ k)\n    {A a C δ : ℝ} (hA : 0 ≤ A) (ht : 2*width A ≤ rootScale n)\n    (hm : band A n m) (hcap : m ≤ n.choose 2) (ha : 0 < a) (ha1 : a ≤ 1)\n    (hC : 1 ≤ C) (hd : 0 < δ) (hks : (k:ℝ) ≤ a^2 * rankScale n r)\n    (hsize : 2*(C+1) + 4/δ ≤ low A / a) :\n    1 - δ - 1 / rootScale n ≤ uniform n m (fun G ↦\n      (C+1) * r * rankScale n r < volume n k G)",
+        "coverage": "new",
+        "node": "rescale",
+        "requires": [
+          "enough-volume",
+          "rescale",
+          "rs-one",
+          "rs-pos"
+        ]
+      },
+      {
+        "id": "finite-rank",
+        "name": "Rank745.finite_rank",
+        "signature": "{n m r : ℕ} (hn : 64 ≤ n) (hr : 0 < r)\n    {A a C δ : ℝ} (hA : 0 ≤ A) (ht : 2*width A ≤ rootScale n)\n    (hm : band A n m) (hcap : m ≤ n.choose 2) (ha : 0 < a) (ha1 : a ≤ 1)\n    (hC : 1 ≤ C) (hd : 0 < δ) (hstart : 2 ≤ a^2 * rankScale n r)\n    (hsize : 2*(C+1) + 4/δ ≤ low A / a) (hlarge : high A ≤ δ*C) :\n    1 - 2*δ - 2 / rootScale n ≤ uniform n m (fun G ↦\n      a^2 / 2 * rankScale n r ≤ order G r ∧ order G r ≤ C * rankScale n r)",
+        "coverage": "new",
+        "node": "finite-rank",
+        "requires": [
+          "round-scale",
+          "scale-pos",
+          "u-inter",
+          "u-mono",
+          "volume-gain",
+          "volume-tail",
+          "volume-to-rank"
+        ]
+      },
+      {
+        "id": "edge-budget",
+        "name": "Rank745.edge_budget",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) :\n    ∑ C : G.ConnectedComponent, Nat.card (G.induce C.supp).edgeSet ≤ size G",
+        "coverage": "new",
+        "node": "edge-budget"
+      },
+      {
+        "id": "count-budget",
+        "name": "Rank745.count_budget",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) :\n    n ≤ size G + largeComponentCount G 1",
+        "coverage": "bridge",
+        "node": "count-budget",
+        "references": [
+          "SimpleGraph.Connected.card_vert_le_card_edgeSet_add_one"
+        ],
+        "requires": [
+          "edge-budget"
+        ]
+      },
+      {
+        "id": "order-min",
+        "name": "Rank745.order_min",
+        "signature": "{n r : ℕ} (G : SimpleGraph (Fin n))\n    (hr : 0 < r) (hm : size G + r ≤ n) : 1 ≤ order G r",
+        "coverage": "new",
+        "node": "order-min",
+        "requires": [
+          "count-budget",
+          "threshold"
+        ]
+      },
+      {
+        "id": "order-max",
+        "name": "Rank745.order_max",
+        "signature": "{n r : ℕ} (G : SimpleGraph (Fin n)) (hr : 0 < r) :\n    (order G r:ℝ) * r ≤ n",
+        "coverage": "new",
+        "node": "order-min",
+        "requires": [
+          "threshold",
+          "volume-lower"
+        ]
+      },
+      {
+        "id": "short-scale",
+        "name": "Rank745.short_scale",
+        "signature": "{n r : ℕ} (G : SimpleGraph (Fin n)) (hr : 0 < r)\n    (hmin : 1 ≤ order G r) {a : ℝ} (ha : 0 < a) (h : a^2 * rankScale n r < 2) :\n    a^2 / 2 * rankScale n r ≤ order G r ∧ (order G r:ℝ) ≤ (2/a) * rankScale n r",
+        "coverage": "new",
+        "node": "short-scale",
+        "requires": [
+          "length-sq",
+          "order-max",
+          "rank-bound",
+          "scale-pos",
+          "size-eq"
+        ]
+      },
+      {
+        "id": "uniform-full",
+        "name": "Rank745.uniform_full",
+        "signature": "{n m : ℕ} (hcap : m ≤ n.choose 2)\n    (P : SimpleGraph (Fin n) → Prop) (h : ∀ G, size G = m → P G) : uniform n m P = 1",
+        "coverage": "new",
+        "node": "short-scale",
+        "requires": [
+          "card-graphs"
+        ]
+      },
+      {
+        "id": "constants",
+        "name": "Rank745.constants",
+        "signature": "(A : ℝ) {δ : ℝ} (hd : 0 < δ) :\n    ∃ a C : ℝ, 0 < a ∧ a ≤ 1 ∧ 1 ≤ C ∧ 2*(C+1) + 4/δ ≤ low A / a ∧ high A ≤ δ*C",
+        "coverage": "new",
+        "node": "short-scale"
+      },
+      {
+        "id": "fixed-ranks",
+        "name": "Rank745.fixed_ranks",
+        "signature": "(A : ℝ) (hA : 0 ≤ A) (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, m ≤ n.choose 2 →\n      |(m:ℝ) - n/2| ≤ A * (n:ℝ)^(2/3:ℝ) →\n      ∀ r : ℕ, 0 < r → m + r ≤ n → 1 - ε ≤ uniform n m (fun G ↦\n        c * ((n:ℝ)/r)^(2/3:ℝ) ≤ order G r ∧ (order G r:ℝ) ≤ C * ((n:ℝ)/r)^(2/3:ℝ))",
+        "coverage": "new",
+        "node": "fixed-ranks",
+        "requires": [
+          "constants",
+          "finite-rank",
+          "order-min",
+          "rs-pos",
+          "rs-tendsto",
+          "scale-pos",
+          "scale-rpow",
+          "short-scale",
+          "u-mono",
+          "uniform-full"
+        ]
+      },
+      {
+        "id": "room",
+        "name": "Rank745.room",
+        "signature": "{A α : ℝ} (hα : α < 1/2) :\n    ∀ᶠ n : ℕ in atTop, ∀ m r : ℕ, band A n m → (r:ℝ) ≤ α*n → m + r ≤ n",
+        "coverage": "bridge",
+        "node": "room",
+        "references": [
+          "Fixed745.near_independent 的一般事件形式"
+        ],
+        "requires": [
+          "rs-tendsto"
+        ]
+      },
+      {
+        "id": "transfer-event",
+        "name": "Rank745.transfer_event",
+        "signature": "{n : ℕ} (hn : 2 ≤ n) {A lam δ : ℝ}\n    (hA : A ≤ rootScale n) (hs : 1 ≤ criticalScale n) (hδ : 0 < δ)\n    (hd : |lam-1| ≤ A / rootScale n)\n    (E : SimpleGraph (Fin n) → Prop)\n    (hE : ∀ m : ℕ, m ≤ n.choose 2 → band (A+2) n m → 1 - δ ≤ uniform n m E) :\n    1 - δ - 1 / rootScale n ≤ probability lam n E",
+        "coverage": "bridge",
+        "node": "room",
+        "references": [
+          "Fixed745.near_independent 的一般事件形式"
+        ],
+        "requires": [
+          "near-band",
+          "near-concentration",
+          "on-bound",
+          "outside-eq",
+          "rs-pos",
+          "u-not"
+        ]
+      },
+      {
+        "id": "independent-ranks",
+        "name": "Rank745.independent_ranks",
+        "signature": "(A : ℝ) (hA : 0 ≤ A) {α : ℝ} (hα : α < 1/2)\n    (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ lam : ℝ,\n      |lam - 1| ≤ A / Real.sqrt ((n:ℝ)^(2/3:ℝ)) →\n      ∀ r : ℕ, 0 < r → (r:ℝ) ≤ α*n → 1 - ε ≤ probability lam n (fun G ↦\n        c * ((n:ℝ)/r)^(2/3:ℝ) ≤ order G r ∧ (order G r:ℝ) ≤ C * ((n:ℝ)/r)^(2/3:ℝ))",
+        "coverage": "new",
+        "node": "independent-ranks",
+        "requires": [
+          "fixed-ranks",
+          "room",
+          "rs-pos",
+          "rs-tendsto",
+          "transfer-event"
+        ]
+      },
+      {
+        "id": "mem-group",
+        "name": "Rank745.mem_group",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (r v : Fin n) :\n    v ∈ groupOf G r ↔ G.Reachable r v",
+        "coverage": "new",
+        "node": "mem-group"
+      },
+      {
+        "id": "group-size",
+        "name": "Rank745.group_size",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) (r : Fin n) :\n    (groupOf G r).card = rootComponentOrder G r",
+        "coverage": "new",
+        "node": "mem-group"
+      },
+      {
+        "id": "group-inherit",
+        "name": "Rank745.group_inherit",
+        "signature": "{n : ℕ} (G H : SimpleGraph (Fin n)) (r : Fin n)\n    (h : ∀ u v, u ∈ groupOf G r → G.Adj u v → H.Adj u v) :\n    groupOf G r ⊆ groupOf H r",
+        "coverage": "new",
+        "node": "mem-group",
+        "requires": [
+          "mem-group"
+        ]
+      },
+      {
+        "id": "group-local",
+        "name": "Rank745.group_local",
+        "signature": "{n : ℕ} (S : Finset (Fin n)) (r : Fin n) :\n    EdgeLocal (incidentEdges S) (fun G ↦ groupOf G r = S)",
+        "coverage": "new",
+        "node": "group-local",
+        "requires": [
+          "group-inherit",
+          "mem-group"
+        ]
+      },
+      {
+        "id": "outside-le",
+        "name": "Rank745.outside_le",
+        "signature": "{n : ℕ} (S : Finset (Fin n)) (G : SimpleGraph (Fin n)) :\n    outside S G ≤ G",
+        "coverage": "new",
+        "node": "group-local"
+      },
+      {
+        "id": "outside-exact",
+        "name": "Rank745.outside_exact",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) {r v : Fin n}\n    (hv : v ∉ groupOf G r) :\n    rootComponentOrder G v ≤ rootComponentOrder (outside (groupOf G r) G) v",
+        "coverage": "new",
+        "node": "group-local",
+        "requires": [
+          "group-inherit",
+          "group-size",
+          "mem-group"
+        ]
+      },
+      {
+        "id": "outside-local",
+        "name": "Rank745.outside_local",
+        "signature": "{n : ℕ} (S : Finset (Fin n))\n    (P : SimpleGraph (Fin n) → Prop) :\n    EdgeLocal (internalEdges Sᶜ) (fun G ↦ P (outside S G))",
+        "coverage": "bridge",
+        "node": "outside-local",
+        "references": [
+          "Erdos745.probability_disjoint_blocks"
+        ]
+      },
+      {
+        "id": "independent-outside",
+        "name": "Rank745.independent_outside",
+        "signature": "{n : ℕ} (lam : ℝ) (S : Finset (Fin n))\n    (r : Fin n) (P : SimpleGraph (Fin n) → Prop) :\n    probability lam n (fun G ↦ groupOf G r = S ∧ P (outside S G)) =\n      probability lam n (fun G ↦ groupOf G r = S) *\n      probability lam n (fun G ↦ P (outside S G))",
+        "coverage": "bridge",
+        "node": "outside-local",
+        "references": [
+          "Erdos745.probability_disjoint_blocks"
+        ],
+        "requires": [
+          "group-local",
+          "outside-local"
+        ]
+      },
+      {
+        "id": "disjoint-root-bound",
+        "name": "Rank745.disjoint_root_bound",
+        "signature": "{n : ℕ} (lam : ℝ) (S : Finset (Fin n))\n    (r v : Fin n) (k : ℕ) :\n    probability lam n (fun G ↦ groupOf G r = S ∧ v ∉ S ∧ k ≤ rootComponentOrder G v) ≤\n      probability lam n (fun G ↦ groupOf G r = S) *\n      probability lam n (fun G ↦ k ≤ rootComponentOrder G v)",
+        "coverage": "new",
+        "node": "disjoint-root-bound",
+        "requires": [
+          "independent-outside",
+          "outside-exact",
+          "outside-le",
+          "root-mono"
+        ]
+      },
+      {
+        "id": "hit-volume",
+        "name": "Rank745.hit_volume",
+        "signature": "(lam : ℝ) (n k : ℕ)\n    (P : SimpleGraph (Fin n) → Prop) [DecidablePred P] :\n    expectation lam n (fun G ↦ if P G then volume n k G else 0) =\n      ∑ v : Fin n, probability lam n (fun G ↦ P G ∧ k ≤ rootComponentOrder G v)",
+        "coverage": "new",
+        "node": "hit-volume"
+      },
+      {
+        "id": "row-sum",
+        "name": "Rank745.row_sum",
+        "signature": "{n : ℕ} (lam : ℝ) (S : Finset (Fin n)) (r : Fin n) (k : ℕ) :\n    expectation lam n (fun G ↦ if groupOf G r = S then volume n k G else 0) ≤\n      probability lam n (fun G ↦ groupOf G r = S) * (S.card + expectation lam n (volume n k))",
+        "coverage": "new",
+        "node": "hit-volume",
+        "requires": [
+          "disjoint-root-bound",
+          "hit-volume",
+          "volume-expectation"
+        ]
+      },
+      {
+        "id": "row-window",
+        "name": "Rank745.row_window",
+        "signature": "{n : ℕ} (lam : ℝ) (k b : ℕ) (r : Fin n) :\n    expectation lam n (fun G ↦ if k ≤ rootComponentOrder G r ∧ rootComponentOrder G r < b\n      then volume n k G else 0) ≤\n      probability lam n (fun G ↦ k ≤ rootComponentOrder G r ∧ rootComponentOrder G r < b) *\n        (b + expectation lam n (volume n k))",
+        "coverage": "new",
+        "node": "row-window",
+        "requires": [
+          "group-size",
+          "row-sum"
+        ]
+      },
+      {
+        "id": "chunk-cross",
+        "name": "Rank745.chunk_cross",
+        "signature": "(lam : ℝ) (n k b : ℕ) :\n    expectation lam n (fun G ↦ chunk n k b G * volume n k G) ≤\n      expectation lam n (chunk n k b) * (b + expectation lam n (volume n k))",
+        "coverage": "new",
+        "node": "chunk-cross",
+        "requires": [
+          "row-window"
+        ]
+      },
+      {
+        "id": "chunk-parts",
+        "name": "Rank745.chunk_parts",
+        "signature": "{k b : ℕ} (h : k ≤ b) {n : ℕ} (G : SimpleGraph (Fin n)) :\n    chunk n k b G + volume n b G = volume n k G",
+        "coverage": "new",
+        "node": "chunk-cross"
+      },
+      {
+        "id": "chunk-deviation",
+        "name": "Rank745.chunk_deviation",
+        "signature": "{k b : ℕ} (h : k ≤ b) (lam : ℝ) (n : ℕ) :\n    expectation lam n (fun G ↦ (chunk n k b G - expectation lam n (volume n k))^2) ≤\n      (b + expectation lam n (volume n b)) * expectation lam n (volume n k)",
+        "coverage": "new",
+        "node": "chunk-deviation",
+        "requires": [
+          "chunk-cross",
+          "chunk-parts"
+        ]
+      },
+      {
+        "id": "volume-down",
+        "name": "Rank745.volume_down",
+        "signature": "{n k b : ℕ} (G : SimpleGraph (Fin n)) (hk : k ≤ b) :\n    volume n b G ≤ volume n k G",
+        "coverage": "new",
+        "node": "volume-down"
+      },
+      {
+        "id": "chunk-small",
+        "name": "Rank745.chunk_small",
+        "signature": "{n k b : ℕ} (G : SimpleGraph (Fin n)) (hk : k ≤ b)\n    (hn : ¬ big n b G) : chunk n k b G = volume n k G",
+        "coverage": "new",
+        "node": "volume-down",
+        "requires": [
+          "chunk-parts"
+        ]
+      },
+      {
+        "id": "mean-rank",
+        "name": "Rank745.mean_rank",
+        "signature": "{n r : ℕ} (hn : 2 ≤ n) (hr : 0 < r)\n    {A : ℝ} (hA : 0 ≤ A) (ht : 2*width A ≤ rootScale n) :\n    expectation (shifted (width A) n) n (volume n ⌈rankScale n r⌉₊) ≤\n      high A * rootScale r * criticalScale n",
+        "coverage": "new",
+        "node": "volume-down",
+        "requires": [
+          "mass-eq",
+          "volume-mean"
+        ]
+      },
+      {
+        "id": "scale-antitone",
+        "name": "Rank745.scale_antitone",
+        "signature": "{n i r : ℕ} (hi : 0 < i) (hir : i ≤ r) :\n    rankScale n r ≤ rankScale n i",
+        "coverage": "new",
+        "node": "volume-down"
+      },
+      {
+        "id": "scale-first",
+        "name": "Rank745.scale_first",
+        "signature": "(n : ℕ) : rankScale n 1 = criticalScale n ∧ rootScale 1 = 1",
+        "coverage": "new",
+        "node": "volume-down"
+      },
+      {
+        "id": "truncated-second",
+        "name": "Rank745.truncated_second",
+        "signature": "{n r : ℕ} (hn : 2 ≤ n) (hr : 0 < r)\n    {A B : ℝ} (hA : 0 ≤ A) (ht : 2*width A ≤ rootScale n) (hB : 1 ≤ B)\n    (hs : 1 ≤ criticalScale n) :\n    expectation (shifted (width A) n) n (fun G ↦\n      (chunk n ⌈rankScale n r⌉₊ ⌈B * criticalScale n⌉₊ G -\n        expectation (shifted (width A) n) n (volume n ⌈rankScale n r⌉₊))^2) ≤\n      ((B+1+high A) * criticalScale n) * (high A * rootScale r * criticalScale n)",
+        "coverage": "new",
+        "node": "truncated-second",
+        "requires": [
+          "chunk-deviation",
+          "mean-rank",
+          "scale-antitone",
+          "scale-first",
+          "volume-down"
+        ]
+      },
+      {
+        "id": "deviation-tail",
+        "name": "Rank745.deviation_tail",
+        "signature": "{n r : ℕ} (hn : 2 ≤ n) (hr : 0 < r)\n    {A B C δ : ℝ} (hA : 0 ≤ A) (ht : 2*width A ≤ rootScale n) (hB : 1 ≤ B)\n    (hs : 1 ≤ criticalScale n) (hC : high A < C)\n    (hδ : (B + 1 + high A) * high A ≤ δ * (C - high A)^2) :\n    probability (shifted (width A) n) n (fun G ↦\n      C * rootScale r * criticalScale n < volume n ⌈rankScale n r⌉₊ G ∧\n      ¬ big n ⌈B * criticalScale n⌉₊ G) ≤ δ / rootScale r",
+        "coverage": "new",
+        "node": "deviation-tail",
+        "requires": [
+          "chunk-small",
+          "mean-rank",
+          "rs-pos",
+          "scale-antitone",
+          "scale-first",
+          "truncated-second"
+        ]
+      },
+      {
+        "id": "eight-root",
+        "name": "Rank745.eight_root",
+        "signature": "(i : ℕ) : rootScale (8^i) = 2^i",
+        "coverage": "new",
+        "node": "eight-root",
+        "requires": [
+          "rs-cube"
+        ]
+      },
+      {
+        "id": "sum-inverse",
+        "name": "Rank745.sum_inverse",
+        "signature": "(N : ℕ) {δ : ℝ} (hd : 0 < δ) :\n    ∑ i ∈ Finset.range N, δ / rootScale (8^i) ≤ 2*δ",
+        "coverage": "new",
+        "node": "eight-root",
+        "requires": [
+          "eight-root"
+        ]
+      },
+      {
+        "id": "dense-prob",
+        "name": "Rank745.dense_prob",
+        "signature": "{n r : ℕ} (hn : 64 ≤ n) (hr : 0 < r)\n    {A a C δ : ℝ} (hA : 0 ≤ A) (ht : 2*width A ≤ rootScale n) (ha : 0 < a)\n    (ha1 : a ≤ 1) (hC : 1 ≤ C) (hd : 0 < δ)\n    (hsize : 2*(8*(C+1)) + 4/δ ≤ low A / a) :\n    probability (shifted (-width A) n) n (fun G ↦ ¬ dense n r a C G) ≤ δ / rootScale r",
+        "coverage": "new",
+        "node": "dense-prob",
+        "requires": [
+          "gain-window",
+          "round-scale",
+          "rs-one",
+          "rs-pos",
+          "rs-sq",
+          "volume-likely"
+        ]
+      },
+      {
+        "id": "total-failure",
+        "name": "Rank745.total_failure",
+        "signature": "{n : ℕ} (N : ℕ) (l : ℝ)\n    (P : ℕ → SimpleGraph (Fin n) → Prop) {δ : ℝ} (hd : 0 < δ)\n    (hp : ∀ r : ℕ, 0 < r → probability l n (P r) ≤ δ / rootScale r) :\n    probability l n (fun G ↦ ∃ i ∈ Finset.range N, P (8^i) G) ≤ 2*δ",
+        "coverage": "new",
+        "node": "total-failure",
+        "requires": [
+          "sum-inverse"
+        ]
+      },
+      {
+        "id": "dense-all",
+        "name": "Rank745.dense_all",
+        "signature": "{n m : ℕ} (hn : 64 ≤ n)\n    {A a C δ : ℝ} (hA : 0 ≤ A) (ht : 2*width A ≤ rootScale n)\n    (hm : band A n m) (hcap : m ≤ n.choose 2) (ha : 0 < a)\n    (ha1 : a ≤ 1) (hC : 1 ≤ C) (hd : 0 < δ)\n    (hsize : 2*(8*(C+1)) + 4/δ ≤ low A / a) :\n    1 - 2*δ - 1/rootScale n ≤ uniform n m\n      (fun G ↦ ∀ i ∈ Finset.range (n+1), dense n (8^i) a C G)",
+        "coverage": "new",
+        "node": "dense-all",
+        "requires": [
+          "dense-prob",
+          "sandwich",
+          "total-failure",
+          "volume-mono"
+        ]
+      },
+      {
+        "id": "sparse-all",
+        "name": "Rank745.sparse_all",
+        "signature": "{n m : ℕ} (hn : 2 ≤ n)\n    {A B C δ : ℝ} (hA : 0 ≤ A) (ht : 2*width A ≤ rootScale n)\n    (hm : band A n m) (hcap : m ≤ n.choose 2) (hB : 1 ≤ B)\n    (hs : 1 ≤ criticalScale n) (hC : high A < C) (hd : 0 < δ)\n    (hlarge : high A ≤ δ*B)\n    (hδ : (B+1+high A)*high A ≤ δ*(C-high A)^2) :\n    1 - 3*δ - 1/rootScale n ≤ uniform n m\n      (fun G ↦ ∀ i ∈ Finset.range (n+1), sparse n (8^i) C G)",
+        "coverage": "new",
+        "node": "sparse-all",
+        "requires": [
+          "deviation-tail",
+          "sandwich",
+          "shift-big",
+          "total-failure",
+          "u-not",
+          "volume-mono"
+        ]
+      },
+      {
+        "id": "choose-all",
+        "name": "Rank745.choose_all",
+        "signature": "(A : ℝ) {δ : ℝ} (hd : 0 < δ) :\n    ∃ a B C : ℝ, 0 < a ∧ a ≤ 1 ∧ 1 ≤ B ∧ 1 ≤ C ∧ high A < C ∧\n      high A ≤ δ*B ∧ (B+1+high A)*high A ≤ δ*(C-high A)^2 ∧\n      2*(8*(C+1)) + 4/δ ≤ low A / a",
+        "coverage": "new",
+        "node": "choose-all"
+      },
+      {
+        "id": "ladder-scale",
+        "name": "Rank745.ladder_scale",
+        "signature": "{n r i : ℕ} (hr : 0 < r)\n    (hlo : 8^i ≤ r) (hhi : r ≤ 8^(i+1)) :\n    rankScale n r ≤ rankScale n (8^i) ∧ rankScale n (8^i) ≤ 4 * rankScale n r",
+        "coverage": "new",
+        "node": "ladder-scale",
+        "requires": [
+          "eight-root",
+          "rs-sq",
+          "scale-antitone"
+        ]
+      },
+      {
+        "id": "one-rung",
+        "name": "Rank745.one_rung",
+        "signature": "{n r i : ℕ} (G : SimpleGraph (Fin n)) (hr : 0 < r)\n    (hr' : 0 < order G r) (hlo : 8^i ≤ r) (hhi : r ≤ 8^(i+1)) {a C : ℝ}\n    (ha : 0 < a) (hC : 1 ≤ C) (h₁ : dense n (8^i) a C G) (h₂ : sparse n (8^i) C G) :\n    a^2/2 * rankScale n r ≤ order G r ∧\n    (order G r:ℝ) ≤ max (4*C) (2/a) * rankScale n r",
+        "coverage": "new",
+        "node": "ladder-scale",
+        "requires": [
+          "ladder-scale",
+          "mass-eq",
+          "rank-bound",
+          "round-scale",
+          "scale-pos",
+          "short-scale",
+          "volume-to-rank"
+        ]
+      },
+      {
+        "id": "all-rungs",
+        "name": "Rank745.all_rungs",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n))\n    {a C : ℝ} (ha : 0 < a) (hC : 1 ≤ C)\n    (h₁ : ∀ i ∈ Finset.range (n+1), dense n (8^i) a C G)\n    (h₂ : ∀ i ∈ Finset.range (n+1), sparse n (8^i) C G) :\n    profile n (a^2/2) (max (4*C) (2/a)) G",
+        "coverage": "new",
+        "node": "all-rungs",
+        "requires": [
+          "one-rung",
+          "scale-rpow"
+        ]
+      },
+      {
+        "id": "profile-bound",
+        "name": "Rank745.profile_bound",
+        "signature": "{n m : ℕ} (hn : 64 ≤ n)\n    {A a B C δ : ℝ} (hA : 0 ≤ A) (ht : 2*width A ≤ rootScale n)\n    (hm : band A n m) (hcap : m ≤ n.choose 2) (hs : 1 ≤ criticalScale n)\n    (ha : 0 < a) (ha1 : a ≤ 1) (hB : 1 ≤ B) (hC : 1 ≤ C)\n    (hC' : high A < C) (hd : 0 < δ)\n    (hlarge : high A ≤ δ*B)\n    (hδ : (B+1+high A)*high A ≤ δ*(C-high A)^2)\n    (hsize : 2*(8*(C+1)) + 4/δ ≤ low A / a) :\n    1 - 5*δ - 2/rootScale n ≤ uniform n m (profile n (a^2/2) (max (4*C) (2/a)))",
+        "coverage": "new",
+        "node": "profile-bound",
+        "requires": [
+          "all-rungs",
+          "dense-all",
+          "sparse-all",
+          "u-inter",
+          "u-mono"
+        ]
+      },
+      {
+        "id": "fixed-profile",
+        "name": "Rank745.fixed_profile",
+        "signature": "(A : ℝ) (hA : 0 ≤ A) (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, m ≤ n.choose 2 →\n      |(m:ℝ) - n/2| ≤ A * (n:ℝ)^(2/3:ℝ) →\n      1 - ε ≤ uniform n m (profile n c C)",
+        "coverage": "new",
+        "node": "fixed-profile",
+        "requires": [
+          "choose-all",
+          "profile-bound",
+          "rs-pos",
+          "rs-tendsto"
+        ]
+      },
+      {
+        "id": "fixed-simultaneous",
+        "name": "Rank745.fixed_simultaneous",
+        "signature": "(A : ℝ) (hA : 0 ≤ A) (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, m ≤ n.choose 2 →\n      |(m:ℝ) - n/2| ≤ A * (n:ℝ)^(2/3:ℝ) →\n      1 - ε ≤ uniform n m (fun G ↦ ∀ r : ℕ, 0 < r → m + r ≤ n →\n        c * ((n:ℝ)/r)^(2/3:ℝ) ≤ order G r ∧ (order G r:ℝ) ≤ C * ((n:ℝ)/r)^(2/3:ℝ))",
+        "coverage": "new",
+        "node": "fixed-simultaneous",
+        "requires": [
+          "fixed-profile",
+          "order-min"
+        ]
+      },
+      {
+        "id": "independent-simultaneous",
+        "name": "Rank745.independent_simultaneous",
+        "signature": "(A : ℝ) (hA : 0 ≤ A) {α : ℝ} (hα : α < 1/2)\n    (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ lam : ℝ,\n      |lam - 1| ≤ A / Real.sqrt ((n:ℝ)^(2/3:ℝ)) →\n      1 - ε ≤ probability lam n (fun G ↦ ∀ r : ℕ, 0 < r → (r:ℝ) ≤ α*n →\n        c * ((n:ℝ)/r)^(2/3:ℝ) ≤ order G r ∧ (order G r:ℝ) ≤ C * ((n:ℝ)/r)^(2/3:ℝ))",
+        "coverage": "new",
+        "node": "independent-simultaneous",
+        "requires": [
+          "fixed-simultaneous",
+          "room",
+          "rs-pos",
+          "rs-tendsto",
+          "transfer-event",
+          "u-mono"
+        ]
+      },
+      {
+        "id": "independent-profile",
+        "name": "Rank745.independent_profile",
+        "signature": "(A : ℝ) (hA : 0 ≤ A) (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ lam : ℝ,\n      |lam - 1| ≤ A / Real.sqrt ((n:ℝ)^(2/3:ℝ)) →\n      1 - ε ≤ probability lam n (profile n c C)",
+        "coverage": "new",
+        "node": "independent-profile",
+        "requires": [
+          "fixed-profile",
+          "rs-pos",
+          "rs-tendsto",
+          "transfer-event"
+        ]
+      },
+      {
+        "id": "joint-count",
+        "name": "Rank745.joint_count",
+        "signature": "(n m : ℕ) (P : (ℕ → ℕ) → Prop) :\n    ((pairLayer n m).filter fun G ↦ P (pairRank G)).card =\n      ((graphs n m).filter fun G ↦ P (order G)).card",
+        "coverage": "bridge",
+        "node": "joint-count",
+        "references": [
+          "Fixed745.pair_count 的全序列形式"
+        ],
+        "requires": [
+          "decode-bijective",
+          "decode-size",
+          "pair-order"
+        ]
+      },
+      {
+        "id": "joint-distribution",
+        "name": "Rank745.joint_distribution",
+        "signature": "(n m : ℕ) (P : (ℕ → ℕ) → Prop) :\n    pairProb n m (fun G ↦ P (pairRank G)) =\n      uniform n m (fun G ↦ P (order G))",
+        "coverage": "new",
+        "node": "joint-distribution",
+        "requires": [
+          "joint-count"
+        ]
+      },
+      {
+        "id": "pair-sequence",
+        "name": "Rank745.pair_sequence",
+        "signature": "(M : ℕ → ℕ) (t : ℝ)\n    (hfeas : ∀ᶠ n in atTop, M n ≤ n.choose 2)\n    (hlim : Tendsto (fun n : ℕ ↦ (2 * (M n : ℝ) - n) / (n:ℝ)^(2/3:ℝ)) atTop (𝓝 t))\n    (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∀ᶠ n in atTop,\n      1 - ε ≤ pairProb n (M n) (fun G ↦ ∀ r : ℕ, 0 < r → M n + r ≤ n →\n        c * ((n:ℝ)/r)^(2/3:ℝ) ≤ pairRank G r ∧\n        (pairRank G r : ℝ) ≤ C * ((n:ℝ)/r)^(2/3:ℝ))",
+        "coverage": "bridge",
+        "node": "pair-sequence",
+        "references": [
+          "SpringSense 的序列定义与 Fixed745.pair_window"
+        ],
+        "requires": [
+          "fixed-simultaneous",
+          "joint-distribution"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "rank",
+        "declarations": [
+          "filter-threshold",
+          "threshold",
+          "antitone-rank",
+          "rank-bound",
+          "pair-order"
+        ],
+        "estimated_lines": 75
+      },
+      {
+        "id": "volume",
+        "declarations": [
+          "volume-sum",
+          "volume-lower",
+          "volume-gap",
+          "volume-to-rank"
+        ],
+        "estimated_lines": 79
+      },
+      {
+        "id": "scale",
+        "declarations": [
+          "rs-one",
+          "length-pos",
+          "scale-pos",
+          "length-sq",
+          "mass-eq",
+          "size-eq",
+          "scale-rpow",
+          "round-scale"
+        ],
+        "estimated_lines": 41
+      },
+      {
+        "id": "edges",
+        "declarations": [
+          "edge-budget",
+          "count-budget",
+          "order-min",
+          "order-max"
+        ],
+        "estimated_lines": 60
+      },
+      {
+        "id": "means",
+        "declarations": [
+          "path-balance",
+          "volume-mean"
+        ],
+        "estimated_lines": 39
+      },
+      {
+        "id": "markov",
+        "declarations": [
+          "volume-tail"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "gain",
+        "declarations": [
+          "rescale",
+          "volume-gain"
+        ],
+        "estimated_lines": 30
+      },
+      {
+        "id": "finite",
+        "declarations": [
+          "finite-rank"
+        ],
+        "estimated_lines": 21
+      },
+      {
+        "id": "small",
+        "declarations": [
+          "short-scale",
+          "uniform-full",
+          "constants"
+        ],
+        "estimated_lines": 36
+      },
+      {
+        "id": "each",
+        "declarations": [
+          "fixed-ranks"
+        ],
+        "estimated_lines": 31
+      },
+      {
+        "id": "transfer",
+        "declarations": [
+          "room",
+          "transfer-event"
+        ],
+        "estimated_lines": 33
+      },
+      {
+        "id": "independent",
+        "declarations": [
+          "independent-ranks"
+        ],
+        "estimated_lines": 19
+      },
+      {
+        "id": "local",
+        "declarations": [
+          "mem-group",
+          "group-size",
+          "group-inherit"
+        ],
+        "estimated_lines": 22
+      },
+      {
+        "id": "restriction",
+        "declarations": [
+          "group-local",
+          "outside-le",
+          "outside-exact"
+        ],
+        "estimated_lines": 49
+      },
+      {
+        "id": "outside",
+        "declarations": [
+          "outside-local",
+          "independent-outside",
+          "disjoint-root-bound"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "row",
+        "declarations": [
+          "hit-volume",
+          "row-sum"
+        ],
+        "estimated_lines": 32
+      },
+      {
+        "id": "row-window",
+        "declarations": [
+          "row-window"
+        ],
+        "estimated_lines": 25
+      },
+      {
+        "id": "moment",
+        "declarations": [
+          "chunk-cross",
+          "chunk-parts",
+          "chunk-deviation"
+        ],
+        "estimated_lines": 63
+      },
+      {
+        "id": "trunc",
+        "declarations": [
+          "volume-down",
+          "chunk-small",
+          "mean-rank",
+          "scale-antitone",
+          "scale-first"
+        ],
+        "estimated_lines": 31
+      },
+      {
+        "id": "deviation",
+        "declarations": [
+          "truncated-second",
+          "deviation-tail"
+        ],
+        "estimated_lines": 60
+      },
+      {
+        "id": "series",
+        "declarations": [
+          "eight-root",
+          "sum-inverse",
+          "total-failure"
+        ],
+        "estimated_lines": 27
+      },
+      {
+        "id": "gain-all",
+        "declarations": [
+          "dense-prob",
+          "dense-all"
+        ],
+        "estimated_lines": 62
+      },
+      {
+        "id": "tail-all",
+        "declarations": [
+          "sparse-all"
+        ],
+        "estimated_lines": 36
+      },
+      {
+        "id": "choices",
+        "declarations": [
+          "choose-all"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "ladder",
+        "declarations": [
+          "ladder-scale",
+          "one-rung",
+          "all-rungs"
+        ],
+        "estimated_lines": 65
+      },
+      {
+        "id": "profile",
+        "declarations": [
+          "profile-bound",
+          "fixed-profile"
+        ],
+        "estimated_lines": 37
+      },
+      {
+        "id": "joint",
+        "declarations": [
+          "fixed-simultaneous"
+        ],
+        "estimated_lines": 16
+      },
+      {
+        "id": "joint-free",
+        "declarations": [
+          "independent-simultaneous",
+          "independent-profile"
+        ],
+        "estimated_lines": 35
+      },
+      {
+        "id": "joint-pair",
+        "declarations": [
+          "joint-count",
+          "joint-distribution"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "sequence",
+        "declarations": [
+          "pair-sequence"
+        ],
+        "estimated_lines": 23
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "threshold": {
+          "spec": "RanksTarget.threshold",
+          "scope": "exact"
+        },
+        "antitone-rank": {
+          "spec": "RanksTarget.antitoneRank",
+          "scope": "exact"
+        },
+        "count-budget": {
+          "spec": "RanksTarget.countBudget",
+          "scope": "exact"
+        },
+        "fixed-ranks": {
+          "spec": "RanksTarget.fixedEach",
+          "scope": "exact"
+        },
+        "independent-ranks": {
+          "spec": "RanksTarget.independentEach",
+          "scope": "exact"
+        },
+        "fixed-profile": {
+          "spec": "RanksTarget.fixedProfile",
+          "scope": "exact"
+        },
+        "fixed-simultaneous": {
+          "spec": "RanksTarget.fixedJoint",
+          "scope": "exact"
+        },
+        "independent-simultaneous": {
+          "spec": "RanksTarget.independentJoint",
+          "scope": "exact"
+        },
+        "independent-profile": {
+          "spec": "RanksTarget.independentProfile",
+          "scope": "exact"
+        },
+        "joint-distribution": {
+          "spec": "RanksTarget.sameLaw",
+          "scope": "exact"
+        },
+        "pair-sequence": {
+          "spec": "RanksTarget.pairSequence",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

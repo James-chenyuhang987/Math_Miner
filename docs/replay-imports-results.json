@@ -1,0 +1,68 @@
+{
+  "odd-sum": {
+    "leanchecker_fresh": "passed",
+    "module": "Solution",
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "targets": 1,
+    "manifest": "passed",
+    "solution_sha256": "e0bbac4c6516517c45138c3a4da7d682394d76ccaf76b0def24ba129291a5603",
+    "receipt_sha256": "3cad92a19f31555205faf59d56df64c50329287528553525d1c36e67ef7d614f",
+    "olean_sha256": "a963a1045ac328b2dae0500b262a5d79dc455adf2846af1639df04abf1e6b5c5",
+    "comparator": "not_run"
+  },
+  "erdos-733-degree-two": {
+    "leanchecker_fresh": "passed",
+    "module": "Solution",
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "targets": 18,
+    "manifest": "passed",
+    "solution_sha256": "9e8f0034775131cc4b29f8a8060e03bda338d97374bf2770dc906758d249facb",
+    "receipt_sha256": "d631fda3be4e5e63b0283d2465f14a59bf16426293e6c309f967239e36654a97",
+    "olean_sha256": "5ad79c62d57599c060759ba466a9f7a58c5904a13f00540388079f621c29e265",
+    "comparator": "not_run"
+  },
+  "erdos-733-dense": {
+    "leanchecker_fresh": "passed",
+    "module": "Solution",
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "targets": 15,
+    "manifest": "passed",
+    "solution_sha256": "6e06996ce2fafbed848e8b9f2dbce212437e4e53abea1c72234fc069f5849bd5",
+    "receipt_sha256": "883c0e58c1116a7800d5f86a35838bab7e329fa7ea738e8ef08bf609b03a4ff3",
+    "olean_sha256": "19cfa90252a8e61e92f74e758c1adfa1db20f884b965d740278e5c98f5fbdd3c",
+    "comparator": "not_run"
+  },
+  "erdos-664-block-design": {
+    "leanchecker_fresh": "passed",
+    "module": "Solution",
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "targets": 16,
+    "manifest": "passed",
+    "solution_sha256": "af7d9ff3cacdb651d3d87f61e56f4d2f47e556d6c49bd2a4bf0f4c32e025641c",
+    "receipt_sha256": "0150beb21d3561dd1433f82b24f8933ba20bc953a17c2c71277d6ee73095ff50",
+    "olean_sha256": "f87bc81d6ee1f77eac094a72ee01466d4857fe44972989a4308fd2c040737fbc",
+    "comparator": "not_run"
+  },
+  "erdos-664-loglog": {
+    "leanchecker_fresh": "passed",
+    "module": "Solution",
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "targets": 15,
+    "manifest": "passed",
+    "solution_sha256": "5ae76f0fe8651051ce9df24d48f9a930b736d80c71769fe16abea6aa0b0e72f3",
+    "receipt_sha256": "6ec3483f33bf16ed129bf72e2b12e3b30757340059b586c741fdf4ac5b0ea41c",
+    "olean_sha256": "0fa4a91726a2f7dac6740958328f3f74144343366f3280807868bfe2a5759c2a",
+    "comparator": "not_run"
+  },
+  "erdos-732-sharp": {
+    "leanchecker_fresh": "passed",
+    "module": "Solution",
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "targets": 14,
+    "manifest": "passed",
+    "solution_sha256": "5ce87374fd2c433b5cb2e01444069ec0c314b75d4187317471f8ac79c5fc0d59",
+    "receipt_sha256": "15d2726881f69edc6a1ba226604fde7a4e149fb4b0bbf2b6bb468784826c06ac",
+    "olean_sha256": "f8e1ad0d05a79a3eaad004a5315d51b3076f4c266d51a4330369efbc775bfeb4",
+    "comparator": "not_run"
+  }
+}

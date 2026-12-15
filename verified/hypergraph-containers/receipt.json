@@ -1,0 +1,50 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "HC.fewer",
+    "HC.gain",
+    "HC.stable",
+    "HC.theorem_A",
+    "HC.small_count",
+    "HC.containers"
+  ],
+  "solution_sha256": "c76b3750ff1ddc8de4ae4c0ebe1629d15988a95beb677b73ea03090cd6fb47ba",
+  "challenge_sha256": "529625bcaffef0f8c8e0c7708d677734305ce7b30c4399ef4e8b4b1de90390a4",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "d3eb3d96797c07f9e27e1ec0a9d0c8ea83bad34562dff70d998eeb43195209db",
+  "target_contracts": {
+    "fewer": {
+      "spec": "HTarget.decrease",
+      "scope": "exact"
+    },
+    "gain": {
+      "spec": "HTarget.potential",
+      "scope": "exact"
+    },
+    "stable": {
+      "spec": "HTarget.decoding",
+      "scope": "exact"
+    },
+    "theorem-a": {
+      "spec": "HTarget.theoremA",
+      "scope": "exact"
+    },
+    "small-count": {
+      "spec": "HTarget.small",
+      "scope": "exact"
+    },
+    "containers": {
+      "spec": "HTarget.family",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "6673768375700965d75a0747f33e36bce647566295f243ba79ffed116dd81dec",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

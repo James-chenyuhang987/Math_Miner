@@ -1,0 +1,6 @@
+{
+  "mass-nn": "by\n  exact sum_nonneg fun E _ => pow_nonneg hp E.card",
+  "mass-mono": "by\n  exact sum_le_sum_of_subset_of_nonneg h (fun E _ _ => pow_nonneg hp E.card)",
+  "mass-union": "by\n  have e : mass p (H ∪ G) + mass p (H ∩ G) = mass p H + mass p G :=\n    sum_union_inter\n  linarith [mass_nn hp (H ∩ G)]",
+  "mass-cover": "by\n  calc\n    _ ≤ mass p (I.biUnion G) :=\n      mass_mono hp (fun E hE => mem_biUnion.mpr (h E hE))\n    _ ≤ _ := by\n      clear h\n      induction I using Finset.induction_on with\n      | empty => simp [mass]\n      | @insert i I hi ih =>\n        rw [biUnion_insert, sum_insert hi]\n        exact (mass_union hp _ _).trans (add_le_add le_rfl ih)"
+}

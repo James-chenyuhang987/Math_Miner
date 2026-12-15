@@ -146,7 +146,16 @@ class PaperPlan:
 
 
 class Plan(PaperPlan):
-    def __init__(self, root: Path, case=None):
+    def input_files(self):
+        """All files that define the task before any candidate proof is submitted."""
+        paths = {Path("case.json"), self.foundation, *self.modules.values()}
+        paths.update(Path(source["path"]) for source in self.sources.values())
+        paths.update(path for path in (
+            self.statement_check, self.target_spec, self.module_license, self.module_lock
+        ) if path)
+        return sorted(paths)
+
+    def __init__(self, root: Path, case=None, *, frozen=False, _imports=None):
         super().__init__(root, case)
         if "lean" not in self.case:
             raise MinerError("Add the Lean declarations and task blocks before preparing this blueprint.")
@@ -154,15 +163,26 @@ class Plan(PaperPlan):
         self.foundation = local_file(self.root, self.lean["foundation"])
         self.modules = {}
         self.module_inputs = {}
+        self.generated_modules = {}
+        reserved = {"foundation", "challenge", "reuse", "statementcheck", "solution", "targetspec",
+                    "audit", "showaxioms"}
+        def register(name):
+            identifier(name, "Lean module name", LEAN_NAME)
+            if name.casefold() in reserved:
+                raise MinerError(f"Conflicting Lean module: {name}")
+            reserved.add(name.casefold())
+
         shared = self.lean.get("shared_modules", {})
         for name in self.lean.get("modules", []):
-            identifier(name, "Lean module name", LEAN_NAME)
+            register(name)
             relative = Path(*name.split(".")).with_suffix(".lean")
             origin = self.root
             if name in shared:
                 sibling = identifier(shared[name], "shared case directory")
                 # Prepared runs already contain a frozen copy under the local module name.
-                if not (origin / relative).exists():
+                if not frozen:
+                    if (origin / relative).exists():
+                        raise MinerError(f"Local file shadows a shared module: {name}")
                     origin = self.root.parent / sibling
                     if origin.resolve() != origin or not (origin / "case.json").is_file():
                         raise MinerError(f"Shared module must come from a sibling case: {sibling}")
@@ -170,6 +190,49 @@ class Plan(PaperPlan):
             self.module_inputs[relative] = origin / relative
         if shared.keys() - self.modules.keys():
             raise MinerError("Every shared module must be listed in lean.modules.")
+        self.verified_modules = self.lean.get("verified_modules", {})
+        if not isinstance(self.verified_modules, dict):
+            raise MinerError("lean.verified_modules must map module names to import specifications.")
+        # One cache for the recursive load only. A later Plan must reread all upstream files.
+        if _imports is None:
+            _imports = {}
+        for name, spec in self.verified_modules.items():
+            from .archive import resolve_import, validate_import
+            from .sources import sha
+            register(name)
+            validate_import(spec)
+            relative = Path(*name.split(".")).with_suffix(".lean")
+            if frozen:
+                self.module_inputs[relative] = self.root / local_file(self.root, relative)
+                if sha(self.module_inputs[relative].read_bytes()) != spec["sha256"]:
+                    raise MinerError(f"Verified import digest mismatch: {name}")
+            else:
+                if (self.root / relative).exists():
+                    raise MinerError(f"Local file shadows a verified import: {name}")
+                self.generated_modules[relative] = resolve_import(self.root, spec, self.lean, _imports)
+            self.modules[name] = relative
+        self.module_lock = None
+        self.missing_modules = []
+        if "module_lock" in self.lean:
+            from .sources import cache_file, module_path, read_lock, sha
+            self.module_lock = local_file(self.root, self.lean["module_lock"])
+            self.lock = read_lock(self.root, self.module_lock)
+            for entry in self.lock["modules"]:
+                name = entry["name"]
+                register(name)
+                relative = module_path(entry)
+                if (self.root / relative).is_file():
+                    path = self.root / local_file(self.root, relative)
+                elif frozen:
+                    raise MinerError(f"Missing frozen module: {name}")
+                else:
+                    path = cache_file(self.root, entry)
+                if not path.is_file():
+                    self.missing_modules.append(name)
+                elif sha(path.read_bytes()) != entry["sha256"]:
+                    raise MinerError(f"Locked module SHA-256 mismatch: {name}. Check the file or run fetch.")
+                self.modules[name] = relative
+                self.module_inputs[relative] = path
         self.statement_check = (
             local_file(self.root, self.lean["statement_check"]) if "statement_check" in self.lean else None
         )
@@ -287,6 +350,11 @@ class Plan(PaperPlan):
     def summary(self):
         return {
             **super().summary(),
+            **({"locked_sources": {"repo": self.lock["repo"], "revision": self.lock["revision"],
+                                   "modules": len(self.lock["modules"]), "missing": self.missing_modules,
+                                   "overrides": [m["origin"] for m in self.lock["modules"] if "origin" in m]}}
+               if self.module_lock else {}),
+            **({"verified_modules": self.verified_modules} if self.verified_modules else {}),
             "target_contracts": self.target_contracts,
             "coverage": {
                 key: {

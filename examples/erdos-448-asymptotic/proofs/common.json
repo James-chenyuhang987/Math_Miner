@@ -1,0 +1,4 @@
+{
+  "law-strict": "by\n  have h := law_bracket z\n  have he := law.mono.continuousWithinAt_Iio_iff_leftLim_eq.mp hz.continuousWithinAt\n  have hl : law z ≤ strictLower z := he.symm.le.trans h.1\n  have hu : strictUpper z ≤ law z := h.2.2.1.trans h.2.2.2\n  exact tendsto_order.mpr ⟨fun _ ha ↦ eventually_lt_of_lt_liminf (ha.trans_le hl) (freq_bounds _).1,\n    fun _ hb ↦ eventually_lt_of_limsup_lt (hu.trans_lt hb) (freq_bounds _).2⟩",
+  "common-density": "by\n  refine ⟨_,law.mono.countable_not_continuousAt,fun z hz ↦ ?_⟩\n  have hc : ContinuousAt law z := not_not.mp hz\n  exact ⟨law z,law_strict hc,law_density hc⟩"
+}

@@ -1,0 +1,4 @@
+{
+  "budget-fraction": "by\n  apply (((seed_fraction hd).const_mul 2).sub (use_div_scale d (by omega))).congr'\n  filter_upwards with n\n  have h : n/d ≤ n/2 := Nat.div_le_div_left hd (by decide)\n  have hn : n/d ≤ 2*seed n d := by unfold seed;omega\n  rw [budget,Nat.cast_sub hn,Nat.cast_mul,Nat.cast_ofNat,sub_div,mul_div_assoc]",
+  "budget-large": "by\n  refine tendsto_atTop_mono ?_ (seed_large hd)\n  intro n\n  have h : n/d ≤ n/2 := Nat.div_le_div_left hd (by decide)\n  unfold budget seed\n  omega"
+}

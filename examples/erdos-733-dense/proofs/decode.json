@@ -1,0 +1,3 @@
+{
+  "recover-all": "by\n  ext j\n  by_cases hj : j < t+2\n  · exact mod_recover hd hb hr hj\n  have h : M.filter (t+2 ≤ ·) = N.filter (t+2 ≤ ·) := by\n    rw [← long_back,← long_back,hl]\n  have h1 : t+2 ≤ j := le_of_not_gt hj\n  simpa only [Multiset.count_filter,if_pos h1] using congrArg (Multiset.count j) h"
+}

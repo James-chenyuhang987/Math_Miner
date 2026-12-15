@@ -1,0 +1,5 @@
+{
+  "improved": "by\n  have hc : 0 < constant := by unfold constant; positivity\n  have hs : 1 < Real.sqrt 2 := (Real.lt_sqrt (by norm_num)).mpr (by norm_num)\n  exact lt_mul_of_one_lt_right hc hs",
+  "rate-compare": "by\n  have hg : 1 ≤ (g n : ℝ) := by exact_mod_cast (use_sandwich n).2.1\n  exact div_le_div_of_nonneg_right (Real.log_le_log (by linarith)\n    (show (g n : ℝ) ≤ (f n : ℝ) by exact_mod_cast (use_sandwich n).2.2)) (Real.sqrt_nonneg _)",
+  "full-bound": "by\n  obtain ⟨C,_,hC⟩ := use_bound\n  have hb := isBoundedUnder_of_eventually_le (f := atTop) (u := rate)\n    (Eventually.of_forall fun n => (hC n).2)\n  rw [← exact_limit.liminf_eq]\n  exact liminf_le_liminf (Eventually.of_forall rate_compare)\n    exact_limit.isBoundedUnder_ge hb.isCoboundedUnder_ge"
+}

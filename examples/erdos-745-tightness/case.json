@@ -1,0 +1,2267 @@
+{
+  "version": 1,
+  "title": "Erdős #745 · 临界分量序列的紧性与可求和指数",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://arxiv.org/abs/math/0505529"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://doi.org/10.1214/aop/1024404421"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "在 ℓᵖ 中把 n 个分量排名归一化并在后面补零。",
+      "argument": "独立边取概率测度的像，固定边数层取 Dirac 测度的均值。分布列可以逐项选取两者之一。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "antitone-rank",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "排名增大时分量阶不增。",
+      "argument": "使用 Rank745.antitone_rank。用原排名对应的阶作为阈值，分出零阶的情形。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rank-bound",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "任意正排名的分量阶至多是图的顶点数。",
+      "argument": "使用 Rank745.rank_bound。若分量存在，取其支持集的大小上界。否则阶为零。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "scale-rpow",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "正排名的尺度等于 s(n)/s(r)=(n/r)^(2/3)。",
+      "argument": "使用 Rank745.scale_rpow。使用非负实数的幂次商公式。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "uniform-full",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "若所有 m 边图都满足事件，且该层非空，事件的均匀概率为 1。",
+      "argument": "使用 Rank745.uniform_full。分子与分母均为该层图数，分母为正。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "room",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "任取 α<1/2。充分大的图在整个固定边数窗里都有 αn≤n−m。",
+      "argument": "使用 Rank745.room。将宽度 A n^(2/3) 控制在 (1/2−α)n 内。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fixed-profile",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "固定边数模型里，所有存在的排名在同一事件上均有 (n/r)^(2/3) 的概率阶。",
+      "argument": "使用 Rank745.fixed_profile。取 δ=ε/7 并统一选定 N。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fixed-simultaneous",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "对 Uₘ，所有 1 ≤ r ≤ n−m 的排名同时成立。",
+      "argument": "使用 Rank745.fixed_simultaneous。这些排名确定存在。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "independent-simultaneous",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "对临界窗内独立边图，所有 1 ≤ r ≤ αn 的排名同时成立，α < 1/2。",
+      "argument": "使用 Rank745.independent_simultaneous。对全体排名使用一次边数条件化。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "independent-profile",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "临界窗内独立边模型对所有存在的排名有同时估计。",
+      "argument": "使用 Rank745.independent_profile。传递整个分量阶序列的事件，允许分量个数随机。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "card-graphs",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "合法层中图数等于从全部边中选 m 条的组合数。",
+      "argument": "使用 Fixed745.card_graphs。建立边集与简单图的双射。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "u-mono",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "固定边数的均匀概率对事件包含单调。",
+      "argument": "使用 Fixed745.u_mono。逐图传递条件，再比较计数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "u-inter",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "在非空层内，两事件交的概率至少为两概率之和减一。",
+      "argument": "使用 Fixed745.u_inter。对分子做有限集容斥，并利用分母严格为正。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "path-apply",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "每个坐标等于相应归一化排名，越界取零。",
+      "argument": "逐项展开有限和的 Kronecker 坐标。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "coord-nonneg",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "statement": "序列非负，权函数对非负常数非负且按常数递增。",
+      "argument": "利用临界尺度非负和零补全。",
+      "proof_dependencies": [
+        "path-apply"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "coord-compare",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "statement": "在 i<n 时，两方向的坐标范数不等式等价于排名不等式。",
+      "argument": "消去正分母并用实幂商公式。",
+      "proof_dependencies": [
+        "coord-nonneg",
+        "path-apply",
+        "scale-rpow"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "large-box",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "联合上界事件给出所有坐标的幂次支配。任意小图可用 C=n。",
+      "argument": "区分缺失分量、越界和实际存在的正排名。",
+      "proof_dependencies": [
+        "coord-compare",
+        "path-apply",
+        "coord-nonneg",
+        "rank-bound"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "weight-series",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "当 p>3/2 时，权函数的 p 次幂可和。",
+      "argument": "所需的 p 级数指数为 2p/3。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "compact-domination",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "ℓᵖ 中受 p 次幂可和的序列逐项支配的集合是紧的。",
+      "argument": "把坐标闭区间的乘积映到 ℓᵖ。差的 p 次幂由两倍权的 p 次幂支配，故由支配收敛知映射连续。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "box-compact",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "p>3/2 时由 w(C) 定义的坐标盒紧。",
+      "argument": "取权函数代入可求和支配准则。",
+      "proof_dependencies": [
+        "compact-domination",
+        "weight-series"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bound-independent",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "对任意误差，两个模型各有常数 C，对所有 n 在坐标盒中的概率至少为 1−ε。",
+      "argument": "取大图常数与开始生效的顶点数的最大值，小图也落入同一坐标盒。",
+      "proof_dependencies": [
+        "independent-profile",
+        "large-box",
+        "coord-nonneg",
+        "fixed-profile",
+        "u-mono",
+        "uniform-full"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "compact-both",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "当 p>3/2 时两个模型的所有参数共用一个概率至少 1−ε 的紧集。",
+      "argument": "取两个紧盒的并。",
+      "proof_dependencies": [
+        "bound-independent",
+        "box-compact",
+        "u-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "measurable-path",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          38,
+          38
+        ]
+      },
+      "statement": "独立边图的像测度为概率测度，Borel 事件概率与图上的原像一致。",
+      "argument": "图样本空间中所有集合可测。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "layer-apply",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          39,
+          39
+        ]
+      },
+      "statement": "合法的图层给出概率测度，Borel 事件质量等于满足事件的图的比例。",
+      "argument": "累加 Dirac 质量，合法层的大小为正。",
+      "proof_dependencies": [
+        "card-graphs"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "central-layer",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          40,
+          40
+        ]
+      },
+      "statement": "在 n=2k、m=k、k≥1 时，中心层始终合法。",
+      "argument": "这保证即使 A=0 也有无穷多个可取的边数层。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tight",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "两类概率测度族在 p>3/2 时均紧。",
+      "argument": "给定正误差，在公共紧集外把质量控制到误差以内。",
+      "proof_dependencies": [
+        "compact-both",
+        "measurable-path",
+        "layer-apply"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tight-two",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "独立边模型在 ℓ² 中紧。",
+      "argument": "取 p=2。",
+      "proof_dependencies": [
+        "tight"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "law-compact",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "独立边序列的分布族在概率测度空间有紧闭包。",
+      "argument": "对该族应用 Prokhorov 定理。",
+      "proof_dependencies": [
+        "tight"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "layers-compact",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "固定边数分布族在概率测度空间有紧闭包。",
+      "argument": "只纳入边数合法的层，再用 Prokhorov 定理。",
+      "proof_dependencies": [
+        "tight"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "weight-power",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "当 p≤3/2 时，前 k 项逐项下界推出范数 p 次幂至少为 cᵖ Hₖ。",
+      "argument": "幂次 2p/3 不超过 1。先比较每一项，再用有限和不超过总和。",
+      "proof_dependencies": [
+        "coord-nonneg"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "norm-threshold",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "任意给定正的下界常数和任意 M，有限多个坐标的下界就迫使范数大于 M。",
+      "argument": "先固定 c，再取调和和足够大的 k。",
+      "proof_dependencies": [
+        "weight-power"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "first-ranks",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          47,
+          47
+        ]
+      },
+      "statement": "只要 4k≤n，前四分之一的排名下界足以控制前 k 个坐标。",
+      "argument": "把 i 换成 i+1。",
+      "proof_dependencies": [
+        "coord-compare"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "escape-independent",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          48,
+          48
+        ]
+      },
+      "statement": "当 1≤p≤3/2，独立边窗内的范数一致地依概率发散。",
+      "argument": "取 α=1/4 的联合下界，再取足够多的坐标。",
+      "proof_dependencies": [
+        "first-ranks",
+        "independent-simultaneous",
+        "norm-threshold"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "escape-fixed",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "当 1≤p≤3/2，合法边数层里的范数一致地依概率发散。",
+      "argument": "充分大的临界图在整个窗中都留有至少 n/4 个分量。",
+      "proof_dependencies": [
+        "first-ranks",
+        "fixed-simultaneous",
+        "norm-threshold",
+        "room",
+        "u-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "not-tight",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          50,
+          50
+        ]
+      },
+      "statement": "当 p≤3/2 时，两类分布族都不紧。",
+      "argument": "紧集上范数有界。让逃离概率至少为 3/4，与紧集外质量至多为 1/4 矛盾。固定边数取偶数 n。",
+      "proof_dependencies": [
+        "escape-independent",
+        "measurable-path",
+        "central-layer",
+        "escape-fixed",
+        "layer-apply",
+        "u-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tight-iff",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "statement": "独立边图归一化排名的分布族紧当且仅当 p>3/2。",
+      "argument": "限于有限 p≥1，合并两个方向。",
+      "proof_dependencies": [
+        "not-tight",
+        "tight"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "layers-iff",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          52,
+          52
+        ]
+      },
+      "statement": "固定边数层的分布族紧当且仅当 p>3/2。",
+      "argument": "合并两个方向，包括 A=0。",
+      "proof_dependencies": [
+        "not-tight",
+        "tight"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "harmonic-real",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          56,
+          56
+        ]
+      },
+      "statement": "n≥4 时，1+log n ≤ 5 H(⌊n/4⌋)。",
+      "argument": "用 n≤4(⌊n/4⌋+1)、Hₖ≥log(k+1)、Hₖ≥1 与 log 4≤3。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "endpoint-power",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          57,
+          57
+        ]
+      },
+      "statement": "在 p=3/2 处，范数 p 次幂在 cᵖ(1+log n)/5 与 Cᵖ(1+log n) 之间。",
+      "argument": "上界只需全体的幂次支配。下界只需前四分之一的排名下界，各自代入调和数估计。",
+      "proof_dependencies": [
+        "harmonic-real",
+        "path-apply",
+        "first-ranks",
+        "weight-power"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "joint-good",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          58,
+          58
+        ]
+      },
+      "statement": "两个模型有相同的 c,C，使全局上界与前四分之一的下界同时以至少 1−ε 成立。",
+      "argument": "分别用 ε/2，并对两个模型的下侧常数取小、上侧常数取大。",
+      "proof_dependencies": [
+        "bound-independent",
+        "fixed-simultaneous",
+        "independent-simultaneous",
+        "room",
+        "u-inter",
+        "u-mono",
+        "coord-nonneg"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "transfer-good",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          59,
+          59
+        ]
+      },
+      "statement": "任何包含该好事件像的 Borel 集，均有相同的概率下界。",
+      "argument": "按实际选用的模型把图事件转换为像测度。",
+      "proof_dependencies": [
+        "measurable-path",
+        "layer-apply",
+        "u-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "endpoint-order",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          60,
+          60
+        ]
+      },
+      "statement": "临界 p=3/2 时，范数的 3/2 次幂的概率阶为 1+log n。",
+      "argument": "取良好事件的上下界。范数连续，故所用闭区间的原像可测。",
+      "proof_dependencies": [
+        "endpoint-power",
+        "joint-good",
+        "transfer-good"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "decreasing",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          64,
+          64
+        ]
+      },
+      "statement": "有限图的序列递减。好事件上前 k 个坐标同时位于 w(c) 与 w(C) 之间，只需 n≥4k。",
+      "argument": "用排名单调性，再分别处理补零和非负坐标。",
+      "proof_dependencies": [
+        "antitone-rank",
+        "coord-nonneg",
+        "path-apply",
+        "first-ranks"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "coord-continuous",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          65,
+          65
+        ]
+      },
+      "statement": "把单调性与前 k 项约束合成闭集 Eₖ。",
+      "argument": "坐标取值为连续线性映射，取所有相关闭半空间的交。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "separable",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          66,
+          66
+        ]
+      },
+      "statement": "有限 p≥1 时 ℓᵖ 可分。",
+      "argument": "所有有限截断像是可分集，取可数并。单项向量展开收敛保证这个并稠密。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subsequence",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          67,
+          67
+        ]
+      },
+      "statement": "当 p>3/2 时最终来自这两个窗的任意分布列都有弱收敛子序列。",
+      "argument": "两个紧闭包的并紧。可分性给出概率测度空间的可度量化。",
+      "proof_dependencies": [
+        "law-compact",
+        "layers-compact",
+        "separable"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pass-closed",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          68,
+          68
+        ]
+      },
+      "statement": "弱收敛时闭集的最终概率下界在极限仍成立。",
+      "argument": "最终下界不超过下极限，上极限不超过极限测度在闭集上的值。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "limit-box",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          69,
+          69
+        ]
+      },
+      "statement": "若图的阶数趋于无穷且分布弱收敛，极限测度在所有 Eₖ 的交上至少为 1−ε。",
+      "argument": "先固定 ε 和共同的 c,C，再逐 k 传递到弱极限，最后利用测度从上连续。",
+      "proof_dependencies": [
+        "coord-continuous",
+        "decreasing",
+        "joint-good",
+        "pass-closed",
+        "transfer-good"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "limit-envelope",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          70,
+          70
+        ]
+      },
+      "statement": "任意弱极限几乎处处给出单调序列，且存在依赖于样本的正 c,C 对所有坐标同时给出双边界。",
+      "argument": "若坏集有正质量，选择其一半作 ε 会导致矛盾。",
+      "proof_dependencies": [
+        "coord-continuous",
+        "limit-box"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "summability-index",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          71,
+          71
+        ]
+      },
+      "statement": "对满足双边界的序列，q>0 时 q 次幂可和当且仅当 q>3/2。",
+      "argument": "上侧用 p 级数，下侧用发散的调和级数。",
+      "proof_dependencies": [
+        "coord-nonneg",
+        "weight-power",
+        "weight-series"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "limit-index",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          72,
+          72
+        ]
+      },
+      "statement": "同一个满测集内所有实数 q>0 的可求和性恰由 q>3/2 决定。",
+      "argument": "对已经同时满足双边界的每条序列作确定性比较，避免不可数个满测集的交。",
+      "proof_dependencies": [
+        "limit-envelope",
+        "summability-index"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "no-limit",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          73,
+          73
+        ]
+      },
+      "statement": "有限 1≤p≤3/2 时，图阶趋于无穷的合格分布列没有弱极限。",
+      "argument": "ℓᵖ 每个元素的 p 次幂都可和，与极限可求和指数矛盾。",
+      "proof_dependencies": [
+        "limit-index"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subseq-iff",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          74,
+          74
+        ]
+      },
+      "statement": "图阶趋于无穷时，窗内分布列存在弱收敛子序列当且仅当 p>3/2。",
+      "argument": "充分性由紧闭包，必要性对严格递增的子序列保留图阶趋于无穷。",
+      "proof_dependencies": [
+        "no-limit",
+        "subsequence"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "critical-two",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          75,
+          75
+        ]
+      },
+      "statement": "临界 G(n,1/n) 在 ℓ² 中确有弱收敛子序列，极限几乎处处满足全排名双边界。",
+      "argument": "取 A=0，用图的像测度构造具体概率分布列，应用抽取和极限步骤。",
+      "proof_dependencies": [
+        "measurable-path",
+        "limit-envelope",
+        "subsequence"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "path-apply",
+    "compact-domination",
+    "compact-both",
+    "tight-two",
+    "law-compact",
+    "layers-compact",
+    "escape-independent",
+    "escape-fixed",
+    "tight-iff",
+    "layers-iff",
+    "endpoint-order",
+    "limit-envelope",
+    "limit-index",
+    "subseq-iff",
+    "critical-two"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "module_lock": "sources.lock.json",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Filter MeasureTheory Set Erdos745 Fixed745 Rank745 Sequence745\nopen scoped Topology BigOperators Classical ENNReal",
+    "verified_modules": {
+      "PriorWindow": {
+        "case": "erdos-745-window",
+        "declarations": [
+          "shift-big",
+          "enough-volume",
+          "shift-root",
+          "volume-expectation",
+          "u-inter",
+          "u-not",
+          "u-mono",
+          "volume-mono",
+          "sandwich",
+          "near-band",
+          "on-bound",
+          "outside-eq",
+          "near-concentration",
+          "count-eq",
+          "decode-bijective",
+          "decode-size"
+        ],
+        "solution_sha256": "f0caa402db29d1a1a75168e412c0e4848608f7bcb9a6655a20949b0c2f79097c",
+        "sha256": "cce241dc8bd159389a1bbf588c6e5f36da2dbd6d3ef9a34fd80301c5d9b0de2a"
+      },
+      "PriorRanks": {
+        "case": "erdos-745-ranks",
+        "declarations": [
+          "independent-profile",
+          "independent-simultaneous",
+          "fixed-profile",
+          "fixed-simultaneous",
+          "rank-bound",
+          "antitone-rank"
+        ],
+        "solution_sha256": "5845a0ffdfdb0e2d8a1a4ac796a5a4689eaac22445a333500fde0efa925a57c9",
+        "sha256": "d358ed190875d0b29d1a2848effe87af69b0c7cabed82ae496ba13b7f83b453b"
+      }
+    },
+    "declarations": [
+      {
+        "id": "antitone-rank",
+        "name": "Sequence745.ref_antitone_rank",
+        "signature": "{n i r : ℕ} (G : SimpleGraph (Fin n)) (hi : 0 < i)\n    (hir : i ≤ r) : order G r ≤ order G i",
+        "coverage": "reuse",
+        "reuse_from": "Rank745.antitone_rank",
+        "term": "Rank745.antitone_rank G hi hir",
+        "references": [
+          "erdos-745-ranks/antitone-rank"
+        ],
+        "node": "antitone-rank"
+      },
+      {
+        "id": "rank-bound",
+        "name": "Sequence745.ref_rank_bound",
+        "signature": "{n r : ℕ} (G : SimpleGraph (Fin n)) (hr : 0 < r) :\n    order G r ≤ n",
+        "coverage": "reuse",
+        "reuse_from": "Rank745.rank_bound",
+        "term": "Rank745.rank_bound G hr",
+        "references": [
+          "erdos-745-ranks/rank-bound"
+        ],
+        "node": "rank-bound"
+      },
+      {
+        "id": "scale-rpow",
+        "name": "Sequence745.ref_scale_rpow",
+        "signature": "(n r : ℕ) : rankScale n r = ((n:ℝ)/r)^(2/3:ℝ)",
+        "coverage": "reuse",
+        "reuse_from": "Rank745.scale_rpow",
+        "term": "Rank745.scale_rpow n r",
+        "references": [
+          "erdos-745-ranks/scale-rpow"
+        ],
+        "node": "scale-rpow"
+      },
+      {
+        "id": "uniform-full",
+        "name": "Sequence745.ref_uniform_full",
+        "signature": "{n m : ℕ} (hcap : m ≤ n.choose 2)\n    (P : SimpleGraph (Fin n) → Prop) (h : ∀ G, size G = m → P G) : uniform n m P = 1",
+        "coverage": "reuse",
+        "reuse_from": "Rank745.uniform_full",
+        "term": "Rank745.uniform_full hcap P h",
+        "references": [
+          "erdos-745-ranks/uniform-full"
+        ],
+        "node": "uniform-full"
+      },
+      {
+        "id": "room",
+        "name": "Sequence745.ref_room",
+        "signature": "{A α : ℝ} (hα : α < 1/2) :\n    ∀ᶠ n : ℕ in atTop, ∀ m r : ℕ, band A n m → (r:ℝ) ≤ α*n → m + r ≤ n",
+        "coverage": "reuse",
+        "reuse_from": "Rank745.room",
+        "term": "Rank745.room hα",
+        "references": [
+          "erdos-745-ranks/room"
+        ],
+        "node": "room"
+      },
+      {
+        "id": "fixed-profile",
+        "name": "Sequence745.ref_fixed_profile",
+        "signature": "(A : ℝ) (hA : 0 ≤ A) (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, m ≤ n.choose 2 →\n      |(m:ℝ) - n/2| ≤ A * (n:ℝ)^(2/3:ℝ) →\n      1 - ε ≤ uniform n m (profile n c C)",
+        "coverage": "reuse",
+        "reuse_from": "Rank745.fixed_profile",
+        "term": "Rank745.fixed_profile A hA ε he",
+        "references": [
+          "erdos-745-ranks/fixed-profile"
+        ],
+        "node": "fixed-profile"
+      },
+      {
+        "id": "fixed-simultaneous",
+        "name": "Sequence745.ref_fixed_simultaneous",
+        "signature": "(A : ℝ) (hA : 0 ≤ A) (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, m ≤ n.choose 2 →\n      |(m:ℝ) - n/2| ≤ A * (n:ℝ)^(2/3:ℝ) →\n      1 - ε ≤ uniform n m (fun G ↦ ∀ r : ℕ, 0 < r → m + r ≤ n →\n        c * ((n:ℝ)/r)^(2/3:ℝ) ≤ order G r ∧ (order G r:ℝ) ≤ C * ((n:ℝ)/r)^(2/3:ℝ))",
+        "coverage": "reuse",
+        "reuse_from": "Rank745.fixed_simultaneous",
+        "term": "Rank745.fixed_simultaneous A hA ε he",
+        "references": [
+          "erdos-745-ranks/fixed-simultaneous"
+        ],
+        "node": "fixed-simultaneous"
+      },
+      {
+        "id": "independent-simultaneous",
+        "name": "Sequence745.ref_independent_simultaneous",
+        "signature": "(A : ℝ) (hA : 0 ≤ A) {α : ℝ} (hα : α < 1/2)\n    (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ lam : ℝ,\n      |lam - 1| ≤ A / Real.sqrt ((n:ℝ)^(2/3:ℝ)) →\n      1 - ε ≤ probability lam n (fun G ↦ ∀ r : ℕ, 0 < r → (r:ℝ) ≤ α*n →\n        c * ((n:ℝ)/r)^(2/3:ℝ) ≤ order G r ∧ (order G r:ℝ) ≤ C * ((n:ℝ)/r)^(2/3:ℝ))",
+        "coverage": "reuse",
+        "reuse_from": "Rank745.independent_simultaneous",
+        "term": "Rank745.independent_simultaneous A hA hα ε he",
+        "references": [
+          "erdos-745-ranks/independent-simultaneous"
+        ],
+        "node": "independent-simultaneous"
+      },
+      {
+        "id": "independent-profile",
+        "name": "Sequence745.ref_independent_profile",
+        "signature": "(A : ℝ) (hA : 0 ≤ A) (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ lam : ℝ,\n      |lam - 1| ≤ A / Real.sqrt ((n:ℝ)^(2/3:ℝ)) →\n      1 - ε ≤ probability lam n (profile n c C)",
+        "coverage": "reuse",
+        "reuse_from": "Rank745.independent_profile",
+        "term": "Rank745.independent_profile A hA ε he",
+        "references": [
+          "erdos-745-ranks/independent-profile"
+        ],
+        "node": "independent-profile"
+      },
+      {
+        "id": "card-graphs",
+        "name": "Sequence745.ref_card_graphs",
+        "signature": "(n m : ℕ) : (graphs n m).card = (n.choose 2).choose m",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.card_graphs",
+        "term": "Fixed745.card_graphs n m",
+        "references": [
+          "erdos-745-window/card-graphs"
+        ],
+        "node": "card-graphs"
+      },
+      {
+        "id": "u-mono",
+        "name": "Sequence745.ref_u_mono",
+        "signature": "{n m : ℕ} {P Q : SimpleGraph (Fin n) → Prop} (h : ∀ G, P G → Q G) :\n    uniform n m P ≤ uniform n m Q",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.u_mono",
+        "term": "Fixed745.u_mono h",
+        "references": [
+          "erdos-745-window/u-mono"
+        ],
+        "node": "u-mono"
+      },
+      {
+        "id": "u-inter",
+        "name": "Sequence745.ref_u_inter",
+        "signature": "{n m : ℕ} (hm : m ≤ n.choose 2)\n    (P Q : SimpleGraph (Fin n) → Prop) :\n    uniform n m P + uniform n m Q - 1 ≤ uniform n m (fun G ↦ P G ∧ Q G)",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.u_inter",
+        "term": "Fixed745.u_inter hm P Q",
+        "references": [
+          "erdos-745-window/u-inter"
+        ],
+        "node": "u-inter"
+      },
+      {
+        "id": "path-apply",
+        "name": "Sequence745.path_apply",
+        "signature": "{n : ℕ} (p : ℝ≥0∞) (G : SimpleGraph (Fin n)) (i : ℕ) :\n    path p G i = if i < n then (Rank745.order G (i+1):ℝ)/criticalScale n else 0",
+        "coverage": "bridge",
+        "node": "path-apply",
+        "references": [
+          "lp.coeFn_single"
+        ]
+      },
+      {
+        "id": "coord-nonneg",
+        "name": "Sequence745.coord_nonneg",
+        "signature": "{n : ℕ} (p : ℝ≥0∞) (G : SimpleGraph (Fin n)) (i : ℕ) :\n    0 ≤ path p G i",
+        "coverage": "new",
+        "node": "coord-nonneg",
+        "requires": [
+          "path-apply"
+        ]
+      },
+      {
+        "id": "weight-nonneg",
+        "name": "Sequence745.weight_nonneg",
+        "signature": "{C : ℝ} (hC : 0 ≤ C) (i : ℕ) :\n    0 ≤ weight C i",
+        "coverage": "new",
+        "node": "coord-nonneg"
+      },
+      {
+        "id": "weight-mono",
+        "name": "Sequence745.weight_mono",
+        "signature": "{c C : ℝ} (h : c ≤ C) (i : ℕ) :\n    weight c i ≤ weight C i",
+        "coverage": "new",
+        "node": "coord-nonneg"
+      },
+      {
+        "id": "coord-compare",
+        "name": "Sequence745.coord_compare",
+        "signature": "{n i : ℕ} (p : ℝ≥0∞) (G : SimpleGraph (Fin n))\n    (hi : i < n) (C : ℝ) :\n    (‖path p G i‖ ≤ weight C i ↔\n      (Rank745.order G (i+1):ℝ) ≤ C * ((n:ℝ) / (↑(i+1:ℕ)))^(2/3:ℝ)) ∧\n    (weight C i ≤ ‖path p G i‖ ↔\n      C * ((n:ℝ) / (↑(i+1:ℕ)))^(2/3:ℝ) ≤ Rank745.order G (i+1))",
+        "coverage": "new",
+        "node": "coord-compare",
+        "requires": [
+          "coord-nonneg",
+          "path-apply",
+          "scale-rpow"
+        ]
+      },
+      {
+        "id": "large-box",
+        "name": "Sequence745.large_box",
+        "signature": "{n : ℕ} (p : ℝ≥0∞) (G : SimpleGraph (Fin n))\n    {c C : ℝ} (hc : 0 < C) (hp : profile n c C G) : path p G ∈ box p C",
+        "coverage": "new",
+        "node": "large-box",
+        "requires": [
+          "coord-compare",
+          "path-apply",
+          "weight-nonneg"
+        ]
+      },
+      {
+        "id": "small-box",
+        "name": "Sequence745.small_box",
+        "signature": "{n : ℕ} (p : ℝ≥0∞) (G : SimpleGraph (Fin n)) :\n    path p G ∈ box p n",
+        "coverage": "new",
+        "node": "large-box",
+        "requires": [
+          "coord-compare",
+          "path-apply",
+          "rank-bound",
+          "weight-nonneg"
+        ]
+      },
+      {
+        "id": "weight-series",
+        "name": "Sequence745.weight_series",
+        "signature": "{p : ℝ≥0∞} (hp : 3/2 < p.toReal)\n    {C : ℝ} (hc : 0 ≤ C) : Summable fun i ↦ weight C i ^ p.toReal",
+        "coverage": "bridge",
+        "node": "weight-series",
+        "references": [
+          "Real.summable_one_div_nat_rpow"
+        ]
+      },
+      {
+        "id": "compact-domination",
+        "name": "Sequence745.compact_domination",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 0 < p.toReal)\n    (w : ℕ → ℝ) (hw : Summable fun i ↦ w i ^ p.toReal) :\n    IsCompact {x : Seq p | ∀ i : ℕ, ‖x i‖ ≤ w i}",
+        "coverage": "bridge",
+        "node": "compact-domination",
+        "references": [
+          "tendsto_tsum_of_dominated_convergence"
+        ]
+      },
+      {
+        "id": "box-compact",
+        "name": "Sequence745.box_compact",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    {C : ℝ} (hc : 0 ≤ C) : IsCompact (box p C)",
+        "coverage": "new",
+        "node": "box-compact",
+        "requires": [
+          "compact-domination",
+          "weight-series"
+        ]
+      },
+      {
+        "id": "bound-independent",
+        "name": "Sequence745.bound_independent",
+        "signature": "(p : ℝ≥0∞) (A : ℝ) (hA : 0 ≤ A)\n    {ε : ℝ} (he : 0 < ε) :\n    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, ∀ lam : ℝ, admissible A n lam →\n      1 - ε ≤ probability lam n (fun G ↦ path p G ∈ box p C)",
+        "coverage": "new",
+        "node": "bound-independent",
+        "requires": [
+          "independent-profile",
+          "large-box",
+          "small-box",
+          "weight-mono"
+        ]
+      },
+      {
+        "id": "bound-fixed",
+        "name": "Sequence745.bound_fixed",
+        "signature": "(p : ℝ≥0∞) (A : ℝ) (hA : 0 ≤ A)\n    {ε : ℝ} (he : 0 < ε) :\n    ∃ C : ℝ, 0 < C ∧ ∀ n m : ℕ, m ≤ n.choose 2 → band A n m →\n      1 - ε ≤ uniform n m (fun G ↦ path p G ∈ box p C)",
+        "coverage": "new",
+        "node": "bound-independent",
+        "requires": [
+          "fixed-profile",
+          "large-box",
+          "small-box",
+          "u-mono",
+          "uniform-full",
+          "weight-mono"
+        ]
+      },
+      {
+        "id": "compact-both",
+        "name": "Sequence745.compact_both",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (A : ℝ) (hA : 0 ≤ A) {ε : ℝ} (he : 0 < ε) :\n    ∃ K : Set (Seq p), IsCompact K ∧\n      (∀ n lam, admissible A n lam →\n        1 - ε ≤ probability lam n (fun G ↦ path p G ∈ K)) ∧\n      (∀ n m, m ≤ n.choose 2 → band A n m →\n        1 - ε ≤ uniform n m (fun G ↦ path p G ∈ K))",
+        "coverage": "new",
+        "node": "compact-both",
+        "requires": [
+          "bound-fixed",
+          "bound-independent",
+          "box-compact",
+          "u-mono"
+        ]
+      },
+      {
+        "id": "measurable-path",
+        "name": "Sequence745.measurable_path",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] (n : ℕ) :\n    Measurable (path p : SimpleGraph (Fin n) → Seq p)",
+        "coverage": "bridge",
+        "node": "measurable-path",
+        "references": [
+          "Measure.map_apply"
+        ]
+      },
+      {
+        "id": "law-prob",
+        "name": "Sequence745.law_prob",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] (lam : ℝ) (n : ℕ) :\n    IsProbabilityMeasure (pathLaw p lam n)",
+        "coverage": "bridge",
+        "node": "measurable-path",
+        "references": [
+          "Measure.map_apply"
+        ],
+        "requires": [
+          "measurable-path"
+        ]
+      },
+      {
+        "id": "law-real",
+        "name": "Sequence745.law_real",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] (lam : ℝ) (n : ℕ)\n    {K : Set (Seq p)} (hK : MeasurableSet K) :\n    (pathLaw p lam n).real K = probability lam n (fun G ↦ path p G ∈ K)",
+        "coverage": "bridge",
+        "node": "measurable-path",
+        "references": [
+          "Measure.map_apply"
+        ],
+        "requires": [
+          "measurable-path"
+        ]
+      },
+      {
+        "id": "tight",
+        "name": "Sequence745.tight",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (A : ℝ) (hA : 0 ≤ A) : IsTightMeasureSet (family p A)",
+        "coverage": "new",
+        "node": "tight",
+        "requires": [
+          "compact-both",
+          "law-prob",
+          "law-real"
+        ]
+      },
+      {
+        "id": "law-compact",
+        "name": "Sequence745.law_compact",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (A : ℝ) (hA : 0 ≤ A) :\n    IsCompact (closure {μ : ProbabilityMeasure (Seq p) | (μ : Measure (Seq p)) ∈ family p A})",
+        "coverage": "bridge",
+        "node": "law-compact",
+        "references": [
+          "isCompact_closure_of_isTightMeasureSet"
+        ],
+        "requires": [
+          "tight"
+        ]
+      },
+      {
+        "id": "tight-two",
+        "name": "Sequence745.tight_two",
+        "signature": "(A : ℝ) (hA : 0 ≤ A) : IsTightMeasureSet (family 2 A)",
+        "coverage": "new",
+        "node": "tight-two",
+        "requires": [
+          "tight"
+        ]
+      },
+      {
+        "id": "weight-power",
+        "name": "Sequence745.weight_power",
+        "signature": "{p : ℝ≥0∞} (hp : p.toReal ≤ 3/2)\n    {c : ℝ} (hc : 0 ≤ c) (i : ℕ) :\n    c ^ p.toReal * (1 / ((i:ℝ)+1)) ≤ weight c i ^ p.toReal",
+        "coverage": "new",
+        "node": "weight-power"
+      },
+      {
+        "id": "norm-lower",
+        "name": "Sequence745.norm_lower",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 0 < p.toReal)\n    (hu : p.toReal ≤ 3/2) {c : ℝ} (hc : 0 ≤ c) {N : ℕ} (x : Seq p)\n    (hx : ∀ i < N, weight c i ≤ ‖x i‖) :\n    c ^ p.toReal * (∑ i ∈ Finset.range N, 1 / ((i:ℝ)+1)) ≤ ‖x‖ ^ p.toReal",
+        "coverage": "new",
+        "node": "weight-power",
+        "requires": [
+          "weight-nonneg",
+          "weight-power"
+        ]
+      },
+      {
+        "id": "norm-threshold",
+        "name": "Sequence745.norm_threshold",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 0 < p.toReal)\n    (hu : p.toReal ≤ 3/2) {c : ℝ} (hc : 0 < c) (M : ℝ) :\n    ∃ N : ℕ, ∀ x : Seq p, (∀ i < N, weight c i ≤ ‖x i‖) → M < ‖x‖",
+        "coverage": "bridge",
+        "node": "norm-threshold",
+        "references": [
+          "Real.tendsto_sum_range_one_div_nat_succ_atTop"
+        ],
+        "requires": [
+          "norm-lower"
+        ]
+      },
+      {
+        "id": "first-ranks",
+        "name": "Sequence745.first_ranks",
+        "signature": "{p : ℝ≥0∞} {n N : ℕ} (hn : 4 * N ≤ n)\n    (G : SimpleGraph (Fin n)) {c : ℝ}\n    (h : ∀ r : ℕ, 0 < r → (r:ℝ) ≤ (1/4)*n → c * ((n:ℝ)/r)^(2/3:ℝ) ≤ order G r) :\n    ∀ i < N, weight c i ≤ ‖path p G i‖",
+        "coverage": "new",
+        "node": "first-ranks",
+        "requires": [
+          "coord-compare"
+        ]
+      },
+      {
+        "id": "escape-independent",
+        "name": "Sequence745.escape_independent",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)]\n    (hp : 0 < p.toReal) (hu : p.toReal ≤ 3/2) (A : ℝ) (hA : 0 ≤ A)\n    (M ε : ℝ) (he : 0 < ε) :\n    ∀ᶠ n : ℕ in atTop, ∀ lam : ℝ, admissible A n lam →\n      1 - ε ≤ probability lam n (fun G ↦ M < ‖path p G‖)",
+        "coverage": "new",
+        "node": "escape-independent",
+        "requires": [
+          "first-ranks",
+          "independent-simultaneous",
+          "norm-threshold"
+        ]
+      },
+      {
+        "id": "escape-fixed",
+        "name": "Sequence745.escape_fixed",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)]\n    (hp : 0 < p.toReal) (hu : p.toReal ≤ 3/2) (A : ℝ) (hA : 0 ≤ A)\n    (M ε : ℝ) (he : 0 < ε) :\n    ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, m ≤ n.choose 2 → band A n m →\n      1 - ε ≤ uniform n m (fun G ↦ M < ‖path p G‖)",
+        "coverage": "new",
+        "node": "escape-fixed",
+        "requires": [
+          "first-ranks",
+          "fixed-simultaneous",
+          "norm-threshold",
+          "room",
+          "u-mono"
+        ]
+      },
+      {
+        "id": "not-tight",
+        "name": "Sequence745.not_tight",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)]\n    (hp : 0 < p.toReal) (hu : p.toReal ≤ 3/2) (A : ℝ) (hA : 0 ≤ A) :\n    ¬ IsTightMeasureSet (family p A)",
+        "coverage": "new",
+        "node": "not-tight",
+        "requires": [
+          "escape-independent",
+          "law-prob",
+          "law-real"
+        ]
+      },
+      {
+        "id": "tight-iff",
+        "name": "Sequence745.tight_iff",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤)\n    (A : ℝ) (hA : 0 ≤ A) : IsTightMeasureSet (family p A) ↔ 3/2 < p.toReal",
+        "coverage": "new",
+        "node": "tight-iff",
+        "requires": [
+          "not-tight",
+          "tight"
+        ]
+      },
+      {
+        "id": "layer-apply",
+        "name": "Sequence745.layer_apply",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] (n m : ℕ)\n    {K : Set (Seq p)} (hK : MeasurableSet K) :\n    fixedLaw p n m K =\n      ((graphs n m).filter (fun G ↦ path p G ∈ K)).card / (↑(graphs n m).card : ℝ≥0∞)",
+        "coverage": "bridge",
+        "node": "layer-apply",
+        "references": [
+          "Measure.finsetSum_apply"
+        ]
+      },
+      {
+        "id": "layer-prob",
+        "name": "Sequence745.layer_prob",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] {n m : ℕ} (hm : m ≤ n.choose 2) :\n    IsProbabilityMeasure (fixedLaw p n m)",
+        "coverage": "bridge",
+        "node": "layer-apply",
+        "references": [
+          "Measure.finsetSum_apply"
+        ],
+        "requires": [
+          "card-graphs",
+          "layer-apply"
+        ]
+      },
+      {
+        "id": "layer-real",
+        "name": "Sequence745.layer_real",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] (n m : ℕ)\n    {K : Set (Seq p)} (hK : MeasurableSet K) :\n    (fixedLaw p n m).real K = uniform n m (fun G ↦ path p G ∈ K)",
+        "coverage": "bridge",
+        "node": "layer-apply",
+        "references": [
+          "Measure.finsetSum_apply"
+        ],
+        "requires": [
+          "layer-apply"
+        ]
+      },
+      {
+        "id": "central-layer",
+        "name": "Sequence745.central_layer",
+        "signature": "{A : ℝ} (hA : 0 ≤ A) {k : ℕ} (hk : 1 ≤ k) :\n    k ≤ (2*k).choose 2 ∧ band A (2*k) k",
+        "coverage": "new",
+        "node": "central-layer"
+      },
+      {
+        "id": "layers-tight",
+        "name": "Sequence745.layers_tight",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (A : ℝ) (hA : 0 ≤ A) : IsTightMeasureSet (layers p A)",
+        "coverage": "new",
+        "node": "tight",
+        "requires": [
+          "compact-both",
+          "layer-prob",
+          "layer-real"
+        ]
+      },
+      {
+        "id": "layers-compact",
+        "name": "Sequence745.layers_compact",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (A : ℝ) (hA : 0 ≤ A) :\n    IsCompact (closure {μ : ProbabilityMeasure (Seq p) | (μ : Measure (Seq p)) ∈ layers p A})",
+        "coverage": "bridge",
+        "node": "layers-compact",
+        "references": [
+          "isCompact_closure_of_isTightMeasureSet"
+        ],
+        "requires": [
+          "layers-tight"
+        ]
+      },
+      {
+        "id": "layers-not-tight",
+        "name": "Sequence745.layers_not_tight",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)]\n    (hp : 0 < p.toReal) (hu : p.toReal ≤ 3/2) (A : ℝ) (hA : 0 ≤ A) :\n    ¬ IsTightMeasureSet (layers p A)",
+        "coverage": "new",
+        "node": "not-tight",
+        "requires": [
+          "central-layer",
+          "escape-fixed",
+          "layer-prob",
+          "layer-real",
+          "u-mono"
+        ]
+      },
+      {
+        "id": "layers-iff",
+        "name": "Sequence745.layers_iff",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤)\n    (A : ℝ) (hA : 0 ≤ A) : IsTightMeasureSet (layers p A) ↔ 3/2 < p.toReal",
+        "coverage": "new",
+        "node": "layers-iff",
+        "requires": [
+          "layers-not-tight",
+          "layers-tight"
+        ]
+      },
+      {
+        "id": "harmonic-real",
+        "name": "Sequence745.harmonic_real",
+        "signature": "(n : ℕ) :\n    (harmonic n : ℝ) = ∑ i ∈ Finset.range n, 1 / ((i:ℝ)+1)",
+        "coverage": "bridge",
+        "node": "harmonic-real",
+        "references": [
+          "log_add_one_le_harmonic"
+        ]
+      },
+      {
+        "id": "quarter-bound",
+        "name": "Sequence745.quarter_bound",
+        "signature": "{n : ℕ} (hn : 4 ≤ n) :\n    1 + Real.log n ≤ 5 * (harmonic (n/4) : ℝ)",
+        "coverage": "bridge",
+        "node": "harmonic-real",
+        "references": [
+          "log_add_one_le_harmonic"
+        ],
+        "requires": [
+          "harmonic-real"
+        ]
+      },
+      {
+        "id": "endpoint-power",
+        "name": "Sequence745.endpoint_power",
+        "signature": "{p : ℝ≥0∞} (hp : p.toReal = 3/2)\n    {C : ℝ} (hC : 0 ≤ C) (i : ℕ) :\n    weight C i ^ p.toReal = C ^ p.toReal * (1 / ((i:ℝ)+1))",
+        "coverage": "new",
+        "node": "endpoint-power"
+      },
+      {
+        "id": "endpoint-upper",
+        "name": "Sequence745.endpoint_upper",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p.toReal = 3/2)\n    {n : ℕ} (G : SimpleGraph (Fin n)) {C : ℝ} (hC : 0 < C) (h : path p G ∈ box p C) :\n    ‖path p G‖ ^ p.toReal ≤ C ^ p.toReal * (1 + Real.log n)",
+        "coverage": "new",
+        "node": "endpoint-power",
+        "requires": [
+          "endpoint-power",
+          "harmonic-real",
+          "path-apply"
+        ]
+      },
+      {
+        "id": "endpoint-lower",
+        "name": "Sequence745.endpoint_lower",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p.toReal = 3/2)\n    {n : ℕ} (hn : 4 ≤ n) (G : SimpleGraph (Fin n)) {c : ℝ} (hc : 0 < c)\n    (h : ∀ r : ℕ, 0 < r → (r:ℝ) ≤ (1/4)*n → c * ((n:ℝ)/r)^(2/3:ℝ) ≤ order G r) :\n    (c ^ p.toReal / 5) * (1 + Real.log n) ≤ ‖path p G‖ ^ p.toReal",
+        "coverage": "new",
+        "node": "endpoint-power",
+        "requires": [
+          "first-ranks",
+          "harmonic-real",
+          "norm-lower",
+          "quarter-bound"
+        ]
+      },
+      {
+        "id": "joint-good",
+        "name": "Sequence745.joint_good",
+        "signature": "(p : ℝ≥0∞) (A : ℝ) (hA : 0 ≤ A) (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∀ᶠ n : ℕ in atTop,\n      (∀ lam, admissible A n lam → 1-ε ≤ probability lam n (good p c C n)) ∧\n      (∀ m, m ≤ n.choose 2 → band A n m → 1-ε ≤ uniform n m (good p c C n))",
+        "coverage": "new",
+        "node": "joint-good",
+        "requires": [
+          "bound-fixed",
+          "bound-independent",
+          "fixed-simultaneous",
+          "independent-simultaneous",
+          "room",
+          "u-inter",
+          "u-mono",
+          "weight-mono"
+        ]
+      },
+      {
+        "id": "transfer-good",
+        "name": "Sequence745.transfer_good",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] {A c C ε : ℝ}\n    {n : ℕ} (h :\n      (∀ lam, admissible A n lam → 1-ε ≤ probability lam n (good p c C n)) ∧\n      (∀ m, m ≤ n.choose 2 → band A n m → 1-ε ≤ uniform n m (good p c C n)))\n    {μ : ProbabilityMeasure (Seq p)} (hm : eligible p A n μ)\n    {F : Set (Seq p)} (hf : MeasurableSet F)\n    (hh : ∀ G, good p c C n G → path p G ∈ F) : 1-ε ≤ (μ : Measure (Seq p)).real F",
+        "coverage": "new",
+        "node": "transfer-good",
+        "requires": [
+          "law-real",
+          "layer-real",
+          "u-mono"
+        ]
+      },
+      {
+        "id": "endpoint-order",
+        "name": "Sequence745.endpoint_order",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p.toReal = 3/2)\n    (A : ℝ) (hA : 0 ≤ A) (ε : ℝ) (he : 0 < ε) :\n    ∃ a b : ℝ, 0 < a ∧ a < b ∧ ∀ᶠ n : ℕ in atTop, ∀ μ, eligible p A n μ →\n      1-ε ≤ (μ : Measure (Seq p)).real {x | a * (1 + Real.log n) ≤ ‖x‖ ^ (3/2:ℝ) ∧\n        ‖x‖ ^ (3/2:ℝ) ≤ b * (1 + Real.log n)}",
+        "coverage": "new",
+        "node": "endpoint-order",
+        "requires": [
+          "endpoint-lower",
+          "endpoint-upper",
+          "joint-good",
+          "transfer-good"
+        ]
+      },
+      {
+        "id": "decreasing",
+        "name": "Sequence745.decreasing",
+        "signature": "{n : ℕ} (p : ℝ≥0∞) (G : SimpleGraph (Fin n)) :\n    Antitone (fun i ↦ path p G i)",
+        "coverage": "new",
+        "node": "decreasing",
+        "requires": [
+          "antitone-rank",
+          "coord-nonneg",
+          "path-apply"
+        ]
+      },
+      {
+        "id": "in-envelope",
+        "name": "Sequence745.in_envelope",
+        "signature": "{p : ℝ≥0∞} {c C : ℝ} {n k : ℕ}\n    (hn : 4*k ≤ n) (G : SimpleGraph (Fin n)) (h : good p c C n G) :\n    path p G ∈ envelope p c C k",
+        "coverage": "new",
+        "node": "decreasing",
+        "requires": [
+          "coord-nonneg",
+          "decreasing",
+          "first-ranks"
+        ]
+      },
+      {
+        "id": "coord-continuous",
+        "name": "Sequence745.coord_continuous",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] (i : ℕ) :\n    Continuous (fun x : Seq p ↦ x i)",
+        "coverage": "bridge",
+        "node": "coord-continuous",
+        "references": [
+          "lp.evalCLM"
+        ]
+      },
+      {
+        "id": "closed-envelope",
+        "name": "Sequence745.closed_envelope",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] (c C : ℝ) (k : ℕ) :\n    IsClosed (envelope p c C k)",
+        "coverage": "bridge",
+        "node": "coord-continuous",
+        "references": [
+          "lp.evalCLM"
+        ],
+        "requires": [
+          "coord-continuous"
+        ]
+      },
+      {
+        "id": "separable",
+        "name": "Sequence745.separable",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤) :\n    TopologicalSpace.SeparableSpace (Seq p)",
+        "coverage": "bridge",
+        "node": "separable",
+        "references": [
+          "lp.hasSum_single"
+        ]
+      },
+      {
+        "id": "subsequence",
+        "name": "Sequence745.subsequence",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (A : ℝ) (hA : 0 ≤ A) (s : ℕ → ℕ) (μ : ℕ → ProbabilityMeasure (Seq p))\n    (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n)) :\n    ∃ ν : ProbabilityMeasure (Seq p), ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (μ ∘ φ) atTop (𝓝 ν)",
+        "coverage": "bridge",
+        "node": "subsequence",
+        "references": [
+          "IsCompact.tendsto_subseq'"
+        ],
+        "requires": [
+          "law-compact",
+          "layers-compact",
+          "separable"
+        ]
+      },
+      {
+        "id": "pass-closed",
+        "name": "Sequence745.pass_closed",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)]\n    {ν : ProbabilityMeasure (Seq p)} {μ : ℕ → ProbabilityMeasure (Seq p)}\n    (ht : Tendsto μ atTop (𝓝 ν)) {K : Set (Seq p)} (hk : IsClosed K) {b : ℝ}\n    (h : ∀ᶠ n in atTop, b ≤ (μ n : Measure (Seq p)).real K) :\n    ENNReal.ofReal b ≤ (ν : Measure (Seq p)) K",
+        "coverage": "bridge",
+        "node": "pass-closed",
+        "references": [
+          "ProbabilityMeasure.limsup_measure_closed_le_of_tendsto"
+        ]
+      },
+      {
+        "id": "limit-box",
+        "name": "Sequence745.limit_box",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (A : ℝ) (hA : 0 ≤ A)\n    (s : ℕ → ℕ) (hs : Tendsto s atTop atTop)\n    (μ : ℕ → ProbabilityMeasure (Seq p)) (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n))\n    {ν : ProbabilityMeasure (Seq p)} (ht : Tendsto μ atTop (𝓝 ν)) (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ 1-ε ≤ (ν : Measure (Seq p)).real (⋂ k, envelope p c C k)",
+        "coverage": "new",
+        "node": "limit-box",
+        "requires": [
+          "closed-envelope",
+          "in-envelope",
+          "joint-good",
+          "pass-closed",
+          "transfer-good"
+        ]
+      },
+      {
+        "id": "limit-envelope",
+        "name": "Sequence745.limit_envelope",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (A : ℝ) (hA : 0 ≤ A)\n    (s : ℕ → ℕ) (hs : Tendsto s atTop atTop)\n    (μ : ℕ → ProbabilityMeasure (Seq p)) (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n))\n    {ν : ProbabilityMeasure (Seq p)} (ht : Tendsto μ atTop (𝓝 ν)) :\n    ∀ᵐ x ∂(ν : Measure (Seq p)), Antitone (fun i ↦ x i) ∧\n      ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∀ i, weight c i ≤ x i ∧ x i ≤ weight C i",
+        "coverage": "new",
+        "node": "limit-envelope",
+        "requires": [
+          "closed-envelope",
+          "limit-box"
+        ]
+      },
+      {
+        "id": "summability-index",
+        "name": "Sequence745.summability_index",
+        "signature": "{p : ℝ≥0∞} (x : Seq p) {c C : ℝ} (hc : 0 < c) (hcC : c < C)\n    (h : ∀ i, weight c i ≤ x i ∧ x i ≤ weight C i) {q : ℝ} (hq : 0 < q) :\n    (Summable fun i ↦ ‖x i‖ ^ q) ↔ 3/2 < q",
+        "coverage": "new",
+        "node": "summability-index",
+        "requires": [
+          "weight-nonneg",
+          "weight-power",
+          "weight-series"
+        ]
+      },
+      {
+        "id": "limit-index",
+        "name": "Sequence745.limit_index",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (A : ℝ) (hA : 0 ≤ A)\n    (s : ℕ → ℕ) (hs : Tendsto s atTop atTop)\n    (μ : ℕ → ProbabilityMeasure (Seq p)) (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n))\n    {ν : ProbabilityMeasure (Seq p)} (ht : Tendsto μ atTop (𝓝 ν)) :\n    ∀ᵐ x ∂(ν : Measure (Seq p)), ∀ q : ℝ, 0 < q →\n      ((Summable fun i ↦ ‖x i‖ ^ q) ↔ 3/2 < q)",
+        "coverage": "new",
+        "node": "limit-index",
+        "requires": [
+          "limit-envelope",
+          "summability-index"
+        ]
+      },
+      {
+        "id": "no-limit",
+        "name": "Sequence745.no_limit",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 0 < p.toReal)\n    (hu : p.toReal ≤ 3/2) (A : ℝ) (hA : 0 ≤ A)\n    (s : ℕ → ℕ) (hs : Tendsto s atTop atTop)\n    (μ : ℕ → ProbabilityMeasure (Seq p)) (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n))\n    (ν : ProbabilityMeasure (Seq p)) : ¬ Tendsto μ atTop (𝓝 ν)",
+        "coverage": "new",
+        "node": "no-limit",
+        "requires": [
+          "limit-index"
+        ]
+      },
+      {
+        "id": "subseq-iff",
+        "name": "Sequence745.subseq_iff",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤)\n    (A : ℝ) (hA : 0 ≤ A) (s : ℕ → ℕ) (hs : Tendsto s atTop atTop)\n    (μ : ℕ → ProbabilityMeasure (Seq p)) (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n)) :\n    (∃ ν : ProbabilityMeasure (Seq p), ∃ φ : ℕ → ℕ, StrictMono φ ∧\n      Tendsto (μ ∘ φ) atTop (𝓝 ν)) ↔ 3/2 < p.toReal",
+        "coverage": "new",
+        "node": "subseq-iff",
+        "requires": [
+          "no-limit",
+          "subsequence"
+        ]
+      },
+      {
+        "id": "critical-two",
+        "name": "Sequence745.critical_two",
+        "signature": ":\n    ∃ μ : ℕ → ProbabilityMeasure (Seq 2), (∀ n, (μ n : Measure (Seq 2)) = pathLaw 2 1 n) ∧\n      ∃ ν : ProbabilityMeasure (Seq 2), ∃ φ : ℕ → ℕ, StrictMono φ ∧\n        Tendsto (μ ∘ φ) atTop (𝓝 ν) ∧\n      ∀ᵐ x ∂(ν : Measure (Seq 2)), Antitone (fun i ↦ x i) ∧\n        ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∀ i, weight c i ≤ x i ∧ x i ≤ weight C i",
+        "coverage": "new",
+        "node": "critical-two",
+        "requires": [
+          "law-prob",
+          "limit-envelope",
+          "subsequence"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "coordinates",
+        "declarations": [
+          "path-apply",
+          "coord-nonneg",
+          "weight-nonneg",
+          "weight-mono",
+          "coord-compare"
+        ],
+        "estimated_lines": 35
+      },
+      {
+        "id": "boxes",
+        "declarations": [
+          "large-box",
+          "small-box"
+        ],
+        "estimated_lines": 23
+      },
+      {
+        "id": "series",
+        "declarations": [
+          "weight-series"
+        ],
+        "estimated_lines": 10
+      },
+      {
+        "id": "compact",
+        "declarations": [
+          "compact-domination",
+          "box-compact"
+        ],
+        "estimated_lines": 52
+      },
+      {
+        "id": "uniform",
+        "declarations": [
+          "bound-independent",
+          "bound-fixed"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "common",
+        "declarations": [
+          "compact-both"
+        ],
+        "estimated_lines": 13
+      },
+      {
+        "id": "measure",
+        "declarations": [
+          "measurable-path",
+          "law-prob",
+          "law-real"
+        ],
+        "estimated_lines": 14
+      },
+      {
+        "id": "layer",
+        "declarations": [
+          "layer-apply",
+          "layer-prob",
+          "layer-real",
+          "central-layer"
+        ],
+        "estimated_lines": 31
+      },
+      {
+        "id": "tight",
+        "declarations": [
+          "tight",
+          "layers-tight",
+          "tight-two"
+        ],
+        "estimated_lines": 37
+      },
+      {
+        "id": "closure",
+        "declarations": [
+          "law-compact",
+          "layers-compact"
+        ],
+        "estimated_lines": 23
+      },
+      {
+        "id": "harmonic",
+        "declarations": [
+          "weight-power",
+          "norm-lower",
+          "norm-threshold"
+        ],
+        "estimated_lines": 30
+      },
+      {
+        "id": "quarter",
+        "declarations": [
+          "first-ranks"
+        ],
+        "estimated_lines": 9
+      },
+      {
+        "id": "escape",
+        "declarations": [
+          "escape-independent",
+          "escape-fixed"
+        ],
+        "estimated_lines": 25
+      },
+      {
+        "id": "negative",
+        "declarations": [
+          "not-tight",
+          "layers-not-tight"
+        ],
+        "estimated_lines": 40
+      },
+      {
+        "id": "threshold",
+        "declarations": [
+          "tight-iff",
+          "layers-iff"
+        ],
+        "estimated_lines": 10
+      },
+      {
+        "id": "log",
+        "declarations": [
+          "harmonic-real",
+          "quarter-bound",
+          "endpoint-power",
+          "endpoint-upper",
+          "endpoint-lower"
+        ],
+        "estimated_lines": 47
+      },
+      {
+        "id": "both",
+        "declarations": [
+          "joint-good"
+        ],
+        "estimated_lines": 40
+      },
+      {
+        "id": "transfer",
+        "declarations": [
+          "transfer-good"
+        ],
+        "estimated_lines": 13
+      },
+      {
+        "id": "rate",
+        "declarations": [
+          "endpoint-order"
+        ],
+        "estimated_lines": 22
+      },
+      {
+        "id": "prefix",
+        "declarations": [
+          "decreasing",
+          "in-envelope",
+          "coord-continuous",
+          "closed-envelope"
+        ],
+        "estimated_lines": 37
+      },
+      {
+        "id": "separable",
+        "declarations": [
+          "separable"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "subsequence",
+        "declarations": [
+          "subsequence"
+        ],
+        "estimated_lines": 19
+      },
+      {
+        "id": "portmanteau",
+        "declarations": [
+          "pass-closed"
+        ],
+        "estimated_lines": 10
+      },
+      {
+        "id": "limit",
+        "declarations": [
+          "limit-box",
+          "limit-envelope"
+        ],
+        "estimated_lines": 39
+      },
+      {
+        "id": "index",
+        "declarations": [
+          "summability-index",
+          "limit-index"
+        ],
+        "estimated_lines": 38
+      },
+      {
+        "id": "criterion",
+        "declarations": [
+          "no-limit",
+          "subseq-iff"
+        ],
+        "estimated_lines": 21
+      },
+      {
+        "id": "hilbert",
+        "declarations": [
+          "critical-two"
+        ],
+        "estimated_lines": 12
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "path-apply": {
+          "spec": "TightTarget.coordinate",
+          "scope": "exact"
+        },
+        "compact-domination": {
+          "spec": "TightTarget.compactDomination",
+          "scope": "exact"
+        },
+        "compact-both": {
+          "spec": "TightTarget.commonCompact",
+          "scope": "exact"
+        },
+        "law-compact": {
+          "spec": "TightTarget.independentClosure",
+          "scope": "exact"
+        },
+        "layers-compact": {
+          "spec": "TightTarget.fixedClosure",
+          "scope": "exact"
+        },
+        "tight-two": {
+          "spec": "TightTarget.tightHilbert",
+          "scope": "exact"
+        },
+        "tight-iff": {
+          "spec": "TightTarget.independentIff",
+          "scope": "exact"
+        },
+        "layers-iff": {
+          "spec": "TightTarget.fixedIff",
+          "scope": "exact"
+        },
+        "escape-fixed": {
+          "spec": "TightTarget.escapeFixed",
+          "scope": "exact"
+        },
+        "escape-independent": {
+          "spec": "TightTarget.escapeIndependent",
+          "scope": "exact"
+        },
+        "endpoint-order": {
+          "spec": "TightTarget.borderlineGrowth",
+          "scope": "exact"
+        },
+        "subseq-iff": {
+          "spec": "TightTarget.subsequenceCriterion",
+          "scope": "exact"
+        },
+        "limit-envelope": {
+          "spec": "TightTarget.limitProfile",
+          "scope": "exact"
+        },
+        "limit-index": {
+          "spec": "TightTarget.limitIndex",
+          "scope": "exact"
+        },
+        "critical-two": {
+          "spec": "TightTarget.criticalHilbert",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

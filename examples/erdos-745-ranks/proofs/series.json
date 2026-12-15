@@ -1,0 +1,5 @@
+{
+  "eight-root": "by\n  have h := ref_rs_cube (8^i)\n  push_cast at h\n  apply (Odd.strictMono_pow (by decide : Odd 3)).injective\n  change rootScale (8^i)^3 = ((2:ℝ)^i)^3\n  rw [h,← pow_mul,mul_comm i,pow_mul]\n  norm_num",
+  "sum-inverse": "by\n  have h : ∑ i ∈ Finset.range N, δ / (2:ℝ)^i = 2*δ - 2*δ/2^N := by\n    induction N with\n    | zero => simp\n    | succ N ih =>\n      rw [Finset.sum_range_succ,ih,pow_succ]\n      ring\n  simp_rw [eight_root]\n  rw [h]\n  exact sub_le_self _ (by positivity)",
+  "total-failure": "by\n  exact (probability_exists_finset_le l n _ (fun i ↦ P (8^i))).trans\n    ((Finset.sum_le_sum (fun i _ ↦ hp _ (by positivity))).trans (sum_inverse N hd))"
+}

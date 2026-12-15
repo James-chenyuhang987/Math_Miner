@@ -1,0 +1,166 @@
+{
+  "solution_sha256": "6f7bfc353a7be49c7eba3bc05138411da8a697c90cab5ac25106d60049f4a42a",
+  "status": "matched",
+  "targets": [
+    "second-moment",
+    "first-moment",
+    "restricted-incidence",
+    "mass-upper",
+    "board-card",
+    "four-covers",
+    "grid-mass",
+    "obstruction",
+    "strict-count",
+    "force-many",
+    "strict-tenth",
+    "ninth",
+    "uniform-deficit",
+    "no-cover",
+    "decompose",
+    "difference-zero",
+    "limit-iff"
+  ],
+  "declarations": 48,
+  "edges": 56,
+  "reachable": 48,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "all-rich-lines": [],
+    "finite-both": [],
+    "graph-fiber": [],
+    "cover": [],
+    "compare-counts": [],
+    "bad-set": [],
+    "sparse-limit": [],
+    "disjoint-pairs": [],
+    "excess-card": [],
+    "second-moment": [
+      "disjoint-pairs",
+      "excess-card"
+    ],
+    "first-moment": [
+      "second-moment"
+    ],
+    "incidence-swap": [],
+    "restricted-incidence": [
+      "first-moment",
+      "incidence-swap"
+    ],
+    "mass-eq": [],
+    "positive-terms": [
+      "mass-eq"
+    ],
+    "mass-upper": [
+      "positive-terms",
+      "restricted-incidence"
+    ],
+    "grid-inj": [],
+    "board-card": [
+      "grid-inj"
+    ],
+    "place": [
+      "board-card"
+    ],
+    "project": [
+      "graph-fiber"
+    ],
+    "different": [],
+    "family-weight": [
+      "incidence-swap"
+    ],
+    "row-family": [
+      "project"
+    ],
+    "column-family": [
+      "project"
+    ],
+    "plus-family": [
+      "project"
+    ],
+    "minus-family": [
+      "project"
+    ],
+    "four-covers": [
+      "column-family",
+      "different",
+      "family-weight",
+      "minus-family",
+      "plus-family",
+      "row-family"
+    ],
+    "test-family": [
+      "mass-eq"
+    ],
+    "grid-mass": [
+      "four-covers",
+      "test-family"
+    ],
+    "obstruction": [
+      "all-rich-lines",
+      "grid-mass",
+      "mass-upper",
+      "place"
+    ],
+    "threshold-bounds": [],
+    "missing": [
+      "mass-upper",
+      "obstruction",
+      "threshold-bounds"
+    ],
+    "strict-count": [
+      "cover",
+      "finite-both",
+      "missing"
+    ],
+    "force-many": [
+      "bad-set",
+      "missing"
+    ],
+    "tenth": [],
+    "strict-tenth": [
+      "strict-count",
+      "tenth"
+    ],
+    "sqrt-sandwich": [],
+    "threshold-scale": [
+      "sqrt-sandwich"
+    ],
+    "ninth": [
+      "threshold-scale"
+    ],
+    "uniform-deficit": [
+      "ninth",
+      "strict-count"
+    ],
+    "strict-eventually": [
+      "uniform-deficit"
+    ],
+    "no-cover": [
+      "compare-counts",
+      "strict-eventually"
+    ],
+    "decompose": [
+      "compare-counts",
+      "cover"
+    ],
+    "log-sum": [],
+    "approx": [
+      "compare-counts",
+      "decompose",
+      "log-sum"
+    ],
+    "change-base": [],
+    "difference-zero": [
+      "approx",
+      "change-base",
+      "sparse-limit",
+      "strict-eventually"
+    ],
+    "limit-iff": [
+      "difference-zero"
+    ]
+  }
+}

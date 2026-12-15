@@ -1,0 +1,4 @@
+{
+  "cut-count": "by\n  let q := fun x : Point => x ∈ l.val\n  have h : (P \\ E).filter q = P.filter q \\ E.filter q := by\n    ext x\n    simp only [Finset.mem_filter, Finset.mem_sdiff]\n    tauto\n  exact (congrArg (fun s => s.card + (E.filter q).card) h).trans\n    (Finset.card_sdiff_add_card_eq_card (Finset.filter_subset_filter q he))",
+  "not-cheap": "by\n  have hsum := cut_count he l\n  unfold cheap at h\n  have ht : d * (lineCount P l - 1) ≤ d * lineCount P l :=\n    Nat.mul_le_mul_left _ (Nat.sub_le _ _)\n  constructor\n  · by_contra! hb\n    have hm : lineCount P l - 1 ≤ lineCount (P \\ E) l := by omega\n    exact h ((Nat.mul_le_mul_left d hm).trans (Nat.mul_le_mul_right _ (by omega)))\n  · have heq := congrArg (d * ·) hsum\n    simp only [mul_add] at heq\n    rw [add_mul,one_mul] at h ⊢\n    omega"
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "inputs": {
+    "LICENSE.upstream": "4c413e1c6260cc38a588dfb5b46c6e4309c653e0bf6b10b0a27e4f24ae874752",
+    "Miner733/Drawings.lean": "778e4bd35cc2c6dbda44421f148a6a1b5bddb20485abd7e01ce85181dea9d0e9",
+    "Miner733/Estimates.lean": "98c22f286825abcf1291b497d10b40690723933d7793d95f82636737c3845050",
+    "Miner733/Profiles.lean": "639cd87c4b4ae543aa83659c5490f339e34634829f5ad215cb2c9f5c773d239e",
+    "PriorUpper.lean": "9004d39befaa886ace5363da6256b37b5eb5099ff3eb6fc7f5becaa3c1cde5ba",
+    "case.json": "caf362a419224714e87c3d60d9ce8f9e67c92030fa58ea4ef7776ae7ec89c4a5",
+    "derivation.md": "68d89165455ff05aaa8c7f318c275c877ac0f88829ab37365022eb379d02de5d",
+    "foundation.lean": "26f51732577e45fa44a0b229b6a1705be6a1409bd81ed9f182a63ab9cc1137b6",
+    "references.md": "27e3feddd4bd1382723eaefe15deb47cf683adac8ab7d6cd8560867b0a6757f3",
+    "statement-check.lean": "ccbe2b9f133cdbe7786d87ca62254483acf82461cd8d22ad839077be29464a0e",
+    "target-spec.lean": "07f19383a275cbe9c3bf2f2453830caf10608290e5bfffebe0b5b23809f19082"
+  },
+  "artifacts": {
+    "Solution.lean": "7114bee7a25543aa076830ff988bb40193c943b16d923c0cc434b74ba0b82537",
+    "receipt.json": "48709d4e8679ad6b5ecf92ba2670fa4afb8a9076e9ee23cefc6f619405a014b0",
+    "history.json": "0b71c71cec0de029001de138361abe00d620761c17fa4b4b644552795d1eac67",
+    "consistency.log": "8674fc7ae7ae6a715f2038ac9c237395616e99e64ac8acd4a2e738411f8e7846",
+    "dependencies.json": "2a91db26abd345b7b0cad33750e39cd36ac1e869dca4967de2b39db2abbabfbf",
+    "axioms.log": "d849026aaf74e63e38427ca34bb87a5da40c2de5e51e5c898bb41d4870110e9e",
+    "leanchecker-modules.log": "cf1921ac98c7a28165cc36bd3126ad47c90ef5bed02133fc36e8659094e7a6b8"
+  },
+  "leanchecker": [
+    "Solution",
+    "TargetSpec",
+    "Reuse",
+    "Foundation",
+    "Miner733.Drawings",
+    "Miner733.Profiles",
+    "Miner733.Estimates",
+    "PriorUpper"
+  ]
+}

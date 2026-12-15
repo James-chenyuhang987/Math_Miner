@@ -1,0 +1,105 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Grid733.second_moment",
+    "Grid733.first_moment",
+    "Grid733.restricted_incidence",
+    "Grid733.mass_upper",
+    "Grid733.board_card",
+    "Grid733.four_covers",
+    "Grid733.grid_mass",
+    "Grid733.obstruction",
+    "Grid733.strict_count",
+    "Grid733.force_many",
+    "Grid733.strict_tenth",
+    "Grid733.ninth",
+    "Grid733.uniform_deficit",
+    "Grid733.no_cover",
+    "Grid733.decompose",
+    "Grid733.difference_zero",
+    "Grid733.limit_iff"
+  ],
+  "solution_sha256": "6f7bfc353a7be49c7eba3bc05138411da8a697c90cab5ac25106d60049f4a42a",
+  "challenge_sha256": "e79380c1c15eec78ea7762ab631253fca2f20cbb9a73d02ed39b6456b2b054a4",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "d98a27e5936236dddb13ce929022444e6cdd954cb37c6f8778b1ac14deed0cba",
+  "target_contracts": {
+    "second-moment": {
+      "spec": "GridTarget.second",
+      "scope": "exact"
+    },
+    "first-moment": {
+      "spec": "GridTarget.first",
+      "scope": "exact"
+    },
+    "restricted-incidence": {
+      "spec": "GridTarget.incidence",
+      "scope": "exact"
+    },
+    "mass-upper": {
+      "spec": "GridTarget.test",
+      "scope": "exact"
+    },
+    "board-card": {
+      "spec": "GridTarget.points",
+      "scope": "exact"
+    },
+    "four-covers": {
+      "spec": "GridTarget.four",
+      "scope": "exact"
+    },
+    "grid-mass": {
+      "spec": "GridTarget.heavy",
+      "scope": "exact"
+    },
+    "obstruction": {
+      "spec": "GridTarget.obstruction",
+      "scope": "exact"
+    },
+    "force-many": {
+      "spec": "GridTarget.everyRealization",
+      "scope": "exact"
+    },
+    "strict-count": {
+      "spec": "GridTarget.strict",
+      "scope": "exact"
+    },
+    "strict-tenth": {
+      "spec": "GridTarget.tenth",
+      "scope": "exact"
+    },
+    "ninth": {
+      "spec": "GridTarget.ninth",
+      "scope": "exact"
+    },
+    "uniform-deficit": {
+      "spec": "GridTarget.uniform",
+      "scope": "exact"
+    },
+    "no-cover": {
+      "spec": "GridTarget.impossible",
+      "scope": "exact"
+    },
+    "decompose": {
+      "spec": "GridTarget.remainder",
+      "scope": "exact"
+    },
+    "difference-zero": {
+      "spec": "GridTarget.comparison",
+      "scope": "exact"
+    },
+    "limit-iff": {
+      "spec": "GridTarget.limit",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "a8ab9d2e8d68e872f5d09adc9d9da5ca3e7c44d1b829e3bdcb9b66b9ddb027e3",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

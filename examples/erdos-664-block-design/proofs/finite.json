@@ -1,0 +1,3 @@
+{
+  "prime-design": "by\n  letI : Fact q.Prime := ⟨hp⟩\n  obtain ⟨R,hR,hb⟩ := chosen_points hk hq\n  obtain ⟨A,hbal,hbad,hsize⟩ := induced R hb\n  have hN : R.card ≤ planeN q := (card_le_univ R).trans_eq (use_card_PG q)\n  refine ⟨R.card,A,hN,dense_total hk R hR,hbal,hbad,?_⟩\n  intro i\n  obtain ⟨l,hl⟩ := hsize i\n  apply size_sqrt hp.pos hk hN\n  rw [hl]\n  simpa only [use_linePts_card] using dense_line hk (hR l)"
+}

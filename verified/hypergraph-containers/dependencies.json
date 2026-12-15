@@ -1,0 +1,165 @@
+{
+  "solution_sha256": "c76b3750ff1ddc8de4ae4c0ebe1629d15988a95beb677b73ea03090cd6fb47ba",
+  "status": "matched",
+  "targets": [
+    "fewer",
+    "gain",
+    "stable",
+    "theorem-a",
+    "small-count",
+    "containers"
+  ],
+  "declarations": 43,
+  "edges": 71,
+  "reachable": 43,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "mass-nn": [],
+    "mass-mono": [],
+    "mass-union": [
+      "mass-nn"
+    ],
+    "mass-cover": [
+      "mass-mono",
+      "mass-union"
+    ],
+    "const-pos": [],
+    "const-mul": [],
+    "const-small": [],
+    "no-old": [],
+    "move-refines": [],
+    "move-free": [],
+    "clean-next": [
+      "no-old"
+    ],
+    "fewer": [
+      "move-refines",
+      "no-old"
+    ],
+    "cert-before": [
+      "move-refines"
+    ],
+    "top-in-out": [],
+    "out-cert": [
+      "top-in-out"
+    ],
+    "final-mass": [
+      "mass-mono",
+      "mass-union"
+    ],
+    "terminal": [
+      "final-mass",
+      "out-cert"
+    ],
+    "blocked-mass": [
+      "const-mul",
+      "const-pos",
+      "mass-cover",
+      "top-in-out"
+    ],
+    "heavy-edge": [
+      "const-pos"
+    ],
+    "choose-query": [
+      "blocked-mass",
+      "heavy-edge"
+    ],
+    "yes-fresh": [
+      "heavy-edge"
+    ],
+    "no-fresh": [
+      "heavy-edge"
+    ],
+    "yes-free": [
+      "move-free"
+    ],
+    "no-free": [
+      "move-free"
+    ],
+    "link-mass": [],
+    "yes-mass": [
+      "link-mass"
+    ],
+    "tail-layer": [
+      "const-pos",
+      "mass-mono"
+    ],
+    "reject-layer": [
+      "const-small",
+      "mass-mono"
+    ],
+    "link-sub": [],
+    "light-move": [
+      "link-sub",
+      "mass-mono",
+      "mass-union"
+    ],
+    "yes-light": [
+      "light-move",
+      "tail-layer",
+      "yes-fresh"
+    ],
+    "no-light": [
+      "light-move",
+      "no-fresh",
+      "reject-layer"
+    ],
+    "upper-mass": [
+      "const-mul",
+      "const-pos",
+      "mass-cover"
+    ],
+    "lost": [
+      "mass-cover",
+      "no-old",
+      "upper-mass"
+    ],
+    "gain": [
+      "lost",
+      "mass-mono"
+    ],
+    "pay": [
+      "const-mul",
+      "gain",
+      "yes-fresh",
+      "yes-mass"
+    ],
+    "decode-step": [
+      "cert-before",
+      "gain",
+      "mass-nn",
+      "no-free",
+      "no-fresh",
+      "pay",
+      "yes-free"
+    ],
+    "descend": [
+      "choose-query",
+      "clean-next",
+      "decode-step",
+      "fewer",
+      "no-fresh",
+      "no-light",
+      "terminal",
+      "yes-fresh",
+      "yes-light"
+    ],
+    "uniform-start": [],
+    "stable": [
+      "const-pos",
+      "descend",
+      "uniform-start"
+    ],
+    "theorem-a": [
+      "stable"
+    ],
+    "small-count": [],
+    "containers": [
+      "small-count",
+      "theorem-a"
+    ]
+  }
+}

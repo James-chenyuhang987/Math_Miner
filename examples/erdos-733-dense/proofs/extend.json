@@ -1,0 +1,3 @@
+{
+  "extend-zero": "by\n  apply tendsto_order.2\n  constructor\n  · intro a ha\n    exact Eventually.of_forall (fun n => ha.trans_le (by positivity))\n  · intro b hb\n    obtain ⟨i,hi⟩ := eventually_atTop.1 (hv.eventually (gt_mem_nhds hb))\n    filter_upwards [eventually_ge_atTop (u i)] with n hn\n    by_cases h : ∃ k, u k = n\n    · obtain ⟨k,rfl⟩ := h\n      rw [hu.injective.extend_apply]\n      exact hi k (hu.le_iff_le.mp hn)\n    · rw [Function.extend_apply' _ _ n h]\n      simpa using hb"
+}

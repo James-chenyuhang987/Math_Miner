@@ -1,0 +1,3 @@
+{
+  "expand-product": "by simp only [Nat.add_mul, Nat.one_mul]"
+}

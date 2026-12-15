@@ -1,0 +1,4 @@
+{
+  "recover": "by\n  obtain ⟨R, hR, rfl⟩ := h\n  rw [lineSizeSequence_toMultiset, lineSizeMultiset, Multiset.filter_map, ← Finset.filter_val]\n  suffices e : L.filter ((3 ≤ ·) ∘ lineCount P) = R by rw [e]\n  ext j\n  simp only [Finset.mem_filter, hL, hR, Function.comp_apply]\n  omega",
+  "full-profile": "by\n  obtain ⟨P, hP, h⟩ := realize M n hM hs\n  let hf : {l : Line | 2 ≤ lineCount P l}.Finite := (use_all_rich_lines P 2 le_rfl).1\n  have e : ∀ j : Line, j ∈ hf.toFinset ↔ 2 ≤ lineCount P j := fun j => hf.mem_toFinset\n  exact ⟨_, ⟨P, hP, hf.toFinset, e, rfl⟩, recover h e⟩"
+}

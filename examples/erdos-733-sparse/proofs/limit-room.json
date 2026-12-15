@@ -1,0 +1,4 @@
+{
+  "edge-tendsto": "by\n  have h : Tendsto (fun d : ℕ => (2:ℝ) / d) atTop (𝓝 0) :=\n    tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop\n  have he := ((tendsto_const_nhds (x := (2:ℝ))).add h).sqrt\n  rw [add_zero] at he\n  rw [← use_evaluate]\n  exact he.const_mul (Real.pi * Real.sqrt (2/3))",
+  "money-eventually": "by\n  have ht : Tendsto (fun n => room n d) atTop atTop :=\n    tendsto_atTop_mono (f := id) (fun n => by exact le_trans (by simp only [id_eq]; omega : id n ≤ 2*n) (Nat.le_add_right _ _)) tendsto_id\n  have hb := (use_part_log_limit.comp ht).mul_const (Real.sqrt (2 + 2 / (d : ℝ)))\n  filter_upwards [hb.eventually (gt_mem_nhds ha),eventually_gt_atTop 0] with n hi hn\n  exact (money_bound hn hd).trans_lt hi"
+}

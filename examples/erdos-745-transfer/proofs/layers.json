@@ -1,0 +1,5 @@
+{
+  "telescope": "by\n  induction k,hm using Nat.le_induction with\n  | base => simp\n  | succ k hmk ih =>\n    have ht := ih (fun j hj ↦ h j (by omega))\n    have hh := abs_sub_le (g (k+1)) (g k) (g m)\n    push_cast\n    linarith [h k (by omega)]",
+  "layer-change": "by\n  let g := fun m ↦ mean (α := Edge n) m (fun A ↦ f (sample A J))\n  have h (l : ℕ) (hl : l ≤ n) := expectation_step hn hl J f hf\n  rcases le_total k m with hmk|hmk\n  · rw [abs_of_nonneg (sub_nonneg.mpr (Nat.cast_le.mpr hmk) : 0 ≤ (m:ℝ)-k)]\n    exact telescope hmk g _ (fun j hj ↦ h j (by omega))\n  rw [abs_sub_comm (m:ℝ),abs_sub_comm (mean _ _),\n    abs_of_nonneg (sub_nonneg.mpr (Nat.cast_le.mpr hmk) : 0 ≤ (k:ℝ)-m)]\n  exact telescope hmk g _ (fun j hj ↦ h j (by omega))",
+  "layer-limit": "by\n  have ht := h.abs.mul_const (20 * (L:ℝ))\n  rw [abs_zero,zero_mul] at ht\n  refine squeeze_zero_norm' ?_ ht\n  filter_upwards [hm,hk,eventually_ge_atTop 6] with n h1 h2 h3\n  rw [Real.norm_eq_abs,abs_div,abs_of_nonneg (criticalScale_nonneg n)]\n  exact (layer_change h3 h1 h2 J f hf).trans (by apply le_of_eq; ring)"
+}

@@ -1,0 +1,4 @@
+{
+  "tight-iff": "by\n  have h : 0 < p.toReal := ENNReal.toReal_pos (one_pos.trans_le (Fact.out : 1 ≤ p)).ne' hp\n  exact ⟨fun ht ↦ lt_of_not_ge fun hu ↦ not_tight h hu A hA ht,fun hu ↦ tight hu A hA⟩",
+  "layers-iff": "by\n  have h : 0 < p.toReal := ENNReal.toReal_pos (one_pos.trans_le (Fact.out : 1 ≤ p)).ne' hp\n  exact ⟨fun ht ↦ lt_of_not_ge fun hu ↦ layers_not_tight h hu A hA ht,fun hu ↦ layers_tight hu A hA⟩"
+}

@@ -1,0 +1,6 @@
+{
+  "ratio-range": "by\n  refine ⟨div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _), ?_⟩\n  exact div_le_one_of_le₀ (by exact_mod_cast tauPlus_le_tau n) (Nat.cast_nonneg _)",
+  "cdf-mono": "by\n  exact lowerCDF_mono ratio",
+  "cdf-neg": "by\n  have he : {n | ratio n ≤ x} = ∅ :=\n    Set.eq_empty_of_forall_notMem fun n hn ↦ hx.not_ge ((ratio_range n).1.trans hn)\n  unfold cdf lowerCDF\n  rw [he]\n  exact Set.HasDensity.empty.liminf_eq",
+  "cdf-one": "by\n  have he : {n | ratio n ≤ x} = univ :=\n    Set.eq_univ_of_forall fun n ↦ (ratio_range n).2.trans hx\n  unfold cdf lowerCDF\n  rw [he]\n  exact Set.HasDensity.univ.liminf_eq"
+}

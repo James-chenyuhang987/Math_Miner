@@ -1,0 +1,1593 @@
+{
+  "version": 1,
+  "title": "Campos–Samotij 超图容器定理 A",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://arxiv.org/pdf/2408.06617v2#page=8"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://arxiv.org/abs/2408.06617v2"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "独立集不包含任何边。查询集合 L 后，将一族新边 F 加入并移除所有包含新边的旧边。",
+      "argument": "记 P(H) 为大小严格小于 r 的边的总权重，C 为没有单点边的顶点组成的集合。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "mass-nn",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "非负参数给出非负总权重。",
+      "argument": "逐项求和。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mass-mono",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "扩张边族不会降低总权重。",
+      "argument": "新增项非负。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mass-union",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "并集总权重至多是两族总权重之和。",
+      "argument": "扣去交集。",
+      "proof_dependencies": [
+        "mass-nn"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mass-cover",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "若 H 的每条边都属于至少一个 Gᵢ，则 w(H)≤Σ w(Gᵢ)。",
+      "argument": "对覆盖族的指标数归纳。",
+      "proof_dependencies": [
+        "mass-mono",
+        "mass-union"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "const-pos",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "a 为正。",
+      "argument": "r≥1。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "const-mul",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "ra=1/4。",
+      "argument": "代入定义。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "const-small",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "p≤a≤1。",
+      "argument": "由参数上限比较分母。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "no-old",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "若 F 中的每条新边是某旧边的真子集，则每条新边都是旧图的独立集。",
+      "argument": "否则有两条旧边严格嵌套。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "move-refines",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "每条旧边均含一条更新后的边。",
+      "argument": "保留自身或者含有触发删除的新边。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "move-free",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "若 I 对旧边和新边都独立，则对更新后的边也独立。",
+      "argument": "考察边的两种来源。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "clean-next",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "同样大小的非空新边替换后，大小限制与反链条件保持。",
+      "argument": "保留的旧边不能包含新边，新边不能包含旧边。",
+      "proof_dependencies": [
+        "no-old"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fewer",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "合法独立集数量严格减少。",
+      "argument": "每个更新后的独立集原来也是独立的，至少一条新边失去独立性。",
+      "proof_dependencies": [
+        "move-refines",
+        "no-old"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cert-before",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "对更新后超图的覆盖可用于原图。",
+      "argument": "每条原边都包含一条更新后的边。",
+      "proof_dependencies": [
+        "move-refines"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "top-in-out",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "每条至少有两个点的边均在 C 内。",
+      "argument": "含有单点边会破坏反链条件。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "out-cert",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "若非单点边总权重至多 p|C|，这些边对 C 中的旧边给出有效覆盖。",
+      "argument": "C 中的边不可能是单点边。",
+      "proof_dependencies": [
+        "top-in-out"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "final-mass",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "停机时 P(H)≤p|U|。",
+      "argument": "非单点边总权重至多 p|C|，单点边贡献 p(|U|−|C|)。",
+      "proof_dependencies": [
+        "mass-mono",
+        "mass-union"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "terminal",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "停机时空指纹和常值解码器足够。",
+      "argument": "任意独立集都避开单点边。",
+      "proof_dependencies": [
+        "final-mass",
+        "out-cert"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "blocked-mass",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "没有查询时非单点边总权重至多 p|C|。",
+      "argument": "每一层在每个顶点的关联权重至多 ap，先对层数求和，再对 C 求和。",
+      "proof_dependencies": [
+        "const-mul",
+        "const-pos",
+        "mass-cover",
+        "top-in-out"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "heavy-edge",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "若大小为 t 且包含 L 的边的总权重大于 a·p^|L|，这族边非空。",
+      "argument": "阈值为正。",
+      "proof_dependencies": [
+        "const-pos"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "choose-query",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "未停机时有可用的 (t,L)。",
+      "argument": "先取能查询的最小 t，再在该层选基数最大的非空真子集 L。",
+      "proof_dependencies": [
+        "blocked-mass",
+        "heavy-edge"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "yes-fresh",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          40,
+          40
+        ]
+      },
+      "statement": "若 L⊆I，加入所有符合条件的边删去 L 后的差集。",
+      "argument": "这些新边大小为 t−|L|，均是旧边的非空真子集。",
+      "proof_dependencies": [
+        "heavy-edge"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "no-fresh",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "若 L 不包含于 I，加入 L 作为一条新边。",
+      "argument": "存在一条旧边严格包含 L。",
+      "proof_dependencies": [
+        "heavy-edge"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "yes-free",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "肯定分支保留 I 的独立性。",
+      "argument": "否则 I 含差集且含 L，故含有原边。",
+      "proof_dependencies": [
+        "move-free"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "no-free",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "否定分支保留 I 的独立性。",
+      "argument": "直接使用 L 不包含于 I。",
+      "proof_dependencies": [
+        "move-free"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "link-mass",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "所有差集的权重之和乘 p^|L| 等于原来所选边的总权重。",
+      "argument": "删除公共的 L 为单射，差集基数加 |L| 恢复原基数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "yes-mass",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "肯定分支的新增权重大于 a。",
+      "argument": "在查询条件中消去正因子 p^|L|。",
+      "proof_dependencies": [
+        "link-mass"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tail-layer",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "肯定分支在新层上包含 M 的边的总权重至多 a·p^|M|，其中 0<|M|<t−|L|。",
+      "argument": "若有此类边，M 与 L 不交，补回 L 后应用查询集的最大性。",
+      "proof_dependencies": [
+        "const-pos",
+        "mass-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "reject-layer",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          50,
+          50
+        ]
+      },
+      "statement": "否定分支的新边对其非空真子集 M 满足同样的界。",
+      "argument": "p≤a≤1，且 |L| 至少为 |M|+1。",
+      "proof_dependencies": [
+        "const-small",
+        "mass-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "link-sub",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "statement": "更新后的一层中含有 M 的边来自原层或新层。",
+      "argument": "用并集关系。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "light-move",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          52,
+          52
+        ]
+      },
+      "statement": "在任一低层 j<r，包含 M 的边的总权重始终至多 2a·p^|M|，其中 0<|M|<j。",
+      "argument": "只有新层可能增加，在该层用 t 的最小性控制原权重，再加上新增项。",
+      "proof_dependencies": [
+        "link-sub",
+        "mass-mono",
+        "mass-union"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "yes-light",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          53,
+          53
+        ]
+      },
+      "statement": "肯定分支保持低层不变量。",
+      "argument": "新层大小 t−|L|<t。",
+      "proof_dependencies": [
+        "light-move",
+        "tail-layer",
+        "yes-fresh"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "no-light",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          54,
+          54
+        ]
+      },
+      "statement": "否定分支保持低层不变量。",
+      "argument": "新层大小 |L|<t。",
+      "proof_dependencies": [
+        "light-move",
+        "no-fresh",
+        "reject-layer"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "upper-mass",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          58,
+          58
+        ]
+      },
+      "statement": "对非空独立集 B，含 B 的低层旧边总权重至多 p^|B|/2。",
+      "argument": "所有层数严格大于 |B|，对至多 r 层求和。",
+      "proof_dependencies": [
+        "const-mul",
+        "const-pos",
+        "mass-cover"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lost",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          59,
+          59
+        ]
+      },
+      "statement": "更新移除的低层旧边总权重至多 w(F)/2。",
+      "argument": "每条被移除的边含有某条新边，新边原先独立。",
+      "proof_dependencies": [
+        "mass-cover",
+        "no-old",
+        "upper-mass"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "gain",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          60,
+          60
+        ]
+      },
+      "statement": "更新后 P 至少增加 w(F)/2。",
+      "argument": "新增边全在低层，与保留的旧边不交。",
+      "proof_dependencies": [
+        "lost",
+        "mass-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pay",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          61,
+          61
+        ]
+      },
+      "statement": "肯定分支中，8r²P 的增量至少为 |L|。",
+      "argument": "w(F)>a，且 |L|≤r。",
+      "proof_dependencies": [
+        "const-mul",
+        "gain",
+        "yes-fresh",
+        "yes-mass"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "decode-step",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          62,
+          62
+        ]
+      },
+      "statement": "两个子问题的解码器可以组合，肯定分支将 L 计入指纹，否定分支不用添加。",
+      "argument": "对指纹 S 和原输入 I 之间的任意 J，L⊆J 恰好重现所选分支。",
+      "proof_dependencies": [
+        "cert-before",
+        "gain",
+        "mass-nn",
+        "no-free",
+        "no-fresh",
+        "pay",
+        "yes-free"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "descend",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          63,
+          63
+        ]
+      },
+      "statement": "所有满足不变量的状态均有解码器，且 |S|+8r²P(H)≤8r²p|U|。",
+      "argument": "对合法独立集数目强归纳。",
+      "proof_dependencies": [
+        "choose-query",
+        "clean-next",
+        "decode-step",
+        "fewer",
+        "no-fresh",
+        "no-light",
+        "terminal",
+        "yes-fresh",
+        "yes-light"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "uniform-start",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          64,
+          64
+        ]
+      },
+      "statement": "初始图满足反链条件，低层为空。",
+      "argument": "所有边大小恰为 r。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "stable",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          65,
+          65
+        ]
+      },
+      "statement": "每个独立集 I 均有 S⊆I，大小至多 8r²p|U|。在 S 与 I 之间解码都得到同一个容器 C。",
+      "argument": "应用初态的递归结论，C 包含 I 且覆盖证书有效。",
+      "proof_dependencies": [
+        "const-pos",
+        "descend",
+        "uniform-start"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "theorem-a",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          66,
+          66
+        ]
+      },
+      "statement": "存在指纹集合族 T、编码 g 与解码 f，满足定理 A 的全部条件。",
+      "argument": "逐个独立集取指纹，以实际用到的指纹为 T，取 J=S 解码。",
+      "proof_dependencies": [
+        "stable"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "small-count",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          67,
+          67
+        ]
+      },
+      "statement": "大小至多 k 的子集数不超过 (|U|+1)^k。",
+      "argument": "归纳时分为已在旧族中和删除一个元素后落入旧族的两类。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "containers",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          68,
+          68
+        ]
+      },
+      "statement": "有至多 (|U|+1)^⌊8r²p|U|⌋ 个带覆盖证书的容器，覆盖全部独立集。",
+      "argument": "对指纹像集使用基数上界，再取解码器的像。",
+      "proof_dependencies": [
+        "small-count",
+        "theorem-a"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "fewer",
+    "gain",
+    "stable",
+    "theorem-a",
+    "small-count",
+    "containers"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Finset\nopen scoped Classical\nopen HC",
+    "declarations": [
+      {
+        "id": "mass-nn",
+        "name": "HC.mass_nn",
+        "signature": "{α : Type} {p : ℝ} (hp : 0 ≤ p) (H : Fam α) : 0 ≤ mass p H",
+        "coverage": "bridge",
+        "node": "mass-nn",
+        "references": [
+          "Finset.sum_nonneg"
+        ]
+      },
+      {
+        "id": "mass-mono",
+        "name": "HC.mass_mono",
+        "signature": "{α : Type} {p : ℝ} (hp : 0 ≤ p) {H G : Fam α} (h : H ⊆ G) :\n    mass p H ≤ mass p G",
+        "coverage": "bridge",
+        "node": "mass-mono",
+        "references": [
+          "Finset.sum_le_sum_of_subset_of_nonneg"
+        ]
+      },
+      {
+        "id": "mass-union",
+        "name": "HC.mass_union",
+        "signature": "{α : Type} [DecidableEq α] {p : ℝ} (hp : 0 ≤ p) (H G : Fam α) :\n    mass p (H ∪ G) ≤ mass p H + mass p G",
+        "coverage": "new",
+        "node": "mass-union",
+        "requires": [
+          "mass-nn"
+        ]
+      },
+      {
+        "id": "mass-cover",
+        "name": "HC.mass_cover",
+        "signature": "{α β : Type} [DecidableEq α] {p : ℝ} (hp : 0 ≤ p)\n    {H : Fam α} {I : Finset β} (G : β → Fam α)\n    (h : ∀ E ∈ H, ∃ i ∈ I, E ∈ G i) :\n    mass p H ≤ ∑ i ∈ I, mass p (G i)",
+        "coverage": "new",
+        "node": "mass-cover",
+        "requires": [
+          "mass-mono",
+          "mass-union"
+        ]
+      },
+      {
+        "id": "const-pos",
+        "name": "HC.const_pos",
+        "signature": "{r : ℕ} (hr : 1 ≤ r) : 0 < a r",
+        "coverage": "new",
+        "node": "const-pos"
+      },
+      {
+        "id": "const-mul",
+        "name": "HC.const_mul",
+        "signature": "{r : ℕ} (hr : 1 ≤ r) : (r:ℝ) * a r = 1/4",
+        "coverage": "new",
+        "node": "const-mul"
+      },
+      {
+        "id": "const-small",
+        "name": "HC.const_small",
+        "signature": "{r : ℕ} (hr : 1 ≤ r) {p : ℝ} (hp : p ≤ 1 / (8 * (r:ℝ)^2)) :\n    p ≤ a r ∧ a r ≤ 1",
+        "coverage": "new",
+        "node": "const-small"
+      },
+      {
+        "id": "no-old",
+        "name": "HC.no_old",
+        "signature": "{α : Type} {U : Finset α} {r u : ℕ} {H F : Fam α}\n    (h : clean U r H) (hf : fresh H F u) {B : Finset α} (hb : B ∈ F) :\n    free H B",
+        "coverage": "new",
+        "node": "no-old"
+      },
+      {
+        "id": "move-refines",
+        "name": "HC.move_refines",
+        "signature": "{α : Type} [DecidableEq α] (H F : Fam α) :\n    refines (move H F) H",
+        "coverage": "new",
+        "node": "move-refines"
+      },
+      {
+        "id": "move-free",
+        "name": "HC.move_free",
+        "signature": "{α : Type} [DecidableEq α] {H F : Fam α} {I : Finset α}\n    (hH : free H I) (hF : free F I) : free (move H F) I",
+        "coverage": "new",
+        "node": "move-free"
+      },
+      {
+        "id": "clean-next",
+        "name": "HC.clean_next",
+        "signature": "{α : Type} [DecidableEq α] {U : Finset α} {r u : ℕ} {H F : Fam α}\n    (h : clean U r H) (hf : fresh H F u) : clean U r (move H F)",
+        "coverage": "new",
+        "node": "clean-next",
+        "requires": [
+          "no-old"
+        ]
+      },
+      {
+        "id": "fewer",
+        "name": "HC.fewer",
+        "signature": "{α : Type} [DecidableEq α] {U : Finset α} {r u : ℕ} {H F : Fam α}\n    (h : clean U r H) (hf : fresh H F u) :\n    (legal U (move H F)).card < (legal U H).card",
+        "coverage": "new",
+        "node": "fewer",
+        "requires": [
+          "move-refines",
+          "no-old"
+        ]
+      },
+      {
+        "id": "cert-before",
+        "name": "HC.cert_before",
+        "signature": "{α : Type} [DecidableEq α] {U C : Finset α} {r : ℕ} {p : ℝ}\n    {H F : Fam α} (h : certified U r p (move H F) C) :\n    certified U r p H C",
+        "coverage": "new",
+        "node": "cert-before",
+        "requires": [
+          "move-refines"
+        ]
+      },
+      {
+        "id": "top-in-out",
+        "name": "HC.top_in_out",
+        "signature": "{α : Type} [DecidableEq α] {U : Finset α} {r : ℕ} {H : Fam α}\n    (h : clean U r H) {E : Finset α} (he : E ∈ topEdges H) :\n    E ⊆ out U H ∧ 2 ≤ E.card ∧ E.card ≤ r",
+        "coverage": "new",
+        "node": "top-in-out"
+      },
+      {
+        "id": "out-cert",
+        "name": "HC.out_cert",
+        "signature": "{α : Type} [DecidableEq α] {U : Finset α} {r : ℕ} {p : ℝ}\n    {H : Fam α} (h : clean U r H) (hw : mass p (topEdges H) ≤ p * (out U H).card) :\n    certified U r p H (out U H)",
+        "coverage": "new",
+        "node": "out-cert",
+        "requires": [
+          "top-in-out"
+        ]
+      },
+      {
+        "id": "final-mass",
+        "name": "HC.final_mass",
+        "signature": "{α : Type} [DecidableEq α] {U : Finset α} {r : ℕ} {p : ℝ}\n    {H : Fam α} (hp : 0 ≤ p) (h : clean U r H)\n    (hw : mass p (topEdges H) ≤ p * (out U H).card) :\n    mass p (low r H) ≤ p * U.card",
+        "coverage": "new",
+        "node": "final-mass",
+        "requires": [
+          "mass-mono",
+          "mass-union"
+        ]
+      },
+      {
+        "id": "terminal",
+        "name": "HC.terminal",
+        "signature": "{α : Type} [DecidableEq α] {U : Finset α} {r : ℕ} {p : ℝ}\n    {H : Fam α} (hp : 0 ≤ p) (h : clean U r H)\n    (hw : mass p (topEdges H) ≤ p * (out U H).card) :\n    coding U r p H",
+        "coverage": "new",
+        "node": "terminal",
+        "requires": [
+          "final-mass",
+          "out-cert"
+        ]
+      },
+      {
+        "id": "blocked-mass",
+        "name": "HC.blocked_mass",
+        "signature": "{α : Type} [DecidableEq α] {U : Finset α} {r : ℕ} {p : ℝ}\n    {H : Fam α} (hr : 1 ≤ r) (hp : 0 < p) (h : clean U r H)\n    (hd : ¬ ∃ t L, heavy r p H t L) :\n    mass p (topEdges H) ≤ p * (out U H).card",
+        "coverage": "new",
+        "node": "blocked-mass",
+        "requires": [
+          "const-mul",
+          "const-pos",
+          "mass-cover",
+          "top-in-out"
+        ]
+      },
+      {
+        "id": "heavy-edge",
+        "name": "HC.heavy_edge",
+        "signature": "{α : Type} [DecidableEq α] {r t : ℕ} {p : ℝ}\n    {H : Fam α} {L : Finset α} (hr : 1 ≤ r) (hp : 0 < p) (h : heavy r p H t L) :\n    (layer H t L).Nonempty",
+        "coverage": "new",
+        "node": "heavy-edge",
+        "requires": [
+          "const-pos"
+        ]
+      },
+      {
+        "id": "choose-query",
+        "name": "HC.choose_query",
+        "signature": "{α : Type} [DecidableEq α] {U : Finset α} {r : ℕ} {p : ℝ}\n    {H : Fam α} (hr : 1 ≤ r) (hp : 0 < p) (h : clean U r H)\n    (hw : ¬ mass p (topEdges H) ≤ p * (out U H).card) :\n    ∃ t L, best r p H t L",
+        "coverage": "new",
+        "node": "choose-query",
+        "requires": [
+          "blocked-mass",
+          "heavy-edge"
+        ]
+      },
+      {
+        "id": "yes-fresh",
+        "name": "HC.yes_fresh",
+        "signature": "{α : Type} [DecidableEq α] {H : Fam α} {L : Finset α}\n    {t r : ℕ} {p : ℝ} (hr : 1 ≤ r) (hp : 0 < p) (h : heavy r p H t L) :\n    fresh H (tailSet H t L) (t - L.card)",
+        "coverage": "new",
+        "node": "yes-fresh",
+        "requires": [
+          "heavy-edge"
+        ]
+      },
+      {
+        "id": "no-fresh",
+        "name": "HC.no_fresh",
+        "signature": "{α : Type} [DecidableEq α] {H : Fam α} {L : Finset α}\n    {t r : ℕ} {p : ℝ} (hr : 1 ≤ r) (hp : 0 < p) (h : heavy r p H t L) :\n    fresh H {L} L.card",
+        "coverage": "new",
+        "node": "no-fresh",
+        "requires": [
+          "heavy-edge"
+        ]
+      },
+      {
+        "id": "yes-free",
+        "name": "HC.yes_free",
+        "signature": "{α : Type} [DecidableEq α] {H : Fam α} {I L : Finset α}\n    (t : ℕ) (hI : free H I) (hl : L ⊆ I) :\n    free (move H (tailSet H t L)) I",
+        "coverage": "new",
+        "node": "yes-free",
+        "requires": [
+          "move-free"
+        ]
+      },
+      {
+        "id": "no-free",
+        "name": "HC.no_free",
+        "signature": "{α : Type} [DecidableEq α] {H : Fam α} {I L : Finset α}\n    (hI : free H I) (hl : ¬ L ⊆ I) : free (move H {L}) I",
+        "coverage": "new",
+        "node": "no-free",
+        "requires": [
+          "move-free"
+        ]
+      },
+      {
+        "id": "link-mass",
+        "name": "HC.link_mass",
+        "signature": "{α : Type} [DecidableEq α] (p : ℝ)\n    (H : Fam α) (t : ℕ) (L : Finset α) :\n    mass p (tailSet H t L) * p ^ L.card = mass p (layer H t L)",
+        "coverage": "new",
+        "node": "link-mass"
+      },
+      {
+        "id": "yes-mass",
+        "name": "HC.yes_mass",
+        "signature": "{α : Type} [DecidableEq α] {p : ℝ} {H : Fam α}\n    {r t : ℕ} {L : Finset α} (hp : 0 < p) (h : heavy r p H t L) :\n    a r < mass p (tailSet H t L)",
+        "coverage": "new",
+        "node": "yes-mass",
+        "requires": [
+          "link-mass"
+        ]
+      },
+      {
+        "id": "tail-layer",
+        "name": "HC.tail_layer",
+        "signature": "{α : Type} [DecidableEq α] {p : ℝ} {H : Fam α}\n    {r t : ℕ} {L : Finset α} (hr : 1 ≤ r) (hp : 0 < p) (h : best r p H t L)\n    (M : Finset α) (hm : 0 < M.card) (hu : M.card < t - L.card) :\n    mass p (layer (tailSet H t L) (t-L.card) M) ≤ a r * p ^ M.card",
+        "coverage": "new",
+        "node": "tail-layer",
+        "requires": [
+          "const-pos",
+          "mass-mono"
+        ]
+      },
+      {
+        "id": "reject-layer",
+        "name": "HC.reject_layer",
+        "signature": "{α : Type} [DecidableEq α] {p : ℝ} {r : ℕ}\n    (hr : 1 ≤ r) (hp : 0 < p) (hb : p ≤ 1 / (8 * (r:ℝ)^2))\n    (L M : Finset α) (_hm : 0 < M.card) (hu : M.card < L.card) :\n    mass p (layer {L} L.card M) ≤ a r * p ^ M.card",
+        "coverage": "new",
+        "node": "reject-layer",
+        "requires": [
+          "const-small",
+          "mass-mono"
+        ]
+      },
+      {
+        "id": "link-sub",
+        "name": "HC.link_sub",
+        "signature": "{α : Type} [DecidableEq α] (H F : Fam α) (j : ℕ) (M : Finset α) :\n    layer (move H F) j M ⊆ layer H j M ∪ layer F j M",
+        "coverage": "new",
+        "node": "link-sub"
+      },
+      {
+        "id": "light-move",
+        "name": "HC.light_move",
+        "signature": "{α : Type} [DecidableEq α] {p : ℝ} {H F : Fam α}\n    {r t u : ℕ} {L : Finset α} (hp : 0 < p) (hl : light r p H)\n    (h : best r p H t L) (hf : fresh H F u) (hu : u < t)\n    (hF : ∀ M : Finset α, 0 < M.card → M.card < u →\n      mass p (layer F u M) ≤ a r * p ^ M.card) :\n    light r p (move H F)",
+        "coverage": "new",
+        "node": "light-move",
+        "requires": [
+          "link-sub",
+          "mass-mono",
+          "mass-union"
+        ]
+      },
+      {
+        "id": "yes-light",
+        "name": "HC.yes_light",
+        "signature": "{α : Type} [DecidableEq α] {p : ℝ} {H : Fam α}\n    {r t : ℕ} {L : Finset α} (hr : 1 ≤ r) (hp : 0 < p)\n    (hl : light r p H) (h : best r p H t L) :\n    light r p (move H (tailSet H t L))",
+        "coverage": "new",
+        "node": "yes-light",
+        "requires": [
+          "light-move",
+          "tail-layer",
+          "yes-fresh"
+        ]
+      },
+      {
+        "id": "no-light",
+        "name": "HC.no_light",
+        "signature": "{α : Type} [DecidableEq α] {p : ℝ} {H : Fam α}\n    {r t : ℕ} {L : Finset α} (hr : 1 ≤ r) (hp : 0 < p)\n    (hb : p ≤ 1 / (8 * (r:ℝ)^2)) (hl : light r p H) (h : best r p H t L) :\n    light r p (move H {L})",
+        "coverage": "new",
+        "node": "no-light",
+        "requires": [
+          "light-move",
+          "no-fresh",
+          "reject-layer"
+        ]
+      },
+      {
+        "id": "upper-mass",
+        "name": "HC.upper_mass",
+        "signature": "{α : Type} [DecidableEq α] {p : ℝ} {H : Fam α}\n    {r : ℕ} (hr : 1 ≤ r) (hp : 0 < p) (hl : light r p H) {B : Finset α}\n    (hb : 0 < B.card) (hf : free H B) :\n    mass p ((low r H).filter fun E => B ⊆ E) ≤ p ^ B.card / 2",
+        "coverage": "new",
+        "node": "upper-mass",
+        "requires": [
+          "const-mul",
+          "const-pos",
+          "mass-cover"
+        ]
+      },
+      {
+        "id": "lost",
+        "name": "HC.lost",
+        "signature": "{α : Type} [DecidableEq α] {p : ℝ} {U : Finset α}\n    {H F : Fam α} {r u : ℕ} (hr : 1 ≤ r) (hp : 0 < p) (h : clean U r H)\n    (hl : light r p H) (hf : fresh H F u) :\n    mass p ((low r H).filter fun E => ¬ free F E) ≤ mass p F / 2",
+        "coverage": "new",
+        "node": "lost",
+        "requires": [
+          "mass-cover",
+          "no-old",
+          "upper-mass"
+        ]
+      },
+      {
+        "id": "gain",
+        "name": "HC.gain",
+        "signature": "{α : Type} [DecidableEq α] {p : ℝ} {U : Finset α}\n    {H F : Fam α} {r u : ℕ} (hr : 1 ≤ r) (hp : 0 < p) (h : clean U r H)\n    (hl : light r p H) (hf : fresh H F u) (hu : u < r) :\n    mass p (low r H) + mass p F / 2 ≤ mass p (low r (move H F))",
+        "coverage": "new",
+        "node": "gain",
+        "requires": [
+          "lost",
+          "mass-mono"
+        ]
+      },
+      {
+        "id": "pay",
+        "name": "HC.pay",
+        "signature": "{α : Type} [DecidableEq α] {p : ℝ} {U : Finset α}\n    {H : Fam α} {r t : ℕ} {L : Finset α} (hr : 1 ≤ r)\n    (hp : 0 < p) (h : clean U r H) (hl : light r p H) (hq : heavy r p H t L) :\n    (L.card:ℝ) + 8 * r^2 * mass p (low r H) ≤\n      8 * r^2 * mass p (low r (move H (tailSet H t L)))",
+        "coverage": "new",
+        "node": "pay",
+        "requires": [
+          "const-mul",
+          "gain",
+          "yes-fresh",
+          "yes-mass"
+        ]
+      },
+      {
+        "id": "decode-step",
+        "name": "HC.decode_step",
+        "signature": "{α : Type} [DecidableEq α] {p : ℝ} {U : Finset α}\n    {H : Fam α} {r t : ℕ} {L : Finset α} (hr : 1 ≤ r)\n    (hp : 0 < p) (h : clean U r H) (hl : light r p H) (hq : heavy r p H t L)\n    (hy : coding U r p (move H (tailSet H t L))) (hn : coding U r p (move H {L})) :\n    coding U r p H",
+        "coverage": "new",
+        "node": "decode-step",
+        "requires": [
+          "cert-before",
+          "gain",
+          "mass-nn",
+          "no-free",
+          "no-fresh",
+          "pay",
+          "yes-free"
+        ]
+      },
+      {
+        "id": "descend",
+        "name": "HC.descend",
+        "signature": "{α : Type} [DecidableEq α] {p : ℝ} {U : Finset α}\n    {H : Fam α} {r : ℕ} (hr : 1 ≤ r) (hp : 0 < p) (hb : p ≤ 1 / (8 * (r:ℝ)^2))\n    (h : clean U r H) (hl : light r p H) : coding U r p H",
+        "coverage": "new",
+        "node": "descend",
+        "requires": [
+          "choose-query",
+          "clean-next",
+          "decode-step",
+          "fewer",
+          "no-fresh",
+          "no-light",
+          "terminal",
+          "yes-fresh",
+          "yes-light"
+        ]
+      },
+      {
+        "id": "uniform-start",
+        "name": "HC.uniform_start",
+        "signature": "{α : Type} [DecidableEq α] {U : Finset α} {r : ℕ}\n    {H : Fam α} (hr : 1 ≤ r) (h : ∀ E ∈ H, E ⊆ U ∧ E.card = r) :\n    clean U r H ∧ low r H = ∅",
+        "coverage": "new",
+        "node": "uniform-start"
+      },
+      {
+        "id": "stable",
+        "name": "HC.stable",
+        "signature": "{α : Type} [DecidableEq α] {U : Finset α} {r : ℕ}\n    {H : Fam α} {p : ℝ} (hr : 1 ≤ r) (hp : 0 < p) (hb : p ≤ 1 / (8 * (r:ℝ)^2))\n    (h : ∀ E ∈ H, E ⊆ U ∧ E.card = r) :\n    ∃ d : Finset α → Finset α, ∀ I ⊆ U, free H I →\n      ∃ S ⊆ I, (S.card:ℝ) ≤ 8 * r^2 * p * U.card ∧\n        ∃ C, I ⊆ C ∧ certified U r p H C ∧ ∀ J, S ⊆ J → J ⊆ I → d J = C",
+        "coverage": "new",
+        "node": "stable",
+        "requires": [
+          "const-pos",
+          "descend",
+          "uniform-start"
+        ]
+      },
+      {
+        "id": "theorem-a",
+        "name": "HC.theorem_A",
+        "signature": "{α : Type} [DecidableEq α] {U : Finset α} {r : ℕ}\n    {H : Fam α} {p : ℝ} (hr : 1 ≤ r) (hp : 0 < p) (hb : p ≤ 1 / (8 * (r:ℝ)^2))\n    (h : ∀ E ∈ H, E ⊆ U ∧ E.card = r) :\n    ∃ (T : Fam α) (g f : Finset α → Finset α),\n      (∀ I ⊆ U, free H I → g I ∈ T ∧ g I ⊆ I ∧ I ⊆ f (g I)) ∧\n      ∀ S ∈ T, S ⊆ U ∧ (S.card:ℝ) ≤ 8 * r^2 * p * U.card ∧ certified U r p H (f S)",
+        "coverage": "new",
+        "node": "theorem-a",
+        "requires": [
+          "stable"
+        ]
+      },
+      {
+        "id": "small-count",
+        "name": "HC.small_count",
+        "signature": "{α : Type} [DecidableEq α] (U : Finset α) (k : ℕ) :\n    (U.powerset.filter fun E => E.card ≤ k).card ≤ (U.card + 1)^k",
+        "coverage": "new",
+        "node": "small-count"
+      },
+      {
+        "id": "containers",
+        "name": "HC.containers",
+        "signature": "{α : Type} [DecidableEq α] {U : Finset α} {r : ℕ}\n    {H : Fam α} {p : ℝ} (hr : 1 ≤ r) (hp : 0 < p) (hb : p ≤ 1 / (8 * (r:ℝ)^2))\n    (h : ∀ E ∈ H, E ⊆ U ∧ E.card = r) :\n    ∃ A : Fam α, A.card ≤ (U.card+1)^⌊8 * (r:ℝ)^2 * p * U.card⌋₊ ∧\n      (∀ C ∈ A, certified U r p H C) ∧\n      ∀ I ⊆ U, free H I → ∃ C ∈ A, I ⊆ C",
+        "coverage": "new",
+        "node": "containers",
+        "requires": [
+          "small-count",
+          "theorem-a"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "mass",
+        "declarations": [
+          "mass-nn",
+          "mass-mono",
+          "mass-union",
+          "mass-cover"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "constant",
+        "declarations": [
+          "const-pos",
+          "const-mul",
+          "const-small"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "fresh",
+        "declarations": [
+          "no-old",
+          "move-refines",
+          "move-free"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "move",
+        "declarations": [
+          "clean-next",
+          "fewer",
+          "cert-before"
+        ],
+        "estimated_lines": 44
+      },
+      {
+        "id": "stop",
+        "declarations": [
+          "top-in-out",
+          "out-cert",
+          "final-mass"
+        ],
+        "estimated_lines": 48
+      },
+      {
+        "id": "terminal",
+        "declarations": [
+          "terminal"
+        ],
+        "estimated_lines": 13
+      },
+      {
+        "id": "find",
+        "declarations": [
+          "blocked-mass",
+          "heavy-edge"
+        ],
+        "estimated_lines": 45
+      },
+      {
+        "id": "query",
+        "declarations": [
+          "choose-query"
+        ],
+        "estimated_lines": 25
+      },
+      {
+        "id": "new-edges",
+        "declarations": [
+          "yes-fresh",
+          "no-fresh"
+        ],
+        "estimated_lines": 25
+      },
+      {
+        "id": "free",
+        "declarations": [
+          "yes-free",
+          "no-free"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "link",
+        "declarations": [
+          "link-mass",
+          "yes-mass"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "tail",
+        "declarations": [
+          "tail-layer"
+        ],
+        "estimated_lines": 51
+      },
+      {
+        "id": "reject",
+        "declarations": [
+          "reject-layer"
+        ],
+        "estimated_lines": 13
+      },
+      {
+        "id": "invariant",
+        "declarations": [
+          "link-sub",
+          "light-move"
+        ],
+        "estimated_lines": 27
+      },
+      {
+        "id": "preserve",
+        "declarations": [
+          "yes-light",
+          "no-light"
+        ],
+        "estimated_lines": 14
+      },
+      {
+        "id": "loss",
+        "declarations": [
+          "upper-mass",
+          "lost"
+        ],
+        "estimated_lines": 45
+      },
+      {
+        "id": "gain",
+        "declarations": [
+          "gain"
+        ],
+        "estimated_lines": 21
+      },
+      {
+        "id": "pay",
+        "declarations": [
+          "pay"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "decode",
+        "declarations": [
+          "decode-step"
+        ],
+        "estimated_lines": 27
+      },
+      {
+        "id": "recursion",
+        "declarations": [
+          "descend"
+        ],
+        "estimated_lines": 16
+      },
+      {
+        "id": "initial",
+        "declarations": [
+          "uniform-start"
+        ],
+        "estimated_lines": 14
+      },
+      {
+        "id": "stable",
+        "declarations": [
+          "stable"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "main",
+        "declarations": [
+          "theorem-a"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "size",
+        "declarations": [
+          "small-count"
+        ],
+        "estimated_lines": 32
+      },
+      {
+        "id": "count",
+        "declarations": [
+          "containers"
+        ],
+        "estimated_lines": 21
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "fewer": {
+          "spec": "HTarget.decrease",
+          "scope": "exact"
+        },
+        "gain": {
+          "spec": "HTarget.potential",
+          "scope": "exact"
+        },
+        "stable": {
+          "spec": "HTarget.decoding",
+          "scope": "exact"
+        },
+        "theorem-a": {
+          "spec": "HTarget.theoremA",
+          "scope": "exact"
+        },
+        "small-count": {
+          "spec": "HTarget.small",
+          "scope": "exact"
+        },
+        "containers": {
+          "spec": "HTarget.family",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

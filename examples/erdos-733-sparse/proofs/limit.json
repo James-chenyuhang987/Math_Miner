@@ -1,0 +1,5 @@
+{
+  "sparse-limit": "by\n  apply tendsto_order.2\n  constructor\n  · intro a ha\n    filter_upwards [use_value.eventually (lt_mem_nhds ha)] with n hn\n    have h1 : 1 ≤ (g n : ℝ) := by exact_mod_cast (use_sandwich n).2.1\n    have h2 : (g n : ℝ) ≤ countLists n (e n) := by exact_mod_cast (compare_counts n (e n)).2.2.1\n    exact hn.trans_le (div_le_div_of_nonneg_right\n      (Real.log_le_log (lt_of_lt_of_le zero_lt_one h1) h2) (Real.sqrt_nonneg _))\n  · intro a ha\n    obtain ⟨δ,hδ,h⟩ := uniform_upper ha\n    filter_upwards [h,he.eventually (gt_mem_nhds hδ),eventually_gt_atTop 0] with n hn hu ht\n    exact hn (e n) ((div_lt_iff₀ (by positivity)).mp hu)",
+  "fixed-limit": "by\n  exact sparse_limit (e := fun _ => e) (tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop)",
+  "criterion": "by\n  refine (sparse_limit he).congr' ?_\n  filter_upwards [hf] with n hn\n  have hh := Set.Subset.antisymm (cover n (e n)).2 hn\n  simp only [sparseRate,countLists,rate,hh]"
+}

@@ -1,0 +1,4 @@
+{
+  "second-moment": "by\n  refine le_trans (Finset.sum_le_sum (s:=E) (fun x _ => excess_card L x)) ?_\n  rw [← Finset.card_biUnion (disjoint_pairs L E)]\n  have hs : (E.biUnion fun x => (incidenceSet L x).offDiag) ⊆ L.offDiag := by\n    intro a ha\n    obtain ⟨x,_,hx⟩ := Finset.mem_biUnion.mp ha\n    exact Finset.offDiag_mono (Finset.filter_subset _ L) hx\n  refine (Finset.card_le_card hs).trans ?_\n  rw [Finset.offDiag_card,sq]\n  exact Nat.sub_le _ _",
+  "first-moment": "by\n  have h := Finset.sum_mul_sq_le_sq_mul_sq E (fun _ => (1 : ℕ)) (excess L)\n  simp only [one_mul,one_pow,Finset.sum_const,smul_eq_mul,mul_one] at h\n  have hh := h.trans (Nat.mul_le_mul ht (second_moment L E))\n  rw [← mul_pow] at hh\n  by_contra! hc\n  exact (not_lt_of_ge hh) (by gcongr)"
+}

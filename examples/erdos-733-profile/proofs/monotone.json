@@ -1,0 +1,4 @@
+{
+  "increasing": "by\n  intro n m h\n  rw [← (core_count n).2, ← (core_count m).2]\n  exact Set.ncard_le_ncard (nested h) (core_count m).1",
+  "strict": "by\n  rw [← (core_count n).2, ← (core_count m).2]\n  refine Set.ncard_lt_ncard ⟨nested h.le, fun hs => ?_⟩ (core_count m).1\n  have he : ({m} : Multiset ℕ) ∈ cores m := by\n    obtain ⟨X, hx, he⟩ := use_full_profile (M := {m}) (n := m) (by simpa using hm) (by simp)\n    exact ⟨X, hx, he⟩\n  obtain ⟨X, hx, e⟩ := hs he\n  have h' : m ∈ core X := by rw [e]; simp\n  exact h.not_ge (LineCompatible.mem_bounds (use_subset_all n hx) (Multiset.mem_filter.mp h').1).2"
+}

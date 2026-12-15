@@ -1,0 +1,5 @@
+{
+  "compare-models": "by\n  intro J f hb hf\n  refine (integral_limit (hw.1.mono fun n hn ↦ ⟨hn.1,hn.2.2⟩) hw.2 J f hb hf).congr' ?_\n  filter_upwards [h] with n hn\n  rw [hn.1,hn.2]",
+  "eligible-models": "by\n  constructor\n  · filter_upwards [hw.1,h] with n hn he\n    exact Or.inl ⟨lam n,hn.1,he.1⟩\n  filter_upwards [hw.1,h] with n hn he\n  exact Or.inr ⟨m n,hn.2.1,hn.2.2,he.2⟩",
+  "hilbert-pair": "by\n  let μ₂ : ℕ → Law 2 := fun n ↦ ⟨pathLaw 2 (lam n) n,ref_law_prob _ _ _⟩\n  let ν₂ : ℕ → Law 2 := fun n ↦ if hm : m n ≤ n.choose 2 then\n    ⟨fixedLaw 2 n (m n),ref_layer_prob 2 hm⟩ else μ₂ n\n  refine ⟨μ₂,ν₂,?_,?_,?_⟩\n  · filter_upwards [hw.1] with n hn\n    exact ⟨rfl,by simp only [ν₂,dif_pos hn.2.1]; rfl⟩\n  · filter_upwards [hw.1,h] with n hn he\n    exact Or.inl ⟨_,hn.1,he.1,rfl⟩\n  filter_upwards [hw.1,h] with n hn he\n  exact Or.inr ⟨_,hn.2.1,hn.2.2,he.2,by simp only [ν₂,dif_pos hn.2.1]; rfl⟩"
+}

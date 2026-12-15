@@ -1,0 +1,4 @@
+{
+  "aligned": "by\n  simp only [key,Prod.mk.injEq] at he\n  refine ⟨unmod (side_le hM).2 (side_le hN).2 he.1, ?_, ?_⟩\n  · intro i hi\n    exact unmod ((Multiset.count_le_card i M).trans hM.2.2)\n      ((Multiset.count_le_card i N).trans hN.2.2) (congrFun he.2.1 ⟨i,hi⟩)\n  · intro i hi\n    have use_bound (S : Multiset ℕ) : height (high m S) (i*m) ≤ S.card :=\n      (height_le _ _).trans (Multiset.card_le_card (Multiset.filter_le _ _))\n    exact unmod ((use_bound M).trans hM.2.2) ((use_bound N).trans hN.2.2)\n      (congrFun he.2.2 ⟨i,Nat.lt_succ_of_le hi⟩)",
+  "high-inj": "by\n  ext i\n  by_cases hi : i < m^2\n  · exact (aligned hM hN he).2.1 i hi\n  · simpa [high,Multiset.count_filter,not_lt.mp hi] using congrArg (Multiset.count i) hh"
+}

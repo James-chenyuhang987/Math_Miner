@@ -1,0 +1,1183 @@
+{
+  "version": 1,
+  "title": "Erdős #745 · 有限排名与整列弱收敛",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://arxiv.org/abs/math/0505529"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://doi.org/10.1214/aop/1024404421"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "πⱼ 将整列投影到有限坐标向量，保留这些坐标的联合分布。",
+      "argument": "两种指数的配对要求同时来自同一独立边图参数或同一均匀边数层。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "path-apply",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "每个坐标等于相应归一化排名，越界取零。",
+      "argument": "使用 Sequence745.path_apply。逐项展开有限和的 Kronecker 坐标。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "measurable-path",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "从有限图到分量序列的映射可测。",
+      "argument": "使用 Sequence745.measurable_path。图样本空间中所有集合可测。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "law-prob",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "独立边模型的分量序列分布是概率测度。",
+      "argument": "使用 Sequence745.law_prob。图样本空间中所有集合可测。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "layer-apply",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "固定边数模型在可测集上的质量等于图层的相应计数比例。",
+      "argument": "使用 Sequence745.layer_apply。累加 Dirac 质量，合法层的大小为正。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "coord-continuous",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "对 ℓᵖ 中每个序列，指定坐标的取值是连续函数。",
+      "argument": "使用 Sequence745.coord_continuous。坐标取值为连续线性映射，取所有相关闭半空间的交。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "separable",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "有限 p≥1 时 ℓᵖ 可分。",
+      "argument": "使用 Sequence745.separable。所有有限截断像是可分集，取可数并。单项向量展开收敛保证这个并稠密。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subsequence",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "当 p>3/2 时最终来自这两个窗的任意分布列都有弱收敛子序列。",
+      "argument": "使用 Sequence745.subsequence。两个紧闭包的并紧。可分性给出概率测度空间的可度量化。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "limit-index",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "同一个满测集内所有实数 q>0 的可求和性恰由 q>3/2 决定。",
+      "argument": "使用 Sequence745.limit_index。对已经同时满足双边界的每条序列作确定性比较，避免不可数个满测集的交。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subseq-iff",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "图阶趋于无穷时，窗内分布列存在弱收敛子序列当且仅当 p>3/2。",
+      "argument": "使用 Sequence745.subseq_iff。充分性由紧闭包，必要性对严格递增的子序列保留图阶趋于无穷。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "project-cont",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "每个有限坐标投影诱导的概率测度映射在弱拓扑下连续。",
+      "argument": "坐标映射连续，再逐个拼成向量。",
+      "proof_dependencies": [
+        "coord-continuous"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "project-measure",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "投影分布的底层测度恰是坐标投影的像。",
+      "argument": "展开概率测度映射。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subproject",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "若每个前缀分布一致，任意有限指标集的联合分布一致。",
+      "argument": "取一个覆盖该有限集的前缀，再作限制映射。",
+      "proof_dependencies": [
+        "coord-continuous",
+        "project-measure"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sequence-map",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "忘掉范数得到的随机序列在乘积空间中的分布，是各有限维分布的投影极限。",
+      "argument": "坐标映射连续。逐个有限集复合限制映射。",
+      "proof_dependencies": [
+        "coord-continuous",
+        "project-measure"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "same-sequence-law",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "statement": "即使两序列空间的指数不同，前缀分布相等也蕴含整个坐标过程同分布。",
+      "argument": "所有有限投影一致，用概率测度投影极限的唯一性。",
+      "proof_dependencies": [
+        "subproject",
+        "sequence-map"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "law-ext",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "statement": "同一有限 p 的 ℓᵖ 概率分布由所有前缀的联合分布决定。",
+      "argument": "可分且完备的序列空间到实数乘积的连续单射是可测嵌入，可以把像测度相等拉回来。",
+      "proof_dependencies": [
+        "same-sequence-law",
+        "separable",
+        "sequence-map"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "prefix-limit",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "整列弱收敛推出每个前缀分布弱收敛。",
+      "argument": "投影映射的连续性。",
+      "proof_dependencies": [
+        "project-cont"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "prefix-converse",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "当 p>3/2 时，窗内各段收敛至候选分布的相应投影，推出整列弱收敛。",
+      "argument": "对任意子列再用紧性抽取子列。其每段的极限与候选一致，故整列的极限只能是候选。",
+      "proof_dependencies": [
+        "law-ext",
+        "prefix-limit",
+        "subsequence"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "weak-iff-prefix",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "对指定极限测度，整列弱收敛与所有前缀的联合弱收敛等价。",
+      "argument": "合并两个方向。",
+      "proof_dependencies": [
+        "prefix-converse",
+        "prefix-limit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "exists-limit",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "当 p>3/2 时，只需每段分别有极限，就有整列唯一极限。",
+      "argument": "用一个弱收敛子列取得候选，所有前缀自动相容。",
+      "proof_dependencies": [
+        "prefix-converse",
+        "prefix-limit",
+        "subsequence"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "existence-iff",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "图阶趋于无穷且 p 有限时，整列存在唯一弱极限当且仅当 p>3/2 且每段都收敛。",
+      "argument": "必要性利用子序列的指数门槛，充分性由有限维提升。",
+      "proof_dependencies": [
+        "exists-limit",
+        "prefix-limit",
+        "subseq-iff"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "paired-eligible",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          40,
+          40
+        ]
+      },
+      "statement": "配对的两个分布均符合临界窗，且配对关系对称。",
+      "argument": "逐一展开两个模型。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "paired-projection",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "对同一个模型和同一组参数，任何两种指数下的有限坐标联合分布完全相等。",
+      "argument": "独立边模型展开两次像测度，固定边数模型展开计数。两者均由坐标公式逐图相等。",
+      "proof_dependencies": [
+        "coord-continuous",
+        "layer-apply",
+        "measurable-path",
+        "path-apply",
+        "project-measure"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "transfer",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "若一个指数下弱收敛，任一 q>3/2 的配对列亦弱收敛，极限有相同的坐标过程分布。",
+      "argument": "先传递各前缀，再在目标空间中用紧性构造极限。",
+      "proof_dependencies": [
+        "exists-limit",
+        "paired-eligible",
+        "paired-projection",
+        "prefix-limit",
+        "same-sequence-law"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "transfer-iff",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "当 p,q 都大于 3/2 时，两种指数下的全序列收敛性等价。",
+      "argument": "交换两种指数各用一次传递定理。",
+      "proof_dependencies": [
+        "paired-eligible",
+        "transfer"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "shared-subsequence",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "先抽取一条 ℓ² 子列。对每个 q>3/2 与之配对的序列，同一条子列弱收敛，坐标过程同分布。",
+      "argument": "先选子列再引入 q。ℓ² 极限的所有可求和指数由前一案例给出。",
+      "proof_dependencies": [
+        "limit-index",
+        "subsequence",
+        "transfer"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "critical-all",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "对于 G(n,1/n)，有同一子列和同一坐标过程概率测度，对所有有限 q>3/2 同时实现。",
+      "argument": "取零宽窗，逐个 q 构造实际图样本的像测度。",
+      "proof_dependencies": [
+        "law-prob",
+        "sequence-map",
+        "shared-subsequence"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "power-cont",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "有限正指数下的坐标绝对值 p 次幂总和连续。",
+      "argument": "等于 ℓᵖ 范数的 p 次幂。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "power-limit",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          47,
+          47
+        ]
+      },
+      "statement": "只要有限段联合分布各自有极限，p>3/2 时总幂和经有界连续函数测试的期望收敛。",
+      "argument": "先在整列空间中构造极限，再用连续映射与弱收敛的定义。",
+      "proof_dependencies": [
+        "exists-limit",
+        "power-cont"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "same-sequence-law",
+    "law-ext",
+    "weak-iff-prefix",
+    "existence-iff",
+    "paired-projection",
+    "transfer",
+    "transfer-iff",
+    "shared-subsequence",
+    "critical-all",
+    "power-limit"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "module_lock": "sources.lock.json",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Filter MeasureTheory Set Erdos745 Fixed745 Rank745 Sequence745 Weak745\nopen scoped Topology BigOperators Classical ENNReal",
+    "verified_modules": {
+      "PriorWindow": {
+        "case": "erdos-745-window",
+        "declarations": [
+          "shift-big",
+          "enough-volume",
+          "shift-root",
+          "volume-expectation",
+          "u-inter",
+          "u-not",
+          "u-mono",
+          "volume-mono",
+          "sandwich",
+          "near-band",
+          "on-bound",
+          "outside-eq",
+          "near-concentration",
+          "count-eq",
+          "decode-bijective",
+          "decode-size"
+        ],
+        "solution_sha256": "f0caa402db29d1a1a75168e412c0e4848608f7bcb9a6655a20949b0c2f79097c",
+        "sha256": "cce241dc8bd159389a1bbf588c6e5f36da2dbd6d3ef9a34fd80301c5d9b0de2a"
+      },
+      "PriorRanks": {
+        "case": "erdos-745-ranks",
+        "declarations": [
+          "independent-profile",
+          "independent-simultaneous",
+          "fixed-profile",
+          "fixed-simultaneous",
+          "rank-bound",
+          "antitone-rank"
+        ],
+        "solution_sha256": "5845a0ffdfdb0e2d8a1a4ac796a5a4689eaac22445a333500fde0efa925a57c9",
+        "sha256": "d358ed190875d0b29d1a2848effe87af69b0c7cabed82ae496ba13b7f83b453b"
+      },
+      "PriorTight": {
+        "case": "erdos-745-tightness",
+        "declarations": [
+          "coord-continuous",
+          "subsequence",
+          "subseq-iff",
+          "separable",
+          "limit-index",
+          "law-prob",
+          "path-apply",
+          "measurable-path",
+          "layer-apply"
+        ],
+        "solution_sha256": "3ba45e870a0f19b2bae2e546a564a4c159d3c7176ba878378250812404361f95",
+        "sha256": "fa1c0f1246172b95b7bc4a3d9b05004bc8b81c35e708a08c714e2437246cff7e"
+      }
+    },
+    "declarations": [
+      {
+        "id": "path-apply",
+        "name": "Weak745.ref_path_apply",
+        "signature": "{n : ℕ} (p : ℝ≥0∞) (G : SimpleGraph (Fin n)) (i : ℕ) :\n    path p G i = if i < n then (Rank745.order G (i+1):ℝ)/criticalScale n else 0",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.path_apply",
+        "term": "Sequence745.path_apply p G i",
+        "references": [
+          "erdos-745-tightness/path-apply"
+        ],
+        "node": "path-apply"
+      },
+      {
+        "id": "measurable-path",
+        "name": "Weak745.ref_measurable_path",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] (n : ℕ) :\n    Measurable (path p : SimpleGraph (Fin n) → Seq p)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.measurable_path",
+        "term": "Sequence745.measurable_path p n",
+        "references": [
+          "erdos-745-tightness/measurable-path"
+        ],
+        "node": "measurable-path"
+      },
+      {
+        "id": "law-prob",
+        "name": "Weak745.ref_law_prob",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] (lam : ℝ) (n : ℕ) :\n    IsProbabilityMeasure (pathLaw p lam n)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.law_prob",
+        "term": "Sequence745.law_prob p lam n",
+        "references": [
+          "erdos-745-tightness/law-prob"
+        ],
+        "node": "law-prob"
+      },
+      {
+        "id": "layer-apply",
+        "name": "Weak745.ref_layer_apply",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] (n m : ℕ)\n    {K : Set (Seq p)} (hK : MeasurableSet K) :\n    fixedLaw p n m K =\n      ((graphs n m).filter (fun G ↦ path p G ∈ K)).card / (↑(graphs n m).card : ℝ≥0∞)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.layer_apply",
+        "term": "Sequence745.layer_apply p n m hK",
+        "references": [
+          "erdos-745-tightness/layer-apply"
+        ],
+        "node": "layer-apply"
+      },
+      {
+        "id": "coord-continuous",
+        "name": "Weak745.ref_coord_continuous",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] (i : ℕ) :\n    Continuous (fun x : Seq p ↦ x i)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.coord_continuous",
+        "term": "Sequence745.coord_continuous p i",
+        "references": [
+          "erdos-745-tightness/coord-continuous"
+        ],
+        "node": "coord-continuous"
+      },
+      {
+        "id": "separable",
+        "name": "Weak745.ref_separable",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤) :\n    TopologicalSpace.SeparableSpace (Seq p)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.separable",
+        "term": "Sequence745.separable hp",
+        "references": [
+          "erdos-745-tightness/separable"
+        ],
+        "node": "separable"
+      },
+      {
+        "id": "subsequence",
+        "name": "Weak745.ref_subsequence",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (A : ℝ) (hA : 0 ≤ A) (s : ℕ → ℕ) (μ : ℕ → ProbabilityMeasure (Seq p))\n    (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n)) :\n    ∃ ν : ProbabilityMeasure (Seq p), ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (μ ∘ φ) atTop (𝓝 ν)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.subsequence",
+        "term": "Sequence745.subsequence hp A hA s μ h",
+        "references": [
+          "erdos-745-tightness/subsequence"
+        ],
+        "node": "subsequence"
+      },
+      {
+        "id": "limit-index",
+        "name": "Weak745.ref_limit_index",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (A : ℝ) (hA : 0 ≤ A)\n    (s : ℕ → ℕ) (hs : Tendsto s atTop atTop)\n    (μ : ℕ → ProbabilityMeasure (Seq p)) (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n))\n    {ν : ProbabilityMeasure (Seq p)} (ht : Tendsto μ atTop (𝓝 ν)) :\n    ∀ᵐ x ∂(ν : Measure (Seq p)), ∀ q : ℝ, 0 < q →\n      ((Summable fun i ↦ ‖x i‖ ^ q) ↔ 3/2 < q)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.limit_index",
+        "term": "Sequence745.limit_index A hA s hs μ h ht",
+        "references": [
+          "erdos-745-tightness/limit-index"
+        ],
+        "node": "limit-index"
+      },
+      {
+        "id": "subseq-iff",
+        "name": "Weak745.ref_subseq_iff",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤)\n    (A : ℝ) (hA : 0 ≤ A) (s : ℕ → ℕ) (hs : Tendsto s atTop atTop)\n    (μ : ℕ → ProbabilityMeasure (Seq p)) (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n)) :\n    (∃ ν : ProbabilityMeasure (Seq p), ∃ φ : ℕ → ℕ, StrictMono φ ∧\n      Tendsto (μ ∘ φ) atTop (𝓝 ν)) ↔ 3/2 < p.toReal",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.subseq_iff",
+        "term": "Sequence745.subseq_iff hp A hA s hs μ h",
+        "references": [
+          "erdos-745-tightness/subseq-iff"
+        ],
+        "node": "subseq-iff"
+      },
+      {
+        "id": "project-cont",
+        "name": "Weak745.project_cont",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (J : Finset ℕ) :\n    Continuous (project (p := p) J)",
+        "coverage": "bridge",
+        "node": "project-cont",
+        "references": [
+          "ProbabilityMeasure.continuous_map"
+        ],
+        "requires": [
+          "coord-continuous"
+        ]
+      },
+      {
+        "id": "prefix-cont",
+        "name": "Weak745.prefix_cont",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (k : ℕ) :\n    Continuous (first (p := p) k)",
+        "coverage": "bridge",
+        "node": "project-cont",
+        "references": [
+          "ProbabilityMeasure.continuous_map"
+        ],
+        "requires": [
+          "project-cont"
+        ]
+      },
+      {
+        "id": "project-measure",
+        "name": "Weak745.project_measure",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (J : Finset ℕ)\n    (μ : Law p) : (project J μ : Measure (J → ℝ)) =\n      (μ : Measure (Seq p)).map (fun x ↦ fun i : J ↦ x i)",
+        "coverage": "bridge",
+        "node": "project-measure",
+        "references": [
+          "ProbabilityMeasure.toMeasure_map"
+        ]
+      },
+      {
+        "id": "subproject",
+        "name": "Weak745.subproject",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] {J K : Finset ℕ} (h : J ⊆ K)\n    (μ : Law p) : (project J μ : Measure (J → ℝ)) =\n      (project K μ : Measure (K → ℝ)).map\n        (fun x : K → ℝ ↦ fun i : J ↦ x ⟨i.val,h i.property⟩)",
+        "coverage": "new",
+        "node": "subproject",
+        "requires": [
+          "coord-continuous",
+          "project-measure"
+        ]
+      },
+      {
+        "id": "extend-prefix",
+        "name": "Weak745.extend_prefix",
+        "signature": "{p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]\n    {μ : Law p} {ν : Law q} (h : ∀ k, first k μ = first k ν) (J : Finset ℕ) :\n    project J μ = project J ν",
+        "coverage": "new",
+        "node": "subproject",
+        "requires": [
+          "subproject"
+        ]
+      },
+      {
+        "id": "sequence-map",
+        "name": "Weak745.sequence_map",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] :\n    Continuous (fun x : Seq p ↦ fun i ↦ x i)",
+        "coverage": "bridge",
+        "node": "sequence-map",
+        "references": [
+          "MeasureTheory.IsProjectiveLimit"
+        ],
+        "requires": [
+          "coord-continuous"
+        ]
+      },
+      {
+        "id": "projective",
+        "name": "Weak745.projective",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (μ : Law p) :\n    IsProjectiveLimit (α := fun _ : ℕ ↦ ℝ)\n      ((μ : Measure (Seq p)).map (fun x ↦ fun i ↦ x i))\n      (fun J : Finset ℕ ↦ (project J μ : Measure (J → ℝ)))",
+        "coverage": "bridge",
+        "node": "sequence-map",
+        "references": [
+          "MeasureTheory.IsProjectiveLimit"
+        ],
+        "requires": [
+          "project-measure",
+          "sequence-map"
+        ]
+      },
+      {
+        "id": "same-sequence-law",
+        "name": "Weak745.same_sequence_law",
+        "signature": "{p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]\n    {μ : Law p} {ν : Law q} (h : ∀ k, first k μ = first k ν) :\n    (μ : Measure (Seq p)).map (fun x ↦ fun i ↦ x i) =\n      (ν : Measure (Seq q)).map (fun x ↦ fun i ↦ x i)",
+        "coverage": "bridge",
+        "node": "same-sequence-law",
+        "references": [
+          "IsProjectiveLimit.unique"
+        ],
+        "requires": [
+          "extend-prefix",
+          "projective"
+        ]
+      },
+      {
+        "id": "law-ext",
+        "name": "Weak745.law_ext",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤)\n    {μ ν : Law p} (h : ∀ k, first k μ = first k ν) : μ = ν",
+        "coverage": "bridge",
+        "node": "law-ext",
+        "references": [
+          "Continuous.measurableEmbedding"
+        ],
+        "requires": [
+          "same-sequence-law",
+          "separable",
+          "sequence-map"
+        ]
+      },
+      {
+        "id": "prefix-limit",
+        "name": "Weak745.prefix_limit",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)]\n    {μ : ℕ → Law p} {ν : Law p} (h : Tendsto μ atTop (𝓝 ν)) (k : ℕ) :\n    Tendsto (first k ∘ μ) atTop (𝓝 (first k ν))",
+        "coverage": "new",
+        "node": "prefix-limit",
+        "requires": [
+          "prefix-cont"
+        ]
+      },
+      {
+        "id": "prefix-converse",
+        "name": "Weak745.prefix_converse",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (A : ℝ) (hA : 0 ≤ A) (s : ℕ → ℕ)\n    (μ : ℕ → Law p) (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n))\n    (ν : Law p) (hν : ∀ k, Tendsto (first k ∘ μ) atTop (𝓝 (first k ν))) :\n    Tendsto μ atTop (𝓝 ν)",
+        "coverage": "bridge",
+        "node": "prefix-converse",
+        "references": [
+          "Filter.tendsto_of_subseq_tendsto"
+        ],
+        "requires": [
+          "law-ext",
+          "prefix-limit",
+          "subsequence"
+        ]
+      },
+      {
+        "id": "weak-iff-prefix",
+        "name": "Weak745.weak_iff_prefix",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (A : ℝ) (hA : 0 ≤ A) (s : ℕ → ℕ)\n    (μ : ℕ → Law p) (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n))\n    (ν : Law p) :\n    Tendsto μ atTop (𝓝 ν) ↔ ∀ k, Tendsto (first k ∘ μ) atTop (𝓝 (first k ν))",
+        "coverage": "new",
+        "node": "weak-iff-prefix",
+        "requires": [
+          "prefix-converse",
+          "prefix-limit"
+        ]
+      },
+      {
+        "id": "exists-limit",
+        "name": "Weak745.exists_limit",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (A : ℝ) (hA : 0 ≤ A) (s : ℕ → ℕ)\n    (μ : ℕ → Law p) (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n))\n    (hl : hasFiniteLimits μ) :\n    ∃! ν : Law p, Tendsto μ atTop (𝓝 ν)",
+        "coverage": "new",
+        "node": "exists-limit",
+        "requires": [
+          "prefix-converse",
+          "prefix-limit",
+          "subsequence"
+        ]
+      },
+      {
+        "id": "existence-iff",
+        "name": "Weak745.existence_iff",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤)\n    (A : ℝ) (hA : 0 ≤ A) (s : ℕ → ℕ) (hs : Tendsto s atTop atTop)\n    (μ : ℕ → Law p) (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n)) :\n    (∃! ν : Law p, Tendsto μ atTop (𝓝 ν)) ↔ 3/2 < p.toReal ∧ hasFiniteLimits μ",
+        "coverage": "new",
+        "node": "existence-iff",
+        "requires": [
+          "exists-limit",
+          "prefix-limit",
+          "subseq-iff"
+        ]
+      },
+      {
+        "id": "paired-eligible",
+        "name": "Weak745.paired_eligible",
+        "signature": "{p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]\n    {A : ℝ} {n : ℕ} {μ : Law p} {ν : Law q} (h : paired p q A n μ ν) :\n    eligible p A n μ ∧ eligible q A n ν",
+        "coverage": "new",
+        "node": "paired-eligible"
+      },
+      {
+        "id": "paired-symm",
+        "name": "Weak745.paired_symm",
+        "signature": "{p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]\n    {A : ℝ} {n : ℕ} {μ : Law p} {ν : Law q} (h : paired p q A n μ ν) :\n    paired q p A n ν μ",
+        "coverage": "new",
+        "node": "paired-eligible"
+      },
+      {
+        "id": "paired-projection",
+        "name": "Weak745.paired_projection",
+        "signature": "{p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]\n    {A : ℝ} {n : ℕ} {μ : Law p} {ν : Law q} (h : paired p q A n μ ν)\n    (J : Finset ℕ) : project J μ = project J ν",
+        "coverage": "new",
+        "node": "paired-projection",
+        "requires": [
+          "coord-continuous",
+          "layer-apply",
+          "measurable-path",
+          "path-apply",
+          "project-measure"
+        ]
+      },
+      {
+        "id": "transfer",
+        "name": "Weak745.transfer",
+        "signature": "{p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]\n    (hq : 3/2 < q.toReal) {A : ℝ} (hA : 0 ≤ A) {s : ℕ → ℕ}\n    {μ : ℕ → Law p} {ν : ℕ → Law q} (h : ∀ᶠ n in atTop, paired p q A (s n) (μ n) (ν n))\n    {ρ : Law p} (hρ : Tendsto μ atTop (𝓝 ρ)) :\n    ∃ σ : Law q, Tendsto ν atTop (𝓝 σ) ∧\n      (ρ : Measure (Seq p)).map (fun x ↦ fun i ↦ x i) =\n      (σ : Measure (Seq q)).map (fun x ↦ fun i ↦ x i)",
+        "coverage": "new",
+        "node": "transfer",
+        "requires": [
+          "exists-limit",
+          "paired-eligible",
+          "paired-projection",
+          "prefix-limit",
+          "same-sequence-law"
+        ]
+      },
+      {
+        "id": "transfer-iff",
+        "name": "Weak745.transfer_iff",
+        "signature": "{p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]\n    (hp : 3/2 < p.toReal) (hq : 3/2 < q.toReal) {A : ℝ} (hA : 0 ≤ A) {s : ℕ → ℕ}\n    {μ : ℕ → Law p} {ν : ℕ → Law q} (h : ∀ᶠ n in atTop, paired p q A (s n) (μ n) (ν n)) :\n    (∃ ρ : Law p, Tendsto μ atTop (𝓝 ρ)) ↔ (∃ σ : Law q, Tendsto ν atTop (𝓝 σ))",
+        "coverage": "new",
+        "node": "transfer-iff",
+        "requires": [
+          "paired-symm",
+          "transfer"
+        ]
+      },
+      {
+        "id": "shared-subsequence",
+        "name": "Weak745.shared_subsequence",
+        "signature": "{A : ℝ} (hA : 0 ≤ A) {s : ℕ → ℕ}\n    (hs : Tendsto s atTop atTop) (μ : ℕ → Law 2)\n    (h : ∀ᶠ n in atTop, eligible 2 A (s n) (μ n)) :\n    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ ρ : Law 2, Tendsto (μ ∘ φ) atTop (𝓝 ρ) ∧\n      (∀ᵐ x ∂(ρ : Measure (Seq 2)), ∀ q : ℝ, 0 < q →\n        ((Summable fun i ↦ ‖x i‖ ^ q) ↔ 3/2 < q)) ∧\n      ∀ (q : ℝ≥0∞) [Fact (1 ≤ q)], 3/2 < q.toReal →\n        ∀ ν : ℕ → Law q, (∀ᶠ n in atTop, paired 2 q A (s n) (μ n) (ν n)) →\n        ∃ σ : Law q, Tendsto (ν ∘ φ) atTop (𝓝 σ) ∧\n          (ρ : Measure (Seq 2)).map (fun x ↦ fun i ↦ x i) =\n            (σ : Measure (Seq q)).map (fun x ↦ fun i ↦ x i)",
+        "coverage": "new",
+        "node": "shared-subsequence",
+        "requires": [
+          "limit-index",
+          "subsequence",
+          "transfer"
+        ]
+      },
+      {
+        "id": "critical-all",
+        "name": "Weak745.critical_all",
+        "signature": ":\n    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ η : Measure (ℕ → ℝ), IsProbabilityMeasure η ∧\n      ∀ (q : ℝ≥0∞) [Fact (1 ≤ q)], 3/2 < q.toReal →\n        ∃ ν : ℕ → Law q, (∀ n, (ν n : Measure (Seq q)) = pathLaw q 1 n) ∧\n          ∃ σ : Law q, Tendsto (ν ∘ φ) atTop (𝓝 σ) ∧\n            η = (σ : Measure (Seq q)).map (fun x ↦ fun i ↦ x i)",
+        "coverage": "new",
+        "node": "critical-all",
+        "requires": [
+          "law-prob",
+          "sequence-map",
+          "shared-subsequence"
+        ]
+      },
+      {
+        "id": "power-cont",
+        "name": "Weak745.power_cont",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 0 < p.toReal) :\n    Continuous (fun x : Seq p ↦ ∑' i, ‖x i‖ ^ p.toReal)",
+        "coverage": "bridge",
+        "node": "power-cont",
+        "references": [
+          "lp.norm_rpow_eq_tsum"
+        ]
+      },
+      {
+        "id": "power-limit",
+        "name": "Weak745.power_limit",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (A : ℝ) (hA : 0 ≤ A) (s : ℕ → ℕ)\n    (μ : ℕ → Law p) (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n))\n    (hl : hasFiniteLimits μ) :\n    ∃ ρ : Law p, Tendsto μ atTop (𝓝 ρ) ∧\n      ∀ (f : ℝ → ℝ), Continuous f → (∃ C : ℝ, ∀ t, ‖f t‖ ≤ C) →\n      Tendsto (fun n ↦ ∫ x, f (∑' i, ‖x i‖ ^ p.toReal) ∂(μ n : Measure (Seq p)))\n        atTop (𝓝 (∫ x, f (∑' i, ‖x i‖ ^ p.toReal) ∂(ρ : Measure (Seq p))))",
+        "coverage": "bridge",
+        "node": "power-limit",
+        "references": [
+          "ProbabilityMeasure.tendsto_iff_forall_integral_tendsto"
+        ],
+        "requires": [
+          "exists-limit",
+          "power-cont"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "map",
+        "declarations": [
+          "project-cont",
+          "prefix-cont",
+          "project-measure"
+        ],
+        "estimated_lines": 14
+      },
+      {
+        "id": "restrict",
+        "declarations": [
+          "subproject",
+          "extend-prefix"
+        ],
+        "estimated_lines": 22
+      },
+      {
+        "id": "product",
+        "declarations": [
+          "sequence-map",
+          "projective",
+          "same-sequence-law",
+          "law-ext"
+        ],
+        "estimated_lines": 29
+      },
+      {
+        "id": "limits",
+        "declarations": [
+          "prefix-limit",
+          "prefix-converse",
+          "weak-iff-prefix"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "exist",
+        "declarations": [
+          "exists-limit",
+          "existence-iff"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "paired",
+        "declarations": [
+          "paired-eligible",
+          "paired-symm",
+          "paired-projection"
+        ],
+        "estimated_lines": 37
+      },
+      {
+        "id": "transfer",
+        "declarations": [
+          "transfer",
+          "transfer-iff"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "universal",
+        "declarations": [
+          "shared-subsequence",
+          "critical-all"
+        ],
+        "estimated_lines": 34
+      },
+      {
+        "id": "statistic",
+        "declarations": [
+          "power-cont",
+          "power-limit"
+        ],
+        "estimated_lines": 21
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "same-sequence-law": {
+          "spec": "WeakTarget.jointLaw",
+          "scope": "exact"
+        },
+        "law-ext": {
+          "spec": "WeakTarget.uniqueByPrefixes",
+          "scope": "exact"
+        },
+        "weak-iff-prefix": {
+          "spec": "WeakTarget.weakIffPrefixes",
+          "scope": "exact"
+        },
+        "existence-iff": {
+          "spec": "WeakTarget.existenceIff",
+          "scope": "exact"
+        },
+        "paired-projection": {
+          "spec": "WeakTarget.sameFiniteLaws",
+          "scope": "exact"
+        },
+        "transfer": {
+          "spec": "WeakTarget.transfer",
+          "scope": "exact"
+        },
+        "transfer-iff": {
+          "spec": "WeakTarget.transferIff",
+          "scope": "exact"
+        },
+        "shared-subsequence": {
+          "spec": "WeakTarget.oneSubsequence",
+          "scope": "exact"
+        },
+        "critical-all": {
+          "spec": "WeakTarget.criticalAll",
+          "scope": "exact"
+        },
+        "power-limit": {
+          "spec": "WeakTarget.powerStatistic",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

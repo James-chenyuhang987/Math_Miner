@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c111b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>星图 · Math Miner 证明工作台</title>
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="library.js"></script>
+  <script defer src="layout.js"></script>
+  <script defer src="erdos.js"></script>
+  <script defer src="planner.js"></script>
+  <script defer src="blueprint.js"></script>
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <header class="nav-surface">
+    <div class="nav-shell">
+      <a class="brand" href="#desk" aria-label="Math Miner 星图首页">
+        <svg aria-hidden="true" viewBox="0 0 36 32"><path fill="currentColor" d="M0 27 13 4h6L6 27zM10 27 23 4h6L16 27zM20 27l8-14 8 14h-6l-2-4-2 4z"/></svg>
+        Math Miner
+      </a>
+      <nav aria-label="控制台导航">
+        <a href="#desk" data-route="desk">证明工作台</a>
+        <a href="#plan" data-route="plan">定理计划<span id="pending-count"></span></a>
+        <a href="#discover" data-route="discover">选题库</a>
+        <a href="#results" data-route="results">成果</a>
+      </nav>
+      <div class="nav-right">
+        <a class="demo" href="designs.html#graph">调度演练 <span aria-hidden="true">↗</span></a>
+        <button type="button" class="primary" data-do="add"><span class="plus" aria-hidden="true">＋</span>添加定理</button>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <div id="storage-warning" class="warning" role="alert" hidden></div>
+    <div id="run-notice" role="status" hidden></div>
+    <main id="page"></main>
+    <noscript>请启用 JavaScript 查看定理和管理证明计划。</noscript>
+    <footer><span id="origin"></span><span id="evidence"></span></footer>
+  </div>
+  <dialog id="panel" aria-labelledby="panel-heading"></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

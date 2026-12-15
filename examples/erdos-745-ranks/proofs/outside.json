@@ -1,0 +1,5 @@
+{
+  "outside-local": "by\n  intro A\n  simp only [outside,edgeCoordinates_graphOfEdges,Finset.inter_assoc,Finset.inter_self]",
+  "independent-outside": "by\n  exact probability_disjoint_blocks lam n _ _ (by\n    unfold incidentEdges\n    exact Finset.disjoint_left.mpr fun e he he' ↦ (Finset.mem_sdiff.mp he).2 he') _ _ (group_local S r) (outside_local S P)",
+  "disjoint-root-bound": "by\n  refine le_trans ?_ ((independent_outside lam S r (fun H ↦ k ≤ rootComponentOrder H v)).le.trans\n    (mul_le_mul_of_nonneg_left (probability_mono fun G h ↦ h.trans\n      (ref_root_mono (outside_le S G) v)) (probability_nonneg ..)))\n  apply probability_mono\n  rintro G ⟨h,hv,hk⟩\n  subst S\n  exact ⟨rfl,hk.trans (outside_exact G hv)⟩"
+}

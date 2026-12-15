@@ -1,0 +1,70 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "PartitionGrowth.p_zero",
+    "PartitionGrowth.one_le",
+    "PartitionGrowth.deletion",
+    "PartitionGrowth.nat_recurrence",
+    "PartitionGrowth.geom_upper",
+    "PartitionGrowth.strict_upper",
+    "PartitionGrowth.mass_lower",
+    "PartitionGrowth.strict_lower",
+    "PartitionGrowth.log_limit",
+    "PartitionGrowth.log_asymptotic"
+  ],
+  "solution_sha256": "2c190f475de3e2af1a4e10a977578200f479be187dfb0a30cd980830108b4ae5",
+  "challenge_sha256": "aa9298eae60b7eb779c193d1eb0ff1f205f4655c3d522558fa2b721ad6953f23",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "c9c11d785135bb087483a51e45cfa8813b8b6f7e389107b461d4074f007a6db3",
+  "target_contracts": {
+    "p-zero": {
+      "spec": "PartitionTarget.emptyPartition",
+      "scope": "exact"
+    },
+    "one-le": {
+      "spec": "PartitionTarget.positive",
+      "scope": "exact"
+    },
+    "deletion": {
+      "spec": "PartitionTarget.deleteCopies",
+      "scope": "exact"
+    },
+    "nat-recurrence": {
+      "spec": "PartitionTarget.formulaTwo",
+      "scope": "exact"
+    },
+    "geom-upper": {
+      "spec": "PartitionTarget.geometricBound",
+      "scope": "exact"
+    },
+    "mass-lower": {
+      "spec": "PartitionTarget.eventualMass",
+      "scope": "exact"
+    },
+    "strict-upper": {
+      "spec": "PartitionTarget.formulaFour",
+      "scope": "exact"
+    },
+    "strict-lower": {
+      "spec": "PartitionTarget.formulaFive",
+      "scope": "exact"
+    },
+    "log-limit": {
+      "spec": "PartitionTarget.normalized",
+      "scope": "exact"
+    },
+    "log-asymptotic": {
+      "spec": "PartitionTarget.formulaThree",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "4f991343fd3d54ca6055954201cd507aa2920a731833e680b823859edaae1182",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

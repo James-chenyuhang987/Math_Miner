@@ -1,0 +1,3 @@
+{
+  "witness": "by\n  obtain ⟨q,hp,hlo,hhi⟩ := Nat.exists_prime_lt_and_le_two_mul (threshold k)\n    (by unfold threshold; positivity)\n  obtain ⟨n,A,hn,hden,hbal,hbad,hcard⟩ := prime_design hp hk hlo.le\n  obtain ⟨hm,hkn⟩ := n_lower hk hlo.le hden\n  have hnpos : 0 < n := by omega\n  exact ⟨n,planeN q,A,hkn,hn,hm,\n    lt_of_le_of_lt (Real.log_le_log (by positivity) (by exact_mod_cast hn)) (log_plane hk hhi),\n    hbal,hbad,hcard⟩"
+}

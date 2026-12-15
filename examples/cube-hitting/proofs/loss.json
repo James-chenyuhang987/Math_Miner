@@ -1,0 +1,3 @@
+{
+  "union-loss": "by\n  induction I using Finset.induction_on with\n  | empty => simp [weight]\n  | @insert i I hi ih =>\n    have hI : ∀ j ∈ I, p * 2 ^ (S j).card ≤ 1 :=\n      fun j hj => h j (mem_insert_of_mem hj)\n    have a := (miss_bounds hp (h i (mem_insert_self i I)) X).1\n    have b := (weight_bounds hp hI X).2\n    have e : weight p S (insert i I) X = (1 - miss p (S i) X) * weight p S I X :=\n      prod_insert hi\n    rw [sum_insert hi, e]\n    nlinarith [ih hI]"
+}

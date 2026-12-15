@@ -1,0 +1,1405 @@
+{
+  "version": 1,
+  "title": "Erdős #732 · 块相容列表计数的精确首项常数",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://web.math.princeton.edu/~nalon/PDFS/remark191.pdf#page=3"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/80c12dfd932e99874e004d65537c57ef6421ff2b"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "任意两个不同点恰同属于一个块，每个块至少两点。",
+      "argument": "把块大小按非增顺序列出，同样的列表只计一次。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "meet",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "任意两个不同块至多共用一个点。",
+      "argument": "复用 MathMinerErdos732.overlap。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "projective",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "在 q²+q+1 点上按 Alon 构造得到组合数下界。",
+      "argument": "复用 MathMinerErdos732.exact_lower_bound。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "extend",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "增加点并补二元块，列表数不减。",
+      "argument": "复用 MathMinerErdos732.monotone_profiles。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "partitions",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "正整数 t 的分拆数小于 exp(π√(2t/3))。",
+      "argument": "复用 PartitionGrowth.strict_upper。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "theta",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "Chebyshev 素数对数和 θ(x) 与 x 渐近等价。",
+      "argument": "复用 chebyshev_asymptotic。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "power",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "平面构造的组合数下界至少为 q^(q−2)。",
+      "argument": "复用 ErdosProblems.P732.binomial_lower_bound_pow。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "degrees",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "点度之和等于块大小之和。",
+      "argument": "对关联矩阵交换求和次序。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "moment",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "任取 b 个不同的块，大小之和为 S，则点度平方和至多 S+b²。",
+      "argument": "将平方展开为有序块对。对角线贡献 S，其他每对至多贡献 1。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "square-mass",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "所有块大小的平方和至多 2n²。",
+      "argument": "互换点与块应用上式，利用每块至少两点，把一次项吸收到平方和。",
+      "proof_dependencies": [
+        "degrees",
+        "moment"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "remove-quadratic",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "若 S²≤n(S+b²) 且 n≤s²，则 S≤bs+n。",
+      "argument": "反设 S>bs+n，利用 S>bs 得到矛盾。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "excess-mass",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "所有大于 s 的块超出 s 的部分加起来至多 n。",
+      "argument": "对这些块的点度用 Cauchy 不等式，再由二次不等式控制超额。",
+      "proof_dependencies": [
+        "degrees",
+        "meet",
+        "moment",
+        "remove-quadratic"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "weight",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "statement": "按块大小重数加权求和等于对列表下标直接求和。",
+      "argument": "按列表归纳，使用每个块大小不超过 n。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "base-positive",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "当 k≤s 时取基数 b(k)=⌊s²/k⌋+1，否则取 1。基数始终为正。",
+      "argument": "只需要记录 k=1,…,s 的余数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "symbol-inj",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "小块取标号 2k−1，大块取 2(k−s)，可唯一恢复 k。",
+      "argument": "两段分别单调，且对正 k 两段奇偶性相反。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "symbol-min",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "合法块大小的标号都至少为 2。",
+      "argument": "因此可以用 1 填充分拆。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "quotient-cost",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "每个大小的商乘标号再乘 n，至多为重数乘 2(k²+n·max(k−s,0))。",
+      "argument": "小块用 b(k)k≥s²，大块用标号定义。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "packet-weight",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "每个大小的标号重复相应的商次，所得多重集总和等于商乘标号之和。",
+      "argument": "按大小分组展开求和。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "packet-count",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "标号的重数恰好是相应的商。",
+      "argument": "标号单射使其他项的贡献为零。",
+      "proof_dependencies": [
+        "symbol-inj"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "budget",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "全部标号总和至多 6n。",
+      "argument": "平方和贡献至多 4n，超额贡献至多 2n。",
+      "proof_dependencies": [
+        "excess-mass",
+        "packet-weight",
+        "quotient-cost",
+        "square-mass",
+        "weight"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pad",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "用 1 填满指定整数并转为分拆，所有至少为 2 的部件重数不变。",
+      "argument": "过滤掉 0，补足所需的 1。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "encoded",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          37,
+          37
+        ]
+      },
+      "statement": "列表总数至多为余数向量总数与 6n 的分拆数之积。",
+      "argument": "从分拆读出商，由余数恢复所有重数，非增序再唯一确定列表。",
+      "proof_dependencies": [
+        "base-positive",
+        "budget",
+        "packet-count",
+        "pad",
+        "symbol-min"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "radix-count",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "余数向量数乘 s! 不超过 (2s²)^s。",
+      "argument": "对 1≤k≤s，逐项用 k·b(k)≤s²+k≤2s²。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "radix-exp",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "余数向量数至多为 (2s)^s exp(s)。",
+      "argument": "利用 s^s/s!≤exp(s)。",
+      "proof_dependencies": [
+        "radix-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "explicit",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "任意 n≥1 且 s²≥n 时，F(n) 至多为 exp(s log(2s)+s+π√(2/3)√(6n))。",
+      "argument": "合并分拆与余数的两个计数上界。",
+      "proof_dependencies": [
+        "encoded",
+        "partitions",
+        "radix-exp"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "round-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "若 1≤s≤x+1 且 x≥1，则 s log(2s)+s≤x(log x+2 log 4+3)。",
+      "argument": "用 2s≤4x 及 log x≤x−1。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "linear-upper",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "对 n≥1，F(n)≤exp(√n(log n/2+2 log 4+3+2π))。",
+      "argument": "取 s=⌈√n⌉，将取整和分拆造成的误差合并。",
+      "proof_dependencies": [
+        "explicit",
+        "round-bound"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "root-infty",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "当 n 趋于无穷时 √n 趋于无穷。",
+      "argument": "合成自然数嵌入和平方根的极限。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "scale-prime",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          50,
+          50
+        ]
+      },
+      "statement": "任意 u>0，有 θ(ux)/x 趋于 u。",
+      "argument": "对 θ 的渐近等价做换元。",
+      "proof_dependencies": [
+        "theta"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "short-interval",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "statement": "若 0<a<b，则充分大 x 时 (ax,bx] 含素数。",
+      "argument": "两端的 θ 值最终严格分离。若没有素数，两端求和项完全相同。",
+      "proof_dependencies": [
+        "scale-prime"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "plane-scale",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          52,
+          52
+        ]
+      },
+      "statement": "任意固定 0<a<1，充分大 n 时存在素数 q，使 a√n+2≤q 且 q²+q+1≤n。",
+      "argument": "选取 a 与 1 之间的两个固定比例，吸收平面点数和幂下界的常数损失。",
+      "proof_dependencies": [
+        "root-infty",
+        "short-interval"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "from-prime",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          53,
+          53
+        ]
+      },
+      "statement": "只要能放下 q 阶平面，F(n) 至少为 q^(q−2)。",
+      "argument": "用平面构造、二项式下界和扩点单调性。",
+      "proof_dependencies": [
+        "extend",
+        "power",
+        "projective"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "linear-lower",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          54,
+          54
+        ]
+      },
+      "statement": "对每个 0<a<1，充分大 n 时 F(n)≥exp(√n((a/2)log n+a log a))。",
+      "argument": "使用 q≥a√n 和 q−2≥a√n。",
+      "proof_dependencies": [
+        "from-prime",
+        "plane-scale"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "swallow",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          55,
+          55
+        ]
+      },
+      "statement": "任意正常数乘 log n 最终超过任意固定数。",
+      "argument": "对数在无穷远发散。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "below",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          56,
+          56
+        ]
+      },
+      "statement": "对每个 c<1/2，充分大 n 时 F(n)>exp(c√n log n)。",
+      "argument": "选取 max(0,2c)<a<1。",
+      "proof_dependencies": [
+        "linear-lower",
+        "swallow"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "above",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          57,
+          57
+        ]
+      },
+      "statement": "对每个 c>1/2，充分大 n 时 F(n)<exp(c√n log n)。",
+      "argument": "用 (c−1/2)log n 吸收固定常数。",
+      "proof_dependencies": [
+        "linear-upper",
+        "swallow"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "exact-constant",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          58,
+          58
+        ]
+      },
+      "statement": "log F(n)/(√n log n) 趋于 1/2。",
+      "argument": "在 n>1 的尾区间上取对数，分别验证任意严格上下邻域。",
+      "proof_dependencies": [
+        "above",
+        "below"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "square-mass",
+    "excess-mass",
+    "budget",
+    "encoded",
+    "radix-count",
+    "explicit",
+    "linear-upper",
+    "short-interval",
+    "plane-scale",
+    "from-prime",
+    "linear-lower",
+    "below",
+    "above",
+    "exact-constant"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Finset Filter Real ErdosProblems.P732 Sharp732 PartitionGrowth\nopen scoped Classical Topology BigOperators",
+    "declarations": [
+      {
+        "id": "meet",
+        "name": "Sharp732.meet",
+        "signature": "{α : Type} [Fintype α] [DecidableEq α] {m : ℕ}\n    (D : PairwiseBalancedDesign α m) (i j : Fin m) (hij : i ≠ j) :\n    (D.block i ∩ D.block j).card ≤ 1",
+        "coverage": "reuse",
+        "reuse_from": "MathMinerErdos732.overlap",
+        "term": "MathMinerErdos732.overlap D i j hij",
+        "references": [
+          "verified/erdos-732/Solution.lean#MathMinerErdos732.overlap"
+        ],
+        "node": "meet"
+      },
+      {
+        "id": "projective",
+        "name": "Sharp732.projective",
+        "signature": "(q : ℕ) (hq : PrimePower q) : Nat.choose ((q ^ 2 + q + 1) + q - 2) (q - 2) ≤ Set.ncard {xs : List ℕ | BlockCompatibleSequence (q ^ 2 + q + 1) xs}",
+        "coverage": "reuse",
+        "reuse_from": "MathMinerErdos732.exact_lower_bound",
+        "term": "MathMinerErdos732.exact_lower_bound q hq",
+        "references": [
+          "verified/erdos-732/Solution.lean#MathMinerErdos732.exact_lower_bound"
+        ],
+        "node": "projective"
+      },
+      {
+        "id": "extend",
+        "name": "Sharp732.extend",
+        "signature": "{n N : ℕ} (h : n ≤ N) (hN : 2 ≤ N) : Set.ncard {xs : List ℕ | BlockCompatibleSequence n xs} ≤ Set.ncard {xs : List ℕ | BlockCompatibleSequence N xs}",
+        "coverage": "reuse",
+        "reuse_from": "MathMinerErdos732.monotone_profiles",
+        "term": "MathMinerErdos732.monotone_profiles h hN",
+        "references": [
+          "verified/erdos-732/Solution.lean#MathMinerErdos732.monotone_profiles"
+        ],
+        "node": "extend"
+      },
+      {
+        "id": "partitions",
+        "name": "Sharp732.partitions",
+        "signature": "{n : ℕ} (hn : 0 < n) :\n    p n < Real.exp (Real.pi * Real.sqrt (2/3) * Real.sqrt n)",
+        "coverage": "reuse",
+        "reuse_from": "PartitionGrowth.strict_upper",
+        "term": "PartitionGrowth.strict_upper hn",
+        "references": [
+          "verified/partition-growth/Solution.lean#PartitionGrowth.strict_upper"
+        ],
+        "node": "partitions"
+      },
+      {
+        "id": "theta",
+        "name": "Sharp732.theta",
+        "signature": ": Asymptotics.IsEquivalent Filter.atTop Chebyshev.theta (id : ℝ → ℝ)",
+        "coverage": "reuse",
+        "reuse_from": "chebyshev_asymptotic",
+        "term": "chebyshev_asymptotic",
+        "references": [
+          "PrimeNumberTheoremAnd/Consequences.lean#chebyshev_asymptotic"
+        ],
+        "node": "theta"
+      },
+      {
+        "id": "power",
+        "name": "Sharp732.power",
+        "signature": "(q : ℕ) (hq : 2 ≤ q) : (q : ℝ) ^ (q - 2) ≤ (Nat.choose ((q ^ 2 + q + 1) + q - 2) (q - 2) : ℝ)",
+        "coverage": "reuse",
+        "reuse_from": "ErdosProblems.P732.binomial_lower_bound_pow",
+        "term": "ErdosProblems.P732.binomial_lower_bound_pow q hq",
+        "references": [
+          "LeanProject/ErdosProblems/P732/Asymptotics.lean#binomial_lower_bound_pow"
+        ],
+        "node": "power"
+      },
+      {
+        "id": "degrees",
+        "name": "Sharp732.degrees",
+        "signature": "{α ι : Type} [Fintype α] [DecidableEq α]\n    (J : Finset ι) (A : ι → Finset α) :\n    (∑ x : α, (through J A x).card) = ∑ i ∈ J, (A i).card",
+        "coverage": "new",
+        "node": "degrees"
+      },
+      {
+        "id": "moment",
+        "name": "Sharp732.moment",
+        "signature": "{α ι : Type} [Fintype α] [DecidableEq α] [DecidableEq ι]\n    (J : Finset ι) (A : ι → Finset α) (h : ∀ i j, i ≠ j → (A i ∩ A j).card ≤ 1) :\n    (∑ x : α, (through J A x).card ^ 2) ≤ (∑ i ∈ J, (A i).card) + J.card ^ 2",
+        "coverage": "new",
+        "node": "moment"
+      },
+      {
+        "id": "square-mass",
+        "name": "Sharp732.square_mass",
+        "signature": "{n : ℕ} {xs : List ℕ} (hx : BlockCompatibleSequence n xs) :\n    (∑ i : Fin xs.length, xs.get i ^ 2) ≤ 2*n^2",
+        "coverage": "new",
+        "node": "square-mass",
+        "requires": [
+          "degrees",
+          "moment"
+        ]
+      },
+      {
+        "id": "remove-quadratic",
+        "name": "Sharp732.remove_quadratic",
+        "signature": "{n s k S : ℕ} (h : n ≤ s^2)\n    (hu : S^2 ≤ n*(S+k^2)) : S ≤ k*s+n",
+        "coverage": "new",
+        "node": "remove-quadratic"
+      },
+      {
+        "id": "excess-mass",
+        "name": "Sharp732.excess_mass",
+        "signature": "{n s : ℕ} {xs : List ℕ}\n    (hx : BlockCompatibleSequence n xs) (hs : n ≤ s^2) : excess s xs ≤ n",
+        "coverage": "new",
+        "node": "excess-mass",
+        "requires": [
+          "degrees",
+          "meet",
+          "moment",
+          "remove-quadratic"
+        ]
+      },
+      {
+        "id": "weight",
+        "name": "Sharp732.weight",
+        "signature": "{n : ℕ} {xs : List ℕ} (hx : BlockCompatibleSequence n xs)\n    (f : ℕ → ℕ) : (∑ k ∈ range (n+1), xs.count k * f k) = ∑ i, f (xs.get i)",
+        "coverage": "bridge",
+        "node": "weight",
+        "references": [
+          "List.sum_ofFn"
+        ]
+      },
+      {
+        "id": "base-positive",
+        "name": "Sharp732.base_positive",
+        "signature": "(s k : ℕ) : 0 < base s k",
+        "coverage": "new",
+        "node": "base-positive"
+      },
+      {
+        "id": "symbol-inj",
+        "name": "Sharp732.symbol_inj",
+        "signature": "(s j k : ℕ) (h : symbol s j = symbol s k) : j = k",
+        "coverage": "new",
+        "node": "symbol-inj"
+      },
+      {
+        "id": "symbol-min",
+        "name": "Sharp732.symbol_min",
+        "signature": "(s : ℕ) {k : ℕ} (hk : 2 ≤ k) : 2 ≤ symbol s k",
+        "coverage": "new",
+        "node": "symbol-min"
+      },
+      {
+        "id": "quotient-cost",
+        "name": "Sharp732.quotient_cost",
+        "signature": "{n s : ℕ} (hn : n ≤ s^2) (m k : ℕ) :\n    m / base s k * symbol s k * n ≤ 2*(m*k^2 + m*(k-s)*n)",
+        "coverage": "new",
+        "node": "quotient-cost"
+      },
+      {
+        "id": "packet-weight",
+        "name": "Sharp732.packet_weight",
+        "signature": "(n s : ℕ) (xs : List ℕ) :\n    (packet n s xs).sum = ∑ k ∈ range (n+1), xs.count k / base s k * symbol s k",
+        "coverage": "new",
+        "node": "packet-weight"
+      },
+      {
+        "id": "packet-count",
+        "name": "Sharp732.packet_count",
+        "signature": "{n s k : ℕ} (xs : List ℕ) (hk : k ≤ n) :\n    (packet n s xs).count (symbol s k) = xs.count k / base s k",
+        "coverage": "new",
+        "node": "packet-count",
+        "requires": [
+          "symbol-inj"
+        ]
+      },
+      {
+        "id": "budget",
+        "name": "Sharp732.budget",
+        "signature": "{n s : ℕ} {xs : List ℕ} (hx : BlockCompatibleSequence n xs)\n    (hn : 0 < n) (hs : n ≤ s^2) : (packet n s xs).sum ≤ 6*n",
+        "coverage": "new",
+        "node": "budget",
+        "requires": [
+          "excess-mass",
+          "packet-weight",
+          "quotient-cost",
+          "square-mass",
+          "weight"
+        ]
+      },
+      {
+        "id": "pad",
+        "name": "Sharp732.pad",
+        "signature": "{M : ℕ} (w : Multiset ℕ) (h : w.sum ≤ M) :\n    ∃ p : M.Partition, ∀ k : ℕ, 2 ≤ k → p.parts.count k = w.count k",
+        "coverage": "new",
+        "node": "pad"
+      },
+      {
+        "id": "encoded",
+        "name": "Sharp732.encoded",
+        "signature": "{n s : ℕ} (hn : 0 < n) (hs : n ≤ s^2) :\n    Set.ncard {xs : List ℕ | BlockCompatibleSequence n xs} ≤\n      Fintype.card (∀ i : Fin s, Fin (base s (i.val+1))) * Fintype.card (6*n).Partition",
+        "coverage": "new",
+        "node": "encoded",
+        "requires": [
+          "base-positive",
+          "budget",
+          "packet-count",
+          "pad",
+          "symbol-min"
+        ]
+      },
+      {
+        "id": "radix-count",
+        "name": "Sharp732.radix_count",
+        "signature": "(s : ℕ) :\n    Fintype.card (∀ i : Fin s, Fin (base s (i.val+1))) * s.factorial ≤ (2*s^2)^s",
+        "coverage": "new",
+        "node": "radix-count"
+      },
+      {
+        "id": "radix-exp",
+        "name": "Sharp732.radix_exp",
+        "signature": "{s : ℕ} (hs : 0 < s) :\n    (Fintype.card (∀ i : Fin s, Fin (base s (i.val+1))) : ℝ) ≤\n      (2*(s:ℝ))^s * exp s",
+        "coverage": "bridge",
+        "node": "radix-exp",
+        "references": [
+          "Real.pow_div_factorial_le_exp"
+        ],
+        "requires": [
+          "radix-count"
+        ]
+      },
+      {
+        "id": "explicit",
+        "name": "Sharp732.explicit",
+        "signature": "{n s : ℕ} (hn : 0 < n) (hs : n ≤ s^2) :\n    countLists n ≤ exp ((s:ℝ)*log (2*s) + s + π * √(2/3) * √(6*(n:ℝ)))",
+        "coverage": "new",
+        "node": "explicit",
+        "requires": [
+          "encoded",
+          "partitions",
+          "radix-exp"
+        ]
+      },
+      {
+        "id": "root-infty",
+        "name": "Sharp732.root_infty",
+        "signature": ":\n    Tendsto (fun n : ℕ => √(n:ℝ)) atTop atTop",
+        "coverage": "bridge",
+        "node": "root-infty",
+        "references": [
+          "Real.tendsto_sqrt_atTop"
+        ]
+      },
+      {
+        "id": "scale-prime",
+        "name": "Sharp732.scale_prime",
+        "signature": "{u : ℝ} (hu : 0 < u) :\n    Tendsto (fun x : ℝ => Chebyshev.theta (u*x) / x) atTop (𝓝 u)",
+        "coverage": "new",
+        "node": "scale-prime",
+        "requires": [
+          "theta"
+        ]
+      },
+      {
+        "id": "short-interval",
+        "name": "Sharp732.short_interval",
+        "signature": "{a b : ℝ} (ha : 0 < a) (hab : a < b) :\n    ∀ᶠ x : ℝ in atTop, ∃ q : ℕ, q.Prime ∧ a*x < q ∧ (q:ℝ) ≤ b*x",
+        "coverage": "new",
+        "node": "short-interval",
+        "requires": [
+          "scale-prime"
+        ]
+      },
+      {
+        "id": "plane-scale",
+        "name": "Sharp732.plane_scale",
+        "signature": "{a : ℝ} (ha : 0 < a) (ha' : a < 1) :\n    ∀ᶠ n : ℕ in atTop, ∃ q : ℕ, q.Prime ∧ q^2+q+1 ≤ n ∧ a*√(n:ℝ)+2 ≤ q",
+        "coverage": "new",
+        "node": "plane-scale",
+        "requires": [
+          "root-infty",
+          "short-interval"
+        ]
+      },
+      {
+        "id": "from-prime",
+        "name": "Sharp732.from_prime",
+        "signature": "{n q : ℕ} (hq : q.Prime) (hs : q^2+q+1 ≤ n) :\n    (q:ℝ)^(q-2) ≤ countLists n",
+        "coverage": "new",
+        "node": "from-prime",
+        "requires": [
+          "extend",
+          "power",
+          "projective"
+        ]
+      },
+      {
+        "id": "linear-lower",
+        "name": "Sharp732.linear_lower",
+        "signature": "{a : ℝ} (ha : 0 < a) (ha' : a < 1) :\n    ∀ᶠ n : ℕ in atTop, exp (√(n:ℝ) * (a/2 * log n + a*log a)) ≤ countLists n",
+        "coverage": "new",
+        "node": "linear-lower",
+        "requires": [
+          "from-prime",
+          "plane-scale"
+        ]
+      },
+      {
+        "id": "swallow",
+        "name": "Sharp732.swallow",
+        "signature": "{r : ℝ} (hr : 0 < r) (B : ℝ) :\n    ∀ᶠ n : ℕ in atTop, B < r*log n",
+        "coverage": "bridge",
+        "node": "swallow",
+        "references": [
+          "Real.tendsto_log_atTop"
+        ]
+      },
+      {
+        "id": "below",
+        "name": "Sharp732.below",
+        "signature": "{c : ℝ} (hc : c < 1/2) :\n    ∀ᶠ n : ℕ in atTop, exp (c*√(n:ℝ)*log n) < countLists n",
+        "coverage": "new",
+        "node": "below",
+        "requires": [
+          "linear-lower",
+          "swallow"
+        ]
+      },
+      {
+        "id": "round-bound",
+        "name": "Sharp732.round_bound",
+        "signature": "{x s : ℝ} (hx : 1 ≤ x) (hs : 1 ≤ s) (hr : s ≤ x+1) :\n    s*log (2*s) + s ≤ x*(log x + 2*log 4 + 3)",
+        "coverage": "new",
+        "node": "round-bound"
+      },
+      {
+        "id": "linear-upper",
+        "name": "Sharp732.linear_upper",
+        "signature": "{n : ℕ} (hn : 0 < n) :\n    countLists n ≤ exp (√(n:ℝ) * (log n / 2 + 2*log 4 + 3 + 2*π))",
+        "coverage": "new",
+        "node": "linear-upper",
+        "requires": [
+          "explicit",
+          "round-bound"
+        ]
+      },
+      {
+        "id": "above",
+        "name": "Sharp732.above",
+        "signature": "{c : ℝ} (hc : 1/2 < c) :\n    ∀ᶠ n : ℕ in atTop, countLists n < exp (c*√(n:ℝ)*log n)",
+        "coverage": "new",
+        "node": "above",
+        "requires": [
+          "linear-upper",
+          "swallow"
+        ]
+      },
+      {
+        "id": "exact-constant",
+        "name": "Sharp732.exact_constant",
+        "signature": ":\n    Tendsto normalized atTop (𝓝 (1/2))",
+        "coverage": "new",
+        "node": "exact-constant",
+        "requires": [
+          "above",
+          "below"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "moments",
+        "declarations": [
+          "degrees",
+          "moment"
+        ],
+        "estimated_lines": 36
+      },
+      {
+        "id": "squares",
+        "declarations": [
+          "square-mass"
+        ],
+        "estimated_lines": 21
+      },
+      {
+        "id": "overflow",
+        "declarations": [
+          "remove-quadratic",
+          "excess-mass"
+        ],
+        "estimated_lines": 32
+      },
+      {
+        "id": "multiplicity",
+        "declarations": [
+          "weight"
+        ],
+        "estimated_lines": 16
+      },
+      {
+        "id": "alphabet",
+        "declarations": [
+          "base-positive",
+          "symbol-inj",
+          "symbol-min"
+        ],
+        "estimated_lines": 12
+      },
+      {
+        "id": "cost",
+        "declarations": [
+          "quotient-cost"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "packet",
+        "declarations": [
+          "packet-weight",
+          "packet-count"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "budget",
+        "declarations": [
+          "budget"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "padding",
+        "declarations": [
+          "pad"
+        ],
+        "estimated_lines": 10
+      },
+      {
+        "id": "code",
+        "declarations": [
+          "encoded"
+        ],
+        "estimated_lines": 44
+      },
+      {
+        "id": "radix",
+        "declarations": [
+          "radix-count",
+          "radix-exp"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "bound",
+        "declarations": [
+          "explicit"
+        ],
+        "estimated_lines": 13
+      },
+      {
+        "id": "round",
+        "declarations": [
+          "round-bound",
+          "linear-upper"
+        ],
+        "estimated_lines": 31
+      },
+      {
+        "id": "primes",
+        "declarations": [
+          "root-infty",
+          "scale-prime"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "interval",
+        "declarations": [
+          "short-interval"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "plane",
+        "declarations": [
+          "plane-scale"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "transfer",
+        "declarations": [
+          "from-prime"
+        ],
+        "estimated_lines": 8
+      },
+      {
+        "id": "lower",
+        "declarations": [
+          "linear-lower"
+        ],
+        "estimated_lines": 19
+      },
+      {
+        "id": "absorb",
+        "declarations": [
+          "swallow"
+        ],
+        "estimated_lines": 5
+      },
+      {
+        "id": "below",
+        "declarations": [
+          "below"
+        ],
+        "estimated_lines": 13
+      },
+      {
+        "id": "above",
+        "declarations": [
+          "above"
+        ],
+        "estimated_lines": 9
+      },
+      {
+        "id": "limit",
+        "declarations": [
+          "exact-constant"
+        ],
+        "estimated_lines": 17
+      }
+    ],
+    "modules": [
+      "LeanProject.ErdosProblems.P732.Asymptotics",
+      "LeanProject.ErdosProblems.P732.Basic",
+      "LeanProject.ErdosProblems.P732.Construction",
+      "LeanProject.ErdosProblems.P732.Counting",
+      "LeanProject.ErdosProblems.P732.FiniteFieldCard",
+      "LeanProject.ErdosProblems.P732.Monotonicity",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.Cardinality",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.IndexedLines",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.MathlibGeometry",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.PairUnique",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane",
+      "LeanProject.ErdosProblems.P732.ProjectivePlanePrimePower"
+    ],
+    "shared_modules": {
+      "LeanProject.ErdosProblems.P732.Asymptotics": "erdos-732",
+      "LeanProject.ErdosProblems.P732.Basic": "erdos-732",
+      "LeanProject.ErdosProblems.P732.Construction": "erdos-732",
+      "LeanProject.ErdosProblems.P732.Counting": "erdos-732",
+      "LeanProject.ErdosProblems.P732.FiniteFieldCard": "erdos-732",
+      "LeanProject.ErdosProblems.P732.Monotonicity": "erdos-732",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.Cardinality": "erdos-732",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.IndexedLines": "erdos-732",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.MathlibGeometry": "erdos-732",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane.PairUnique": "erdos-732",
+      "LeanProject.ErdosProblems.P732.ProjectivePlane": "erdos-732",
+      "LeanProject.ErdosProblems.P732.ProjectivePlanePrimePower": "erdos-732"
+    },
+    "verified_modules": {
+      "CheckedDesign": {
+        "case": "erdos-732",
+        "declarations": [
+          "pair-overlap",
+          "exact-bound",
+          "monotonicity"
+        ],
+        "solution_sha256": "2c19aa9e0ef26a0f096b910c5f675578f29ae9a021625ce4ec952cd3848fbb59",
+        "sha256": "27e617513ec53d349ffca6b94d9eb8cc6f59655aa2aec855bb5e73618cca3e34"
+      },
+      "CheckedPartitions": {
+        "case": "partition-growth",
+        "declarations": [
+          "strict-upper"
+        ],
+        "solution_sha256": "2c190f475de3e2af1a4e10a977578200f479be187dfb0a30cd980830108b4ae5",
+        "sha256": "d6b21694ba477a36fbe740191d1925832357b7745fc1c11c4b614e5ba9fbef21"
+      }
+    },
+    "module_license": "LICENSE.upstream",
+    "module_lock": "sources.lock.json",
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "square-mass": {
+          "spec": "SharpTarget.squares",
+          "scope": "exact"
+        },
+        "excess-mass": {
+          "spec": "SharpTarget.overflow",
+          "scope": "exact"
+        },
+        "budget": {
+          "spec": "SharpTarget.packet",
+          "scope": "exact"
+        },
+        "encoded": {
+          "spec": "SharpTarget.code",
+          "scope": "exact"
+        },
+        "radix-count": {
+          "spec": "SharpTarget.product",
+          "scope": "exact"
+        },
+        "explicit": {
+          "spec": "SharpTarget.rawBound",
+          "scope": "exact"
+        },
+        "short-interval": {
+          "spec": "SharpTarget.interval",
+          "scope": "exact"
+        },
+        "plane-scale": {
+          "spec": "SharpTarget.plane",
+          "scope": "exact"
+        },
+        "from-prime": {
+          "spec": "SharpTarget.powerBound",
+          "scope": "exact"
+        },
+        "linear-lower": {
+          "spec": "SharpTarget.parameterLower",
+          "scope": "exact"
+        },
+        "below": {
+          "spec": "SharpTarget.lower",
+          "scope": "exact"
+        },
+        "linear-upper": {
+          "spec": "SharpTarget.upperFinite",
+          "scope": "exact"
+        },
+        "above": {
+          "spec": "SharpTarget.upper",
+          "scope": "exact"
+        },
+        "exact-constant": {
+          "spec": "SharpTarget.limit",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

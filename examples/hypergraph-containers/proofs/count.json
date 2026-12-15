@@ -1,0 +1,3 @@
+{
+  "containers": "by\n  obtain ⟨T,g,f,hg,ht⟩ := theorem_A hr hp hb h\n  refine ⟨T.image f,?_,?_,?_⟩\n  · apply le_trans card_image_le\n    apply le_trans _ (small_count _ _)\n    apply card_le_card\n    intro S hs\n    obtain ⟨hu,hb,_⟩ := ht S hs\n    exact mem_filter.mpr ⟨mem_powerset.mpr hu,Nat.le_floor hb⟩\n  · intro C hc\n    obtain ⟨S,hs,rfl⟩ := mem_image.mp hc\n    exact (ht S hs).2.2\n  intro I hi hf\n  obtain ⟨hm,_,hc⟩ := hg I hi hf\n  exact ⟨f (g I),mem_image_of_mem f hm,hc⟩"
+}

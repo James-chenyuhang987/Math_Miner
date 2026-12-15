@@ -1,0 +1,4 @@
+{
+  "order-dense": "by\n  have hd := (F.mono.countable_not_continuousAt.union\n    G.mono.countable_not_continuousAt).dense_compl ℝ\n  have ht := G.mono.tendsto_rightLim x\n  rw [G.rightLim_eq] at ht\n  refine ge_of_tendsto ht ?_\n  filter_upwards [self_mem_nhdsWithin] with y hy\n  obtain ⟨z,hz,hxz,hzy⟩ := hd.exists_between (show x < y from hy)\n  have hF : ContinuousAt F z := Classical.byContradiction fun hc ↦ hz (Or.inl hc)\n  have hG : ContinuousAt G z := Classical.byContradiction fun hc ↦ hz (Or.inr hc)\n  exact (F.mono hxz.le).trans ((h z hF hG).le.trans (G.mono hzy.le))",
+  "identify": "by\n  have h : ∀ z : ℝ, ContinuousAt (ProbabilityTheory.cdf μ) z → ContinuousAt law z →\n      ProbabilityTheory.cdf μ z = law z :=\n    fun z h₁ h₂ ↦ tendsto_nhds_unique (hμ z h₁) (law_density h₂)\n  exact StieltjesFunction.ext fun x ↦ le_antisymm (order_dense _ _ h x)\n    (order_dense _ _ (fun z h₂ h₁ ↦ (h z h₁ h₂).symm) x)"
+}

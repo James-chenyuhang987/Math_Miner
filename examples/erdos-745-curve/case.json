@@ -1,0 +1,2241 @@
+{
+  "version": 1,
+  "title": "Erdős #745 · 全实参数的公共子列与连续分布族",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://cs.nyu.edu/~spencer/papers/pointprocess.pdf#page=3"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://doi.org/10.1214/aop/1024404421"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "给定同一个图阶子列，研究归一化整列分量的概率分布随临界参数的变化。",
+      "argument": "比较有限组有界观测量，再用紧性选取子列和辨认极限。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "transfer",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "若一个指数下弱收敛，任一 q>3/2 的配对列亦弱收敛，极限有相同的坐标过程分布。",
+      "argument": "复用 erdos-745-weak 中的 Weak745.transfer。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rs-pos",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "当 n>0 时 u>0。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.rs_pos。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rs-sq",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "u² = s。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.rs_sq。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rs-cube",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "u³ = n。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.rs_cube。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rs-tendsto",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "u 随 n 趋于无穷。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.rs_tendsto。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "near-avg",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "n≥2 且 0≤l≤2 时，边数均值为 (n−1)l/2。",
+      "argument": "复用 erdos-745-window 中的 Fixed745.near_avg。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "law-prob",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "独立边模型的序列分布为概率测度。",
+      "argument": "复用 erdos-745-tightness 中的 Sequence745.law_prob。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "law-compact",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "p>3/2 时，独立边图在固定临界窗内的概率分布族有紧闭包。",
+      "argument": "复用 erdos-745-tightness 中的 Sequence745.law_compact。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "layer-prob",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "合法边数层的序列分布为概率测度。",
+      "argument": "复用 erdos-745-tightness 中的 Sequence745.layer_prob。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "separable",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "有限 p≥1 时 ℓᵖ 可分。",
+      "argument": "复用 erdos-745-tightness 中的 Sequence745.separable。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subsequence",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "当 p>3/2 时最终来自这两个窗的任意分布列都有弱收敛子序列。",
+      "argument": "复用 erdos-745-tightness 中的 Sequence745.subsequence。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sequence-map",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "从 ℓᵖ 到实数序列乘积空间的坐标映射连续。",
+      "argument": "复用 erdos-745-weak 中的 Weak745.sequence_map。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "prefix-limit",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "前缀投影保留弱收敛。",
+      "argument": "复用 erdos-745-weak 中的 Weak745.prefix_limit。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "exists-limit",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "p>3/2 时，临界窗中所有前缀的联合分布分别收敛就能构造唯一的整体极限分布。",
+      "argument": "复用 erdos-745-weak 中的 Weak745.exists_limit。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "remaining-edges",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "n≥6、m≤n 时第 m 层还有边可加，剩余边数至少 n²/4。",
+      "argument": "复用 erdos-745-transfer 中的 Link745.remaining_edges。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "layer-change",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "对任意有限组观测量上的 L-Lipschitz 函数，n≥6、m,k≤n 时，两层均值差的绝对值至多 20L|m−k|/s。",
+      "argument": "复用 erdos-745-transfer 中的 Link745.layer_change。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fixed-integral",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "statement": "固定边数分布的积分等于对应边坐标层的均值。",
+      "argument": "复用 erdos-745-transfer 中的 Link745.fixed_integral。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "integral-bound",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "statement": "对满足有界性和 Lipschitz 条件的观测测试，独立边与固定边数的积分差由平均边数误差和 √n 控制。",
+      "argument": "复用 erdos-745-transfer 中的 Link745.integral_bound。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "root-error",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "√n/s 趋于零。",
+      "argument": "复用 erdos-745-transfer 中的 Link745.root_error。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "match-by-tests",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "有限组观测量上的有界 Lipschitz 测试唯一决定 ℓ² 概率分布。",
+      "argument": "复用 erdos-745-transfer 中的 Link745.match_by_tests。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "test-limit",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "上述测试函数的期望随 ℓ² 中的弱收敛传递到极限。",
+      "argument": "复用 erdos-745-transfer 中的 Link745.test_limit。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "inside-independent",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "标准参数 l=1+x/u 位于宽度 |x| 的窗内，n>0 时它的临界参数等于 x。",
+      "argument": "先取绝对值，再对 u>0 消去分母。",
+      "proof_dependencies": [
+        "rs-pos"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rational-subsequence",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "给定任意一列图阶，有一个严格递增的下标选择使所有有理参数上的独立模型同时在 ℓ² 中弱收敛。",
+      "argument": "每个有理参数取一个分布紧闭包，在可数乘积中抽取收敛子列，再逐个坐标取极限。",
+      "proof_dependencies": [
+        "inside-independent",
+        "law-compact",
+        "separable"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "window-close",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          37,
+          37
+        ]
+      },
+      "statement": "若 |x|≤A 且 n>0，对应的独立模型和固定边数模型都在宽度 A 的窗内。",
+      "argument": "解开两个参数定义，固定边数的偏差只需一半的宽度。",
+      "proof_dependencies": [
+        "rs-pos"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "scale-product",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "当 |x|≤u 且 n≥6，取整边数 m 不超过 n，且图层合法。",
+      "argument": "用 us=n 证明被取整的实数在 [0,n]，再用剩余边数估计。",
+      "proof_dependencies": [
+        "rs-cube",
+        "rs-sq",
+        "remaining-edges"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "round-error",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "n>0 且 |x|≤u 时，取整边数对应的参数与 x 相差至多 2/s。",
+      "argument": "取整误差小于 1，代入 (2m−n)/s。",
+      "proof_dependencies": [
+        "scale-product"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "round-exact",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "n>0 时，从任何自然数边数 m 求参数再取整，可精确恢复 m。",
+      "argument": "代入后分母消去，取整自然数保持不变。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "moving-window",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "图阶趋于无穷且 xᵢ→t 时，参数最终在固定窗内，取整后仍趋于 t。",
+      "argument": "最终有 |xᵢ|≤|t|+1≤u，参数误差至多 2/s 并趋零。",
+      "proof_dependencies": [
+        "rs-tendsto",
+        "round-error"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "level-gap",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "n≥6 且两层边数都不超过 n 时，L-Lipschitz 测试在两层间的期望差至多 10L 乘以两参数间距。",
+      "argument": "把原层变化界中的边数差精确换成参数差。",
+      "proof_dependencies": [
+        "fixed-integral",
+        "layer-change"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "round-mean",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "n≥2，|x|≤u 时，独立边期望边数与同参数对应的取整层相差至多 2。",
+      "argument": "用 0≤l≤2 和精确均值公式，把偏差分成取整误差和 l/2。",
+      "proof_dependencies": [
+        "near-avg",
+        "scale-product",
+        "rs-pos"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "test-round",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          47,
+          47
+        ]
+      },
+      "statement": "在 2|x|≤u、n≥6 时，两模型的有界观测测试与取整层之间的期望差至多 (√n+2)(20L+8M)/s。",
+      "argument": "若是独立模型，证明取整层不超过 3n/4 后用有限图估计。固定边数模型的取整恢复给出零差。",
+      "proof_dependencies": [
+        "integral-bound",
+        "round-exact",
+        "scale-product",
+        "round-mean",
+        "rs-pos"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "test-error",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          48,
+          48
+        ]
+      },
+      "statement": "xᵢ 收敛时，任意逐项选择的模型在有界 Lipschitz 观测测试上与取整层的均值差趋零。",
+      "argument": "在充分大的图阶用有限误差。原分布收敛时，取整层测试收敛到同一实数。",
+      "proof_dependencies": [
+        "moving-window",
+        "root-error",
+        "rs-tendsto",
+        "test-round",
+        "test-limit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "limit-lipschitz",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "同一图阶序列下若两分布列分别弱收敛，极限测试期望的距离至多 10L|t−u₀|，其中 t、u₀ 为两个极限参数。",
+      "argument": "先把两者都换到各自取整层，对有限层比较不等式取极限。",
+      "proof_dependencies": [
+        "level-gap",
+        "test-error",
+        "moving-window",
+        "scale-product"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "extension-unique",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          53,
+          53
+        ]
+      },
+      "statement": "若两个候选都满足对同一有理参数表的测试期望界，则它们相等。",
+      "argument": "取有理数列趋于所需实参数，两候选的测试期望差至多 20L 乘以逼近误差。利用测试族的分离性。",
+      "proof_dependencies": [
+        "match-by-tests"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tends-extends",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          54,
+          54
+        ]
+      },
+      "statement": "有理数上的分布表已收敛时，任意实参数上的子列极限都满足延拓界。",
+      "argument": "同一组图阶上，与每一个有理参数对应的收敛分布列比较。",
+      "proof_dependencies": [
+        "inside-independent",
+        "limit-lipschitz"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "extract",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          55,
+          55
+        ]
+      },
+      "statement": "对移动参数下任意选择的图模型，p>3/2 时存在弱收敛子列。",
+      "argument": "应用窗内紧性判据。",
+      "proof_dependencies": [
+        "window-close",
+        "moving-window",
+        "subsequence"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "extension-exists",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          56,
+          56
+        ]
+      },
+      "statement": "有理数表收敛后，每个实参数恰有一个满足延拓界的候选分布。",
+      "argument": "固定实参数，取独立边图的收敛子列提供候选，应用唯一性。",
+      "proof_dependencies": [
+        "extension-unique",
+        "extract",
+        "inside-independent",
+        "tends-extends"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "extend-grid",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          57,
+          57
+        ]
+      },
+      "statement": "有理参数表的收敛蕴含所有实参数处的移动参数收敛，并允许任意切换模型。",
+      "argument": "对任意再抽取的下标，用紧性取更细的收敛子列。所有候选都由有理参数表唯一确定。",
+      "proof_dependencies": [
+        "extension-exists",
+        "extension-unique",
+        "extract",
+        "tends-extends"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "line-independent",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          58,
+          58
+        ]
+      },
+      "statement": "移动参数判据覆盖标准独立模型和取整固定层。",
+      "argument": "标准独立模型的参数精确，取整固定层的参数也收敛，图层最终合法。",
+      "proof_dependencies": [
+        "inside-independent",
+        "moving-window",
+        "scale-product"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "line-lipschitz",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          59,
+          59
+        ]
+      },
+      "statement": "极限曲线的有限组有界观测测试期望为 10L-Lipschitz 函数。",
+      "argument": "取两个常值参数序列应用极限界。",
+      "proof_dependencies": [
+        "inside-independent",
+        "limit-lipschitz"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mirror",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          63,
+          63
+        ]
+      },
+      "statement": "给定任意 ℓᵖ 分布序列，逐项取同一参数的 ℓ² 配对列，后者的移动参数收敛蕴含原序列收敛。",
+      "argument": "先在每个有效图阶上选取相同模型，再用跨指数传递结论。",
+      "proof_dependencies": [
+        "law-prob",
+        "layer-prob",
+        "window-close",
+        "moving-window",
+        "transfer"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "coords-inj",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          64,
+          64
+        ]
+      },
+      "statement": "有限 p 时，坐标过程分布唯一决定 ℓᵖ 上的原分布。",
+      "argument": "坐标映射是连续单射并构成可测嵌入。",
+      "proof_dependencies": [
+        "separable",
+        "sequence-map"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "line-transfer",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          65,
+          65
+        ]
+      },
+      "statement": "固定图阶子列上的 ℓ² 移动参数极限族决定每个有限 p>3/2 的极限族。",
+      "argument": "对每个参数用标准独立模型选出 ℓᵖ 上的候选。其余任意序列的极限坐标同分布，故极限都相同。",
+      "proof_dependencies": [
+        "coords-inj",
+        "inside-independent",
+        "mirror"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "continuous-of-moving",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          66,
+          66
+        ]
+      },
+      "statement": "每条移动参数列和每条趋于无穷的指标列都有指定极限时，极限函数连续。",
+      "argument": "给定 xᵢ→t，取第 i 项所需的足够大指标，保证误差至多 1/(i+1)，再用移动参数收敛。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "line-continuous",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          67,
+          67
+        ]
+      },
+      "statement": "整列概率分布的极限族在弱拓扑下连续。",
+      "argument": "用 Lévy–Prokhorov 距离将连续性判据传给独立模型概率分布。",
+      "proof_dependencies": [
+        "continuous-of-moving",
+        "line-independent",
+        "separable"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "uniform-of-moving",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          68,
+          68
+        ]
+      },
+      "statement": "极限连续且满足移动参数收敛时，任意紧参数集上一致收敛。",
+      "argument": "先通过乘积滤子上的序列判据得到局部一致收敛。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "compact-both-models",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          69,
+          69
+        ]
+      },
+      "statement": "任一紧参数集上，两模型的分布到同一极限族的距离同时一致趋零。",
+      "argument": "分别使用移动参数结论。紧集上参数有界，固定层最终都合法。",
+      "proof_dependencies": [
+        "line-continuous",
+        "line-independent",
+        "scale-product",
+        "rs-tendsto",
+        "separable",
+        "uniform-of-moving"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "upgrade",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          70,
+          70
+        ]
+      },
+      "statement": "从 ℓ² 的移动参数极限族得到全指数、双模型的连续极限和紧集一致性。",
+      "argument": "对每个有限 p>3/2 使用传递和一致收敛。",
+      "proof_dependencies": [
+        "compact-both-models",
+        "line-continuous",
+        "line-transfer"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "extract-lines",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          71,
+          71
+        ]
+      },
+      "statement": "每列趋于无穷的图阶均能抽出满足全部结论的公共子列。",
+      "argument": "在有理数上取公共子列，延拓到整个实轴，再提升到全指数。",
+      "proof_dependencies": [
+        "extend-grid",
+        "rational-subsequence",
+        "upgrade"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "universal-lines",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          72,
+          72
+        ]
+      },
+      "statement": "存在一条严格递增的图阶子列，对所有实参数和有限 p>3/2 及两个模型同时有效。",
+      "argument": "把图阶取为自然数本身。",
+      "proof_dependencies": [
+        "extract-lines"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "grid-iff-prefix",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          76,
+          76
+        ]
+      },
+      "statement": "所有有理参数处的整列收敛等价于每一处每个固定有限前缀的联合分布收敛。",
+      "argument": "一边用投影，另一边用紧性和前缀判据。",
+      "proof_dependencies": [
+        "exists-limit",
+        "inside-independent",
+        "prefix-limit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "criterion",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          77,
+          77
+        ]
+      },
+      "statement": "图阶趋于无穷时，整个实轴上的结论与有理参数上独立模型的有限前缀收敛等价。",
+      "argument": "必要性用固定参数的独立模型，充分性用稠密延拓和跨指数传递。",
+      "proof_dependencies": [
+        "extend-grid",
+        "grid-iff-prefix",
+        "line-independent",
+        "upgrade"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "full-criterion",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          78,
+          78
+        ]
+      },
+      "statement": "全序列的双模型、实参数、全指数结论等价于有理参数上的有限前缀联合收敛。",
+      "argument": "令下标为恒等函数。这是条件等价，尚未证明条件无条件成立。",
+      "proof_dependencies": [
+        "criterion"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "compact-test",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          79,
+          79
+        ]
+      },
+      "statement": "在紧集内移动的参数与另一列渐近接近的参数对应的两种分布距离趋零，无需预设两列分别收敛。",
+      "argument": "先提取收敛的实参数子列，再用公共分布子列识别极限。",
+      "proof_dependencies": [
+        "extract-lines",
+        "separable"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "asymptotic-equicontinuity",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          80,
+          80
+        ]
+      },
+      "statement": "对任意 ε>0 和紧集 K，有 δ>0 与 N，使所有 n≥N、x∈K、|x−y|<δ 的两种分布间距离小于 ε。",
+      "argument": "反证。若无这样的 δ 和 N，逐项取距离趋零的参数反例，违背紧集比较。",
+      "proof_dependencies": [
+        "compact-test"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "rational-subsequence",
+    "round-error",
+    "round-exact",
+    "level-gap",
+    "limit-lipschitz",
+    "extend-grid",
+    "line-lipschitz",
+    "line-transfer",
+    "line-continuous",
+    "compact-both-models",
+    "extract-lines",
+    "universal-lines",
+    "criterion",
+    "full-criterion",
+    "compact-test",
+    "asymptotic-equicontinuity"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "module_lock": "sources.lock.json",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Filter MeasureTheory Set Erdos745 Fixed745 Rank745 Sequence745 Weak745 Link745 Curve745\nopen scoped Topology Classical ENNReal",
+    "verified_modules": {
+      "PriorWindow": {
+        "case": "erdos-745-window",
+        "declarations": [
+          "shift-big",
+          "enough-volume",
+          "shift-root",
+          "volume-expectation",
+          "u-inter",
+          "u-not",
+          "u-mono",
+          "volume-mono",
+          "sandwich",
+          "near-band",
+          "on-bound",
+          "outside-eq",
+          "near-concentration",
+          "count-eq",
+          "decode-bijective",
+          "decode-size"
+        ],
+        "solution_sha256": "f0caa402db29d1a1a75168e412c0e4848608f7bcb9a6655a20949b0c2f79097c",
+        "sha256": "cce241dc8bd159389a1bbf588c6e5f36da2dbd6d3ef9a34fd80301c5d9b0de2a"
+      },
+      "PriorRanks": {
+        "case": "erdos-745-ranks",
+        "declarations": [
+          "independent-profile",
+          "independent-simultaneous",
+          "fixed-profile",
+          "fixed-simultaneous",
+          "rank-bound",
+          "antitone-rank"
+        ],
+        "solution_sha256": "5845a0ffdfdb0e2d8a1a4ac796a5a4689eaac22445a333500fde0efa925a57c9",
+        "sha256": "d358ed190875d0b29d1a2848effe87af69b0c7cabed82ae496ba13b7f83b453b"
+      },
+      "PriorTight": {
+        "case": "erdos-745-tightness",
+        "declarations": [
+          "coord-continuous",
+          "subsequence",
+          "subseq-iff",
+          "separable",
+          "limit-index",
+          "law-prob",
+          "path-apply",
+          "measurable-path",
+          "layer-apply"
+        ],
+        "solution_sha256": "3ba45e870a0f19b2bae2e546a564a4c159d3c7176ba878378250812404361f95",
+        "sha256": "fa1c0f1246172b95b7bc4a3d9b05004bc8b81c35e708a08c714e2437246cff7e"
+      },
+      "PriorWeak": {
+        "case": "erdos-745-weak",
+        "declarations": [
+          "sequence-map",
+          "transfer",
+          "shared-subsequence"
+        ],
+        "solution_sha256": "a81ab947aea732ec96404bc44e64aa982b1030b0e7cf7b551b3f067cfd7a0392",
+        "sha256": "b45d10d7a06ad98a7ab9b7fc44337291a3d05218f427c97adf4eb3bd9b27ffa2"
+      },
+      "PriorLink": {
+        "case": "erdos-745-transfer",
+        "declarations": [
+          "remaining-edges",
+          "layer-change",
+          "fixed-integral",
+          "integral-bound",
+          "root-error",
+          "match-by-tests",
+          "test-limit"
+        ],
+        "solution_sha256": "b6e19c97a43cd6f93841d30b1a131d542361b1804819e5c1b2760b943fbc4610",
+        "sha256": "2c0007be8e313e4a30583d595e0f58a52670be44f1182cdcd0ab45426c7d6aba"
+      }
+    },
+    "declarations": [
+      {
+        "id": "transfer",
+        "name": "Curve745.use_transfer",
+        "signature": "{p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]\n    (hq : 3/2 < q.toReal) {A : ℝ} (hA : 0 ≤ A) {s : ℕ → ℕ}\n    {μ : ℕ → Law p} {ν : ℕ → Law q} (h : ∀ᶠ n in atTop, paired p q A (s n) (μ n) (ν n))\n    {ρ : Law p} (hρ : Tendsto μ atTop (𝓝 ρ)) :\n    ∃ σ : Law q, Tendsto ν atTop (𝓝 σ) ∧\n      (ρ : Measure (Seq p)).map (fun x ↦ fun i ↦ x i) =\n      (σ : Measure (Seq q)).map (fun x ↦ fun i ↦ x i)",
+        "coverage": "reuse",
+        "reuse_from": "Weak745.transfer",
+        "term": "Weak745.transfer hq hA h hρ",
+        "references": [
+          "erdos-745-weak/transfer"
+        ],
+        "node": "transfer"
+      },
+      {
+        "id": "rs-pos",
+        "name": "Curve745.use_rs_pos",
+        "signature": "{n : ℕ} (hn : 0 < n) : 0 < rootScale n",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.rs_pos",
+        "term": "Fixed745.rs_pos hn",
+        "references": [
+          "erdos-745-window/rs-pos"
+        ],
+        "node": "rs-pos"
+      },
+      {
+        "id": "rs-sq",
+        "name": "Curve745.use_rs_sq",
+        "signature": "(n : ℕ) : (rootScale n) ^ 2 = criticalScale n",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.rs_sq",
+        "term": "Fixed745.rs_sq n",
+        "references": [
+          "erdos-745-window/rs-sq"
+        ],
+        "node": "rs-sq"
+      },
+      {
+        "id": "rs-cube",
+        "name": "Curve745.use_rs_cube",
+        "signature": "(n : ℕ) : (rootScale n) ^ 3 = n",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.rs_cube",
+        "term": "Fixed745.rs_cube n",
+        "references": [
+          "erdos-745-window/rs-cube"
+        ],
+        "node": "rs-cube"
+      },
+      {
+        "id": "rs-tendsto",
+        "name": "Curve745.use_rs_tendsto",
+        "signature": ": Tendsto rootScale atTop atTop",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.rs_tendsto",
+        "term": "Fixed745.rs_tendsto",
+        "references": [
+          "erdos-745-window/rs-tendsto"
+        ],
+        "node": "rs-tendsto"
+      },
+      {
+        "id": "near-avg",
+        "name": "Curve745.use_near_avg",
+        "signature": "{n : ℕ} (hn : 2 ≤ n) {lam : ℝ} (h0 : 0 ≤ lam) (h2 : lam ≤ 2) :\n    avg lam n = ((n:ℝ) - 1) * lam / 2",
+        "coverage": "reuse",
+        "reuse_from": "Fixed745.near_avg",
+        "term": "Fixed745.near_avg hn h0 h2",
+        "references": [
+          "erdos-745-window/near-avg"
+        ],
+        "node": "near-avg"
+      },
+      {
+        "id": "law-prob",
+        "name": "Curve745.use_law_prob",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] (lam : ℝ) (n : ℕ) :\n    IsProbabilityMeasure (pathLaw p lam n)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.law_prob",
+        "term": "Sequence745.law_prob p lam n",
+        "references": [
+          "erdos-745-tightness/law-prob"
+        ],
+        "node": "law-prob"
+      },
+      {
+        "id": "law-compact",
+        "name": "Curve745.use_law_compact",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (A : ℝ) (hA : 0 ≤ A) :\n    IsCompact (closure {μ : ProbabilityMeasure (Seq p) | (μ : Measure (Seq p)) ∈ family p A})",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.law_compact",
+        "term": "Sequence745.law_compact hp A hA",
+        "references": [
+          "erdos-745-tightness/law-compact"
+        ],
+        "node": "law-compact"
+      },
+      {
+        "id": "layer-prob",
+        "name": "Curve745.use_layer_prob",
+        "signature": "(p : ℝ≥0∞) [Fact (1 ≤ p)] {n m : ℕ} (hm : m ≤ n.choose 2) :\n    IsProbabilityMeasure (fixedLaw p n m)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.layer_prob",
+        "term": "Sequence745.layer_prob p hm",
+        "references": [
+          "erdos-745-tightness/layer-prob"
+        ],
+        "node": "layer-prob"
+      },
+      {
+        "id": "separable",
+        "name": "Curve745.use_separable",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤) :\n    TopologicalSpace.SeparableSpace (Seq p)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.separable",
+        "term": "Sequence745.separable hp",
+        "references": [
+          "erdos-745-tightness/separable"
+        ],
+        "node": "separable"
+      },
+      {
+        "id": "subsequence",
+        "name": "Curve745.use_subsequence",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (A : ℝ) (hA : 0 ≤ A) (s : ℕ → ℕ) (μ : ℕ → ProbabilityMeasure (Seq p))\n    (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n)) :\n    ∃ ν : ProbabilityMeasure (Seq p), ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (μ ∘ φ) atTop (𝓝 ν)",
+        "coverage": "reuse",
+        "reuse_from": "Sequence745.subsequence",
+        "term": "Sequence745.subsequence hp A hA s μ h",
+        "references": [
+          "erdos-745-tightness/subsequence"
+        ],
+        "node": "subsequence"
+      },
+      {
+        "id": "sequence-map",
+        "name": "Curve745.use_sequence_map",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] :\n    Continuous (fun x : Seq p ↦ fun i ↦ x i)",
+        "coverage": "reuse",
+        "reuse_from": "Weak745.sequence_map",
+        "term": "Weak745.sequence_map (p := p)",
+        "references": [
+          "erdos-745-weak/sequence-map"
+        ],
+        "node": "sequence-map"
+      },
+      {
+        "id": "prefix-limit",
+        "name": "Curve745.use_prefix_limit",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)]\n    {μ : ℕ → Law p} {ν : Law p} (h : Tendsto μ atTop (𝓝 ν)) (k : ℕ) :\n    Tendsto (first k ∘ μ) atTop (𝓝 (first k ν))",
+        "coverage": "reuse",
+        "reuse_from": "Weak745.prefix_limit",
+        "term": "Weak745.prefix_limit h k",
+        "references": [
+          "erdos-745-weak/prefix-limit"
+        ],
+        "node": "prefix-limit"
+      },
+      {
+        "id": "exists-limit",
+        "name": "Curve745.use_exists_limit",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (A : ℝ) (hA : 0 ≤ A) (s : ℕ → ℕ)\n    (μ : ℕ → Law p) (h : ∀ᶠ n in atTop, eligible p A (s n) (μ n))\n    (hl : hasFiniteLimits μ) :\n    ∃! ν : Law p, Tendsto μ atTop (𝓝 ν)",
+        "coverage": "reuse",
+        "reuse_from": "Weak745.exists_limit",
+        "term": "Weak745.exists_limit hp A hA s μ h hl",
+        "references": [
+          "erdos-745-weak/exists-limit"
+        ],
+        "node": "exists-limit"
+      },
+      {
+        "id": "remaining-edges",
+        "name": "Curve745.use_remaining_edges",
+        "signature": "{n m : ℕ} (hn : 6 ≤ n) (hm : m ≤ n) :\n    m < Fintype.card (Edge n) ∧\n    (n:ℝ)^2 ≤ 4 * ((Fintype.card (Edge n) - m : ℕ):ℝ)",
+        "coverage": "reuse",
+        "reuse_from": "Link745.remaining_edges",
+        "term": "Link745.remaining_edges hn hm",
+        "references": [
+          "erdos-745-transfer/remaining-edges"
+        ],
+        "node": "remaining-edges"
+      },
+      {
+        "id": "layer-change",
+        "name": "Curve745.use_layer_change",
+        "signature": "{n m k : ℕ} (hn : 6 ≤ n) (hm : m ≤ n) (hk : k ≤ n)\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) {L : NNReal} (hf : LipschitzWith L f) :\n    |mean (α := Edge n) m (fun A ↦ f (sample A J)) -\n     mean (α := Edge n) k (fun A ↦ f (sample A J))| ≤\n       |(m:ℝ)-k| * (20 * (L:ℝ) / criticalScale n)",
+        "coverage": "reuse",
+        "reuse_from": "Link745.layer_change",
+        "term": "Link745.layer_change hn hm hk J f hf",
+        "references": [
+          "erdos-745-transfer/layer-change"
+        ],
+        "node": "layer-change"
+      },
+      {
+        "id": "fixed-integral",
+        "name": "Curve745.use_fixed_integral",
+        "signature": "(n m : ℕ) (F : Seq 2 → ℝ) :\n    (∫ x, F x ∂fixedLaw 2 n m) =\n      Link745.mean (α := Edge n) m (fun A ↦ F (path 2 (Erdos746.graphOfEdges A)))",
+        "coverage": "reuse",
+        "reuse_from": "Link745.fixed_integral",
+        "term": "Link745.fixed_integral n m F",
+        "references": [
+          "erdos-745-transfer/fixed-integral"
+        ],
+        "node": "fixed-integral"
+      },
+      {
+        "id": "integral-bound",
+        "name": "Curve745.use_integral_bound",
+        "signature": "{n m : ℕ} {lam : ℝ} (hn : 6 ≤ n) (h0 : 0 ≤ lam)\n    (h2 : lam ≤ 2) (hm : 4*m ≤ 3*n)\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) {L : NNReal} (hf : LipschitzWith L f)\n    {M : ℝ} (hM : 0 ≤ M) (hb : ∀ x, |f x| ≤ M) :\n    |(∫ x, f (fun i : J ↦ signal x i) ∂pathLaw 2 lam n) -\n      (∫ x, f (fun i : J ↦ signal x i) ∂fixedLaw 2 n m)| ≤\n    (Real.sqrt n + |avg lam n - m|) * ((20 * (L:ℝ) + 8 * M) / criticalScale n)",
+        "coverage": "reuse",
+        "reuse_from": "Link745.integral_bound",
+        "term": "Link745.integral_bound hn h0 h2 hm J f hf hM hb",
+        "references": [
+          "erdos-745-transfer/integral-bound"
+        ],
+        "node": "integral-bound"
+      },
+      {
+        "id": "root-error",
+        "name": "Curve745.use_root_error",
+        "signature": ":\n    Tendsto (fun n : ℕ ↦ Real.sqrt n / criticalScale n) atTop (𝓝 0)",
+        "coverage": "reuse",
+        "reuse_from": "Link745.root_error",
+        "term": "Link745.root_error",
+        "references": [
+          "erdos-745-transfer/root-error"
+        ],
+        "node": "root-error"
+      },
+      {
+        "id": "match-by-tests",
+        "name": "Curve745.use_match_by_tests",
+        "signature": "{μ ν : Law 2}\n    (h : ∀ (J : Finset ℕ) (f : (J → ℝ) → ℝ), (∃ C, ∀ x y, dist (f x) (f y) ≤ C) →\n      (∃ L, LipschitzWith L f) →\n      (∫ x, f (fun i : J ↦ signal x i) ∂(μ : Measure (Seq 2))) =\n      (∫ x, f (fun i : J ↦ signal x i) ∂(ν : Measure (Seq 2)))) : μ = ν",
+        "coverage": "reuse",
+        "reuse_from": "Link745.match_by_tests",
+        "term": "Link745.match_by_tests h",
+        "references": [
+          "erdos-745-transfer/match-by-tests"
+        ],
+        "node": "match-by-tests"
+      },
+      {
+        "id": "test-limit",
+        "name": "Curve745.use_test_limit",
+        "signature": "{μ : ℕ → Law 2} {ρ : Law 2} (ht : Tendsto μ atTop (𝓝 ρ))\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) (hb : ∃ C : ℝ, ∀ x y, dist (f x) (f y) ≤ C)\n    (hf : ∃ L, LipschitzWith L f) :\n    Tendsto (fun n ↦ ∫ x, f (fun i : J ↦ signal x i) ∂(μ n : Measure (Seq 2)))\n      atTop (𝓝 (∫ x, f (fun i : J ↦ signal x i) ∂(ρ : Measure (Seq 2))))",
+        "coverage": "reuse",
+        "reuse_from": "Link745.test_limit",
+        "term": "Link745.test_limit ht J f hb hf",
+        "references": [
+          "erdos-745-transfer/test-limit"
+        ],
+        "node": "test-limit"
+      },
+      {
+        "id": "inside-independent",
+        "name": "Curve745.inside_independent",
+        "signature": "(n : ℕ) (t : ℝ) :\n    admissible |t| n (1+t/rootScale n)",
+        "coverage": "new",
+        "node": "inside-independent"
+      },
+      {
+        "id": "index-param",
+        "name": "Curve745.index_param",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] {n : ℕ} (hn : 0 < n) (t : ℝ) :\n    atParam p n t (independent p n t)",
+        "coverage": "new",
+        "node": "inside-independent",
+        "requires": [
+          "rs-pos"
+        ]
+      },
+      {
+        "id": "rational-subsequence",
+        "name": "Curve745.rational_subsequence",
+        "signature": "(s : ℕ → ℕ) :\n    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ ν : ℚ → Law 2, grid (s ∘ ψ) ν",
+        "coverage": "bridge",
+        "node": "rational-subsequence",
+        "references": [
+          "isCompact_univ_pi"
+        ],
+        "requires": [
+          "inside-independent",
+          "law-compact",
+          "separable"
+        ]
+      },
+      {
+        "id": "window-close",
+        "name": "Curve745.window_close",
+        "signature": "{n : ℕ} (hn : 0 < n) {A x : ℝ} (hx : |x| ≤ A) {l : ℝ}\n    (he : x = edgeParam n l) : admissible A n l",
+        "coverage": "new",
+        "node": "window-close",
+        "requires": [
+          "rs-pos"
+        ]
+      },
+      {
+        "id": "window-count",
+        "name": "Curve745.window_count",
+        "signature": "{n m : ℕ} (hn : 0 < n) {A x : ℝ} (hx : |x| ≤ A)\n    (he : x = layerParam n m) : band A n m",
+        "coverage": "new",
+        "node": "window-close"
+      },
+      {
+        "id": "eligible-at",
+        "name": "Curve745.eligible_at",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] {n : ℕ} (hn : 0 < n)\n    {A x : ℝ} (hx : |x| ≤ A) {μ : Law p} (h : atParam p n x μ) : eligible p A n μ",
+        "coverage": "new",
+        "node": "window-close",
+        "requires": [
+          "window-close",
+          "window-count"
+        ]
+      },
+      {
+        "id": "scale-product",
+        "name": "Curve745.scale_product",
+        "signature": "(n : ℕ) : rootScale n * criticalScale n = n",
+        "coverage": "bridge",
+        "node": "scale-product",
+        "references": [
+          "Nat.floor_le"
+        ],
+        "requires": [
+          "rs-cube",
+          "rs-sq"
+        ]
+      },
+      {
+        "id": "round-interval",
+        "name": "Curve745.round_interval",
+        "signature": "{n : ℕ} {x : ℝ} (hx : |x| ≤ rootScale n) :\n    (count n x:ℝ) ≤ ((n:ℝ)+x*criticalScale n)/2 ∧\n      ((n:ℝ)+x*criticalScale n)/2 < (count n x:ℝ)+1 ∧ count n x ≤ n",
+        "coverage": "bridge",
+        "node": "scale-product",
+        "references": [
+          "Nat.floor_le"
+        ],
+        "requires": [
+          "scale-product"
+        ]
+      },
+      {
+        "id": "round-valid",
+        "name": "Curve745.round_valid",
+        "signature": "{n : ℕ} (hn : 6 ≤ n) {x : ℝ} (hx : |x| ≤ rootScale n) :\n    count n x ≤ n ∧ count n x ≤ n.choose 2",
+        "coverage": "bridge",
+        "node": "scale-product",
+        "references": [
+          "Nat.floor_le"
+        ],
+        "requires": [
+          "remaining-edges",
+          "round-interval"
+        ]
+      },
+      {
+        "id": "round-error",
+        "name": "Curve745.round_error",
+        "signature": "{n : ℕ} (hn : 0 < n) {x : ℝ} (hx : |x| ≤ rootScale n) :\n    |layerParam n (count n x) - x| ≤ 2 / criticalScale n",
+        "coverage": "new",
+        "node": "round-error",
+        "requires": [
+          "round-interval"
+        ]
+      },
+      {
+        "id": "round-exact",
+        "name": "Curve745.round_exact",
+        "signature": "{n m : ℕ} (hn : 0 < n) :\n    count n (layerParam n m) = m",
+        "coverage": "bridge",
+        "node": "round-exact",
+        "references": [
+          "Nat.floor_natCast"
+        ]
+      },
+      {
+        "id": "moving-window",
+        "name": "Curve745.moving_window",
+        "signature": "{s : ℕ → ℕ} (hs : Tendsto s atTop atTop)\n    {x : ℕ → ℝ} {t : ℝ} (hx : Tendsto x atTop (𝓝 t)) :\n    ∀ᶠ i in atTop, |x i| ≤ |t|+1 ∧ |x i| ≤ rootScale (s i)",
+        "coverage": "new",
+        "node": "moving-window",
+        "requires": [
+          "rs-tendsto"
+        ]
+      },
+      {
+        "id": "round-limit",
+        "name": "Curve745.round_limit",
+        "signature": "{s : ℕ → ℕ} (hs : Tendsto s atTop atTop)\n    {x : ℕ → ℝ} {t : ℝ} (hx : Tendsto x atTop (𝓝 t)) :\n    Tendsto (fun i ↦ layerParam (s i) (count (s i) (x i))) atTop (𝓝 t)",
+        "coverage": "new",
+        "node": "moving-window",
+        "requires": [
+          "moving-window",
+          "round-error"
+        ]
+      },
+      {
+        "id": "level-gap",
+        "name": "Curve745.level_gap",
+        "signature": "{n m k : ℕ} (hn : 6 ≤ n) (hm : m ≤ n) (hk : k ≤ n)\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) {L : NNReal} (hf : LipschitzWith L f) :\n    |level J f n m - level J f n k| ≤ 10*(L:ℝ)*|layerParam n m - layerParam n k|",
+        "coverage": "new",
+        "node": "level-gap",
+        "requires": [
+          "fixed-integral",
+          "layer-change"
+        ]
+      },
+      {
+        "id": "round-mean",
+        "name": "Curve745.round_mean",
+        "signature": "{n : ℕ} (hn : 2 ≤ n) {x l : ℝ}\n    (hx : |x| ≤ rootScale n) (hl : x = edgeParam n l) :\n    |avg l n - count n x| ≤ 2",
+        "coverage": "new",
+        "node": "round-mean",
+        "requires": [
+          "near-avg",
+          "round-interval",
+          "rs-pos",
+          "scale-product"
+        ]
+      },
+      {
+        "id": "test-round",
+        "name": "Curve745.test_round",
+        "signature": "{n : ℕ} (hn : 6 ≤ n) {x : ℝ} (hx : |x| ≤ rootScale n)\n    (hxs : 2*|x| ≤ rootScale n) {μ : Law 2} (h : atParam 2 n x μ)\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) {L : NNReal} (hf : LipschitzWith L f)\n    {M : ℝ} (hM : 0 ≤ M) (hb : ∀ t, |f t| ≤ M) :\n    |test J f μ - level J f n (count n x)| ≤\n      (Real.sqrt n + 2) * ((20 * (L:ℝ) + 8 * M) / criticalScale n)",
+        "coverage": "new",
+        "node": "test-round",
+        "requires": [
+          "integral-bound",
+          "round-exact",
+          "round-interval",
+          "round-mean",
+          "rs-pos",
+          "scale-product"
+        ]
+      },
+      {
+        "id": "test-error",
+        "name": "Curve745.test_error",
+        "signature": "{s : ℕ → ℕ} (hs : Tendsto s atTop atTop)\n    {x : ℕ → ℝ} {t : ℝ} (hx : Tendsto x atTop (𝓝 t)) {μ : ℕ → Law 2}\n    (h : ∀ᶠ i in atTop, atParam 2 (s i) (x i) (μ i))\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) (hb : ∃ C : ℝ, ∀ u v, dist (f u) (f v) ≤ C)\n    {L : NNReal} (hf : LipschitzWith L f) :\n    Tendsto (fun i ↦ test J f (μ i) - level J f (s i) (count (s i) (x i))) atTop (𝓝 0)",
+        "coverage": "new",
+        "node": "test-error",
+        "requires": [
+          "moving-window",
+          "root-error",
+          "rs-tendsto",
+          "test-round"
+        ]
+      },
+      {
+        "id": "level-limit",
+        "name": "Curve745.level_limit",
+        "signature": "{s : ℕ → ℕ} (hs : Tendsto s atTop atTop)\n    {x : ℕ → ℝ} {t : ℝ} (hx : Tendsto x atTop (𝓝 t)) {μ : ℕ → Law 2}\n    (h : ∀ᶠ i in atTop, atParam 2 (s i) (x i) (μ i))\n    {ρ : Law 2} (hρ : Tendsto μ atTop (𝓝 ρ))\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) (hb : ∃ C : ℝ, ∀ u v, dist (f u) (f v) ≤ C)\n    {L : NNReal} (hf : LipschitzWith L f) :\n    Tendsto (fun i ↦ level J f (s i) (count (s i) (x i))) atTop (𝓝 (test J f ρ))",
+        "coverage": "new",
+        "node": "test-error",
+        "requires": [
+          "test-error",
+          "test-limit"
+        ]
+      },
+      {
+        "id": "limit-lipschitz",
+        "name": "Curve745.limit_lipschitz",
+        "signature": "{s : ℕ → ℕ} (hs : Tendsto s atTop atTop)\n    {x y : ℕ → ℝ} {t u : ℝ} (hx : Tendsto x atTop (𝓝 t)) (hy : Tendsto y atTop (𝓝 u))\n    {μ ν : ℕ → Law 2} (hμ : ∀ᶠ i in atTop, atParam 2 (s i) (x i) (μ i))\n    (hν : ∀ᶠ i in atTop, atParam 2 (s i) (y i) (ν i))\n    {a b : Law 2} (ha : Tendsto μ atTop (𝓝 a)) (hb : Tendsto ν atTop (𝓝 b))\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) (hbd : ∃ C : ℝ, ∀ z w, dist (f z) (f w) ≤ C)\n    {L : NNReal} (hf : LipschitzWith L f) :\n    |test J f a - test J f b| ≤ 10*(L:ℝ)*|t-u|",
+        "coverage": "bridge",
+        "node": "limit-lipschitz",
+        "references": [
+          "le_of_tendsto_of_tendsto"
+        ],
+        "requires": [
+          "level-gap",
+          "level-limit",
+          "moving-window",
+          "round-interval",
+          "round-limit"
+        ]
+      },
+      {
+        "id": "extension-unique",
+        "name": "Curve745.extension_unique",
+        "signature": "{ν : ℚ → Law 2} {t : ℝ} {a b : Law 2}\n    (ha : extendsGrid ν t a) (hb : extendsGrid ν t b) : a = b",
+        "coverage": "bridge",
+        "node": "extension-unique",
+        "references": [
+          "Rat.denseRange_cast"
+        ],
+        "requires": [
+          "match-by-tests"
+        ]
+      },
+      {
+        "id": "tends-extends",
+        "name": "Curve745.tends_extends",
+        "signature": "{φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop)\n    {ν : ℚ → Law 2} (hν : grid φ ν) {s : ℕ → ℕ} (hs : Tendsto s atTop atTop)\n    {x : ℕ → ℝ} {t : ℝ} (hx : Tendsto x atTop (𝓝 t))\n    {μ : ℕ → Law 2} (h : ∀ᶠ i in atTop, atParam 2 (φ (s i)) (x i) (μ i))\n    {ρ : Law 2} (hρ : Tendsto μ atTop (𝓝 ρ)) : extendsGrid ν t ρ",
+        "coverage": "new",
+        "node": "tends-extends",
+        "requires": [
+          "index-param",
+          "limit-lipschitz"
+        ]
+      },
+      {
+        "id": "extract",
+        "name": "Curve745.extract",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    {s : ℕ → ℕ} (hs : Tendsto s atTop atTop)\n    {x : ℕ → ℝ} {t : ℝ} (hx : Tendsto x atTop (𝓝 t)) {μ : ℕ → Law p}\n    (h : ∀ᶠ i in atTop, atParam p (s i) (x i) (μ i)) :\n    ∃ ρ : Law p, ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ Tendsto (μ ∘ ψ) atTop (𝓝 ρ)",
+        "coverage": "new",
+        "node": "extract",
+        "requires": [
+          "eligible-at",
+          "moving-window",
+          "subsequence"
+        ]
+      },
+      {
+        "id": "extension-exists",
+        "name": "Curve745.extension_exists",
+        "signature": "{φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop)\n    {ν : ℚ → Law 2} (hν : grid φ ν) (t : ℝ) : ∃! ρ : Law 2, extendsGrid ν t ρ",
+        "coverage": "new",
+        "node": "extension-exists",
+        "requires": [
+          "extension-unique",
+          "extract",
+          "index-param",
+          "tends-extends"
+        ]
+      },
+      {
+        "id": "extend-grid",
+        "name": "Curve745.extend_grid",
+        "signature": "{φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop)\n    {ν : ℚ → Law 2} (hν : grid φ ν) :\n    ∃ ρ : ℝ → Law 2, line 2 φ ρ",
+        "coverage": "bridge",
+        "node": "extend-grid",
+        "references": [
+          "Filter.tendsto_of_subseq_tendsto"
+        ],
+        "requires": [
+          "extension-exists",
+          "extension-unique",
+          "extract",
+          "tends-extends"
+        ]
+      },
+      {
+        "id": "line-independent",
+        "name": "Curve745.line_independent",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] {φ : ℕ → ℕ}\n    (hφ : Tendsto φ atTop atTop) {ρ : ℝ → Law p} (hρ : line p φ ρ)\n    {s : ℕ → ℕ} (hs : Tendsto s atTop atTop) {x : ℕ → ℝ} {t : ℝ} (hx : Tendsto x atTop (𝓝 t)) :\n    Tendsto (fun i ↦ independent p (φ (s i)) (x i)) atTop (𝓝 (ρ t))",
+        "coverage": "new",
+        "node": "line-independent",
+        "requires": [
+          "index-param"
+        ]
+      },
+      {
+        "id": "line-specified",
+        "name": "Curve745.line_specified",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] {φ : ℕ → ℕ}\n    (hφ : Tendsto φ atTop atTop) {ρ : ℝ → Law p} (hρ : line p φ ρ)\n    {s : ℕ → ℕ} (hs : Tendsto s atTop atTop) {x : ℕ → ℝ} {t : ℝ} (hx : Tendsto x atTop (𝓝 t)) :\n    Tendsto (fun i ↦ specified p (φ (s i)) (x i)) atTop (𝓝 (ρ t))",
+        "coverage": "new",
+        "node": "line-independent",
+        "requires": [
+          "moving-window",
+          "round-limit",
+          "round-valid"
+        ]
+      },
+      {
+        "id": "line-lipschitz",
+        "name": "Curve745.line_lipschitz",
+        "signature": "{φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop)\n    {ρ : ℝ → Law 2} (hρ : line 2 φ ρ) (t u : ℝ)\n    (J : Finset ℕ) (f : (J → ℝ) → ℝ) (hbd : ∃ C : ℝ, ∀ z w, dist (f z) (f w) ≤ C)\n    {L : NNReal} (hf : LipschitzWith L f) :\n    |test J f (ρ t) - test J f (ρ u)| ≤ 10 * (L:ℝ) * |t-u|",
+        "coverage": "new",
+        "node": "line-lipschitz",
+        "requires": [
+          "index-param",
+          "limit-lipschitz"
+        ]
+      },
+      {
+        "id": "mirror",
+        "name": "Curve745.mirror",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] {n : ℕ} (hn : 0 < n)\n    {x A : ℝ} (hx : |x| ≤ A) {μ : Law p} (h : atParam p n x μ) :\n    ∃ ν : Law 2, atParam 2 n x ν ∧ paired 2 p A n ν μ",
+        "coverage": "new",
+        "node": "mirror",
+        "requires": [
+          "law-prob",
+          "layer-prob",
+          "window-close",
+          "window-count"
+        ]
+      },
+      {
+        "id": "lift-limit",
+        "name": "Curve745.lift_limit",
+        "signature": "{φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop)\n    {ρ : ℝ → Law 2} (hρ : line 2 φ ρ)\n    {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    {s : ℕ → ℕ} (hs : Tendsto s atTop atTop)\n    {x : ℕ → ℝ} {t : ℝ} (hx : Tendsto x atTop (𝓝 t)) {μ : ℕ → Law p}\n    (h : ∀ᶠ i in atTop, atParam p (φ (s i)) (x i) (μ i)) :\n    ∃ a : Law p, Tendsto μ atTop (𝓝 a) ∧ coords (ρ t) = coords a",
+        "coverage": "new",
+        "node": "mirror",
+        "requires": [
+          "mirror",
+          "moving-window",
+          "transfer"
+        ]
+      },
+      {
+        "id": "coords-inj",
+        "name": "Curve745.coords_inj",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤) :\n    Function.Injective (coords (p := p))",
+        "coverage": "bridge",
+        "node": "coords-inj",
+        "references": [
+          "Continuous.measurableEmbedding"
+        ],
+        "requires": [
+          "separable",
+          "sequence-map"
+        ]
+      },
+      {
+        "id": "line-transfer",
+        "name": "Curve745.line_transfer",
+        "signature": "{φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop)\n    {ρ : ℝ → Law 2} (hρ : line 2 φ ρ) {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal) :\n    ∃ a : ℝ → Law p, line p φ a ∧ ∀ t, coords (ρ t) = coords (a t)",
+        "coverage": "new",
+        "node": "line-transfer",
+        "requires": [
+          "coords-inj",
+          "index-param",
+          "lift-limit"
+        ]
+      },
+      {
+        "id": "continuous-of-moving",
+        "name": "Curve745.continuous_of_moving",
+        "signature": "{Y : Type*} [PseudoMetricSpace Y]\n    (F : ℕ → ℝ → Y) (g : ℝ → Y)\n    (h : ∀ (s : ℕ → ℕ), Tendsto s atTop atTop → ∀ (x : ℕ → ℝ) (t : ℝ),\n      Tendsto x atTop (𝓝 t) → Tendsto (fun i ↦ F (s i) (x i)) atTop (𝓝 (g t))) :\n    Continuous g",
+        "coverage": "bridge",
+        "node": "continuous-of-moving",
+        "references": [
+          "continuous_iff_seqContinuous"
+        ]
+      },
+      {
+        "id": "line-continuous",
+        "name": "Curve745.line_continuous",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤)\n    {φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop) {ρ : ℝ → Law p} (hρ : line p φ ρ) :\n    Continuous ρ",
+        "coverage": "new",
+        "node": "line-continuous",
+        "requires": [
+          "continuous-of-moving",
+          "line-independent",
+          "separable"
+        ]
+      },
+      {
+        "id": "uniform-of-moving",
+        "name": "Curve745.uniform_of_moving",
+        "signature": "{Y : Type*} [PseudoMetricSpace Y]\n    (F : ℕ → ℝ → Y) (g : ℝ → Y) (hg : Continuous g)\n    (h : ∀ (s : ℕ → ℕ), Tendsto s atTop atTop → ∀ (x : ℕ → ℝ) (t : ℝ),\n      Tendsto x atTop (𝓝 t) → Tendsto (fun i ↦ F (s i) (x i)) atTop (𝓝 (g t))) :\n    ∀ K : Set ℝ, IsCompact K → TendstoUniformlyOn F g atTop K",
+        "coverage": "bridge",
+        "node": "uniform-of-moving",
+        "references": [
+          "tendstoLocallyUniformly_iff_forall_isCompact"
+        ]
+      },
+      {
+        "id": "compact-both-models",
+        "name": "Curve745.compact_both_models",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤)\n    {φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop) {ρ : ℝ → Law p} (hρ : line p φ ρ)\n    (K : Set ℝ) (hK : IsCompact K) (ε : ℝ) (hε : 0 < ε) :\n    ∀ᶠ n in atTop, ∀ t ∈ K,\n      levyProkhorovDist (ρ t : Measure (Seq p)) (pathLaw p (1+t/rootScale (φ n)) (φ n)) < ε ∧\n      levyProkhorovDist (ρ t : Measure (Seq p)) (fixedLaw p (φ n) (count (φ n) t)) < ε",
+        "coverage": "new",
+        "node": "compact-both-models",
+        "requires": [
+          "line-continuous",
+          "line-independent",
+          "line-specified",
+          "round-valid",
+          "rs-tendsto",
+          "separable",
+          "uniform-of-moving"
+        ]
+      },
+      {
+        "id": "upgrade",
+        "name": "Curve745.upgrade",
+        "signature": "{φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop)\n    {ν : ℝ → Law 2} (hν : line 2 φ ν) : allLines φ",
+        "coverage": "new",
+        "node": "upgrade",
+        "requires": [
+          "compact-both-models",
+          "line-continuous",
+          "line-transfer"
+        ]
+      },
+      {
+        "id": "extract-lines",
+        "name": "Curve745.extract_lines",
+        "signature": "{s : ℕ → ℕ} (hs : Tendsto s atTop atTop) :\n    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ allLines (s ∘ ψ)",
+        "coverage": "new",
+        "node": "extract-lines",
+        "requires": [
+          "extend-grid",
+          "rational-subsequence",
+          "upgrade"
+        ]
+      },
+      {
+        "id": "universal-lines",
+        "name": "Curve745.universal_lines",
+        "signature": ": ∃ φ : ℕ → ℕ, StrictMono φ ∧ allLines φ",
+        "coverage": "new",
+        "node": "universal-lines",
+        "requires": [
+          "extract-lines"
+        ]
+      },
+      {
+        "id": "grid-iff-prefix",
+        "name": "Curve745.grid_iff_prefix",
+        "signature": "(φ : ℕ → ℕ) :\n    (∃ ν : ℚ → Law 2, grid φ ν) ↔ rationalPrefixes φ",
+        "coverage": "new",
+        "node": "grid-iff-prefix",
+        "requires": [
+          "exists-limit",
+          "inside-independent",
+          "prefix-limit"
+        ]
+      },
+      {
+        "id": "criterion",
+        "name": "Curve745.criterion",
+        "signature": "{φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop) :\n    allLines φ ↔ rationalPrefixes φ",
+        "coverage": "new",
+        "node": "criterion",
+        "requires": [
+          "extend-grid",
+          "grid-iff-prefix",
+          "line-independent",
+          "upgrade"
+        ]
+      },
+      {
+        "id": "full-criterion",
+        "name": "Curve745.full_criterion",
+        "signature": ": allLines id ↔ rationalPrefixes id",
+        "coverage": "new",
+        "node": "full-criterion",
+        "requires": [
+          "criterion"
+        ]
+      },
+      {
+        "id": "compact-test",
+        "name": "Curve745.compact_test",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    {K : Set ℝ} (hK : IsCompact K) {s : ℕ → ℕ} (hs : Tendsto s atTop atTop)\n    {x y : ℕ → ℝ} (hx : ∀ i, x i ∈ K) (hy : Tendsto (fun i ↦ dist (x i) (y i)) atTop (𝓝 0))\n    {μ ν : ℕ → Law p} (hμ : ∀ᶠ i in atTop, atParam p (s i) (x i) (μ i))\n    (hν : ∀ᶠ i in atTop, atParam p (s i) (y i) (ν i)) :\n    Tendsto (fun i ↦ levyProkhorovDist (μ i : Measure (Seq p)) (ν i : Measure (Seq p)))\n      atTop (𝓝 0)",
+        "coverage": "new",
+        "node": "compact-test",
+        "requires": [
+          "extract-lines",
+          "separable"
+        ]
+      },
+      {
+        "id": "asymptotic-equicontinuity",
+        "name": "Curve745.asymptotic_equicontinuity",
+        "signature": "{p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 3/2 < p.toReal)\n    (K : Set ℝ) (hK : IsCompact K) (ε : ℝ) (hε : 0 < ε) :\n    ∃ δ : ℝ, 0 < δ ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ x ∈ K, ∀ y : ℝ, dist x y < δ →\n      ∀ μ ν : Law p, atParam p n x μ → atParam p n y ν →\n      levyProkhorovDist (μ : Measure (Seq p)) (ν : Measure (Seq p)) < ε",
+        "coverage": "new",
+        "node": "asymptotic-equicontinuity",
+        "requires": [
+          "compact-test"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "grid",
+        "declarations": [
+          "inside-independent",
+          "index-param",
+          "rational-subsequence"
+        ],
+        "estimated_lines": 23
+      },
+      {
+        "id": "windows",
+        "declarations": [
+          "window-close",
+          "window-count",
+          "eligible-at"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "rounding",
+        "declarations": [
+          "scale-product",
+          "round-interval",
+          "round-valid",
+          "round-error"
+        ],
+        "estimated_lines": 29
+      },
+      {
+        "id": "inverse",
+        "declarations": [
+          "round-exact"
+        ],
+        "estimated_lines": 5
+      },
+      {
+        "id": "moving",
+        "declarations": [
+          "moving-window",
+          "round-limit"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "compare",
+        "declarations": [
+          "level-gap",
+          "round-mean"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "test",
+        "declarations": [
+          "test-round",
+          "test-error",
+          "level-limit"
+        ],
+        "estimated_lines": 64
+      },
+      {
+        "id": "bound",
+        "declarations": [
+          "limit-lipschitz"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "unique",
+        "declarations": [
+          "extension-unique",
+          "tends-extends"
+        ],
+        "estimated_lines": 29
+      },
+      {
+        "id": "extract",
+        "declarations": [
+          "extract"
+        ],
+        "estimated_lines": 9
+      },
+      {
+        "id": "extend",
+        "declarations": [
+          "extension-exists",
+          "extend-grid"
+        ],
+        "estimated_lines": 23
+      },
+      {
+        "id": "canonical",
+        "declarations": [
+          "line-independent",
+          "line-specified",
+          "line-lipschitz"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "mirror",
+        "declarations": [
+          "mirror",
+          "lift-limit"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "lift",
+        "declarations": [
+          "coords-inj",
+          "line-transfer"
+        ],
+        "estimated_lines": 23
+      },
+      {
+        "id": "continuous",
+        "declarations": [
+          "continuous-of-moving",
+          "line-continuous"
+        ],
+        "estimated_lines": 30
+      },
+      {
+        "id": "uniform",
+        "declarations": [
+          "uniform-of-moving",
+          "compact-both-models"
+        ],
+        "estimated_lines": 35
+      },
+      {
+        "id": "combine",
+        "declarations": [
+          "upgrade",
+          "extract-lines",
+          "universal-lines"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "criterion",
+        "declarations": [
+          "grid-iff-prefix",
+          "criterion",
+          "full-criterion"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "near",
+        "declarations": [
+          "compact-test",
+          "asymptotic-equicontinuity"
+        ],
+        "estimated_lines": 38
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "rational-subsequence": {
+          "spec": "CurveTarget.rationalSelection",
+          "scope": "exact"
+        },
+        "round-error": {
+          "spec": "CurveTarget.rounding",
+          "scope": "exact"
+        },
+        "round-exact": {
+          "spec": "CurveTarget.recover",
+          "scope": "exact"
+        },
+        "level-gap": {
+          "spec": "CurveTarget.layerGap",
+          "scope": "exact"
+        },
+        "limit-lipschitz": {
+          "spec": "CurveTarget.limitBound",
+          "scope": "exact"
+        },
+        "extend-grid": {
+          "spec": "CurveTarget.extension",
+          "scope": "exact"
+        },
+        "line-lipschitz": {
+          "spec": "CurveTarget.lipschitz",
+          "scope": "exact"
+        },
+        "line-transfer": {
+          "spec": "CurveTarget.transfer",
+          "scope": "exact"
+        },
+        "line-continuous": {
+          "spec": "CurveTarget.continuousCurve",
+          "scope": "exact"
+        },
+        "compact-both-models": {
+          "spec": "CurveTarget.uniformBoth",
+          "scope": "exact"
+        },
+        "extract-lines": {
+          "spec": "CurveTarget.extraction",
+          "scope": "exact"
+        },
+        "universal-lines": {
+          "spec": "CurveTarget.universal",
+          "scope": "exact"
+        },
+        "criterion": {
+          "spec": "CurveTarget.criterion",
+          "scope": "exact"
+        },
+        "full-criterion": {
+          "spec": "CurveTarget.full",
+          "scope": "exact"
+        },
+        "compact-test": {
+          "spec": "CurveTarget.closeLaws",
+          "scope": "exact"
+        },
+        "asymptotic-equicontinuity": {
+          "spec": "CurveTarget.equicontinuity",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

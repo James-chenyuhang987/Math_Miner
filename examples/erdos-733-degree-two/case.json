@@ -1,0 +1,2535 @@
+{
+  "version": 1,
+  "title": "Erdős #733 · 每点至多属于两条大直线时的精确增长常数",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://www.renyi.hu/~p_erdos/1981-16.pdf#page=12"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://www.renyi.hu/~p_erdos/1942-02.pdf#page=1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "用最大正方形分解 N=m⁶ 的一份分拆。",
+      "argument": "以最大正方形边长和粗略分组作为公共信息，将同一组的两份分拆分别放进主线与副线。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "strip-height",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "去零并将其他部件减一后，高度函数左移一项。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.strip_height。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "strip-sum",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "减去的总量等于正部件个数。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.strip_sum。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "range-zero",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "0 到 k 的多重集可写成 0 与 1 到 k 的并。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.range_zero。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "strip-card",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "新部件数等于原部件数减去零项数。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.strip_card。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "zero-strip",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "当 k 为零时只能出现零部件。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.zero_strip。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "strip-bound",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "剥去一层使最大许可部件也减少一。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.strip_bound。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pair-count",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "有限参数集若到主副线合并列表的映射为单射，则其基数不超过 h(n)。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.pair_count。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sandwich",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "每个 n 都有 1≤h(n)≤f(n)，且列表族有限。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.sandwich。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "upper",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "h(n)≤p(2n)。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.upper。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "part-log-limit",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "log p(n)/√n→π√(2/3)。",
+      "argument": "复用 partition-growth 中的 PartitionGrowth.log_limit。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "part-one-le",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "任意自然数至少有一个分拆。",
+      "argument": "复用 partition-growth 中的 PartitionGrowth.one_le。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bound",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "分子 log f(n) 单调，a(n) 非负且全体有统一上界。",
+      "argument": "复用 erdos-733-profile 中的 Profile733.bound。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bracket",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "对每个 n≥s(N)，存在 i≥N 使 s(i)≤n<s(i+1)。",
+      "argument": "复用 erdos-733-profile 中的 Profile733.bracket。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "log-ratio-eq",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "正点数上，数量比的对数等于两种计数的对数差。",
+      "argument": "复用 erdos-733-pencil 中的 Pencil733.log_ratio_eq。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pencil-limit",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "log g(n)/√n→C。",
+      "argument": "复用 erdos-733-pencil 中的 Pencil733.pencil_limit。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "height-le",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "statement": "高度 H(S,i) 计数多重集 S 中大于 i 的项。",
+      "argument": "过滤后项数不增。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "jump",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "statement": "H(S,i) 与 H(S,i+1) 的差是 i+1 的重数。",
+      "argument": "对部件逐项比较。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "square-side",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "存在 k 使大于 k 的部件至多 k 个，不小于 k 的部件至少 k 个。",
+      "argument": "取满足 H(S,k)≤k 的最小下标。",
+      "proof_dependencies": [
+        "height-le",
+        "jump"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "split-square",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "任意输入可写成 k 行各加 k 格后的多重集与下部 V 的并，V 中每项至多为 k。",
+      "argument": "取全部严格大于 k 的部件，再补足若干个 k。减去 k 得长为 k 的右侧行长 U，允许有零。",
+      "proof_dependencies": [
+        "square-side"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cost-square",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "右侧面积、下部面积、正方形面积相加等于总面积。",
+      "argument": "逐项求和，U 恰有 k 项。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "height-anti",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "高度随阈值单调不增。",
+      "argument": "提高阈值只会删掉部件。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "columns-step",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "前 k+1 个列高中，去掉首列等价于对各行剥去一格。",
+      "argument": "分离下标 0，再用高度平移。",
+      "proof_dependencies": [
+        "range-zero",
+        "strip-height"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "columns-sum",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          37,
+          37
+        ]
+      },
+      "statement": "当各行不超过 k 时，前 k 列的高度之和等于总面积。",
+      "argument": "按列数归纳，删去首列后面积恰减少首列高度。",
+      "proof_dependencies": [
+        "columns-step",
+        "strip-bound",
+        "strip-sum",
+        "zero-strip"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "head-max",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          38,
+          38
+        ]
+      },
+      "statement": "首列高度是所有列高的上界。",
+      "argument": "使用高度单调性。",
+      "proof_dependencies": [
+        "height-anti"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "column-recovery",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          39,
+          39
+        ]
+      },
+      "statement": "相同列高多重集可以恢复全部正行长。",
+      "argument": "首列都取最大值。移除首列后归纳，利用剥去后的总行数还原零项。",
+      "proof_dependencies": [
+        "columns-step",
+        "head-max",
+        "strip-bound",
+        "strip-card"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "columns-inj",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          40,
+          40
+        ]
+      },
+      "statement": "若还知道原行数，则可恢复包括零项的全部行长。",
+      "argument": "原行数减去正行数便是零项重数。",
+      "proof_dependencies": [
+        "column-recovery",
+        "strip-card"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "card-weight",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "每个部件至少有 b 格时，b 乘部件数不超过总面积。",
+      "argument": "逐项求和。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "arm-bounds",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "U 中各项至多为 N，V 中各项为正，且至多有 N 个。",
+      "argument": "利用输入分拆的正性与面积公式。",
+      "proof_dependencies": [
+        "card-weight",
+        "cost-square"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tag-mass",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "给右侧前 N 列高度 j 编码为 2j，给下部行长 j 编码为 2j−1。所有标签不超过 2k，总和不超过 2(N−k²)。",
+      "argument": "正的下部行长保证奇数编码有效。标签总数至多 2N，允许零值。",
+      "proof_dependencies": [
+        "arm-bounds",
+        "columns-sum",
+        "cost-square",
+        "height-le"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "split-tags",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "偶数标签恰好来自右侧。",
+      "argument": "下部行长严格为正，故减一不会在自然数中截断。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "recover-tags",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "知道 k 和所有标签即可恢复原分拆。",
+      "argument": "分离奇偶项，偶数项除二后恢复 U，奇数项加一除二后恢复 V。",
+      "proof_dependencies": [
+        "arm-bounds",
+        "columns-inj",
+        "split-tags"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "side-le",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "正方形边长 k 不超过 m³。",
+      "argument": "利用 k²≤m⁶。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "unmod",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          50,
+          50
+        ]
+      },
+      "statement": "在闭区间 0 到 R 中，模 R+1 相同意味着数值相同。",
+      "argument": "用来核对 Fin 编码范围。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "key-count",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "statement": "公共信息的可能数为 L(m)=(2m⁶+1)^(3m²+2)。",
+      "argument": "编码 k、每个小于 m² 的标签的重数，以及大标签在阈值 0,m,…,2m³ 处的高度。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "aligned",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          52,
+          52
+        ]
+      },
+      "statement": "同组的 k、小标签重数和各指定高度相等。",
+      "argument": "每个字段都没有超出取值范围。",
+      "proof_dependencies": [
+        "height-le",
+        "side-le",
+        "unmod"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "high-inj",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          53,
+          53
+        ]
+      },
+      "statement": "同组内保留所有至少为 m² 的标签即可无损恢复。",
+      "argument": "用公共信息补回小标签。",
+      "proof_dependencies": [
+        "aligned"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "shift-height",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          54,
+          54
+        ]
+      },
+      "statement": "所有标签减去 m 后，高度阈值增加 m。",
+      "argument": "直接检查自然数减法的截断。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "dominance",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          55,
+          55
+        ]
+      },
+      "statement": "同组内取第二份大标签全部减 m，得到的每层高度不超过第一份的大标签高度。",
+      "argument": "阈值 i 与 i+m 之间总有一个被记录的 m 的倍数。超过最大标签时高度为零。",
+      "proof_dependencies": [
+        "aligned",
+        "height-anti",
+        "shift-height",
+        "side-le"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "high-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          59,
+          59
+        ]
+      },
+      "statement": "大标签的个数不超过 2m⁴。",
+      "argument": "每个大标签至少为 m²，总面积至多为 2m⁶。",
+      "proof_dependencies": [
+        "card-weight"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "main-cost",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          60,
+          60
+        ]
+      },
+      "statement": "取 2k+3 条主线，主线的固定费用为 2k²+11k+12。",
+      "argument": "展开二项式系数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "afford",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          61,
+          61
+        ]
+      },
+      "statement": "主线使用第一份大标签，副线使用第二份大标签分别减 m，副线基数取 m+3。所需点数不超过 B(m)=2m⁶+40m⁵。",
+      "argument": "主线的 2k² 与标签总和合计至多 2m⁶。副线额外费用至多 (m+3)·2m⁴，剩余项用 k≤m³ 控制。",
+      "proof_dependencies": [
+        "high-bound",
+        "main-cost",
+        "side-le"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "shift-back",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          62,
+          62
+        ]
+      },
+      "statement": "副线大小等于第二份大标签加 3。",
+      "argument": "因标签至少为 m² 且 m²≥m，先减 m 再加 m+3 无损。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "discern",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          63,
+          63
+        ]
+      },
+      "statement": "副线大小至多 2k+3，主线大小至少 2k+5。",
+      "argument": "过滤主副线的合并列表，恰好取出副线。",
+      "proof_dependencies": [
+        "shift-back"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "high-big",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          64,
+          64
+        ]
+      },
+      "statement": "从主线大小列表可恢复第一份大标签。",
+      "argument": "去掉统一偏移后用列高恢复正部件，大标签均为正。",
+      "proof_dependencies": [
+        "column-recovery"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pair-inj",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          65,
+          65
+        ]
+      },
+      "statement": "同组内任意有序输入对的合并列表编码为单射。",
+      "argument": "先恢复副线，再消去副线多重集并恢复主线。两份小标签均由公共信息补齐。",
+      "proof_dependencies": [
+        "discern",
+        "high-big",
+        "high-inj"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "double-family",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          66,
+          66
+        ]
+      },
+      "statement": "若一组有 T 份互异标签，则至少有 T² 份受限列表。",
+      "argument": "同组内任取有序对，利用逐层支配条件和费用公式调用平面构造。",
+      "proof_dependencies": [
+        "afford",
+        "dominance",
+        "pair-count",
+        "pair-inj"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "large-fiber",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          67,
+          67
+        ]
+      },
+      "statement": "有限集合按键分组后，最大组的大小至少为平均大小。",
+      "argument": "用实数商避免向下取整。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fiber-design",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          68,
+          68
+        ]
+      },
+      "statement": "存在一组可恢复标签，其数量乘以 L(m) 至少为 p(m⁶)。",
+      "argument": "对每份分拆选择一种正方形分解，按上述公共信息分组。",
+      "proof_dependencies": [
+        "aligned",
+        "key-count",
+        "large-fiber",
+        "recover-tags",
+        "split-square",
+        "tag-mass"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "finite-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          69,
+          69
+        ]
+      },
+      "statement": "m≥1 且 n≥B(m) 时，p(m⁶)²≤L(m)²h(n)。",
+      "argument": "在所选的一组中任取有序对，点数不足 n 时可补点。",
+      "proof_dependencies": [
+        "double-family",
+        "fiber-design"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "log-cost",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          73,
+          73
+        ]
+      },
+      "statement": "log L(m)/m³ 趋于零。",
+      "argument": "上界取 5(log 3+6 log m)/m。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "budget-scale",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          74,
+          74
+        ]
+      },
+      "statement": "√B(m+1)/m³ 趋于 √2。",
+      "argument": "除以 m⁶ 后再开方。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "growth-scale",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          75,
+          75
+        ]
+      },
+      "statement": "log p(m⁶)/m³ 趋于 C。",
+      "argument": "在分拆渐近式中代入 m⁶。",
+      "proof_dependencies": [
+        "part-log-limit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lower-scale",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          76,
+          76
+        ]
+      },
+      "statement": "2(log p(m⁶)−log L(m))/√B(m+1) 趋于 C√2。",
+      "argument": "分子分母同时除以 m³。",
+      "proof_dependencies": [
+        "budget-scale",
+        "growth-scale",
+        "log-cost"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "log-estimate",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          77,
+          77
+        ]
+      },
+      "statement": "log h(n) 至少为 2(log p(m⁶)−log L(m))。",
+      "argument": "核对所有对数参数为正后对有限界取对数。",
+      "proof_dependencies": [
+        "finite-bound",
+        "part-one-le",
+        "sandwich"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "allowance-strict",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          78,
+          78
+        ]
+      },
+      "statement": "点数预算 B(m) 严格递增。",
+      "argument": "两个正系数幂函数均严格递增。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lower-eventually",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          79,
+          79
+        ]
+      },
+      "statement": "任意小于 C√2 的常数最终都小于 log h(n)/√n。",
+      "argument": "取 B(m)≤n<B(m+1)，用后一端点的平方根控制分母。",
+      "proof_dependencies": [
+        "allowance-strict",
+        "bracket",
+        "log-estimate",
+        "lower-scale"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "upper-scale",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          80,
+          80
+        ]
+      },
+      "statement": "log p(2n)/√n 趋于 C√2。",
+      "argument": "在分拆渐近式中代入 2n。",
+      "proof_dependencies": [
+        "part-log-limit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "exact-limit",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          81,
+          81
+        ]
+      },
+      "statement": "log h(n)/√n 趋于 C√2。",
+      "argument": "用受限列表的 p(2n) 上界与上一步下界夹逼。",
+      "proof_dependencies": [
+        "lower-eventually",
+        "sandwich",
+        "upper",
+        "upper-scale"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "improved",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          85,
+          85
+        ]
+      },
+      "statement": "C<C√2。",
+      "argument": "C 正且 √2>1。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rate-compare",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          86,
+          86
+        ]
+      },
+      "statement": "受限列表数不超过全部列表数。",
+      "argument": "两者都为正，取对数保序。",
+      "proof_dependencies": [
+        "sandwich"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "full-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          87,
+          87
+        ]
+      },
+      "statement": "全部列表的归一化对数下极限至少为 C√2。",
+      "argument": "用受限子族极限和已知全局上界。",
+      "proof_dependencies": [
+        "bound",
+        "exact-limit",
+        "rate-compare"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "full-growth",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          88,
+          88
+        ]
+      },
+      "statement": "每个 c<C√2 最终都有 f(n)>exp(c√n)。",
+      "argument": "从已证明的最终下界取指数。",
+      "proof_dependencies": [
+        "lower-eventually",
+        "rate-compare",
+        "sandwich"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "full-not-pencil",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          89,
+          89
+        ]
+      },
+      "statement": "全体列表不可能以 C 为归一化对数极限。",
+      "argument": "若收敛到 C，下极限与更强下界矛盾。",
+      "proof_dependencies": [
+        "full-bound",
+        "improved"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ratio-gap",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          90,
+          90
+        ]
+      },
+      "statement": "全体列表数与共点列表数之比的归一化对数下极限至少为 C√2−C。",
+      "argument": "以受限列表下界减去共点列表的已知极限。",
+      "proof_dependencies": [
+        "bound",
+        "exact-limit",
+        "log-ratio-eq",
+        "pencil-limit",
+        "rate-compare"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ratio-not-zero",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          91,
+          91
+        ]
+      },
+      "statement": "第 29 批提出的比值趋零条件不成立。",
+      "argument": "下极限严格为正。",
+      "proof_dependencies": [
+        "improved",
+        "ratio-gap"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "evaluate",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          92,
+          92
+        ]
+      },
+      "statement": "C√2=2π/√3。",
+      "argument": "化简正平方根。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "value",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          93,
+          93
+        ]
+      },
+      "statement": "受限列表的归一化对数极限为 2π/√3。",
+      "argument": "代入化简后的常数。",
+      "proof_dependencies": [
+        "evaluate",
+        "exact-limit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "value-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          94,
+          94
+        ]
+      },
+      "statement": "全部列表的归一化对数下极限至少为 2π/√3。",
+      "argument": "代入化简后的常数。",
+      "proof_dependencies": [
+        "evaluate",
+        "full-bound"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "gap-positive",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          95,
+          95
+        ]
+      },
+      "statement": "上述比值的归一化对数下极限严格大于 1。",
+      "argument": "用 C<2.58 和 2π/√3>3.6 验证。",
+      "proof_dependencies": [
+        "evaluate",
+        "ratio-gap"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "split-square",
+    "cost-square",
+    "columns-inj",
+    "tag-mass",
+    "recover-tags",
+    "dominance",
+    "double-family",
+    "finite-bound",
+    "log-cost",
+    "lower-eventually",
+    "improved",
+    "full-growth",
+    "full-not-pencil",
+    "ratio-gap",
+    "ratio-not-zero",
+    "value",
+    "value-bound",
+    "gap-positive"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "modules": [
+      "Miner733.Drawings",
+      "Miner733.Profiles",
+      "Miner733.Estimates"
+    ],
+    "module_license": "LICENSE.upstream",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Filter Set EuclideanGeometry Erdos733 Erdos211 Miner733 Lower733 Profile733 Pencil733 Cross733 Square733\nopen scoped Topology Classical",
+    "verified_modules": {
+      "PriorUpper": {
+        "case": "erdos-733",
+        "declarations": [
+          "all-rich-lines",
+          "erdos-733"
+        ],
+        "solution_sha256": "c90d622092f4faece8936a341ee6c175e32f128ad363c7177bb54f96d187b414",
+        "sha256": "9004d39befaa886ace5363da6256b37b5eb5099ff3eb6fc7f5becaa3c1cde5ba"
+      },
+      "PriorLower": {
+        "case": "erdos-733-lower",
+        "declarations": [
+          "extend",
+          "recover",
+          "one-le",
+          "finite-both",
+          "envelope",
+          "rate-lower"
+        ],
+        "solution_sha256": "7114bee7a25543aa076830ff988bb40193c943b16d923c0cc434b74ba0b82537",
+        "sha256": "aadbf831aa5f3ecb5075cb2e575b4f1766ba47f2a112eeffa8e875242296c37a"
+      },
+      "PriorGrowth": {
+        "case": "partition-growth",
+        "declarations": [
+          "log-limit",
+          "one-le"
+        ],
+        "solution_sha256": "2c190f475de3e2af1a4e10a977578200f479be187dfb0a30cd980830108b4ae5",
+        "sha256": "eb3ce00f4f430aa52870e8fb47f772f874eb4f68ad04227d20ffec1c9421e461"
+      },
+      "PriorProfile": {
+        "case": "erdos-733-profile",
+        "declarations": [
+          "core-inj",
+          "limit-interval",
+          "bound"
+        ],
+        "solution_sha256": "1cf0f4643c46f870e1d8bcbfb8ec86350cadc8245b24fd20eecac52d4fec8ade",
+        "sha256": "624fb357c7b11a50116d82f22981b638df4c162b00354bc63cfa842fb99d5e46"
+      },
+      "PriorPencil": {
+        "case": "erdos-733-pencil",
+        "declarations": [
+          "pencil-limit",
+          "encode-inj",
+          "fresh-ray",
+          "add-ray",
+          "log-ratio-eq"
+        ],
+        "solution_sha256": "471ab3b98103c08b9474a35c1a0c3d3ac0fab07e905f8648b1ba85a278f06ef2",
+        "sha256": "e7c4577fa83e8e827d27e4e70c01c4e6f8886414c4f27d1a81f9867347999414"
+      },
+      "PriorCross": {
+        "case": "erdos-733-crossings",
+        "declarations": [
+          "pair-count",
+          "upper",
+          "sandwich",
+          "pad"
+        ],
+        "solution_sha256": "404a9bd0148d1e16a9730719516e46f47877ff8dbd4f5d20087061a43f357ee0",
+        "sha256": "5841b32c3093fce558b61df0fa29930b23918546eb39d355f2859faa1d535e1d"
+      }
+    },
+    "shared_modules": {
+      "Miner733.Drawings": "erdos-733",
+      "Miner733.Profiles": "erdos-733",
+      "Miner733.Estimates": "erdos-733"
+    },
+    "declarations": [
+      {
+        "id": "strip-height",
+        "name": "Square733.use_strip_height",
+        "signature": "(M : Multiset ℕ) (i : ℕ) :\n    height (stripOne M) i = height M (i+1)",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.strip_height",
+        "term": "Cross733.strip_height M i",
+        "references": [
+          "erdos-733-crossings/strip-height"
+        ],
+        "node": "strip-height"
+      },
+      {
+        "id": "strip-sum",
+        "name": "Square733.use_strip_sum",
+        "signature": "(M : Multiset ℕ) :\n    (stripOne M).sum + height M 0 = M.sum",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.strip_sum",
+        "term": "Cross733.strip_sum M",
+        "references": [
+          "erdos-733-crossings/strip-sum"
+        ],
+        "node": "strip-sum"
+      },
+      {
+        "id": "range-zero",
+        "name": "Square733.use_range_zero",
+        "signature": "(k : ℕ) :\n    Multiset.range (k+1) = 0 ::ₘ (Multiset.range k).map Nat.succ",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.range_zero",
+        "term": "Cross733.range_zero k",
+        "references": [
+          "erdos-733-crossings/range-zero"
+        ],
+        "node": "range-zero"
+      },
+      {
+        "id": "strip-card",
+        "name": "Square733.use_strip_card",
+        "signature": "(M : Multiset ℕ) :\n    (stripOne M).card = height M 0 ∧ M.card = (stripOne M).card + M.count 0",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.strip_card",
+        "term": "Cross733.strip_card M",
+        "references": [
+          "erdos-733-crossings/strip-card"
+        ],
+        "node": "strip-card"
+      },
+      {
+        "id": "zero-strip",
+        "name": "Square733.use_zero_strip",
+        "signature": "{M : Multiset ℕ} (hm : ∀ j ∈ M, j ≤ 0) :\n    M = Multiset.replicate M.card 0 ∧ M.sum = 0",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.zero_strip",
+        "term": "Cross733.zero_strip hm",
+        "references": [
+          "erdos-733-crossings/zero-strip"
+        ],
+        "node": "zero-strip"
+      },
+      {
+        "id": "strip-bound",
+        "name": "Square733.use_strip_bound",
+        "signature": "{M : Multiset ℕ} {k : ℕ} (hm : ∀ j ∈ M, j ≤ k+1) :\n    ∀ j ∈ stripOne M, j ≤ k",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.strip_bound",
+        "term": "Cross733.strip_bound hm",
+        "references": [
+          "erdos-733-crossings/strip-bound"
+        ],
+        "node": "strip-bound"
+      },
+      {
+        "id": "pair-count",
+        "name": "Square733.use_pair_count",
+        "signature": "{T : Type} [Fintype T] {n k v : ℕ} (hv : 3 ≤ v)\n    (A B : T → Multiset ℕ)\n    (ha : ∀ t, ∀ j ∈ A t, j ≤ k) (hb : ∀ t, ∀ j ∈ B t, j ≤ k)\n    (hh : ∀ t i, height (B t) i ≤ height (A t) i)\n    (hn : ∀ t, bill k v (A t) (B t) ≤ n)\n    (hi : Function.Injective fun t => small v (B t) + big k (A t)) : Fintype.card T ≤ g n",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.pair_count",
+        "term": "Cross733.pair_count hv A B ha hb hh hn hi",
+        "references": [
+          "erdos-733-crossings/pair-count"
+        ],
+        "node": "pair-count"
+      },
+      {
+        "id": "sandwich",
+        "name": "Square733.use_sandwich",
+        "signature": "(n : ℕ) :\n    (boundedLists n).Finite ∧ 1 ≤ g n ∧ g n ≤ f n",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.sandwich",
+        "term": "Cross733.sandwich n",
+        "references": [
+          "erdos-733-crossings/sandwich"
+        ],
+        "node": "sandwich"
+      },
+      {
+        "id": "upper",
+        "name": "Square733.use_upper",
+        "signature": "(n : ℕ) : g n ≤ Fintype.card (2*n).Partition",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.upper",
+        "term": "Cross733.upper n",
+        "references": [
+          "erdos-733-crossings/upper"
+        ],
+        "node": "upper"
+      },
+      {
+        "id": "part-log-limit",
+        "name": "Square733.use_part_log_limit",
+        "signature": ":\n    Tendsto (fun n : ℕ => Real.log (PartitionGrowth.p n) / Real.sqrt n) atTop\n      (𝓝 (Real.pi * Real.sqrt (2 / 3)))",
+        "coverage": "reuse",
+        "reuse_from": "PartitionGrowth.log_limit",
+        "term": "PartitionGrowth.log_limit",
+        "references": [
+          "partition-growth/log-limit"
+        ],
+        "node": "part-log-limit"
+      },
+      {
+        "id": "part-one-le",
+        "name": "Square733.use_part_one_le",
+        "signature": "(n : ℕ) : 1 ≤ PartitionGrowth.p n",
+        "coverage": "reuse",
+        "reuse_from": "PartitionGrowth.one_le",
+        "term": "PartitionGrowth.one_le n",
+        "references": [
+          "partition-growth/one-le"
+        ],
+        "node": "part-one-le"
+      },
+      {
+        "id": "bound",
+        "name": "Square733.use_bound",
+        "signature": ":\n    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 0 ≤ rate n ∧ rate n ≤ C",
+        "coverage": "reuse",
+        "reuse_from": "Profile733.bound",
+        "term": "Profile733.bound",
+        "references": [
+          "erdos-733-profile/bound"
+        ],
+        "node": "bound"
+      },
+      {
+        "id": "bracket",
+        "name": "Square733.use_bracket",
+        "signature": "{s : ℕ → ℕ} (hs : StrictMono s)\n    {N n : ℕ} (hn : s N ≤ n) : ∃ i ≥ N, s i ≤ n ∧ n < s (i+1)",
+        "coverage": "reuse",
+        "reuse_from": "Profile733.bracket",
+        "term": "Profile733.bracket hs hn",
+        "references": [
+          "erdos-733-profile/bracket"
+        ],
+        "node": "bracket"
+      },
+      {
+        "id": "log-ratio-eq",
+        "name": "Square733.use_log_ratio_eq",
+        "signature": "{n : ℕ} (hn : 0 < n) :\n    Real.log ((f n : ℝ) / (pencils n).ncard) / Real.sqrt n =\n      rate n - Real.log (pencils n).ncard / Real.sqrt n",
+        "coverage": "reuse",
+        "reuse_from": "Pencil733.log_ratio_eq",
+        "term": "Pencil733.log_ratio_eq hn",
+        "references": [
+          "erdos-733-pencil/log-ratio-eq"
+        ],
+        "node": "log-ratio-eq"
+      },
+      {
+        "id": "pencil-limit",
+        "name": "Square733.use_pencil_limit",
+        "signature": ":\n    Tendsto (fun n : ℕ => Real.log (pencils n).ncard / Real.sqrt n) atTop\n      (𝓝 (Real.pi * Real.sqrt (2 / 3)))",
+        "coverage": "reuse",
+        "reuse_from": "Pencil733.pencil_limit",
+        "term": "Pencil733.pencil_limit",
+        "references": [
+          "erdos-733-pencil/pencil-limit"
+        ],
+        "node": "pencil-limit"
+      },
+      {
+        "id": "height-le",
+        "name": "Square733.height_le",
+        "signature": "(S : Multiset ℕ) (j : ℕ) : height S j ≤ S.card",
+        "coverage": "new",
+        "node": "height-le"
+      },
+      {
+        "id": "jump",
+        "name": "Square733.jump",
+        "signature": "(S : Multiset ℕ) (i : ℕ) :\n    height S i = height S (i+1) + S.count (i+1)",
+        "coverage": "new",
+        "node": "jump"
+      },
+      {
+        "id": "square-side",
+        "name": "Square733.square_side",
+        "signature": "(S : Multiset ℕ) :\n    ∃ k : ℕ, height S k ≤ k ∧ k ≤ height S k + S.count k",
+        "coverage": "bridge",
+        "node": "square-side",
+        "references": [
+          "Nat.find_min"
+        ],
+        "requires": [
+          "height-le",
+          "jump"
+        ]
+      },
+      {
+        "id": "split-square",
+        "name": "Square733.split_square",
+        "signature": "(S : Multiset ℕ) : ∃ k U V, rectangle S k U V",
+        "coverage": "new",
+        "node": "split-square",
+        "requires": [
+          "square-side"
+        ]
+      },
+      {
+        "id": "cost-square",
+        "name": "Square733.cost_square",
+        "signature": "{S U V : Multiset ℕ} {k : ℕ} (h : rectangle S k U V) :\n    k^2 + U.sum + V.sum = S.sum",
+        "coverage": "new",
+        "node": "cost-square"
+      },
+      {
+        "id": "height-anti",
+        "name": "Square733.height_anti",
+        "signature": "(M : Multiset ℕ) : Antitone (height M)",
+        "coverage": "new",
+        "node": "height-anti"
+      },
+      {
+        "id": "columns-step",
+        "name": "Square733.columns_step",
+        "signature": "(k : ℕ) (M : Multiset ℕ) :\n    columns (k+1) M = height M 0 ::ₘ columns k (stripOne M)",
+        "coverage": "new",
+        "node": "columns-step",
+        "requires": [
+          "range-zero",
+          "strip-height"
+        ]
+      },
+      {
+        "id": "columns-sum",
+        "name": "Square733.columns_sum",
+        "signature": "{k : ℕ} {M : Multiset ℕ} (h : ∀ j ∈ M, j ≤ k) :\n    (columns k M).sum = M.sum",
+        "coverage": "new",
+        "node": "columns-sum",
+        "requires": [
+          "columns-step",
+          "strip-bound",
+          "strip-sum",
+          "zero-strip"
+        ]
+      },
+      {
+        "id": "head-max",
+        "name": "Square733.head_max",
+        "signature": "{k i : ℕ} {M : Multiset ℕ} (h : i ∈ columns k M) :\n    i ≤ height M 0",
+        "coverage": "new",
+        "node": "head-max",
+        "requires": [
+          "height-anti"
+        ]
+      },
+      {
+        "id": "column-recovery",
+        "name": "Square733.column_recovery",
+        "signature": "{k : ℕ} {M N : Multiset ℕ}\n    (hm : ∀ j ∈ M, j ≤ k) (hn : ∀ j ∈ N, j ≤ k)\n    (he : columns k M = columns k N) : M.filter (0 < ·) = N.filter (0 < ·)",
+        "coverage": "new",
+        "node": "column-recovery",
+        "requires": [
+          "columns-step",
+          "head-max",
+          "strip-bound",
+          "strip-card"
+        ]
+      },
+      {
+        "id": "columns-inj",
+        "name": "Square733.columns_inj",
+        "signature": "{k : ℕ} {M N : Multiset ℕ}\n    (hm : ∀ j ∈ M, j ≤ k) (hn : ∀ j ∈ N, j ≤ k) (hc : M.card=N.card)\n    (he : columns k M = columns k N) : M=N",
+        "coverage": "new",
+        "node": "columns-inj",
+        "requires": [
+          "column-recovery",
+          "strip-card"
+        ]
+      },
+      {
+        "id": "card-weight",
+        "name": "Square733.card_weight",
+        "signature": "{S : Multiset ℕ} {b : ℕ} (h : ∀ j ∈ S, b ≤ j) :\n    b * S.card ≤ S.sum",
+        "coverage": "bridge",
+        "node": "card-weight",
+        "references": [
+          "Multiset.sum_map_le_sum_map"
+        ]
+      },
+      {
+        "id": "arm-bounds",
+        "name": "Square733.arm_bounds",
+        "signature": "{N k : ℕ} {q : N.Partition} {U V : Multiset ℕ}\n    (h : rectangle q.parts k U V) :\n    (∀ j ∈ U, j ≤ N) ∧ (∀ j ∈ V, 0 < j) ∧ V.card ≤ N",
+        "coverage": "new",
+        "node": "arm-bounds",
+        "requires": [
+          "card-weight",
+          "cost-square"
+        ]
+      },
+      {
+        "id": "tag-mass",
+        "name": "Square733.tag_mass",
+        "signature": "{N k : ℕ} {q : N.Partition} {U V : Multiset ℕ}\n    (h : rectangle q.parts k U V) : admissible N k (tags N U V)",
+        "coverage": "new",
+        "node": "tag-mass",
+        "requires": [
+          "arm-bounds",
+          "columns-sum",
+          "cost-square",
+          "height-le"
+        ]
+      },
+      {
+        "id": "split-tags",
+        "name": "Square733.split_tags",
+        "signature": "{N : ℕ} {U V : Multiset ℕ} (hv : ∀ j ∈ V, 0 < j) :\n    (tags N U V).filter (fun j => j%2=0) = (columns N U).map (fun j => 2*j)",
+        "coverage": "new",
+        "node": "split-tags"
+      },
+      {
+        "id": "recover-tags",
+        "name": "Square733.recover_tags",
+        "signature": "{N k : ℕ} {q r : N.Partition} {U V W Z : Multiset ℕ}\n    (h : rectangle q.parts k U V) (h' : rectangle r.parts k W Z)\n    (he : tags N U V = tags N W Z) : q = r",
+        "coverage": "new",
+        "node": "recover-tags",
+        "requires": [
+          "arm-bounds",
+          "columns-inj",
+          "split-tags"
+        ]
+      },
+      {
+        "id": "side-le",
+        "name": "Square733.side_le",
+        "signature": "{m k : ℕ} {M : Multiset ℕ} (h : admissible (m^6) k M) :\n    k ≤ m^3 ∧ k ≤ 2*m^6",
+        "coverage": "new",
+        "node": "side-le"
+      },
+      {
+        "id": "unmod",
+        "name": "Square733.unmod",
+        "signature": "{R a b : ℕ} (ha : a ≤ R) (hb : b ≤ R)\n    (he : Fin.ofNat (R+1) a = Fin.ofNat (R+1) b) : a=b",
+        "coverage": "bridge",
+        "node": "unmod",
+        "references": [
+          "Nat.mod_eq_of_lt"
+        ]
+      },
+      {
+        "id": "key-count",
+        "name": "Square733.key_count",
+        "signature": "(m : ℕ) : Fintype.card (Key m) = loss m",
+        "coverage": "bridge",
+        "node": "key-count",
+        "references": [
+          "Fintype.card_fun"
+        ]
+      },
+      {
+        "id": "aligned",
+        "name": "Square733.aligned",
+        "signature": "{m k l : ℕ} {M N : Multiset ℕ} (hM : admissible (m^6) k M)\n    (hN : admissible (m^6) l N) (he : key m k M = key m l N) :\n    k=l ∧ (∀ i < m^2, M.count i = N.count i) ∧\n      ∀ i ≤ 2*m^2, height (high m M) (i*m) = height (high m N) (i*m)",
+        "coverage": "new",
+        "node": "aligned",
+        "requires": [
+          "height-le",
+          "side-le",
+          "unmod"
+        ]
+      },
+      {
+        "id": "high-inj",
+        "name": "Square733.high_inj",
+        "signature": "{m k l : ℕ} {M N : Multiset ℕ} (hM : admissible (m^6) k M)\n    (hN : admissible (m^6) l N) (he : key m k M = key m l N)\n    (hh : high m M = high m N) : M=N",
+        "coverage": "new",
+        "node": "high-inj",
+        "requires": [
+          "aligned"
+        ]
+      },
+      {
+        "id": "shift-height",
+        "name": "Square733.shift_height",
+        "signature": "(m i : ℕ) (S : Multiset ℕ) :\n    height (shiftDown m S) i = height S (i+m)",
+        "coverage": "new",
+        "node": "shift-height"
+      },
+      {
+        "id": "dominance",
+        "name": "Square733.dominance",
+        "signature": "{m k l : ℕ} (hm : 0 < m) {M N : Multiset ℕ}\n    (hM : admissible (m^6) k M) (hN : admissible (m^6) l N) (he : key m k M = key m l N)\n    (i : ℕ) : height (shiftDown m (high m N)) i ≤ height (high m M) i",
+        "coverage": "new",
+        "node": "dominance",
+        "requires": [
+          "aligned",
+          "height-anti",
+          "shift-height",
+          "side-le"
+        ]
+      },
+      {
+        "id": "high-bound",
+        "name": "Square733.high_bound",
+        "signature": "{m k : ℕ} {M : Multiset ℕ} (hm : 0 < m)\n    (h : admissible (m^6) k M) :\n    2*k^2 + (high m M).sum ≤ 2*m^6 ∧ (high m M).card ≤ 2*m^4 ∧\n    ∀ j ∈ high m M, m ≤ j ∧ j ≤ 2*k",
+        "coverage": "new",
+        "node": "high-bound",
+        "requires": [
+          "card-weight"
+        ]
+      },
+      {
+        "id": "main-cost",
+        "name": "Square733.main_cost",
+        "signature": "(k : ℕ) :\n    (2*k+3).choose 2 + 3*(2*k+3) = 2*k^2 + 11*k + 12",
+        "coverage": "new",
+        "node": "main-cost"
+      },
+      {
+        "id": "afford",
+        "name": "Square733.afford",
+        "signature": "{m k l : ℕ} {M N : Multiset ℕ} (hm : 0 < m)\n    (hM : admissible (m^6) k M) (hN : admissible (m^6) l N) :\n    bill (2*k+3) (m+3) (high m M) (shiftDown m (high m N)) ≤ allowance m",
+        "coverage": "new",
+        "node": "afford",
+        "requires": [
+          "high-bound",
+          "main-cost",
+          "side-le"
+        ]
+      },
+      {
+        "id": "shift-back",
+        "name": "Square733.shift_back",
+        "signature": "(m : ℕ) (N : Multiset ℕ) :\n    small (m+3) (shiftDown m (high m N)) = (high m N).map (·+3)",
+        "coverage": "new",
+        "node": "shift-back"
+      },
+      {
+        "id": "discern",
+        "name": "Square733.discern",
+        "signature": "{m k : ℕ} {M N : Multiset ℕ}\n    (hN : admissible (m^6) k N) :\n    (small (m+3) (shiftDown m (high m N)) + big (2*k+3) (high m M)).filter (· ≤ 2*k+3) =\n      (high m N).map (·+3)",
+        "coverage": "new",
+        "node": "discern",
+        "requires": [
+          "shift-back"
+        ]
+      },
+      {
+        "id": "high-big",
+        "name": "Square733.high_big",
+        "signature": "{m k : ℕ} (hm : 0 < m) {M N : Multiset ℕ}\n    (hM : admissible (m^6) k M) (hN : admissible (m^6) k N)\n    (he : big (2*k+3) (high m M) = big (2*k+3) (high m N)) : high m M = high m N",
+        "coverage": "new",
+        "node": "high-big",
+        "requires": [
+          "column-recovery"
+        ]
+      },
+      {
+        "id": "pair-inj",
+        "name": "Square733.pair_inj",
+        "signature": "{m k : ℕ} (hm : 0 < m) {M N U V : Multiset ℕ}\n    (hM : admissible (m^6) k M) (hN : admissible (m^6) k N)\n    (hU : admissible (m^6) k U) (hV : admissible (m^6) k V)\n    (h₁ : key m k M = key m k U) (h₂ : key m k N = key m k V)\n    (he : small (m+3) (shiftDown m (high m N)) + big (2*k+3) (high m M) =\n          small (m+3) (shiftDown m (high m V)) + big (2*k+3) (high m U)) :\n    M=U ∧ N=V",
+        "coverage": "new",
+        "node": "pair-inj",
+        "requires": [
+          "discern",
+          "high-big",
+          "high-inj"
+        ]
+      },
+      {
+        "id": "double-family",
+        "name": "Square733.double_family",
+        "signature": "{T : Type} [Fintype T] {m n k : ℕ} (hm : 0 < m)\n    (hn : allowance m ≤ n) (M : T → Multiset ℕ) (ha : ∀ t, admissible (m^6) k (M t))\n    (hk : ∀ t u, key m k (M t) = key m k (M u)) (hi : Function.Injective M) :\n    (Fintype.card T)^2 ≤ g n",
+        "coverage": "new",
+        "node": "double-family",
+        "requires": [
+          "afford",
+          "dominance",
+          "pair-count",
+          "pair-inj"
+        ]
+      },
+      {
+        "id": "large-fiber",
+        "name": "Square733.large_fiber",
+        "signature": "{α β : Type} [Fintype α] [Fintype β] [DecidableEq β] [Nonempty β]\n    (z : α → β) : ∃ y : β, Fintype.card α ≤ Fintype.card β * Fintype.card {x // z x=y}",
+        "coverage": "bridge",
+        "node": "large-fiber",
+        "references": [
+          "Fintype.exists_le_card_fiber_of_nsmul_le_card"
+        ]
+      },
+      {
+        "id": "fiber-design",
+        "name": "Square733.fiber_design",
+        "signature": "(m : ℕ) :\n    ∃ (T : Type) (_ : Fintype T) (k : ℕ) (M : T → Multiset ℕ),\n    Fintype.card (m^6).Partition ≤ loss m * Fintype.card T ∧\n      (∀ t, admissible (m^6) k (M t)) ∧\n      (∀ t u, key m k (M t) = key m k (M u)) ∧ Function.Injective M",
+        "coverage": "new",
+        "node": "fiber-design",
+        "requires": [
+          "aligned",
+          "key-count",
+          "large-fiber",
+          "recover-tags",
+          "split-square",
+          "tag-mass"
+        ]
+      },
+      {
+        "id": "finite-bound",
+        "name": "Square733.finite_bound",
+        "signature": "{m n : ℕ} (hm : 0 < m) (hn : allowance m ≤ n) :\n    (Fintype.card (m^6).Partition)^2 ≤ loss m ^ 2 * g n",
+        "coverage": "new",
+        "node": "finite-bound",
+        "requires": [
+          "double-family",
+          "fiber-design"
+        ]
+      },
+      {
+        "id": "log-cost",
+        "name": "Square733.log_cost",
+        "signature": ":\n    Tendsto (fun m : ℕ => Real.log (loss m) / (m:ℝ)^3) atTop (𝓝 0)",
+        "coverage": "bridge",
+        "node": "log-cost",
+        "references": [
+          "isLittleO_log_rpow_atTop"
+        ]
+      },
+      {
+        "id": "budget-scale",
+        "name": "Square733.budget_scale",
+        "signature": ":\n    Tendsto (fun m : ℕ => Real.sqrt (allowance (m+1)) / (m:ℝ)^3)\n      atTop (𝓝 (Real.sqrt 2))",
+        "coverage": "new",
+        "node": "budget-scale"
+      },
+      {
+        "id": "growth-scale",
+        "name": "Square733.growth_scale",
+        "signature": ":\n    Tendsto (fun m : ℕ => Real.log (PartitionGrowth.p (m^6)) / (m:ℝ)^3)\n      atTop (𝓝 constant)",
+        "coverage": "new",
+        "node": "growth-scale",
+        "requires": [
+          "part-log-limit"
+        ]
+      },
+      {
+        "id": "lower-scale",
+        "name": "Square733.lower_scale",
+        "signature": ":\n    Tendsto (fun m : ℕ => (2 * (Real.log (PartitionGrowth.p (m^6)) - Real.log (loss m))) /\n      Real.sqrt (allowance (m+1))) atTop (𝓝 (constant * Real.sqrt 2))",
+        "coverage": "new",
+        "node": "lower-scale",
+        "requires": [
+          "budget-scale",
+          "growth-scale",
+          "log-cost"
+        ]
+      },
+      {
+        "id": "log-estimate",
+        "name": "Square733.log_estimate",
+        "signature": "{m n : ℕ} (hm : 0 < m) (hn : allowance m ≤ n) :\n    2 * (Real.log (PartitionGrowth.p (m^6)) - Real.log (loss m)) ≤ Real.log (g n)",
+        "coverage": "new",
+        "node": "log-estimate",
+        "requires": [
+          "finite-bound",
+          "part-one-le",
+          "sandwich"
+        ]
+      },
+      {
+        "id": "allowance-strict",
+        "name": "Square733.allowance_strict",
+        "signature": ": StrictMono allowance",
+        "coverage": "new",
+        "node": "allowance-strict"
+      },
+      {
+        "id": "lower-eventually",
+        "name": "Square733.lower_eventually",
+        "signature": "{c : ℝ} (hc : c < constant * Real.sqrt 2) :\n    ∀ᶠ n : ℕ in atTop, c < density n",
+        "coverage": "new",
+        "node": "lower-eventually",
+        "requires": [
+          "allowance-strict",
+          "bracket",
+          "log-estimate",
+          "lower-scale"
+        ]
+      },
+      {
+        "id": "upper-scale",
+        "name": "Square733.upper_scale",
+        "signature": ":\n    Tendsto (fun n : ℕ => Real.log (PartitionGrowth.p (2*n)) / Real.sqrt n)\n      atTop (𝓝 (constant * Real.sqrt 2))",
+        "coverage": "new",
+        "node": "upper-scale",
+        "requires": [
+          "part-log-limit"
+        ]
+      },
+      {
+        "id": "exact-limit",
+        "name": "Square733.exact_limit",
+        "signature": ":\n    Tendsto density atTop (𝓝 (constant * Real.sqrt 2))",
+        "coverage": "new",
+        "node": "exact-limit",
+        "requires": [
+          "lower-eventually",
+          "sandwich",
+          "upper",
+          "upper-scale"
+        ]
+      },
+      {
+        "id": "improved",
+        "name": "Square733.improved",
+        "signature": ": constant < constant * Real.sqrt 2",
+        "coverage": "new",
+        "node": "improved"
+      },
+      {
+        "id": "rate-compare",
+        "name": "Square733.rate_compare",
+        "signature": "(n : ℕ) : density n ≤ rate n",
+        "coverage": "new",
+        "node": "rate-compare",
+        "requires": [
+          "sandwich"
+        ]
+      },
+      {
+        "id": "full-bound",
+        "name": "Square733.full_bound",
+        "signature": ":\n    constant * Real.sqrt 2 ≤ liminf rate atTop",
+        "coverage": "new",
+        "node": "full-bound",
+        "requires": [
+          "bound",
+          "exact-limit",
+          "rate-compare"
+        ]
+      },
+      {
+        "id": "full-growth",
+        "name": "Square733.full_growth",
+        "signature": "{c : ℝ} (hc : c < constant * Real.sqrt 2) :\n    ∀ᶠ n : ℕ in atTop, Real.exp (c * Real.sqrt n) < (f n : ℝ)",
+        "coverage": "new",
+        "node": "full-growth",
+        "requires": [
+          "lower-eventually",
+          "rate-compare",
+          "sandwich"
+        ]
+      },
+      {
+        "id": "full-not-pencil",
+        "name": "Square733.full_not_pencil",
+        "signature": ": ¬ Tendsto rate atTop (𝓝 constant)",
+        "coverage": "new",
+        "node": "full-not-pencil",
+        "requires": [
+          "full-bound",
+          "improved"
+        ]
+      },
+      {
+        "id": "ratio-gap",
+        "name": "Square733.ratio_gap",
+        "signature": ":\n    constant * Real.sqrt 2 - constant ≤\n      liminf (fun n : ℕ => Real.log ((f n : ℝ) / (pencils n).ncard) / Real.sqrt n) atTop",
+        "coverage": "new",
+        "node": "ratio-gap",
+        "requires": [
+          "bound",
+          "exact-limit",
+          "log-ratio-eq",
+          "pencil-limit",
+          "rate-compare"
+        ]
+      },
+      {
+        "id": "ratio-not-zero",
+        "name": "Square733.ratio_not_zero",
+        "signature": ":\n    ¬ Tendsto (fun n : ℕ => Real.log ((f n : ℝ) / (pencils n).ncard) / Real.sqrt n)\n      atTop (𝓝 0)",
+        "coverage": "new",
+        "node": "ratio-not-zero",
+        "requires": [
+          "improved",
+          "ratio-gap"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "name": "Square733.evaluate",
+        "signature": ": constant * Real.sqrt 2 = 2 * Real.pi / Real.sqrt 3",
+        "coverage": "new",
+        "node": "evaluate"
+      },
+      {
+        "id": "value",
+        "name": "Square733.value",
+        "signature": ":\n    Tendsto (fun n : ℕ => Real.log (boundedLists n).ncard / Real.sqrt n)\n      atTop (𝓝 (2 * Real.pi / Real.sqrt 3))",
+        "coverage": "new",
+        "node": "value",
+        "requires": [
+          "evaluate",
+          "exact-limit"
+        ]
+      },
+      {
+        "id": "value-bound",
+        "name": "Square733.value_bound",
+        "signature": ":\n    2 * Real.pi / Real.sqrt 3 ≤ liminf rate atTop",
+        "coverage": "new",
+        "node": "value-bound",
+        "requires": [
+          "evaluate",
+          "full-bound"
+        ]
+      },
+      {
+        "id": "gap-positive",
+        "name": "Square733.gap_positive",
+        "signature": ":\n    1 < liminf (fun n : ℕ => Real.log ((f n : ℝ) / (pencils n).ncard) / Real.sqrt n) atTop",
+        "coverage": "bridge",
+        "node": "gap-positive",
+        "references": [
+          "Real.pi_gt_d2"
+        ],
+        "requires": [
+          "evaluate",
+          "ratio-gap"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "side",
+        "declarations": [
+          "height-le",
+          "jump",
+          "square-side"
+        ],
+        "estimated_lines": 22
+      },
+      {
+        "id": "square",
+        "declarations": [
+          "split-square",
+          "cost-square"
+        ],
+        "estimated_lines": 42
+      },
+      {
+        "id": "columns",
+        "declarations": [
+          "height-anti",
+          "columns-step",
+          "columns-sum",
+          "head-max"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "recover",
+        "declarations": [
+          "column-recovery",
+          "columns-inj"
+        ],
+        "estimated_lines": 54
+      },
+      {
+        "id": "mass",
+        "declarations": [
+          "card-weight",
+          "arm-bounds",
+          "tag-mass"
+        ],
+        "estimated_lines": 47
+      },
+      {
+        "id": "parity",
+        "declarations": [
+          "split-tags",
+          "recover-tags"
+        ],
+        "estimated_lines": 34
+      },
+      {
+        "id": "key",
+        "declarations": [
+          "side-le",
+          "unmod",
+          "key-count"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "align",
+        "declarations": [
+          "aligned",
+          "high-inj"
+        ],
+        "estimated_lines": 23
+      },
+      {
+        "id": "compare",
+        "declarations": [
+          "shift-height",
+          "dominance"
+        ],
+        "estimated_lines": 32
+      },
+      {
+        "id": "cost",
+        "declarations": [
+          "high-bound",
+          "main-cost",
+          "afford"
+        ],
+        "estimated_lines": 37
+      },
+      {
+        "id": "decode",
+        "declarations": [
+          "shift-back",
+          "discern",
+          "high-big"
+        ],
+        "estimated_lines": 39
+      },
+      {
+        "id": "pair",
+        "declarations": [
+          "pair-inj",
+          "double-family"
+        ],
+        "estimated_lines": 36
+      },
+      {
+        "id": "group",
+        "declarations": [
+          "large-fiber",
+          "fiber-design"
+        ],
+        "estimated_lines": 44
+      },
+      {
+        "id": "finite",
+        "declarations": [
+          "finite-bound"
+        ],
+        "estimated_lines": 7
+      },
+      {
+        "id": "loss",
+        "declarations": [
+          "log-cost"
+        ],
+        "estimated_lines": 29
+      },
+      {
+        "id": "scale",
+        "declarations": [
+          "budget-scale",
+          "growth-scale"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "estimate",
+        "declarations": [
+          "lower-scale",
+          "log-estimate"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "lower",
+        "declarations": [
+          "allowance-strict",
+          "lower-eventually"
+        ],
+        "estimated_lines": 19
+      },
+      {
+        "id": "upper",
+        "declarations": [
+          "upper-scale",
+          "exact-limit"
+        ],
+        "estimated_lines": 22
+      },
+      {
+        "id": "full",
+        "declarations": [
+          "improved",
+          "rate-compare",
+          "full-bound"
+        ],
+        "estimated_lines": 19
+      },
+      {
+        "id": "growth",
+        "declarations": [
+          "full-growth",
+          "full-not-pencil"
+        ],
+        "estimated_lines": 11
+      },
+      {
+        "id": "ratio",
+        "declarations": [
+          "ratio-gap",
+          "ratio-not-zero"
+        ],
+        "estimated_lines": 29
+      },
+      {
+        "id": "constant",
+        "declarations": [
+          "evaluate",
+          "value",
+          "value-bound"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "numeric",
+        "declarations": [
+          "gap-positive"
+        ],
+        "estimated_lines": 12
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "split-square": {
+          "spec": "SquareTarget.decomposition",
+          "scope": "exact"
+        },
+        "cost-square": {
+          "spec": "SquareTarget.area",
+          "scope": "exact"
+        },
+        "columns-inj": {
+          "spec": "SquareTarget.transpose",
+          "scope": "exact"
+        },
+        "tag-mass": {
+          "spec": "SquareTarget.budget",
+          "scope": "exact"
+        },
+        "recover-tags": {
+          "spec": "SquareTarget.recovery",
+          "scope": "exact"
+        },
+        "dominance": {
+          "spec": "SquareTarget.dominance",
+          "scope": "exact"
+        },
+        "double-family": {
+          "spec": "SquareTarget.double",
+          "scope": "exact"
+        },
+        "finite-bound": {
+          "spec": "SquareTarget.finite",
+          "scope": "exact"
+        },
+        "log-cost": {
+          "spec": "SquareTarget.lossRate",
+          "scope": "exact"
+        },
+        "lower-eventually": {
+          "spec": "SquareTarget.eventual",
+          "scope": "exact"
+        },
+        "value": {
+          "spec": "SquareTarget.growth",
+          "scope": "exact"
+        },
+        "value-bound": {
+          "spec": "SquareTarget.fullLower",
+          "scope": "exact"
+        },
+        "full-growth": {
+          "spec": "SquareTarget.exponential",
+          "scope": "exact"
+        },
+        "improved": {
+          "spec": "SquareTarget.strict",
+          "scope": "exact"
+        },
+        "full-not-pencil": {
+          "spec": "SquareTarget.nonconvergence",
+          "scope": "exact"
+        },
+        "ratio-gap": {
+          "spec": "SquareTarget.gap",
+          "scope": "exact"
+        },
+        "ratio-not-zero": {
+          "spec": "SquareTarget.nonzero",
+          "scope": "exact"
+        },
+        "gap-positive": {
+          "spec": "SquareTarget.numerical",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

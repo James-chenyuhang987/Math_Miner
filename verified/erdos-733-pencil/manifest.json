@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "inputs": {
+    "LICENSE.upstream": "4c413e1c6260cc38a588dfb5b46c6e4309c653e0bf6b10b0a27e4f24ae874752",
+    "Miner733/Drawings.lean": "778e4bd35cc2c6dbda44421f148a6a1b5bddb20485abd7e01ce85181dea9d0e9",
+    "Miner733/Estimates.lean": "98c22f286825abcf1291b497d10b40690723933d7793d95f82636737c3845050",
+    "Miner733/Profiles.lean": "639cd87c4b4ae543aa83659c5490f339e34634829f5ad215cb2c9f5c773d239e",
+    "PriorGrowth.lean": "eb3ce00f4f430aa52870e8fb47f772f874eb4f68ad04227d20ffec1c9421e461",
+    "PriorLower.lean": "aadbf831aa5f3ecb5075cb2e575b4f1766ba47f2a112eeffa8e875242296c37a",
+    "PriorProfile.lean": "624fb357c7b11a50116d82f22981b638df4c162b00354bc63cfa842fb99d5e46",
+    "PriorUpper.lean": "9004d39befaa886ace5363da6256b37b5eb5099ff3eb6fc7f5becaa3c1cde5ba",
+    "case.json": "2f6a28bbb427b1dbe33a990ac66586a5c2980205ec54fbb63161a25987122662",
+    "derivation.md": "0fb78c9f4dc4c3522ad400a830d5da0daa4d874c449478af00d263c9bb8dba58",
+    "foundation.lean": "991f66ae4cba2d20c1c592b99d52389bf20eb4281e6b5bd7c7620f949b2a371f",
+    "references.md": "56fe9d84d7ff4c27b6d0e93fe21e25732e07bddef4656c914804c4ce93759b9d",
+    "statement-check.lean": "12cd19cb87f5c1a23080c27e2f2997ff76dfde6b62d4fda633cac586764d91a9",
+    "target-spec.lean": "55aac49b579e828912a5976ce01b6ec74efbbfa57fc12d2718169d25d8947f20"
+  },
+  "artifacts": {
+    "Solution.lean": "471ab3b98103c08b9474a35c1a0c3d3ac0fab07e905f8648b1ba85a278f06ef2",
+    "receipt.json": "7f87a4546f2523044c33bff66b24a4e786ae2d32d17528fce1939fea2ee6aea6",
+    "history.json": "679ca87a7f081ed96b7b13603fdaad62990c2ed786ea2189c9101a8664f0dc13",
+    "consistency.log": "73ce14dae4d38743556704b98769fec6be16b890996155d8ffff09c7fcf2635b",
+    "dependencies.json": "631f95a39ae733af770aba1e18ebbfb9b117301c5c7f1d130504d4f6b4d77199",
+    "axioms.log": "68c20839a4eb53ed19a2c761f978604450cd9c1bef62a56713107472d0aa864c",
+    "leanchecker-modules.log": "014e250233717b4ed3dfde67077ae4d52c68fcc63a026fe6df4afd919fb0a75b"
+  },
+  "leanchecker": [
+    "Solution",
+    "TargetSpec",
+    "Reuse",
+    "Foundation",
+    "Miner733.Drawings",
+    "Miner733.Profiles",
+    "Miner733.Estimates",
+    "PriorUpper",
+    "PriorLower",
+    "PriorGrowth",
+    "PriorProfile"
+  ]
+}

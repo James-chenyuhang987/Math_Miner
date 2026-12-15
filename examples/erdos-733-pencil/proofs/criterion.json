@@ -1,0 +1,5 @@
+{
+  "log-ratio-eq": "by\n  have hf : 1 ≤ f n := use_one_le n\n  have hp : 1 ≤ (pencils n).ncard := by\n    obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'\n    rw [(pencil_count k).2]\n    exact_mod_cast (show 1 ≤ (Fintype.card k.Partition : ℝ) from use_part_one_le k)\n  rw [Real.log_div (by positivity) (by positivity), sub_div]\n  rfl",
+  "ratio-criterion": "by\n  constructor\n  · intro h\n    apply (h.sub pencil_limit).congr'\n    filter_upwards [eventually_gt_atTop 0] with n hn\n    exact (log_ratio_eq hn).symm\n  · intro h\n    have ht := h.add pencil_limit\n    rw [sub_add_cancel] at ht\n    apply ht.congr'\n    filter_upwards [eventually_gt_atTop 0] with n hn\n    rw [log_ratio_eq hn, sub_add_cancel]",
+  "equality-criterion": "by\n  simpa only [sub_self] using ratio_criterion (Real.pi * Real.sqrt (2/3))"
+}

@@ -1,0 +1,5 @@
+{
+  "bundle-count": "by\n  rw [bundles,Multiset.count_sum']\n  simp [Multiset.count_replicate]",
+  "bundle-le": "by\n  apply Multiset.le_iff_count.mpr\n  intro j\n  rw [Multiset.count_nsmul,bundle_count]\n  split\n  · rw [mul_comm]\n    exact Nat.div_mul_le_self _ _\n  · simp",
+  "sum-le": "by\n  obtain ⟨U,rfl⟩ := Multiset.le_iff_exists_add.mp h\n  rw [Multiset.sum_add]\n  exact Nat.le_add_right _ _"
+}

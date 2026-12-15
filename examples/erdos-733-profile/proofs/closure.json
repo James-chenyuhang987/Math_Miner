@@ -1,0 +1,5 @@
+{
+  "core-iff": "by\n  constructor\n  · rintro ⟨X, ⟨P, hP, L, hL, rfl⟩, rfl⟩\n    let R := L.filter fun j => 3 ≤ lineCount P j\n    refine ⟨P, hP, R, ?_, ?_⟩\n    · intro j\n      simp only [R, Finset.mem_filter, hL]\n      omega\n    · rw [core, lineSizeSequence_toMultiset, lineSizeMultiset,\n        Multiset.filter_map, ← Finset.filter_val]\n      rfl\n  · rintro ⟨P, hP, hp⟩\n    let hf : {l : Line | 2 ≤ lineCount P l}.Finite := (use_all_rich_lines P 2 le_rfl).1\n    have e : ∀ j : Line, j ∈ hf.toFinset ↔ 2 ≤ lineCount P j := fun j => hf.mem_toFinset\n    exact ⟨_, ⟨P, hP, hf.toFinset, e, rfl⟩, use_recover hp e⟩",
+  "core-step": "by\n  obtain ⟨P, rfl, hp⟩ := core_iff.mp hM\n  exact core_iff.mpr (use_extend hp k)",
+  "nested": "by\n  apply monotone_nat_of_le_succ\n  intro n M hm\n  exact core_step hm 1"
+}

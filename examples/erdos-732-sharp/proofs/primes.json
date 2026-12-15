@@ -1,0 +1,4 @@
+{
+  "root-infty": "by\n  exact Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop",
+  "scale-prime": "by\n  have h : Tendsto (fun x : ℝ => Chebyshev.theta x / x) atTop (𝓝 1) := by\n    exact (Asymptotics.isEquivalent_iff_tendsto_one\n      (show ∀ᶠ x : ℝ in atTop, id x ≠ 0 from (eventually_gt_atTop 0).mono\n        (fun _ hx => ne_of_gt hx))).mp theta\n  have H := (h.comp (tendsto_id.const_mul_atTop hu)).mul_const u\n  rw [one_mul] at H\n  refine H.congr' ?_\n  filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx\n  simp only [Function.comp_apply, id_eq]\n  field_simp"
+}

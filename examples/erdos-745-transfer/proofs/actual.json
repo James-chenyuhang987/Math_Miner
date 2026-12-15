@@ -1,0 +1,4 @@
+{
+  "eventual-pair": "by\n  let μ : ℕ → Law p := fun n ↦ ⟨pathLaw p (lam n) n,ref_law_prob _ _ _⟩\n  let ν : ℕ → Law p := fun n ↦ if hm : m n ≤ n.choose 2 then\n    ⟨fixedLaw p n (m n),ref_layer_prob p hm⟩ else μ n\n  refine ⟨μ,ν,?_⟩\n  filter_upwards [hw.1] with n hn\n  exact ⟨rfl,by simp only [ν,dif_pos hn.2.1]; rfl⟩",
+  "metric-actual": "by\n  have hw := parameter_match hl hm\n  obtain ⟨μ,ν,h⟩ := eventual_pair p hw\n  refine (metric_limit hp (by positivity) hw h).congr' ?_\n  filter_upwards [h] with n hn\n  rw [hn.1,hn.2]"
+}

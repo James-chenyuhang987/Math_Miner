@@ -1,0 +1,4 @@
+{
+  "mixture-on": "by\n  rw [probability_sum_fibers]\n  exact Finset.sum_congr rfl fun m _ ↦ split lam n m P",
+  "mixture": "by\n  rw [← mixture_on]\n  congr 1\n  funext G\n  simp only [Finset.mem_range, Nat.lt_succ_iff, capacity, true_and]"
+}

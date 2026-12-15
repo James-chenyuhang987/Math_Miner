@@ -1,0 +1,4 @@
+{
+  "graph-expectation": "by\n  rw [expectation_layer]\n  have hs := criticalScale_pos (show 0 < n by omega)\n  let c := (20 * (L:ℝ) + 8 * M) / criticalScale n\n  refine le_trans (expectation_abs (fun G ↦ |(size G:ℝ)-m| * c)\n    (fun G ↦ any_layer hn hm J f hf hM hb)) ?_\n  rw [expectation_mul_const]\n  exact mul_le_mul_of_nonneg_right (distance_mean (by omega) h0 h2 m) (by unfold c; positivity)",
+  "integral-bound": "by\n  have hc : Continuous (fun x ↦ f (fun i : J ↦ signal x i)) :=\n    hf.continuous.comp (J.continuous_restrict.comp signal_cont)\n  rw [random_integral _ _ _ hc,fixed_integral]\n  exact graph_expectation hn h0 h2 hm J f hf hM hb"
+}

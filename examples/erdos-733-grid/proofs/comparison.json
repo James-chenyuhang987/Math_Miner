@@ -1,0 +1,4 @@
+{
+  "approx": "by\n  have hf := decompose n e\n  have hp := (use_compare_counts n e).2.1\n  have hm : 0 < (missed n e).ncard := by omega\n  obtain ⟨hl,hu⟩ := log_sum hp hm\n  have he : rate n = Real.log (f n) / Real.sqrt n := rfl\n  rw [he,← hf,Nat.cast_add,max_div_div_right (Real.sqrt_nonneg _),← sub_div]\n  exact ⟨div_nonneg hl (Real.sqrt_nonneg _),div_le_div_of_nonneg_right hu (Real.sqrt_nonneg _)⟩",
+  "change-base": "by\n  apply abs_le.mpr\n  constructor\n  · have h1 := le_max_left a y\n    have h2 := le_max_right a y\n    rcases max_choice b y with h|h <;> rw [h] <;>\n      linarith [neg_le_abs (a-b),abs_nonneg (a-b)]\n  · have h1 := le_max_left b y\n    have h2 := le_max_right b y\n    rcases max_choice a y with h|h <;> rw [h] <;>\n      linarith [le_abs_self (a-b),abs_nonneg (a-b)]"
+}

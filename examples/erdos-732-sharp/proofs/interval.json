@@ -1,0 +1,3 @@
+{
+  "short-interval": "by\n  have hb := ha.trans hab\n  filter_upwards [eventually_gt_atTop 0, (Sharp732.scale_prime ha).eventually_lt\n    (Sharp732.scale_prime hb) hab] with x hx h\n  by_contra! hno\n  have he : (Icc 0 ⌊a*x⌋₊).filter Nat.Prime = (Icc 0 ⌊b*x⌋₊).filter Nat.Prime := by\n    ext q\n    simp only [mem_filter, mem_Icc, Nat.zero_le, true_and, Nat.le_floor_iff (mul_pos ha hx).le,\n      Nat.le_floor_iff (mul_pos hb hx).le]\n    constructor\n    · exact fun h => ⟨h.1.trans (mul_le_mul_of_nonneg_right hab.le hx.le), h.2⟩\n    · exact fun h => ⟨le_of_not_gt (fun ht => (hno q h.2 ht).not_ge h.1), h.2⟩\n  simp only [Chebyshev.theta_eq_sum_Icc, he, lt_self_iff_false] at h"
+}

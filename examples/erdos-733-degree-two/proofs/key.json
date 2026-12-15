@@ -1,0 +1,5 @@
+{
+  "side-le": "by\n  have h₁ := h.2.1\n  have h₂ : k ≤ m^3 := by\n    by_contra! hn\n    have he := Nat.pow_lt_pow_left hn (by decide : 2 ≠ 0)\n    rw [← pow_mul, show 3*2=6 by rfl] at he\n    omega\n  exact ⟨h₂,by nlinarith [Nat.zero_le k, show k ≤ k^2 from Nat.le_self_pow (by decide) k]⟩",
+  "unmod": "by\n  have h := congrArg Fin.val he\n  simpa only [Fin.val_ofNat, Nat.mod_eq_of_lt (Nat.lt_succ_of_le ha),\n    Nat.mod_eq_of_lt (Nat.lt_succ_of_le hb)] using h",
+  "key-count": "by\n  simp only [Key,Fintype.card_prod,Fintype.card_fun,Fintype.card_fin,loss]\n  rw [← pow_add]\n  conv_lhs => lhs; rw [← pow_one (2*m^6+1)]\n  rw [← pow_add]\n  congr 1\n  omega"
+}

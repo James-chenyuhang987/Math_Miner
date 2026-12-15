@@ -1,0 +1,1428 @@
+{
+  "version": 1,
+  "title": "Erdős #733 · 全直线列表的精确扩张与子列极限",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://www.renyi.hu/~p_erdos/1981-16.pdf#page=12"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://web.math.princeton.edu/~nalon/PDFS/sum280.pdf#page=14"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "对象为固定点数的全直线列表及去掉全部 2 的多重集。",
+      "argument": "先按有序点对计数，再比较不同点数的列表族，最后研究归一化对数的子列极限。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "all-rich-lines",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "所有 k 富点直线构成有限集且满足上述两段界，k≥2。",
+      "argument": "复用 erdos-733 中的 Miner733.all_rich_lines。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "erdos-733",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "存在 C>0，对所有自然数 n，线相容列表集合有限且总数 ≤ exp(C√n)。",
+      "argument": "复用 erdos-733 中的 Miner733.erdos_733。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subset-all",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "全直线列表一定是可选线列表。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.subset_all。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "finite-both",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "两种列表集合都有限，且 f(n)≤d(n)。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.finite_both。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "recover",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "将完整列表中过滤出至少 3 的项，恰好恢复多重集。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.recover。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "one-le",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "对每个 n，f(n)≥1。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.one_le。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "extend",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "添加一个大小为 k 的组，仅在 k≥3 时向多重集插入一个 k。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.extend。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "full-profile",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "对给定的多重集，有一个恰好恢复它的全直线列表。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.full_profile。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "envelope",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "a(n) 的下极限至少为 √2 log(4)，上极限有限。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.envelope。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "line-pairs",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "含有 k 个点的一条线贡献 w(k) 个有序异点对。",
+      "argument": "在直线上的点集取去对角点对，与筛选得到的原点对集相等。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pair-line",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "每一有序异点对恰在一条确定直线上。",
+      "argument": "两点生成的直线属于全直线集，所有经过两点的一维仿射子空间都与它相同。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pair-total",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "完整列表满足 W(X)=n(n−1)。",
+      "argument": "按直线和点对交换有限求和次序。",
+      "proof_dependencies": [
+        "line-pairs",
+        "pair-line"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "split-core",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "每个完整列表的多重集是 M 加上全部 2。",
+      "argument": "每条确定直线上至少有两个点。",
+      "proof_dependencies": [
+        "subset-all"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "reconstruct",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "列表中的 2 恰有 (w(n)−W(M))/2 项。",
+      "argument": "从点对总数扣除至少含三个点的直线的贡献。",
+      "proof_dependencies": [
+        "pair-total",
+        "split-core"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "core-inj",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "给定 n 后，完整列表可从 M 唯一恢复。",
+      "argument": "先恢复完整多重集，再利用两个非降排列相同。",
+      "proof_dependencies": [
+        "reconstruct",
+        "subset-all"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "core-count",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "statement": "可行多重集族有限，其基数恰为 f(n)。",
+      "argument": "取有限集合在单射下的像。",
+      "proof_dependencies": [
+        "core-inj",
+        "finite-both"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "core-iff",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "M 可由完整列表产生，当且仅当存在点集使所有至少含三个点的直线大小构成 M。",
+      "argument": "一个方向取过滤子集，另一方向取所有由点对确定的直线。",
+      "proof_dependencies": [
+        "all-rich-lines",
+        "recover"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "core-step",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "新加 k 个点可做到当 k≥3 时恰好增添大小 k，否则 M 保持不变。",
+      "argument": "在旧点集之外另取一条水平线，沿用逐点避让的构造。",
+      "proof_dependencies": [
+        "core-iff",
+        "extend"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "nested",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "M 的可行集合随 n 单调扩大。",
+      "argument": "取 k=1，再归纳。",
+      "proof_dependencies": [
+        "core-step"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "increasing",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "完整列表的计数 f(n) 随 n 非降。",
+      "argument": "比较两个可行多重集族的基数。",
+      "proof_dependencies": [
+        "core-count",
+        "nested"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "strict",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "若 n<m 且 m≥3，则 f(n)<f(m)。",
+      "argument": "大小 m 的单项多重集可以在 m 个点上实现，在 n 个点上不可能。",
+      "proof_dependencies": [
+        "core-count",
+        "full-profile",
+        "nested",
+        "subset-all"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pad",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "从 n 扩至 m 个点，可恰好向完整列表添加 (w(m)−w(n))/2 个 2。",
+      "argument": "先保持 M 不变，再对扩张前后分别应用点对恒等式。",
+      "proof_dependencies": [
+        "nested",
+        "pair-total",
+        "split-core"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "small",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          37,
+          37
+        ]
+      },
+      "statement": "f(n)=1 当且仅当 n≤2。",
+      "argument": "此时 M 只能为空。再增添点时严格增长。",
+      "proof_dependencies": [
+        "core-count",
+        "one-le",
+        "strict",
+        "subset-all"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "log-mono",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "分子 log f(n) 单调，a(n) 非负且全体有统一上界。",
+      "argument": "由旧上界和 f(n)≥1 推出。零点按 Lean 的除法约定单独处理。",
+      "proof_dependencies": [
+        "increasing",
+        "one-le",
+        "erdos-733",
+        "finite-both"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "distance-down",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "若 0<u≤n≤m≤v，则 a(n)≤a(m)√(v/u)。",
+      "argument": "先比较两个分子，再把分母之比放大到端点比值。",
+      "proof_dependencies": [
+        "log-mono",
+        "one-le"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "drop-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "当 s(i+1)/s(i)→1，在相邻抽样点之间，较早的 a 值超出较晚的 a 值的幅度一致趋零。",
+      "argument": "用比值的平方根趋于 1 和统一上界。这里只控制向下变化。",
+      "proof_dependencies": [
+        "log-mono",
+        "distance-down"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bracket",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "对每个 n≥s(N)，存在 i≥N 使 s(i)≤n<s(i+1)。",
+      "argument": "取首个超过 n 的抽样项再退一项。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "transfer-limit",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "全序列收敛到 c 当且仅当抽样序列收敛到 c。",
+      "argument": "用两个抽样端点及向下变化的误差夹住中间的每一项。",
+      "proof_dependencies": [
+        "bracket",
+        "drop-bound"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "recurrent",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "对上下极限间的 x，每个邻域下界会被抽样列无穷多次超过，上界也会被无穷多次低于。",
+      "argument": "在全序列上找高值和低值。前者向右传给抽样点，后者向左传给抽样点。",
+      "proof_dependencies": [
+        "log-mono",
+        "bracket",
+        "drop-bound"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "crossings",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          47,
+          47
+        ]
+      },
+      "statement": "若数列向下变化趋于零并反复达到邻域两侧，就存在趋于 x 的子列。",
+      "argument": "若最终完全避开邻域，则从某个高值起，归纳可得再也不能落回低处，矛盾。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sample-interval",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          48,
+          48
+        ]
+      },
+      "statement": "任一上述抽样列的子列极限集恰为全序列上下极限间的闭区间。",
+      "argument": "一侧利用全序列的聚点界，另一侧用反复到达和向下变化得到子列。",
+      "proof_dependencies": [
+        "log-mono",
+        "crossings",
+        "drop-bound",
+        "recurrent"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "power-samples",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "每个正整数 k 的 k 次幂抽样都满足相邻比值趋于 1。",
+      "argument": "比值为 (1+1/n)^k。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "power-limit",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          50,
+          50
+        ]
+      },
+      "statement": "任一固定正整数幂抽样与全序列具有相同的收敛判据。",
+      "argument": "代入抽样定理。",
+      "proof_dependencies": [
+        "power-samples",
+        "transfer-limit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "power-interval",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "statement": "任一固定正整数幂抽样包含全序列的全部子列极限。",
+      "argument": "代入抽样极限区间定理。",
+      "proof_dependencies": [
+        "power-samples",
+        "sample-interval"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "limit-interval",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          52,
+          52
+        ]
+      },
+      "statement": "全序列子列极限组成闭区间。",
+      "argument": "取 k=1。",
+      "proof_dependencies": [
+        "power-interval"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "closed-interval",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          53,
+          53
+        ]
+      },
+      "statement": "上述全部抽样列共享同一个非空闭区间，其左端点至少为 √2 log 4。",
+      "argument": "合并前案的上下极限界。不能据此推出区间退化为一个点。",
+      "proof_dependencies": [
+        "envelope",
+        "sample-interval"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "pair-total",
+    "reconstruct",
+    "core-inj",
+    "core-count",
+    "nested",
+    "increasing",
+    "strict",
+    "pad",
+    "small",
+    "drop-bound",
+    "transfer-limit",
+    "sample-interval",
+    "power-limit",
+    "power-interval",
+    "limit-interval",
+    "closed-interval"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "modules": [
+      "Miner733.Drawings",
+      "Miner733.Profiles",
+      "Miner733.Estimates"
+    ],
+    "module_license": "LICENSE.upstream",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Filter Set EuclideanGeometry Erdos733 Erdos211 Miner733 Lower733 Profile733\nopen scoped Topology Classical",
+    "verified_modules": {
+      "PriorUpper": {
+        "case": "erdos-733",
+        "declarations": [
+          "all-rich-lines",
+          "erdos-733"
+        ],
+        "solution_sha256": "c90d622092f4faece8936a341ee6c175e32f128ad363c7177bb54f96d187b414",
+        "sha256": "9004d39befaa886ace5363da6256b37b5eb5099ff3eb6fc7f5becaa3c1cde5ba"
+      },
+      "PriorLower": {
+        "case": "erdos-733-lower",
+        "declarations": [
+          "extend",
+          "recover",
+          "one-le",
+          "finite-both",
+          "envelope",
+          "rate-lower"
+        ],
+        "solution_sha256": "7114bee7a25543aa076830ff988bb40193c943b16d923c0cc434b74ba0b82537",
+        "sha256": "aadbf831aa5f3ecb5075cb2e575b4f1766ba47f2a112eeffa8e875242296c37a"
+      }
+    },
+    "shared_modules": {
+      "Miner733.Drawings": "erdos-733",
+      "Miner733.Profiles": "erdos-733",
+      "Miner733.Estimates": "erdos-733"
+    },
+    "declarations": [
+      {
+        "id": "all-rich-lines",
+        "name": "Profile733.use_all_rich_lines",
+        "signature": "(P : Finset Point) (k : ℕ) (hk : 2 ≤ k) :\n    let R := {l : Line | k ≤ lineCount P l}\n    R.Finite ∧ (k ^ 2 ≤ P.card → k ^ 3 * R.ncard ≤ 2304 * P.card ^ 2) ∧\n      (P.card ≤ k ^ 2 → k * R.ncard ≤ 2304 * P.card)",
+        "coverage": "reuse",
+        "reuse_from": "Miner733.all_rich_lines",
+        "term": "Miner733.all_rich_lines P k hk",
+        "references": [
+          "erdos-733/all-rich-lines"
+        ],
+        "node": "all-rich-lines"
+      },
+      {
+        "id": "erdos-733",
+        "name": "Profile733.use_erdos_733",
+        "signature": ":\n    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ,\n      (compatibleSequences n).Finite ∧\n        ((compatibleSequences n).ncard : ℝ) ≤ Real.exp (C * Real.sqrt n)",
+        "coverage": "reuse",
+        "reuse_from": "Miner733.erdos_733",
+        "term": "Miner733.erdos_733",
+        "references": [
+          "erdos-733/erdos-733"
+        ],
+        "node": "erdos-733"
+      },
+      {
+        "id": "subset-all",
+        "name": "Profile733.use_subset_all",
+        "signature": "(n : ℕ) : allLinesSequences n ⊆ compatibleSequences n",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.subset_all",
+        "term": "Lower733.subset_all n",
+        "references": [
+          "erdos-733-lower/subset-all"
+        ],
+        "node": "subset-all"
+      },
+      {
+        "id": "finite-both",
+        "name": "Profile733.use_finite_both",
+        "signature": "(n : ℕ) :\n    (allLinesSequences n).Finite ∧ (compatibleSequences n).Finite ∧\n      (allLinesSequences n).ncard ≤ (compatibleSequences n).ncard",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.finite_both",
+        "term": "Lower733.finite_both n",
+        "references": [
+          "erdos-733-lower/finite-both"
+        ],
+        "node": "finite-both"
+      },
+      {
+        "id": "recover",
+        "name": "Profile733.use_recover",
+        "signature": "{P : Finset Point} {M : Multiset ℕ} (h : Realizes P M)\n    {L : Finset Line} (hL : ∀ l : Line, l ∈ L ↔ 2 ≤ lineCount P l) :\n    Multiset.filter (3 ≤ ·) (lineSizeSequence P L : Multiset ℕ) = M",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.recover",
+        "term": "Lower733.recover h hL",
+        "references": [
+          "erdos-733-lower/recover"
+        ],
+        "node": "recover"
+      },
+      {
+        "id": "one-le",
+        "name": "Profile733.use_one_le",
+        "signature": "(n : ℕ) : 1 ≤ (allLinesSequences n).ncard",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.one_le",
+        "term": "Lower733.one_le n",
+        "references": [
+          "erdos-733-lower/one-le"
+        ],
+        "node": "one-le"
+      },
+      {
+        "id": "extend",
+        "name": "Profile733.use_extend",
+        "signature": "{P : Finset Point} {M : Multiset ℕ} (hp : Realizes P M) (k : ℕ) :\n    ∃ Q : Finset Point, Q.card = P.card + k ∧\n      Realizes Q (if 3 ≤ k then k ::ₘ M else M)",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.extend",
+        "term": "Lower733.extend hp k",
+        "references": [
+          "erdos-733-lower/extend"
+        ],
+        "node": "extend"
+      },
+      {
+        "id": "full-profile",
+        "name": "Profile733.use_full_profile",
+        "signature": "{M : Multiset ℕ} {n : ℕ} (hM : ∀ k ∈ M, 3 ≤ k) (hs : M.sum ≤ n) :\n    ∃ X ∈ allLinesSequences n, Multiset.filter (3 ≤ ·) (X : Multiset ℕ) = M",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.full_profile",
+        "term": "Lower733.full_profile hM hs",
+        "references": [
+          "erdos-733-lower/full-profile"
+        ],
+        "node": "full-profile"
+      },
+      {
+        "id": "envelope",
+        "name": "Profile733.use_envelope",
+        "signature": ":\n    ∃ C : ℝ, 0 < C ∧ Real.sqrt 2 * Real.log 4 ≤ liminf rate atTop ∧\n      liminf rate atTop ≤ limsup rate atTop ∧ limsup rate atTop ≤ C",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.envelope",
+        "term": "Lower733.envelope",
+        "references": [
+          "erdos-733-lower/envelope"
+        ],
+        "node": "envelope"
+      },
+      {
+        "id": "line-pairs",
+        "name": "Profile733.line_pairs",
+        "signature": "(P : Finset Point) (l : Line) :\n    weight (lineCount P l) = ∑ a ∈ P.offDiag,\n      if a.1 ∈ l.val ∧ a.2 ∈ l.val then (1 : ℕ) else 0",
+        "coverage": "bridge",
+        "node": "line-pairs",
+        "references": [
+          "Finset.offDiag_card"
+        ]
+      },
+      {
+        "id": "pair-line",
+        "name": "Profile733.pair_line",
+        "signature": "{P : Finset Point} {L : Finset Line}\n    (hL : ∀ l : Line, l ∈ L ↔ 2 ≤ lineCount P l)\n    (a : Point × Point) (ha : a ∈ P.offDiag) :\n    (∑ l ∈ L, if a.1 ∈ l.val ∧ a.2 ∈ l.val then (1 : ℕ) else 0) = 1",
+        "coverage": "bridge",
+        "node": "pair-line",
+        "references": [
+          "Erdos211.line_pair_eq"
+        ]
+      },
+      {
+        "id": "pair-total",
+        "name": "Profile733.pair_total",
+        "signature": "{n : ℕ} {X : List ℕ} (hX : X ∈ allLinesSequences n) :\n    total (X : Multiset ℕ) = weight n",
+        "coverage": "new",
+        "node": "pair-total",
+        "requires": [
+          "line-pairs",
+          "pair-line"
+        ]
+      },
+      {
+        "id": "split-core",
+        "name": "Profile733.split_core",
+        "signature": "{n : ℕ} {X : List ℕ} (hX : X ∈ allLinesSequences n) :\n    core X + Multiset.replicate ((X : Multiset ℕ).count 2) 2 = (X : Multiset ℕ)",
+        "coverage": "new",
+        "node": "split-core",
+        "requires": [
+          "subset-all"
+        ]
+      },
+      {
+        "id": "reconstruct",
+        "name": "Profile733.reconstruct",
+        "signature": "{n : ℕ} {X : List ℕ} (hX : X ∈ allLinesSequences n) :\n    (X : Multiset ℕ) =\n      core X + Multiset.replicate ((weight n - total (core X)) / 2) 2",
+        "coverage": "new",
+        "node": "reconstruct",
+        "requires": [
+          "pair-total",
+          "split-core"
+        ]
+      },
+      {
+        "id": "core-inj",
+        "name": "Profile733.core_inj",
+        "signature": "(n : ℕ) : Set.InjOn core (allLinesSequences n)",
+        "coverage": "bridge",
+        "node": "core-inj",
+        "references": [
+          "List.Perm.eq_of_pairwise"
+        ],
+        "requires": [
+          "reconstruct",
+          "subset-all"
+        ]
+      },
+      {
+        "id": "core-count",
+        "name": "Profile733.core_count",
+        "signature": "(n : ℕ) : (cores n).Finite ∧ (cores n).ncard = f n",
+        "coverage": "new",
+        "node": "core-count",
+        "requires": [
+          "core-inj",
+          "finite-both"
+        ]
+      },
+      {
+        "id": "core-iff",
+        "name": "Profile733.core_iff",
+        "signature": "{n : ℕ} {M : Multiset ℕ} :\n    M ∈ cores n ↔ ∃ P : Finset Point, P.card = n ∧ Realizes P M",
+        "coverage": "new",
+        "node": "core-iff",
+        "requires": [
+          "all-rich-lines",
+          "recover"
+        ]
+      },
+      {
+        "id": "core-step",
+        "name": "Profile733.core_step",
+        "signature": "{n : ℕ} {M : Multiset ℕ} (hM : M ∈ cores n) (k : ℕ) :\n    (if 3 ≤ k then k ::ₘ M else M) ∈ cores (n+k)",
+        "coverage": "new",
+        "node": "core-step",
+        "requires": [
+          "core-iff",
+          "extend"
+        ]
+      },
+      {
+        "id": "nested",
+        "name": "Profile733.nested",
+        "signature": ": Monotone cores",
+        "coverage": "new",
+        "node": "nested",
+        "requires": [
+          "core-step"
+        ]
+      },
+      {
+        "id": "increasing",
+        "name": "Profile733.increasing",
+        "signature": ": Monotone f",
+        "coverage": "new",
+        "node": "increasing",
+        "requires": [
+          "core-count",
+          "nested"
+        ]
+      },
+      {
+        "id": "strict",
+        "name": "Profile733.strict",
+        "signature": "{n m : ℕ} (h : n < m) (hm : 3 ≤ m) : f n < f m",
+        "coverage": "new",
+        "node": "strict",
+        "requires": [
+          "core-count",
+          "full-profile",
+          "nested",
+          "subset-all"
+        ]
+      },
+      {
+        "id": "pad",
+        "name": "Profile733.pad",
+        "signature": "{n m : ℕ} (h : n ≤ m) {X : List ℕ} (hX : X ∈ allLinesSequences n) :\n    ∃ Y ∈ allLinesSequences m, (Y : Multiset ℕ) =\n      (X : Multiset ℕ) + Multiset.replicate ((weight m - weight n) / 2) 2",
+        "coverage": "new",
+        "node": "pad",
+        "requires": [
+          "nested",
+          "pair-total",
+          "split-core"
+        ]
+      },
+      {
+        "id": "small",
+        "name": "Profile733.small",
+        "signature": "(n : ℕ) : f n = 1 ↔ n ≤ 2",
+        "coverage": "new",
+        "node": "small",
+        "requires": [
+          "core-count",
+          "one-le",
+          "strict",
+          "subset-all"
+        ]
+      },
+      {
+        "id": "log-mono",
+        "name": "Profile733.log_mono",
+        "signature": ": Monotone (fun n : ℕ => Real.log (f n))",
+        "coverage": "new",
+        "node": "log-mono",
+        "requires": [
+          "increasing",
+          "one-le"
+        ]
+      },
+      {
+        "id": "bound",
+        "name": "Profile733.bound",
+        "signature": ":\n    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 0 ≤ rate n ∧ rate n ≤ C",
+        "coverage": "new",
+        "node": "log-mono",
+        "requires": [
+          "erdos-733",
+          "finite-both",
+          "one-le"
+        ]
+      },
+      {
+        "id": "distance-down",
+        "name": "Profile733.distance_down",
+        "signature": "{a n m b : ℕ} (ha : 0 < a) (han : a ≤ n)\n    (hnm : n ≤ m) (hmb : m ≤ b) :\n    rate n ≤ rate m * Real.sqrt ((b : ℝ) / a)",
+        "coverage": "new",
+        "node": "distance-down",
+        "requires": [
+          "log-mono",
+          "one-le"
+        ]
+      },
+      {
+        "id": "drop-bound",
+        "name": "Profile733.drop_bound",
+        "signature": "{s : ℕ → ℕ} (hs : Tendsto s atTop atTop)\n    (hg : Tendsto (fun i => (s (i+1) : ℝ) / s i) atTop (𝓝 1))\n    {ε : ℝ} (hε : 0 < ε) :\n    ∀ᶠ i : ℕ in atTop, ∀ n m : ℕ, s i ≤ n → n ≤ m → m ≤ s (i+1) →\n      rate n < rate m + ε",
+        "coverage": "new",
+        "node": "drop-bound",
+        "requires": [
+          "bound",
+          "distance-down"
+        ]
+      },
+      {
+        "id": "bracket",
+        "name": "Profile733.bracket",
+        "signature": "{s : ℕ → ℕ} (hs : StrictMono s)\n    {N n : ℕ} (hn : s N ≤ n) : ∃ i ≥ N, s i ≤ n ∧ n < s (i+1)",
+        "coverage": "bridge",
+        "node": "bracket",
+        "references": [
+          "Nat.find_min"
+        ]
+      },
+      {
+        "id": "transfer-limit",
+        "name": "Profile733.transfer_limit",
+        "signature": "{s : ℕ → ℕ} (hs : StrictMono s)\n    (hg : Tendsto (fun i => (s (i+1) : ℝ) / s i) atTop (𝓝 1)) (c : ℝ) :\n    Tendsto rate atTop (𝓝 c) ↔ Tendsto (rate ∘ s) atTop (𝓝 c)",
+        "coverage": "new",
+        "node": "transfer-limit",
+        "requires": [
+          "bracket",
+          "drop-bound"
+        ]
+      },
+      {
+        "id": "recurrent",
+        "name": "Profile733.recurrent",
+        "signature": "{s : ℕ → ℕ} (hs : StrictMono s)\n    (hg : Tendsto (fun i => (s (i+1) : ℝ) / s i) atTop (𝓝 1))\n    {x : ℝ} (hx : x ∈ Set.Icc (liminf rate atTop) (limsup rate atTop)) {ε : ℝ} (he : 0 < ε) :\n    (∃ᶠ i : ℕ in atTop, x - ε < rate (s i)) ∧ (∃ᶠ i : ℕ in atTop, rate (s i) < x + ε)",
+        "coverage": "new",
+        "node": "recurrent",
+        "requires": [
+          "bound",
+          "bracket",
+          "drop-bound"
+        ]
+      },
+      {
+        "id": "crossings",
+        "name": "Profile733.crossings",
+        "signature": "{u : ℕ → ℝ} {x : ℝ}\n    (down : ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop, u i < u (i+1) + ε)\n    (both : ∀ ε : ℝ, 0 < ε → (∃ᶠ i in atTop, x-ε < u i) ∧ (∃ᶠ i in atTop, u i < x+ε)) :\n    MapClusterPt x atTop u",
+        "coverage": "bridge",
+        "node": "crossings",
+        "references": [
+          "mapClusterPt_iff_frequently"
+        ]
+      },
+      {
+        "id": "sample-interval",
+        "name": "Profile733.sample_interval",
+        "signature": "{s : ℕ → ℕ} (hs : StrictMono s)\n    (hg : Tendsto (fun i => (s (i+1) : ℝ) / s i) atTop (𝓝 1)) (x : ℝ) :\n    (∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (fun i => rate (s (φ i))) atTop (𝓝 x)) ↔\n      x ∈ Set.Icc (liminf rate atTop) (limsup rate atTop)",
+        "coverage": "new",
+        "node": "sample-interval",
+        "requires": [
+          "bound",
+          "crossings",
+          "drop-bound",
+          "recurrent"
+        ]
+      },
+      {
+        "id": "power-samples",
+        "name": "Profile733.power_samples",
+        "signature": "{k : ℕ} (hk : 0 < k) :\n    StrictMono (fun n : ℕ => n^k) ∧\n      Tendsto (fun n : ℕ => (((n+1)^k : ℕ) : ℝ) / ((n^k : ℕ) : ℝ)) atTop (𝓝 1)",
+        "coverage": "new",
+        "node": "power-samples"
+      },
+      {
+        "id": "power-limit",
+        "name": "Profile733.power_limit",
+        "signature": "{k : ℕ} (hk : 0 < k) (c : ℝ) :\n    Tendsto rate atTop (𝓝 c) ↔ Tendsto (fun i : ℕ => rate (i^k)) atTop (𝓝 c)",
+        "coverage": "new",
+        "node": "power-limit",
+        "requires": [
+          "power-samples",
+          "transfer-limit"
+        ]
+      },
+      {
+        "id": "power-interval",
+        "name": "Profile733.power_interval",
+        "signature": "{k : ℕ} (hk : 0 < k) (x : ℝ) :\n    (∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (fun i => rate ((φ i)^k)) atTop (𝓝 x)) ↔\n      x ∈ Set.Icc (liminf rate atTop) (limsup rate atTop)",
+        "coverage": "new",
+        "node": "power-interval",
+        "requires": [
+          "power-samples",
+          "sample-interval"
+        ]
+      },
+      {
+        "id": "limit-interval",
+        "name": "Profile733.limit_interval",
+        "signature": "(x : ℝ) :\n    (∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (rate ∘ φ) atTop (𝓝 x)) ↔\n      x ∈ Set.Icc (liminf rate atTop) (limsup rate atTop)",
+        "coverage": "new",
+        "node": "limit-interval",
+        "requires": [
+          "power-interval"
+        ]
+      },
+      {
+        "id": "closed-interval",
+        "name": "Profile733.closed_interval",
+        "signature": ":\n    ∃ a b : ℝ, Real.sqrt 2 * Real.log 4 ≤ a ∧ a ≤ b ∧\n      ∀ s : ℕ → ℕ, StrictMono s → Tendsto (fun i => (s (i+1) : ℝ) / s i) atTop (𝓝 1) →\n        ∀ x : ℝ, (∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (fun i => rate (s (φ i))) atTop (𝓝 x)) ↔\n          x ∈ Set.Icc a b",
+        "coverage": "new",
+        "node": "closed-interval",
+        "requires": [
+          "envelope",
+          "sample-interval"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "double",
+        "declarations": [
+          "line-pairs",
+          "pair-line",
+          "pair-total"
+        ],
+        "estimated_lines": 41
+      },
+      {
+        "id": "recover",
+        "declarations": [
+          "split-core",
+          "reconstruct"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "lossless",
+        "declarations": [
+          "core-inj",
+          "core-count"
+        ],
+        "estimated_lines": 10
+      },
+      {
+        "id": "closure",
+        "declarations": [
+          "core-iff",
+          "core-step",
+          "nested"
+        ],
+        "estimated_lines": 27
+      },
+      {
+        "id": "monotone",
+        "declarations": [
+          "increasing",
+          "strict"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "padding",
+        "declarations": [
+          "pad",
+          "small"
+        ],
+        "estimated_lines": 37
+      },
+      {
+        "id": "bounds",
+        "declarations": [
+          "log-mono",
+          "bound"
+        ],
+        "estimated_lines": 16
+      },
+      {
+        "id": "gap",
+        "declarations": [
+          "distance-down",
+          "drop-bound"
+        ],
+        "estimated_lines": 43
+      },
+      {
+        "id": "bracket",
+        "declarations": [
+          "bracket"
+        ],
+        "estimated_lines": 13
+      },
+      {
+        "id": "transfer",
+        "declarations": [
+          "transfer-limit"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "recurrent",
+        "declarations": [
+          "recurrent"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "crossing",
+        "declarations": [
+          "crossings"
+        ],
+        "estimated_lines": 27
+      },
+      {
+        "id": "cluster",
+        "declarations": [
+          "sample-interval"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "powers",
+        "declarations": [
+          "power-samples",
+          "power-limit",
+          "power-interval"
+        ],
+        "estimated_lines": 23
+      },
+      {
+        "id": "limits",
+        "declarations": [
+          "limit-interval",
+          "closed-interval"
+        ],
+        "estimated_lines": 13
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "pair-total": {
+          "spec": "ProfileTarget.pairs",
+          "scope": "exact"
+        },
+        "reconstruct": {
+          "spec": "ProfileTarget.reconstruct",
+          "scope": "exact"
+        },
+        "core-inj": {
+          "spec": "ProfileTarget.noLoss",
+          "scope": "exact"
+        },
+        "core-count": {
+          "spec": "ProfileTarget.count",
+          "scope": "exact"
+        },
+        "nested": {
+          "spec": "ProfileTarget.nested",
+          "scope": "exact"
+        },
+        "pad": {
+          "spec": "ProfileTarget.pad",
+          "scope": "exact"
+        },
+        "increasing": {
+          "spec": "ProfileTarget.increasing",
+          "scope": "exact"
+        },
+        "strict": {
+          "spec": "ProfileTarget.strict",
+          "scope": "exact"
+        },
+        "small": {
+          "spec": "ProfileTarget.small",
+          "scope": "exact"
+        },
+        "drop-bound": {
+          "spec": "ProfileTarget.gap",
+          "scope": "exact"
+        },
+        "transfer-limit": {
+          "spec": "ProfileTarget.sampling",
+          "scope": "exact"
+        },
+        "sample-interval": {
+          "spec": "ProfileTarget.sampleLimits",
+          "scope": "exact"
+        },
+        "power-limit": {
+          "spec": "ProfileTarget.powers",
+          "scope": "exact"
+        },
+        "power-interval": {
+          "spec": "ProfileTarget.powerLimits",
+          "scope": "exact"
+        },
+        "limit-interval": {
+          "spec": "ProfileTarget.allLimits",
+          "scope": "exact"
+        },
+        "closed-interval": {
+          "spec": "ProfileTarget.closedInterval",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

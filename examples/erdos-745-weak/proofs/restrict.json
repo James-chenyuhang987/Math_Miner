@@ -1,0 +1,4 @@
+{
+  "subproject": "by\n  have hc : Continuous (fun x : K → ℝ ↦ fun i : J ↦ x ⟨i.val,h i.property⟩) :=\n    continuous_pi fun i ↦ continuous_apply _\n  have hk : Continuous (fun x : Seq p ↦ fun i : K ↦ x i) :=\n    continuous_pi fun i : K ↦ ref_coord_continuous p i\n  rw [project_measure,project_measure,Measure.map_map hc.measurable hk.measurable]\n  rfl",
+  "extend-prefix": "by\n  obtain ⟨n,hn⟩ := J.finite_toSet.bddAbove\n  have hsub : J ⊆ Finset.range (n+1) :=\n    fun i hi ↦ Finset.mem_range.mpr (Nat.lt_succ_of_le (hn hi))\n  apply ProbabilityMeasure.toMeasure_injective\n  rw [subproject hsub,subproject hsub]\n  have he : project (Finset.range (n+1)) μ = project (Finset.range (n+1)) ν := h (n+1)\n  rw [he]"
+}

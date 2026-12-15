@@ -1,0 +1,4 @@
+{
+  "subset-lists": "by\n  rintro X ⟨P, hP, _, h⟩\n  exact ⟨P, hP, h⟩",
+  "sandwich": "by\n  have hs := subset_lists n\n  have hf := (use_finite_both n).1\n  have hn := list_of_simple Cross733.empty.1 Cross733.empty.2 (n := n) (by simp)\n  exact ⟨hf.subset hs, (Set.ncard_pos (hf.subset hs)).mpr ⟨hn.choose, hn.choose_spec.1⟩,\n    Set.ncard_le_ncard hs hf⟩"
+}

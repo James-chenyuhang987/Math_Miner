@@ -1,0 +1,4 @@
+{
+  "list-of-simple": "by\n  obtain ⟨Q,hq,hs,hz⟩ := pad hp hM hn\n  have hf : {j : Line | 2 ≤ lineCount Q j}.Finite := (use_all_rich_lines Q 2 le_rfl).1\n  have e (j : Line) : j ∈ hf.toFinset ↔ 2 ≤ lineCount Q j := hf.mem_toFinset\n  exact ⟨_,⟨Q,hq,fun x _ => hs x,hf.toFinset,e,rfl⟩,use_recover hz e⟩",
+  "realize-pair": "by\n  obtain ⟨P,hp,hs,h⟩ := build_lines hv ha hb hh\n  exact list_of_simple hs h (hp.le.trans hn)"
+}

@@ -1,0 +1,75 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Lower733.finite_both",
+    "Lower733.full_profile",
+    "Lower733.rectangle",
+    "Lower733.square",
+    "Lower733.partition_bound",
+    "Lower733.one_le",
+    "Lower733.log_bound",
+    "Lower733.exp_lower",
+    "Lower733.two_sided",
+    "Lower733.original_estimate",
+    "Lower733.envelope"
+  ],
+  "solution_sha256": "7114bee7a25543aa076830ff988bb40193c943b16d923c0cc434b74ba0b82537",
+  "challenge_sha256": "e619a5e6faee6c4b8fe720cf42b5aecc302961c26dde0d1eab9a4ba51c2bcadf",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "07f19383a275cbe9c3bf2f2453830caf10608290e5bfffebe0b5b23809f19082",
+  "target_contracts": {
+    "full-profile": {
+      "spec": "FullTarget.realization",
+      "scope": "exact"
+    },
+    "finite-both": {
+      "spec": "FullTarget.finiteBoth",
+      "scope": "exact"
+    },
+    "partition-bound": {
+      "spec": "FullTarget.partitions",
+      "scope": "exact"
+    },
+    "rectangle": {
+      "spec": "FullTarget.rectangle",
+      "scope": "exact"
+    },
+    "square": {
+      "spec": "FullTarget.central",
+      "scope": "exact"
+    },
+    "one-le": {
+      "spec": "FullTarget.positive",
+      "scope": "exact"
+    },
+    "log-bound": {
+      "spec": "FullTarget.explicitLower",
+      "scope": "exact"
+    },
+    "exp-lower": {
+      "spec": "FullTarget.asymptoticLower",
+      "scope": "exact"
+    },
+    "two-sided": {
+      "spec": "FullTarget.bothVersions",
+      "scope": "exact"
+    },
+    "original-estimate": {
+      "spec": "FullTarget.formulaTwo",
+      "scope": "exact"
+    },
+    "envelope": {
+      "spec": "FullTarget.bounds",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "ccbe2b9f133cdbe7786d87ca62254483acf82461cd8d22ad839077be29464a0e",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

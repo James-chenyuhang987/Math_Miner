@@ -1,0 +1,3 @@
+{
+  "neighbor-sum": "by\n  simp_rw [mul_sum N]\n  rw [sum_comm]\n  calc\n    _ ≤ ∑ j ∈ N, p * (p * 2 ^ (F ∩ S j).card) * (∑ X ∈ U.powerset, f X) := by\n      refine sum_le_sum fun j hj => ?_\n      simp_rw [mul_right_comm (miss p F _) (f _) (miss p (S j) _)]\n      exact pair_mean hp hF (hU j hj) hf\n    _ ≤ _ := by\n      rw [← sum_mul, ← mul_sum]\n      apply mul_le_mul_of_nonneg_right _ (sum_nonneg fun X _ => hn X)\n      calc\n        _ ≤ p * (1 / 2) := mul_le_mul_of_nonneg_left hN hp\n        _ = p / 2 := by ring"
+}

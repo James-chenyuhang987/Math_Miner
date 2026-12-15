@@ -1,0 +1,1797 @@
+{
+  "version": 1,
+  "title": "Erdős #664 · 完整设计的对数除以二重对数下界",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://arxiv.org/pdf/2609.07736v1#page=1"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://arxiv.org/abs/2408.06617v2"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "所有块都取同一批保留点 R 与射影直线的交集。",
+      "argument": "希望每线遗漏比例小于 1/s，且 R 内每个击中集与某条线相交超过 k 个点。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "pg-size",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "素数阶平面的点数为 q²+q+1。",
+      "argument": "复用 Design664.use_card_PG。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "belongs",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "将点集成员关系转为点线关联。",
+      "argument": "复用 Design664.use_mem_linePts。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "join-line",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "不同两点有唯一公共直线。",
+      "argument": "复用 Design664.use_existsUnique_line。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "line-size",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "每条直线恰含 q+1 个点。",
+      "argument": "复用 Design664.use_linePts_card。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sum-lines",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "点集 C 的点线关联总数是 (q+1)|C|。",
+      "argument": "复用 Design664.use_sum_linePts_inter_card。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "line-fail",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "第一类坏样本，即至少一条线遗漏过多点，少于全部样本的一半。",
+      "argument": "复用 Design664.line_error。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lift-hit",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "点投影与 S 相交则带标签样本与 S 的所有标签点组成的集合相交。",
+      "argument": "复用 Design664.proj_meets。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "preserve",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "每线保留下来的点超过原来的 (s−1)/s。",
+      "argument": "复用 Design664.dense_line。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "total-size",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "对全部直线双计数，保留点数 n 满足 (s−1)m<sn。",
+      "argument": "复用 Design664.dense_total。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "from-density",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "用 n≤m<(q+1)² 把块大小下界改写为根号形式。",
+      "argument": "复用 Design664.size_sqrt。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "relabel",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "将公共点集及各块重编号，点对覆盖和击中性质保持。",
+      "argument": "复用 Design664.induced。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "adjust",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "按给定的 c<1 和下界 N 选取 s≥max(2,N)，使 1−1/s>c。",
+      "argument": "复用 Design664.choose_k。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "estimate",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "每个事件的依赖邻居数和两两交集大小受控时，同时击中的比例有指数上界。",
+      "argument": "复用 CubeHit.degree_bound。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "iterate-boxes",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "在点线系统中迭代缩小容器并控制数量。",
+      "argument": "复用 LineBox.cascade。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "start",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "statement": "给定 s 与 k 的关系可推出 k≥256 且 k≥s。",
+      "argument": "用 s≤2^s。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "order-large",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "q≥k^8，q≥k 且 q≥6。",
+      "argument": "直接比较 k 的幂次。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "z-range",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "取 r=k+1 和 z=k^20，则 8r²≤z，且 2rz^r≤q。",
+      "argument": "把左边分别控制在 k³ 和 k^(2+20(k+1)) 以内。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "plane-range",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "平面点数 m 满足 m+1≤k^(50k)。",
+      "argument": "用 q 的上界及 4≤k。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "plane-steps",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "m+1≤2^(k³)。",
+      "argument": "利用 k≤2^k，所以容器缩小 k³ 轮足够。",
+      "proof_dependencies": [
+        "plane-range"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "plane-log",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "log(m+1)≤50k log k，且 log(m+1)≤k³。",
+      "argument": "在两个上界中各取一次自然对数。",
+      "proof_dependencies": [
+        "plane-range",
+        "plane-steps"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "memory-cap",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "单步指纹长度 w=⌊64r³q/z⌋ 至多为 512 k³q/k^20。",
+      "argument": "用 r≤2k。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "log-count",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "取 M=(m+1)^(wk³)，有 log M≤q/k^8。",
+      "argument": "将指纹上界、层数及 log(m+1) 相乘，再用 k³≥512。",
+      "proof_dependencies": [
+        "memory-cap",
+        "plane-log"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "enough",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "有 q/k^8+1≤q/(4k⁴)。",
+      "argument": "由 q≥k^8 和 k⁴≥8。",
+      "proof_dependencies": [
+        "order-large"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "errors",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          37,
+          37
+        ]
+      },
+      "statement": "有 2M exp(−q/(4k⁴))<1。",
+      "argument": "指数衰减抵消容器数后还剩至少 1 的指数余量。",
+      "proof_dependencies": [
+        "enough",
+        "log-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "straight",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "不同两线至多相交一点。",
+      "argument": "否则同一对点落在两条不同直线上。",
+      "proof_dependencies": [
+        "belongs",
+        "join-line"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "through",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "每一点恰有 q+1 条直线通过。",
+      "argument": "对单点集求点线关联总数。",
+      "proof_dependencies": [
+        "sum-lines"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "small-family",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "至多 M 个大小至多 16kq 的容器足以覆盖每线至多含 k 个点的集合。",
+      "argument": "验证平面上的点线条件，再应用 k³ 轮的收缩。",
+      "proof_dependencies": [
+        "iterate-boxes",
+        "order-large",
+        "pg-size",
+        "plane-steps",
+        "straight",
+        "sum-lines",
+        "z-range"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "light-many",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "把与 C 相交至多 64k 个点的直线组成 J，若 |C|≤16kq，则 2|J|≥q²。",
+      "argument": "其余每条直线的关联数大于 64k，关联总量为 (q+1)|C|。",
+      "proof_dependencies": [
+        "pg-size",
+        "sum-lines"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tag-size",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "每条轻线的标签集合至多有 64k·2s 个元素。",
+      "argument": "标签集合取该线与 C 的交集乘上全部 2s 个标签。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tag-pair",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "两条不同线的标签集合交集至多有 2s 个元素。",
+      "argument": "至多一个公共点。",
+      "proof_dependencies": [
+        "straight"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tag-neighbors",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          47,
+          47
+        ]
+      },
+      "statement": "每条轻线的标签集合最多与 64k(q+1) 个其他轻线的标签集合相交。",
+      "argument": "经过每个公共点的直线只有 q+1 条，取并集上界。",
+      "proof_dependencies": [
+        "through"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rate-size",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          48,
+          48
+        ]
+      },
+      "statement": "令 p=1/(qk⁴)，则 p·2^(64k·2s)≤1。",
+      "argument": "由 2^(8s)≤k，把二次幂控制在 k^(16k) 以内。",
+      "proof_dependencies": [
+        "order-large"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rate-degree",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "有 64k(q+1)p·2^(2s)≤1/2。",
+      "argument": "利用 2^(2s)≤k 及 q+1≤2q。",
+      "proof_dependencies": [
+        "order-large"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mem-hits",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          53,
+          53
+        ]
+      },
+      "statement": "若样本与下标族中每个集合都相交，则属于命中事件。",
+      "argument": "写出有限集筛选条件。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bad-sub",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          54,
+          54
+        ]
+      },
+      "statement": "若 C 与 R 的交集击中所有线，则样本击中全部轻线的标签集合。",
+      "argument": "把投影中的公共点提升到一个被选中的标签点。",
+      "proof_dependencies": [
+        "lift-hit",
+        "mem-hits"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "hit-small",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          55,
+          55
+        ]
+      },
+      "statement": "固定容器 C 时，这类样本的比例至多为 exp(−q/(4k⁴))。",
+      "argument": "应用局部相关概率界及轻线数量下界。",
+      "proof_dependencies": [
+        "bad-sub",
+        "estimate",
+        "light-many",
+        "order-large",
+        "rate-degree",
+        "rate-size",
+        "tag-neighbors",
+        "tag-pair",
+        "tag-size"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "family-error",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          56,
+          56
+        ]
+      },
+      "statement": "对全部容器取并集后，第二类坏样本少于全部样本的一半。",
+      "argument": "逐项求和并代入容器数和指数界的比较。",
+      "proof_dependencies": [
+        "errors",
+        "hit-small"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "select",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          57,
+          57
+        ]
+      },
+      "statement": "可选出同时保留足够多点、且没有低交数击中集的公共点集 R。",
+      "argument": "避开两类坏事件。若存在低交数击中集，它会包含在某个容器内，与选择的样本矛盾。",
+      "proof_dependencies": [
+        "family-error",
+        "line-fail",
+        "order-large",
+        "small-family"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "build",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          58,
+          58
+        ]
+      },
+      "statement": "给定范围内每个素数 q 都产生所需完整设计。",
+      "argument": "对 R 重编号，保留点对唯一覆盖，将每线的密度换算为 (1−1/s)√n 的块下界。",
+      "proof_dependencies": [
+        "from-density",
+        "line-size",
+        "pg-size",
+        "preserve",
+        "relabel",
+        "select",
+        "start",
+        "total-size"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "dimensions",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          62,
+          62
+        ]
+      },
+      "statement": "有 q<n≤m<2n，其中 n≤m 由点集限制给出。",
+      "argument": "由 s≥2 和 (s−1)m<sn 得 m<2n，再用 m=q²+q+1。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "log-interval",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          63,
+          63
+        ]
+      },
+      "statement": "有 0<log log n，log n/(50 log log n)≤k，且 log log n≤3 log k。",
+      "argument": "由 q<n 得 log n≥k，另外用 log(m+1) 的两个上界。",
+      "proof_dependencies": [
+        "plane-log"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "index-limit",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          64,
+          64
+        ]
+      },
+      "statement": "取 k=2^(8s) 时有 3 log k≤17s。",
+      "argument": "用 log 2≤17/24。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "witness",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          65,
+          65
+        ]
+      },
+      "statement": "每个 s≥2 都有 n>s 的设计，所有击中集与某块相交超过 s 和 log n/(50 log log n)。",
+      "argument": "用 Bertrand 定理在 k^(24k) 与其两倍之间选择素数。",
+      "proof_dependencies": [
+        "build",
+        "dimensions",
+        "index-limit",
+        "log-interval",
+        "order-large",
+        "start"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "coefficients",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          66,
+          66
+        ]
+      },
+      "statement": "(1−1/s)m<n 且 1−17/(log log n)≤1−1/s。",
+      "argument": "在正分母上交叉相乘。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "near-full",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          67,
+          67
+        ]
+      },
+      "statement": "对任意 c<1 和 N，可让 n>N，取 b=max(c,1−17/(log log n))，同时有 bm<n、每个块大小超过 b√n，且保留交数下界。",
+      "argument": "先取 s 使 1−1/s>c，再利用同一设计的密度与对数估计。",
+      "proof_dependencies": [
+        "adjust",
+        "coefficients",
+        "witness"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fixed",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          68,
+          68
+        ]
+      },
+      "statement": "任意固定 c<1 都有任意大规模满足严格的 log n/(50 log log n) 交数下界。",
+      "argument": "将上面的块系数放宽到 c。",
+      "proof_dependencies": [
+        "near-full"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "nie",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          69,
+          69
+        ]
+      },
+      "statement": "Nie 定理 1.2 的完整设计存在。",
+      "argument": "取 c=0.6，用 log log n>0 将分母中的 50 放宽到 100，并使用原文的非严格下界。",
+      "proof_dependencies": [
+        "fixed"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "log-count",
+    "errors",
+    "straight",
+    "small-family",
+    "light-many",
+    "tag-neighbors",
+    "hit-small",
+    "family-error",
+    "select",
+    "build",
+    "log-interval",
+    "witness",
+    "near-full",
+    "fixed",
+    "nie"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Finset Real Filter Erdos664BlockDesign Design664 LineBox HC CubeHit\nopen scoped Classical Topology\nopen Log664",
+    "declarations": [
+      {
+        "id": "pg-size",
+        "name": "Log664.pg_size",
+        "signature": "(q : ℕ) [NeZero q] : Fintype.card (PG q) = q ^ 2 + q + 1",
+        "coverage": "reuse",
+        "reuse_from": "Design664.use_card_PG",
+        "term": "Design664.use_card_PG q",
+        "references": [
+          "verified/erdos-664-block-design/Solution.lean#Design664.use_card_PG"
+        ],
+        "node": "pg-size"
+      },
+      {
+        "id": "belongs",
+        "name": "Log664.belongs",
+        "signature": "{q : ℕ} [NeZero q] {p l : PG q} :\n    p ∈ linePts l ↔ inc p l",
+        "coverage": "reuse",
+        "reuse_from": "Design664.use_mem_linePts",
+        "term": "Design664.use_mem_linePts",
+        "references": [
+          "verified/erdos-664-block-design/Solution.lean#Design664.use_mem_linePts"
+        ],
+        "node": "belongs"
+      },
+      {
+        "id": "join-line",
+        "name": "Log664.join_line",
+        "signature": "{q : ℕ} [Fact q.Prime] {p₁ p₂ : PG q} (h : p₁ ≠ p₂) :\n    ∃! l : PG q, inc p₁ l ∧ inc p₂ l",
+        "coverage": "reuse",
+        "reuse_from": "Design664.use_existsUnique_line",
+        "term": "Design664.use_existsUnique_line h",
+        "references": [
+          "verified/erdos-664-block-design/Solution.lean#Design664.use_existsUnique_line"
+        ],
+        "node": "join-line"
+      },
+      {
+        "id": "line-size",
+        "name": "Log664.line_size",
+        "signature": "{q : ℕ} [Fact q.Prime] (l : PG q) :\n    (linePts l).card = q + 1",
+        "coverage": "reuse",
+        "reuse_from": "Design664.use_linePts_card",
+        "term": "Design664.use_linePts_card l",
+        "references": [
+          "verified/erdos-664-block-design/Solution.lean#Design664.use_linePts_card"
+        ],
+        "node": "line-size"
+      },
+      {
+        "id": "sum-lines",
+        "name": "Log664.sum_lines",
+        "signature": "{q : ℕ} [Fact q.Prime] (C : Finset (PG q)) :\n    ∑ l : PG q, (C ∩ linePts l).card = C.card * (q + 1)",
+        "coverage": "reuse",
+        "reuse_from": "Design664.use_sum_linePts_inter_card",
+        "term": "Design664.use_sum_linePts_inter_card C",
+        "references": [
+          "verified/erdos-664-block-design/Solution.lean#Design664.use_sum_linePts_inter_card"
+        ],
+        "node": "sum-lines"
+      },
+      {
+        "id": "line-fail",
+        "name": "Log664.line_fail",
+        "signature": "{q : ℕ} [Fact q.Prime] (hq : 6 ≤ q) (k : ℕ) :\n    2 * (univ.biUnion (fun l : PG q => badLine k (linePts l))).card <\n      2 ^ (univ : Samples (PG q) k).card",
+        "coverage": "reuse",
+        "reuse_from": "Design664.line_error",
+        "term": "Design664.line_error hq k",
+        "references": [
+          "verified/erdos-664-block-design/Solution.lean#Design664.line_error"
+        ],
+        "node": "line-fail"
+      },
+      {
+        "id": "lift-hit",
+        "name": "Log664.lift_hit",
+        "signature": "{α β : Type} [DecidableEq α] [DecidableEq β] [Fintype β]\n    {X : Finset (α × β)} {S : Finset α} (h : (proj X ∩ S).Nonempty) :\n    (X ∩ (S ×ˢ univ)).Nonempty",
+        "coverage": "reuse",
+        "reuse_from": "Design664.proj_meets",
+        "term": "Design664.proj_meets h",
+        "references": [
+          "verified/erdos-664-block-design/Solution.lean#Design664.proj_meets"
+        ],
+        "node": "lift-hit"
+      },
+      {
+        "id": "preserve",
+        "name": "Log664.preserve",
+        "signature": "{α : Type} [DecidableEq α] {R S : Finset α}\n    {k : ℕ} (hk : 2 ≤ k) (h : large k R S) : (k-1)*S.card < k * (R ∩ S).card",
+        "coverage": "reuse",
+        "reuse_from": "Design664.dense_line",
+        "term": "Design664.dense_line hk h",
+        "references": [
+          "verified/erdos-664-block-design/Solution.lean#Design664.dense_line"
+        ],
+        "node": "preserve"
+      },
+      {
+        "id": "total-size",
+        "name": "Log664.total_size",
+        "signature": "{q k : ℕ} [Fact q.Prime] (hk : 2 ≤ k) (R : Finset (PG q))\n    (h : ∀ l, large k R (linePts l)) :\n    (k-1) * planeN q < k * R.card",
+        "coverage": "reuse",
+        "reuse_from": "Design664.dense_total",
+        "term": "Design664.dense_total hk R h",
+        "references": [
+          "verified/erdos-664-block-design/Solution.lean#Design664.dense_total"
+        ],
+        "node": "total-size"
+      },
+      {
+        "id": "from-density",
+        "name": "Log664.from_density",
+        "signature": "{q n x k : ℕ} (hq : 0 < q) (hk : 2 ≤ k)\n    (hn : n ≤ planeN q) (hx : (k-1)*(q+1) < k*x) :\n    (1 - 1/(k:ℝ)) * √(n:ℝ) < x",
+        "coverage": "reuse",
+        "reuse_from": "Design664.size_sqrt",
+        "term": "Design664.size_sqrt hq hk hn hx",
+        "references": [
+          "verified/erdos-664-block-design/Solution.lean#Design664.size_sqrt"
+        ],
+        "node": "from-density"
+      },
+      {
+        "id": "relabel",
+        "name": "Log664.relabel",
+        "signature": "{q k : ℕ} [Fact q.Prime] (R : Finset (PG q))\n    (hblock : ∀ B : Finset (PG q), B ⊆ R → (∀ l, (B ∩ linePts l).Nonempty) →\n        ∃ l, k < (B ∩ linePts l).card) :\n    ∃ A : Fin (planeN q) → Finset (Fin R.card), balanced A ∧ blocked A k ∧\n      ∀ i, ∃ l, (A i).card = (R ∩ linePts l).card",
+        "coverage": "reuse",
+        "reuse_from": "Design664.induced",
+        "term": "Design664.induced R hblock",
+        "references": [
+          "verified/erdos-664-block-design/Solution.lean#Design664.induced"
+        ],
+        "node": "relabel"
+      },
+      {
+        "id": "adjust",
+        "name": "Log664.adjust",
+        "signature": "{c : ℝ} (hc : c < 1) (N : ℕ) :\n    ∃ k : ℕ, 2 ≤ k ∧ N ≤ k ∧ c < 1 - 1/(k:ℝ)",
+        "coverage": "reuse",
+        "reuse_from": "Design664.choose_k",
+        "term": "Design664.choose_k hc N",
+        "references": [
+          "verified/erdos-664-block-design/Solution.lean#Design664.choose_k"
+        ],
+        "node": "adjust"
+      },
+      {
+        "id": "estimate",
+        "name": "Log664.estimate",
+        "signature": "{α ι : Type} [DecidableEq α] [DecidableEq ι] {p : ℝ}\n    (hp : 0 ≤ p) {U : Finset α} {S : ι → Finset α} {I : Finset ι}\n    {t d D : ℕ} (hU : ∀ j ∈ I, S j ⊆ U)\n    (ht : ∀ j ∈ I, (S j).card ≤ t)\n    (hd : ∀ i ∈ I, ∀ j ∈ I, i ≠ j → (S i ∩ S j).card ≤ d)\n    (hD : ∀ i ∈ I, (near S (I.erase i) i).card ≤ D)\n    (hs : p * 2 ^ t ≤ 1) (hb : D * (p * 2 ^ d) ≤ 1/2) :\n    ((hits U S I).card : ℝ) ≤ exp (-(I.card : ℝ) * p / 2) * 2 ^ U.card",
+        "coverage": "reuse",
+        "reuse_from": "CubeHit.degree_bound",
+        "term": "CubeHit.degree_bound hp hU ht hd hD hs hb",
+        "references": [
+          "verified/cube-hitting/Solution.lean#CubeHit.degree_bound"
+        ],
+        "node": "estimate"
+      },
+      {
+        "id": "iterate-boxes",
+        "name": "Log664.iterate_boxes",
+        "signature": "{α ι : Type} [DecidableEq α] {q r t : ℕ} {U : Finset α}\n    {J : Finset ι} {L : ι → Finset α} {z : ℝ}\n    (hr : 1 ≤ r) (hz : 8 * (r:ℝ)^2 ≤ z) (hq : 0 < q) (hzq : 2 * (r:ℝ) * z^r ≤ q)\n    (hu : U.card ≤ 8 * r * q * 2^t) (hj : J.card ≤ 2 * q^2)\n    (hl : linear J L) (hd : dense q U J L) :\n    ∃ A : Fam α, A.card ≤ (U.card + 1)^(width q r z * t) ∧\n      (∀ C ∈ A, C ⊆ U ∧ C.card ≤ 8 * r * q) ∧\n      ∀ I ⊆ U, thin r I J L → ∃ C ∈ A, I ⊆ C",
+        "coverage": "reuse",
+        "reuse_from": "LineBox.cascade",
+        "term": "LineBox.cascade hr hz hq hzq hu hj hl hd",
+        "references": [
+          "verified/line-containers/Solution.lean#LineBox.cascade"
+        ],
+        "node": "iterate-boxes"
+      },
+      {
+        "id": "start",
+        "name": "Log664.start",
+        "signature": "{s k : ℕ} (hs : 2 ≤ s) (he : 2^(8*s) ≤ k) :\n    256 ≤ k ∧ s ≤ k",
+        "coverage": "new",
+        "node": "start"
+      },
+      {
+        "id": "order-large",
+        "name": "Log664.order_large",
+        "signature": "{k q : ℕ} (hk : 256 ≤ k) (hq : orderMin k ≤ q) :\n    k^8 ≤ q ∧ k ≤ q ∧ 6 ≤ q",
+        "coverage": "new",
+        "node": "order-large"
+      },
+      {
+        "id": "z-range",
+        "name": "Log664.z_range",
+        "signature": "{k q : ℕ} (hk : 256 ≤ k) (hq : orderMin k ≤ q) :\n    8 * ((k+1:ℕ):ℝ)^2 ≤ zeta k ∧ 2 * ((k+1:ℕ):ℝ) * (zeta k)^(k+1) ≤ q",
+        "coverage": "new",
+        "node": "z-range"
+      },
+      {
+        "id": "plane-range",
+        "name": "Log664.plane_range",
+        "signature": "{k q : ℕ} (hk : 256 ≤ k) (hub : q ≤ 2 * orderMin k) :\n    planeN q + 1 ≤ k^(50*k)",
+        "coverage": "new",
+        "node": "plane-range"
+      },
+      {
+        "id": "plane-steps",
+        "name": "Log664.plane_steps",
+        "signature": "{k q : ℕ} (hk : 256 ≤ k) (hub : q ≤ 2 * orderMin k) :\n    planeN q + 1 ≤ 2^stop k",
+        "coverage": "new",
+        "node": "plane-steps",
+        "requires": [
+          "plane-range"
+        ]
+      },
+      {
+        "id": "plane-log",
+        "name": "Log664.plane_log",
+        "signature": "{k q : ℕ} (hk : 256 ≤ k) (hub : q ≤ 2 * orderMin k) :\n    log ((planeN q:ℝ)+1) ≤ 50 * (k:ℝ) * log k ∧\n    log ((planeN q:ℝ)+1) ≤ (k:ℝ)^3",
+        "coverage": "new",
+        "node": "plane-log",
+        "requires": [
+          "plane-range",
+          "plane-steps"
+        ]
+      },
+      {
+        "id": "memory-cap",
+        "name": "Log664.memory_cap",
+        "signature": "{k : ℕ} (hk : 256 ≤ k) (q : ℕ) :\n    (memory q k:ℝ) ≤ 512 * (k:ℝ)^3 * q / (k:ℝ)^20",
+        "coverage": "new",
+        "node": "memory-cap"
+      },
+      {
+        "id": "log-count",
+        "name": "Log664.log_count",
+        "signature": "{q k : ℕ} (hk : 256 ≤ k) (hub : q ≤ 2 * orderMin k) :\n    log (num q k : ℝ) ≤ (q:ℝ) / (k:ℝ)^8",
+        "coverage": "new",
+        "node": "log-count",
+        "requires": [
+          "memory-cap",
+          "plane-log"
+        ]
+      },
+      {
+        "id": "enough",
+        "name": "Log664.enough",
+        "signature": "{q k : ℕ} (hk : 256 ≤ k) (hq : orderMin k ≤ q) :\n    (q:ℝ) / (k:ℝ)^8 + 1 ≤ penalty q k",
+        "coverage": "new",
+        "node": "enough",
+        "requires": [
+          "order-large"
+        ]
+      },
+      {
+        "id": "errors",
+        "name": "Log664.errors",
+        "signature": "{q k : ℕ} (hk : 256 ≤ k) (hq : orderMin k ≤ q)\n    (hub : q ≤ 2 * orderMin k) :\n    2 * (num q k:ℝ) * exp (-penalty q k) < 1",
+        "coverage": "new",
+        "node": "errors",
+        "requires": [
+          "enough",
+          "log-count"
+        ]
+      },
+      {
+        "id": "straight",
+        "name": "Log664.straight",
+        "signature": "{q : ℕ} [Fact q.Prime] :\n    LineBox.linear (univ : Finset (PG q)) linePts",
+        "coverage": "new",
+        "node": "straight",
+        "requires": [
+          "belongs",
+          "join-line"
+        ]
+      },
+      {
+        "id": "through",
+        "name": "Log664.through",
+        "signature": "{q : ℕ} [Fact q.Prime] (x : PG q) :\n    (univ.filter fun l => x ∈ linePts l).card = q + 1",
+        "coverage": "new",
+        "node": "through",
+        "requires": [
+          "sum-lines"
+        ]
+      },
+      {
+        "id": "small-family",
+        "name": "Log664.small_family",
+        "signature": "{q k : ℕ} [Fact q.Prime] (hk : 256 ≤ k)\n    (hq : orderMin k ≤ q) (hub : q ≤ 2 * orderMin k) :\n    ∃ A : Finset (Finset (PG q)), A.card ≤ num q k ∧\n      (∀ C ∈ A, C.card ≤ 16*k*q) ∧\n      ∀ I : Finset (PG q), (∀ l, (I ∩ linePts l).card ≤ k) → ∃ C ∈ A, I ⊆ C",
+        "coverage": "new",
+        "node": "small-family",
+        "requires": [
+          "iterate-boxes",
+          "order-large",
+          "pg-size",
+          "plane-steps",
+          "straight",
+          "sum-lines",
+          "z-range"
+        ]
+      },
+      {
+        "id": "light-many",
+        "name": "Log664.light_many",
+        "signature": "{q k : ℕ} [Fact q.Prime] (hk : 256 ≤ k) (C : Finset (PG q))\n    (hc : C.card ≤ 16*k*q) : q^2 ≤ 2 * (lightLines k C).card",
+        "coverage": "new",
+        "node": "light-many",
+        "requires": [
+          "pg-size",
+          "sum-lines"
+        ]
+      },
+      {
+        "id": "tag-size",
+        "name": "Log664.tag_size",
+        "signature": "{q k : ℕ} [Fact q.Prime] (s : ℕ) (C : Finset (PG q))\n    {i : PG q} (hi : i ∈ lightLines k C) :\n    (tags s C i).card ≤ 64*k*(2*s)",
+        "coverage": "new",
+        "node": "tag-size"
+      },
+      {
+        "id": "tag-pair",
+        "name": "Log664.tag_pair",
+        "signature": "{q : ℕ} [Fact q.Prime] (s : ℕ) (C : Finset (PG q))\n    {i j : PG q} (hij : i ≠ j) : (tags s C i ∩ tags s C j).card ≤ 2*s",
+        "coverage": "new",
+        "node": "tag-pair",
+        "requires": [
+          "straight"
+        ]
+      },
+      {
+        "id": "tag-neighbors",
+        "name": "Log664.tag_neighbors",
+        "signature": "{q k : ℕ} [Fact q.Prime] (s : ℕ) (C : Finset (PG q))\n    {i : PG q} (hi : i ∈ lightLines k C) :\n    (CubeHit.near (tags s C) ((lightLines k C).erase i) i).card ≤ 64*k*(q+1)",
+        "coverage": "new",
+        "node": "tag-neighbors",
+        "requires": [
+          "through"
+        ]
+      },
+      {
+        "id": "rate-size",
+        "name": "Log664.rate_size",
+        "signature": "{q k s : ℕ} (hk : 256 ≤ k) (he : 2^(8*s) ≤ k)\n    (hq : orderMin k ≤ q) : rate q k * 2^(64*k*(2*s)) ≤ 1",
+        "coverage": "new",
+        "node": "rate-size",
+        "requires": [
+          "order-large"
+        ]
+      },
+      {
+        "id": "rate-degree",
+        "name": "Log664.rate_degree",
+        "signature": "{q k s : ℕ} (hk : 256 ≤ k) (he : 2^(8*s) ≤ k)\n    (hq : orderMin k ≤ q) :\n    ((64*k*(q+1) : ℕ):ℝ) * (rate q k * 2^(2*s)) ≤ 1/2",
+        "coverage": "new",
+        "node": "rate-degree",
+        "requires": [
+          "order-large"
+        ]
+      },
+      {
+        "id": "mem-hits",
+        "name": "Log664.mem_hits",
+        "signature": "{α ι : Type} [DecidableEq α] {U X : Finset α}\n    {I : Finset ι} {S : ι → Finset α} (hu : X ∈ U.powerset)\n    (h : ∀ j ∈ I, ¬ Disjoint X (S j)) : X ∈ CubeHit.hits U S I",
+        "coverage": "bridge",
+        "node": "mem-hits",
+        "references": [
+          "Finset.mem_filter"
+        ]
+      },
+      {
+        "id": "bad-sub",
+        "name": "Log664.bad_sub",
+        "signature": "{q k : ℕ} [Fact q.Prime] (s : ℕ) (C : Finset (PG q)) :\n    badCover s C ⊆ CubeHit.hits univ (tags s C) (lightLines k C)",
+        "coverage": "new",
+        "node": "bad-sub",
+        "requires": [
+          "lift-hit",
+          "mem-hits"
+        ]
+      },
+      {
+        "id": "hit-small",
+        "name": "Log664.hit_small",
+        "signature": "{q k s : ℕ} [Fact q.Prime]\n    (hk : 256 ≤ k) (he : 2^(8*s) ≤ k) (hq : orderMin k ≤ q)\n    (C : Finset (PG q)) (hc : C.card ≤ 16*k*q) :\n    ((badCover s C).card : ℝ) ≤ exp (-penalty q k) * 2^(univ : Samples (PG q) s).card",
+        "coverage": "new",
+        "node": "hit-small",
+        "requires": [
+          "bad-sub",
+          "estimate",
+          "light-many",
+          "order-large",
+          "rate-degree",
+          "rate-size",
+          "tag-neighbors",
+          "tag-pair",
+          "tag-size"
+        ]
+      },
+      {
+        "id": "family-error",
+        "name": "Log664.family_error",
+        "signature": "{q k s : ℕ} [Fact q.Prime] (hk : 256 ≤ k) (he : 2^(8*s) ≤ k)\n    (hq : orderMin k ≤ q) (hub : q ≤ 2 * orderMin k) {A : Finset (Finset (PG q))}\n    (ha : A.card ≤ num q k) (hc : ∀ C ∈ A, C.card ≤ 16*k*q) :\n    2 * (A.biUnion (badCover s)).card < 2^(univ : Samples (PG q) s).card",
+        "coverage": "bridge",
+        "node": "family-error",
+        "references": [
+          "Finset.card_biUnion_le"
+        ],
+        "requires": [
+          "errors",
+          "hit-small"
+        ]
+      },
+      {
+        "id": "select",
+        "name": "Log664.select",
+        "signature": "{q k s : ℕ} [Fact q.Prime] (hk : 256 ≤ k) (he : 2^(8*s) ≤ k)\n    (hq : orderMin k ≤ q) (hub : q ≤ 2 * orderMin k) :\n    ∃ R : Finset (PG q), (∀ l, large s R (linePts l)) ∧\n      ∀ B : Finset (PG q), B ⊆ R → (∀ l, (B ∩ linePts l).Nonempty) →\n        ∃ l, k < (B ∩ linePts l).card",
+        "coverage": "new",
+        "node": "select",
+        "requires": [
+          "family-error",
+          "line-fail",
+          "order-large",
+          "small-family"
+        ]
+      },
+      {
+        "id": "build",
+        "name": "Log664.build",
+        "signature": "{q k s : ℕ} (hp : q.Prime) (hs : 2 ≤ s) (he : 2^(8*s) ≤ k)\n    (hq : orderMin k ≤ q) (hub : q ≤ 2 * orderMin k) :\n    ∃ (n : ℕ) (A : Fin (planeN q) → Finset (Fin n)),\n      n ≤ planeN q ∧ (s-1)*planeN q < s*n ∧ balanced A ∧ blocked A k ∧\n      ∀ i, (1 - 1/(s:ℝ)) * √(n:ℝ) < (A i).card",
+        "coverage": "new",
+        "node": "build",
+        "requires": [
+          "from-density",
+          "line-size",
+          "pg-size",
+          "preserve",
+          "relabel",
+          "select",
+          "start",
+          "total-size"
+        ]
+      },
+      {
+        "id": "dimensions",
+        "name": "Log664.dimensions",
+        "signature": "{q n s : ℕ} (hs : 2 ≤ s) (hq : 6 ≤ q)\n    (h : (s-1) * planeN q < s*n) :\n    q < n ∧ planeN q < 2*n",
+        "coverage": "new",
+        "node": "dimensions"
+      },
+      {
+        "id": "log-interval",
+        "name": "Log664.log_interval",
+        "signature": "{k q n : ℕ} (hk : 256 ≤ k) (hq : orderMin k ≤ q)\n    (hub : q ≤ 2 * orderMin k) (hn : q < n) (hm : n ≤ planeN q) :\n    0 < log (log (n:ℝ)) ∧\n    log (n:ℝ) / (50 * log (log n)) ≤ k ∧ log (log (n:ℝ)) ≤ 3 * log k",
+        "coverage": "new",
+        "node": "log-interval",
+        "requires": [
+          "plane-log"
+        ]
+      },
+      {
+        "id": "index-limit",
+        "name": "Log664.index_limit",
+        "signature": "(s : ℕ) :\n    3 * log ((2^(8*s):ℕ):ℝ) ≤ 17 * (s:ℝ)",
+        "coverage": "new",
+        "node": "index-limit"
+      },
+      {
+        "id": "witness",
+        "name": "Log664.witness",
+        "signature": "(s : ℕ) (hs : 2 ≤ s) :\n    ∃ (n m : ℕ) (A : Fin m → Finset (Fin n)), s < n ∧ n ≤ m ∧ m < 2*n ∧\n      (s-1)*m < s*n ∧ 0 < log (log (n:ℝ)) ∧ log (log (n:ℝ)) ≤ 17 * (s:ℝ) ∧\n      balanced A ∧ (∀ i, (1 - 1/(s:ℝ)) * √(n:ℝ) < (A i).card) ∧\n      ∀ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) →\n        ∃ i, s < (B ∩ A i).card ∧\n          log (n:ℝ) / (50 * log (log n)) < ((B ∩ A i).card:ℝ)",
+        "coverage": "bridge",
+        "node": "witness",
+        "references": [
+          "Nat.exists_prime_lt_and_le_two_mul"
+        ],
+        "requires": [
+          "build",
+          "dimensions",
+          "index-limit",
+          "log-interval",
+          "order-large",
+          "start"
+        ]
+      },
+      {
+        "id": "coefficients",
+        "name": "Log664.coefficients",
+        "signature": "{n m s : ℕ} (hs : 2 ≤ s) (hm : (s-1)*m < s*n)\n    (h0 : 0 < log (log (n:ℝ))) (h : log (log (n:ℝ)) ≤ 17 * (s:ℝ)) :\n    (1 - 1/(s:ℝ)) * (m:ℝ) < n ∧\n    1 - 17 / log (log (n:ℝ)) ≤ 1 - 1/(s:ℝ)",
+        "coverage": "new",
+        "node": "coefficients"
+      },
+      {
+        "id": "near-full",
+        "name": "Log664.near_full",
+        "signature": "{c : ℝ} (hc : c < 1) (N : ℕ) :\n    ∃ (n m : ℕ) (A : Fin m → Finset (Fin n)), N < n ∧ n ≤ m ∧ m < 2*n ∧\n      0 < log (log (n:ℝ)) ∧ balanced A ∧\n      max c (1 - 17 / log (log (n:ℝ))) * m < n ∧\n      (∀ i, max c (1 - 17 / log (log (n:ℝ))) * √(n:ℝ) < (A i).card) ∧\n      ∀ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) →\n        ∃ i, N < (B ∩ A i).card ∧\n          log (n:ℝ) / (50 * log (log n)) < ((B ∩ A i).card:ℝ)",
+        "coverage": "new",
+        "node": "near-full",
+        "requires": [
+          "adjust",
+          "coefficients",
+          "witness"
+        ]
+      },
+      {
+        "id": "fixed",
+        "name": "Log664.fixed",
+        "signature": "{c : ℝ} (hc : c < 1) (N : ℕ) :\n    ∃ (n m : ℕ) (A : Fin m → Finset (Fin n)), N < n ∧ n ≤ m ∧ m < 2*n ∧\n      0 < log (log (n:ℝ)) ∧ balanced A ∧\n      (∀ i, c * √(n:ℝ) < (A i).card) ∧\n      ∀ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) →\n        ∃ i, N < (B ∩ A i).card ∧\n          log (n:ℝ) / (50 * log (log n)) < ((B ∩ A i).card:ℝ)",
+        "coverage": "new",
+        "node": "fixed",
+        "requires": [
+          "near-full"
+        ]
+      },
+      {
+        "id": "nie",
+        "name": "Log664.nie",
+        "signature": "(N : ℕ) :\n    ∃ (n m : ℕ) (A : Fin m → Finset (Fin n)), N ≤ n ∧\n      (∀ x y : Fin n, x ≠ y → ∃! i, x ∈ A i ∧ y ∈ A i) ∧\n      (∀ i, (0.6:ℝ) * √(n:ℝ) < (A i).card) ∧\n      ∀ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) →\n        ∃ i, log (n:ℝ) / (100 * log (log n)) ≤ ((B ∩ A i).card:ℝ)",
+        "coverage": "new",
+        "node": "nie",
+        "requires": [
+          "fixed"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "order",
+        "declarations": [
+          "start",
+          "order-large"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "tune",
+        "declarations": [
+          "z-range"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "height",
+        "declarations": [
+          "plane-range",
+          "plane-steps",
+          "plane-log"
+        ],
+        "estimated_lines": 32
+      },
+      {
+        "id": "count",
+        "declarations": [
+          "memory-cap",
+          "log-count"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "errors",
+        "declarations": [
+          "enough",
+          "errors"
+        ],
+        "estimated_lines": 25
+      },
+      {
+        "id": "geometry",
+        "declarations": [
+          "straight",
+          "through"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "family",
+        "declarations": [
+          "small-family"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "light",
+        "declarations": [
+          "light-many"
+        ],
+        "estimated_lines": 23
+      },
+      {
+        "id": "tags",
+        "declarations": [
+          "tag-size",
+          "tag-pair"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "degree",
+        "declarations": [
+          "tag-neighbors"
+        ],
+        "estimated_lines": 16
+      },
+      {
+        "id": "rate",
+        "declarations": [
+          "rate-size",
+          "rate-degree"
+        ],
+        "estimated_lines": 30
+      },
+      {
+        "id": "filter",
+        "declarations": [
+          "mem-hits",
+          "bad-sub"
+        ],
+        "estimated_lines": 14
+      },
+      {
+        "id": "hit",
+        "declarations": [
+          "hit-small"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "union",
+        "declarations": [
+          "family-error"
+        ],
+        "estimated_lines": 21
+      },
+      {
+        "id": "good",
+        "declarations": [
+          "select"
+        ],
+        "estimated_lines": 32
+      },
+      {
+        "id": "plane",
+        "declarations": [
+          "build"
+        ],
+        "estimated_lines": 16
+      },
+      {
+        "id": "dimensions",
+        "declarations": [
+          "dimensions"
+        ],
+        "estimated_lines": 10
+      },
+      {
+        "id": "logs",
+        "declarations": [
+          "log-interval",
+          "index-limit"
+        ],
+        "estimated_lines": 39
+      },
+      {
+        "id": "witness",
+        "declarations": [
+          "witness"
+        ],
+        "estimated_lines": 21
+      },
+      {
+        "id": "density",
+        "declarations": [
+          "coefficients"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "strong",
+        "declarations": [
+          "near-full"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "fixed",
+        "declarations": [
+          "fixed"
+        ],
+        "estimated_lines": 11
+      },
+      {
+        "id": "nie",
+        "declarations": [
+          "nie"
+        ],
+        "estimated_lines": 14
+      }
+    ],
+    "verified_modules": {
+      "CheckedHC": {
+        "case": "hypergraph-containers",
+        "declarations": [
+          "mass-nn",
+          "mass-mono",
+          "containers"
+        ],
+        "solution_sha256": "c76b3750ff1ddc8de4ae4c0ebe1629d15988a95beb677b73ea03090cd6fb47ba",
+        "sha256": "f934652e422921d64cfcf8b934bdd5a8961990870168b79db434badd6d098ad4"
+      },
+      "CheckedPG": {
+        "case": "erdos-664-block-design",
+        "declarations": [
+          "card-pg",
+          "mem-linepts",
+          "existsunique-line",
+          "linepts-card",
+          "sum-linepts-inter-card",
+          "line-error",
+          "proj-meets",
+          "dense-line",
+          "dense-total",
+          "size-sqrt",
+          "induced",
+          "choose-k"
+        ],
+        "solution_sha256": "af7d9ff3cacdb651d3d87f61e56f4d2f47e556d6c49bd2a4bf0f4c32e025641c",
+        "sha256": "90b537fd53cda4a632201e445fcf60e1fee64d0162403dc998d26af84cad97ea"
+      },
+      "CheckedHits": {
+        "case": "cube-hitting",
+        "declarations": [
+          "degree-bound"
+        ],
+        "solution_sha256": "07377668513ed7650526b17a47883e2eee2082de5117d2230805d98a213e3767",
+        "sha256": "b3f6ffc170800e0daba9e2c9cd679d5a488fd9223cd6445da381802825f1813c"
+      },
+      "CheckedLines": {
+        "case": "line-containers",
+        "declarations": [
+          "cascade"
+        ],
+        "solution_sha256": "5c0996da94a4eaec849e4c3a76b722a48dcf1a3cc92ab48be47eed3b4bb743ba",
+        "sha256": "35ed879bf26ffdfbd798be90e0ef0862c277a84971b31e70692759555f7cf1a9"
+      }
+    },
+    "module_license": "LICENSE.upstream",
+    "module_lock": "sources.lock.json",
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "log-count": {
+          "spec": "NieTarget.quantity",
+          "scope": "exact"
+        },
+        "errors": {
+          "spec": "NieTarget.combined",
+          "scope": "exact"
+        },
+        "straight": {
+          "spec": "NieTarget.linear",
+          "scope": "exact"
+        },
+        "small-family": {
+          "spec": "NieTarget.contained",
+          "scope": "exact"
+        },
+        "light-many": {
+          "spec": "NieTarget.many",
+          "scope": "exact"
+        },
+        "tag-neighbors": {
+          "spec": "NieTarget.degree",
+          "scope": "exact"
+        },
+        "hit-small": {
+          "spec": "NieTarget.one",
+          "scope": "exact"
+        },
+        "family-error": {
+          "spec": "NieTarget.all",
+          "scope": "exact"
+        },
+        "select": {
+          "spec": "NieTarget.choice",
+          "scope": "exact"
+        },
+        "build": {
+          "spec": "NieTarget.plane",
+          "scope": "exact"
+        },
+        "log-interval": {
+          "spec": "NieTarget.size",
+          "scope": "exact"
+        },
+        "witness": {
+          "spec": "NieTarget.finite",
+          "scope": "exact"
+        },
+        "near-full": {
+          "spec": "NieTarget.strong",
+          "scope": "exact"
+        },
+        "fixed": {
+          "spec": "NieTarget.arbitrary",
+          "scope": "exact"
+        },
+        "nie": {
+          "spec": "NieTarget.theorem12",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

@@ -33,35 +33,56 @@ class Workspace:
             file = self.root / relative
             if not file.is_file() or checksum(file) != expected:
                 raise MinerError(f"Prepared input changed: {relative}. Prepare a new run for a revised plan.")
-        self.plan = Plan(self.root / "input")
+        self.plan = Plan(self.root / "input", frozen=True)
 
     @classmethod
-    def prepare(cls, case, root, reuse_dependencies=None):
+    def prepare(cls, case, root, reuse_dependencies=None, *, reuse_build=None):
+        seed = cls(reuse_build) if reuse_build is not None else None
+        return cls.prepare_plan(Plan(case), root, reuse_dependencies, seed_run=seed)
+
+    @classmethod
+    def prepare_plan(cls, plan, root, reuse_dependencies=None, *, revision=None, seed_run=None):
+        if seed_run is not None:
+            if reuse_dependencies is not None:
+                raise MinerError("Choose either --reuse-build or --reuse-dependencies.")
+            if "mathlib" in plan.lean:
+                reuse_dependencies = seed_run.project
         root = root.resolve()
         if root.exists():
             raise MinerError(f"Run directory already exists: {root}")
-        plan = Plan(case)
+        if plan.missing_modules:
+            raise MinerError(f"{len(plan.missing_modules)} locked modules missing. "
+                             f"Run python3 -m math_miner fetch {plan.root} before prepare.")
         root.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(prefix=".math-miner-prepare-", dir=root.parent) as temporary:
             pending = Path(temporary) / "run"
-            files = {Path("case.json"), plan.foundation, *plan.modules.values()}
-            files.update(Path(source["path"]) for source in plan.sources.values())
-            files.update(file for file in (plan.statement_check, plan.target_spec, plan.module_license) if file)
             snapshots = []
-            for relative in sorted(files):
+            for relative in plan.input_files():
                 destination = pending / "input" / relative
                 destination.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(plan.module_inputs.get(relative, plan.root / relative), destination)
+                if revision is not None and relative == Path("case.json"):
+                    save_json(destination, plan.case)
+                elif relative in plan.generated_modules:
+                    destination.write_bytes(plan.generated_modules[relative])
+                else:
+                    shutil.copyfile(plan.module_inputs.get(relative, plan.root / relative), destination)
                 snapshots.append(destination)
 
-            frozen = Plan(pending / "input")
+            frozen = Plan(pending / "input", frozen=True)
+            if revision is not None:
+                record = "discovery.json" if "add_requires" in revision else "split.json"
+                save_json(pending / record, revision)
+                snapshots.append(pending / record)
+            if frozen.missing_modules:
+                raise MinerError("Locked modules missing from frozen input.")
             save_json(pending / "blueprint.json", {
                 key: frozen.case[key] for key in ("version", "title", "sources", "nodes", "targets")
             })
             save_json(pending / "plan.json", frozen.summary())
             for key in frozen.block_order:
                 write_packet(pending, frozen, key)
-            diagnostics = lean.make_project(pending / "lean", frozen, reuse_dependencies)
+            diagnostics = lean.make_project(pending / "lean", frozen, reuse_dependencies, seed_run=seed_run)
+            snapshots.extend([pending / "build-seed.json", pending / "build-reuse.json"])
             (pending / "prepare.log").write_text(diagnostics + "\n", encoding="utf-8")
             snapshots.extend(file for file in (pending / "lean").iterdir() if file.is_file())
             snapshots.extend(pending / "lean" / file for file in frozen.modules.values())
@@ -82,8 +103,16 @@ class Workspace:
                 """)
                 db.executemany("INSERT INTO task (id) VALUES (?)", [(key,) for key in frozen.block_order])
             db.close()
+            if revision is not None:
+                cls.check_base(revision)
             pending.rename(root)
         return cls(root)
+
+    @classmethod
+    def check_base(cls, revision):
+        base = cls(Path(revision["base_run"]))
+        if checksum(base.root / "snapshot.json") != revision["base_sha256"]:
+            raise MinerError("Base snapshot changed during preflight. Run the preflight again.")
 
     @contextmanager
     def database(self, write=False):
@@ -177,7 +206,7 @@ class Workspace:
     def has_attempts(db):
         return db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'attempt'").fetchone()
 
-    def claim(self, worker, block=None):
+    def claim(self, worker, block=None, *, exclude=(), order=None):
         if not worker.strip():
             raise MinerError("Worker name must not be empty.")
         with self.database(write=True) as db:
@@ -186,13 +215,14 @@ class Workspace:
             ).fetchone()
             if active is not None:
                 key, token = active["id"], active["token"]
-                if block is not None and key != block:
+                if key in exclude or (block is not None and key != block):
                     return None
             else:
                 states = self.states(db)
                 key = next(
-                    (name for name, state in states.items()
-                     if state["state"] == "ready" and (block is None or name == block)),
+                    (name for name in (self.plan.block_order if order is None else order)
+                     if name not in exclude and states[name]["state"] == "ready"
+                     and (block is None or name == block)),
                     None,
                 )
                 if key is None:
@@ -203,6 +233,14 @@ class Workspace:
                     (worker, token, time.time(), key),
                 )
         return {"block": key, "token": token, "packet": str(self.root / "tasks" / key / "README.md")}
+
+    def drop_automatic_claim(self, key, token):
+        """A failed attempt already has a history entry. Leave its diagnostic intact."""
+        with self.database(write=True) as db:
+            db.execute(
+                """UPDATE task SET token = NULL, worker = NULL, claimed_at = NULL
+                   WHERE id = ? AND token = ? AND proof IS NULL""", (key, token),
+            )
 
     def check_token(self, db, key, token):
         row = db.execute("SELECT token, worker, claimed_at FROM task WHERE id = ?", (key,)).fetchone()
@@ -298,6 +336,16 @@ class Workspace:
             terms.update(json.loads(row["proof"]))
         return terms
 
+    @contextmanager
+    def verification_lock(self):
+        """Exclude a concurrent release check or export for this same run."""
+        with (self.root / "verify.lock").open("a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as error:
+                raise MinerError("Another verification is already running.") from error
+            yield
+
     def verify(self, comparator=False):
         if self.plan.open_gaps:
             raise MinerError(f"Open mathematical gaps: {', '.join(self.plan.open_gaps)}")
@@ -307,11 +355,7 @@ class Workspace:
             if pending:
                 raise MinerError(f"Blocks still unverified: {', '.join(pending)}")
             terms = self.verified_terms(db, self.plan.block_order)
-        with (self.root / "verify.lock").open("a") as lock:
-            try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError as error:
-                raise MinerError("Another verification is already running.") from error
+        with self.verification_lock():
             mode, diagnostics = lean.check_release(self.project, self.plan, terms, comparator)
             (self.root / "verify.log").write_text(diagnostics.strip() + "\n", encoding="utf-8")
             receipt = {
@@ -335,6 +379,8 @@ class Workspace:
                 receipt["statement_check_sha256"] = checksum(self.project / "StatementCheck.lean")
             if "mathlib" in self.plan.lean:
                 receipt["mathlib"] = self.plan.lean["mathlib"]
+            if self.plan.module_lock:
+                receipt["module_lock_sha256"] = checksum(self.plan.root / self.plan.module_lock)
             save_json(self.root / f"verification-{mode}.json", receipt)
             return receipt
 

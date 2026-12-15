@@ -1,0 +1,4 @@
+{
+  "thin-free": "by\n  intro E he hei\n  obtain ⟨he,j,hj,hel⟩ := mem_filter.mp he\n  have b := card_le_card (subset_inter hei hel)\n  rw [(mem_powersetCard.mp he).2] at b\n  exact (h j hj).not_ge b",
+  "local-cover": "by\n  obtain ⟨hs,hr⟩ := mem_powersetCard.mp hx\n  obtain ⟨hxc,hxj⟩ := subset_inter_iff.mp hs\n  have e : X ∈ edges r U J L :=\n    mem_filter.mpr ⟨mem_powersetCard.mpr ⟨hxc.trans hc,hr⟩, j,hj,hxj⟩\n  obtain ⟨B,hb,hbx⟩ := hcov X e hxc\n  exact ⟨B,mem_filter.mpr ⟨hb,hbx.trans hs⟩,hbx⟩"
+}

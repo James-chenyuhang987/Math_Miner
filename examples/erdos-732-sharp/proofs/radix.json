@@ -1,0 +1,4 @@
+{
+  "radix-count": "by\n  simp only [Fintype.card_pi, Fintype.card_fin]\n  rw [← prod_range_add_one_eq_factorial, ← Fin.prod_univ_eq_prod_range, ← prod_mul_distrib]\n  calc\n    _ ≤ ∏ _ : Fin s, 2*s^2 := by\n      apply prod_le_prod (fun _ _ => Nat.zero_le _)\n      intro i _\n      have h : i.val+1 ≤ s := i.isLt\n      rw [base, if_pos h, add_mul, one_mul]\n      have h2 := Nat.div_mul_le_self (s^2) (i.val+1)\n      nlinarith [Nat.le_self_pow (show 2 ≠ 0 by decide) s]\n    _ = _ := by simp",
+  "radix-exp": "by\n  calc\n    _ ≤ (2*(s:ℝ)^2)^s / (s.factorial:ℝ) := by\n      rw [le_div_iff₀ (by positivity)]\n      exact_mod_cast Sharp732.radix_count s\n    _ = (2*(s:ℝ))^s * ((s:ℝ)^s / (s.factorial:ℝ)) := by\n      rw [← mul_div_assoc, ← mul_pow]\n      ring_nf\n    _ ≤ _ := mul_le_mul_of_nonneg_left (Real.pow_div_factorial_le_exp _ (by positivity) _) (by positivity)"
+}

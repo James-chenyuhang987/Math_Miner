@@ -1,0 +1,4 @@
+{
+  "same-rate": "by\n  have h1 : Tendsto (fun n : ℕ => rate n - max K (leftRate e n)) atTop (𝓝 0) :=\n    use_difference_zero he\n  simpa only [zero_add,sub_add_sub_cancel] using h1.add (floor_difference he)",
+  "limit-transfer": "by\n  constructor\n  · intro h\n    simpa only [sub_zero,sub_sub_cancel] using h.sub (same_rate he)\n  · intro h\n    simpa only [zero_add,sub_add_cancel] using (same_rate he).add h"
+}

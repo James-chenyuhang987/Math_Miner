@@ -1,0 +1,96 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Link745.total_join",
+    "Link745.rank_squared",
+    "Link745.norm_total",
+    "Link745.signal_step",
+    "Link745.layer_limit",
+    "Link745.integral_bound",
+    "Link745.integral_limit",
+    "Link745.joint_limits",
+    "Link745.joint_subsequence",
+    "Link745.metric_limit",
+    "Link745.all_integrals",
+    "Link745.subsequence_equivalence",
+    "Link745.metric_actual",
+    "Link745.critical_distance",
+    "Link745.universal_pair"
+  ],
+  "solution_sha256": "b6e19c97a43cd6f93841d30b1a131d542361b1804819e5c1b2760b943fbc4610",
+  "challenge_sha256": "a56080a3642c57f0a82c7ed6630d1e3dd036582089ab9b7bf82ae7b89fa14059",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "4f0cbf4aa3cdd5dcdce297aba2e3f29695c6c5f46cf571d3e4d26b2dd7ce3175",
+  "target_contracts": {
+    "total-join": {
+      "spec": "LinkTarget.merge",
+      "scope": "exact"
+    },
+    "rank-squared": {
+      "spec": "LinkTarget.rankChange",
+      "scope": "exact"
+    },
+    "norm-total": {
+      "spec": "LinkTarget.squareNorm",
+      "scope": "exact"
+    },
+    "signal-step": {
+      "spec": "LinkTarget.signalChange",
+      "scope": "exact"
+    },
+    "layer-limit": {
+      "spec": "LinkTarget.layerLimit",
+      "scope": "exact"
+    },
+    "integral-bound": {
+      "spec": "LinkTarget.finiteComparison",
+      "scope": "exact"
+    },
+    "integral-limit": {
+      "spec": "LinkTarget.asymptoticComparison",
+      "scope": "exact"
+    },
+    "joint-limits": {
+      "spec": "LinkTarget.commonLimit",
+      "scope": "exact"
+    },
+    "joint-subsequence": {
+      "spec": "LinkTarget.jointSubsequence",
+      "scope": "exact"
+    },
+    "metric-limit": {
+      "spec": "LinkTarget.distance",
+      "scope": "exact"
+    },
+    "all-integrals": {
+      "spec": "LinkTarget.allTests",
+      "scope": "exact"
+    },
+    "metric-actual": {
+      "spec": "LinkTarget.matchedDistance",
+      "scope": "exact"
+    },
+    "subsequence-equivalence": {
+      "spec": "LinkTarget.subsequenceEquivalence",
+      "scope": "exact"
+    },
+    "critical-distance": {
+      "spec": "LinkTarget.criticalDistance",
+      "scope": "exact"
+    },
+    "universal-pair": {
+      "spec": "LinkTarget.universalPair",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "570d2ecad8c81b701f1a3ea33cf94de341e7b3452b3d5d9414b8411201a6acfb",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "module_lock_sha256": "c88c0f5987c50da350f6e765fbec37dcd459051a749e26d2f7b0e3d905a039e8"
+}

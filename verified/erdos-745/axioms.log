@@ -1,0 +1,8 @@
+'Miner745.small_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner745.no_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner745.large_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner745.effective_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner745.erdos_745' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner745.supercritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner745.noncritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miner745.below_constant' depends on axioms: [propext, Classical.choice, Quot.sound]

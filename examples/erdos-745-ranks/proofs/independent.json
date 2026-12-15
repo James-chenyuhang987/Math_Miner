@@ -1,0 +1,3 @@
+{
+  "independent-ranks": "by\n  have hA' : 0 ≤ A+2 := by linarith\n  obtain ⟨c,C,hc,hcC,N,hN⟩ := fixed_ranks (A+2) hA' (ε/2) (half_pos he)\n  refine ⟨c,C,hc,hcC, eventually_atTop.mp ?_⟩\n  filter_upwards [eventually_ge_atTop N, eventually_ge_atTop (2:ℕ),\n    ref_rs_tendsto.eventually_ge_atTop A, ref_rs_tendsto.eventually_ge_atTop (2/ε),\n    criticalScale_tendsto.eventually_ge_atTop 1, room (A := A+2) hα] with n hn hn2 ha hr hs room'\n  intro lam hd r hr' hαr\n  have hcut : 1 / rootScale n ≤ ε/2 := by\n    rw [div_le_iff₀ (ref_rs_pos (show 0 < n by omega))]\n    linarith [(div_le_iff₀ he).mp hr]\n  refine le_trans (by linarith only [hcut]) (transfer_event hn2 ha hs (half_pos he) hd _ ?_)\n  exact fun m hcap hm ↦ hN n hn m hcap hm r hr' (room' m r hm hαr)"
+}

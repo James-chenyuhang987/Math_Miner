@@ -1,0 +1,4 @@
+{
+  "exponential-lower": "by\n  by_cases h : 0 < c\n  · rw [← constant_eq] at hc\n    exact p_lower h hc\n  refine ⟨1, zero_lt_one, fun n => ?_⟩\n  rw [one_mul]\n  exact le_trans (Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (le_of_not_gt h)\n    (Real.sqrt_nonneg _))) (one_le n)",
+  "strict-lower": "by\n  obtain ⟨B,hB,h⟩ := exponential_lower (sub_lt_self (Real.pi * Real.sqrt (2 / 3)) hε)\n  refine ⟨2/B, by positivity, fun n => ?_⟩\n  exact lt_of_lt_of_le (mul_lt_mul_of_pos_right (show 1/(2/B) < B by\n    field_simp; linarith) (Real.exp_pos _)) (h n)"
+}

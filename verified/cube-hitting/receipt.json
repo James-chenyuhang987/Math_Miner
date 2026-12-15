@@ -1,0 +1,55 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "CubeHit.mean_equal",
+    "CubeHit.mean_le",
+    "CubeHit.pair_mean",
+    "CubeHit.increment",
+    "CubeHit.count",
+    "CubeHit.exp_count",
+    "CubeHit.degree_bound"
+  ],
+  "solution_sha256": "07377668513ed7650526b17a47883e2eee2082de5117d2230805d98a213e3767",
+  "challenge_sha256": "106e76cc8facb66f03f5e742296afcb228f917f2baea88afec8d27ec3582bd58",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "697e31a66a194bbf3224db4b2c7de841831576b3b7a469b000335a08ca5f693a",
+  "target_contracts": {
+    "mean-equal": {
+      "spec": "HitTarget.fixed",
+      "scope": "exact"
+    },
+    "mean-le": {
+      "spec": "HitTarget.monotone",
+      "scope": "exact"
+    },
+    "pair-mean": {
+      "spec": "HitTarget.second",
+      "scope": "exact"
+    },
+    "increment": {
+      "spec": "HitTarget.step",
+      "scope": "exact"
+    },
+    "count": {
+      "spec": "HitTarget.productBound",
+      "scope": "exact"
+    },
+    "exp-count": {
+      "spec": "HitTarget.exponential",
+      "scope": "exact"
+    },
+    "degree-bound": {
+      "spec": "HitTarget.boundedDegree",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "c55e4e8b3c2d737318af814c4b6667a4b403f96aabfbc2937f1d2ab7aa4f43c9",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

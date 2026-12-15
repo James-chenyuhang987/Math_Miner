@@ -31,14 +31,15 @@ def run_lake(root, *arguments, timeout=180):
     return output
 
 
-def render_declarations(plan, keys, terms):
+def render_declarations(plan, keys, terms, *, aliases=None):
     parts = []
     for key in keys:
         declaration = plan.declarations[key]
         term = terms.get(key, "by sorry")
         signature = declaration["signature"].strip()
         body = "\n".join("  " + line if line else "" for line in term.strip().splitlines())
-        parts.append(f"theorem {declaration['name']} {signature} := (\n{body}\n)")
+        name = declaration["name"]
+        parts.append(f"theorem {(aliases or {}).get(name, name)} {signature} := (\n{body}\n)")
     return "\n\n".join(parts) + "\n"
 
 
@@ -159,7 +160,15 @@ def seed_dependencies(root, plan, source):
     save_json(root / "lake-manifest.json", manifest)
 
 
-def make_project(root, plan, reuse_dependencies=None):
+def render_submission(plan, terms=None):
+    """Both Challenge and Solution use the same signatures and declaration order."""
+    context = plan.lean.get("context", "")
+    authored = [key for key in plan.declaration_order if key not in plan.reused]
+    return f"import Reuse\n\n{context}\n\n" + render_declarations(plan, authored, terms or {})
+
+
+def make_project(root, plan, reuse_dependencies=None, *, seed_run=None):
+    from . import seed
     root.mkdir()
     (root / "lean-toolchain").write_text(plan.lean["toolchain"] + "\n", encoding="utf-8")
     config = 'name = "math_miner_run"\ndefaultTargets = ["Solution"]\n'
@@ -193,12 +202,7 @@ def make_project(root, plan, reuse_dependencies=None):
         + audit(plan, plan.reused),
         encoding="utf-8",
     )
-    authored = [key for key in plan.declaration_order if key not in plan.reused]
-    (root / "Challenge.lean").write_text(
-        f"import Reuse\n\n{context}\n\n"
-        + render_declarations(plan, authored, {}),
-        encoding="utf-8",
-    )
+    (root / "Challenge.lean").write_text(render_submission(plan), encoding="utf-8")
     target_names = [plan.declarations[key]["name"] for key in plan.target_declarations]
     save_json(root / "comparator.json", {
         "challenge_module": "Challenge",
@@ -220,11 +224,20 @@ def make_project(root, plan, reuse_dependencies=None):
             raise MinerError(
                 f"Mathlib requires {mathlib_toolchain}; case pins {plan.lean['toolchain']}."
             )
+    restored, report = {}, {"copied": [], "skipped": {}, "bytes": 0}
+    if seed_run is not None:
+        restored, report = seed.restore(root, plan, seed_run)
     diagnostics = run_lake(root, "build", "Challenge", timeout=900)
     if plan.target_spec:
         diagnostics += "\n" + run_lake(root, "build", "TargetSpec", timeout=900)
         diagnostics += "\n" + check_target_spec(root, plan)
         diagnostics += "\n" + check_target_contract(root, plan, "Challenge")
+    index = seed.make_index(root, plan, restored)
+    report["unchanged_artifacts"] = sorted(
+        name for name, record in restored.items() if index["modules"].get(name) == record
+    )
+    save_json(root.parent / "build-seed.json", index)
+    save_json(root.parent / "build-reuse.json", report)
     return diagnostics
 
 
@@ -248,12 +261,7 @@ def check_release(root, plan, terms, comparator):
             f"{plan.lean['toolchain']} does not provide Lake Comparator. "
             "Prepare the case with a Comparator-capable toolchain."
         )
-    context = plan.lean.get("context", "")
-    keys = [key for key in plan.declaration_order if key not in plan.reused]
-    write_module(
-        root / "Solution.lean",
-        f"import Reuse\n\n{context}\n\n" + render_declarations(plan, keys, terms),
-    )
+    write_module(root / "Solution.lean", render_submission(plan, terms))
     write_module(
         root / "Audit.lean",
         "import Solution\nimport Lean\n" + audit(plan, plan.declaration_order),

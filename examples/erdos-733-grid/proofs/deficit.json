@@ -1,0 +1,5 @@
+{
+  "uniform-deficit": "by\n  filter_upwards [ninth.eventually (lt_mem_nhds hc),eventually_ge_atTop 49] with n ht hn\n  intro e he\n  rw [lt_div_iff₀ (by positivity : (0:ℝ) < n)] at ht\n  exact strict_count hn (by exact_mod_cast (he.trans ht.le))",
+  "strict-eventually": "by\n  filter_upwards [uniform_deficit (show (1:ℝ)/10 < 1/9 by norm_num),\n    he.eventually (gt_mem_nhds (show (0:ℝ) < 1/10 by norm_num)),eventually_gt_atTop 0] with n hb h hn\n  exact hb (e n) ((div_lt_iff₀ (by positivity)).mp h).le",
+  "no-cover": "by\n  filter_upwards [strict_eventually he] with n hn\n  intro hh\n  exact hn.not_ge (Set.ncard_le_ncard hh (use_compare_counts n (e n)).1)"
+}

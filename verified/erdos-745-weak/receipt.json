@@ -1,0 +1,71 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Weak745.same_sequence_law",
+    "Weak745.law_ext",
+    "Weak745.weak_iff_prefix",
+    "Weak745.existence_iff",
+    "Weak745.paired_projection",
+    "Weak745.transfer",
+    "Weak745.transfer_iff",
+    "Weak745.shared_subsequence",
+    "Weak745.critical_all",
+    "Weak745.power_limit"
+  ],
+  "solution_sha256": "a81ab947aea732ec96404bc44e64aa982b1030b0e7cf7b551b3f067cfd7a0392",
+  "challenge_sha256": "58c3609da36c47f33db29f2d45c7046736467d937e22d5475ba218169beeec27",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "7841323c36597863249e104cdb4765f0534dff96b9dd91a076c2f504d2d5b920",
+  "target_contracts": {
+    "same-sequence-law": {
+      "spec": "WeakTarget.jointLaw",
+      "scope": "exact"
+    },
+    "law-ext": {
+      "spec": "WeakTarget.uniqueByPrefixes",
+      "scope": "exact"
+    },
+    "weak-iff-prefix": {
+      "spec": "WeakTarget.weakIffPrefixes",
+      "scope": "exact"
+    },
+    "existence-iff": {
+      "spec": "WeakTarget.existenceIff",
+      "scope": "exact"
+    },
+    "paired-projection": {
+      "spec": "WeakTarget.sameFiniteLaws",
+      "scope": "exact"
+    },
+    "transfer": {
+      "spec": "WeakTarget.transfer",
+      "scope": "exact"
+    },
+    "transfer-iff": {
+      "spec": "WeakTarget.transferIff",
+      "scope": "exact"
+    },
+    "shared-subsequence": {
+      "spec": "WeakTarget.oneSubsequence",
+      "scope": "exact"
+    },
+    "critical-all": {
+      "spec": "WeakTarget.criticalAll",
+      "scope": "exact"
+    },
+    "power-limit": {
+      "spec": "WeakTarget.powerStatistic",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "9b65111ef5defc85e611075831697c4501b92adc527dbe74f49804ebba2e36ea",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "module_lock_sha256": "c88c0f5987c50da350f6e765fbec37dcd459051a749e26d2f7b0e3d905a039e8"
+}

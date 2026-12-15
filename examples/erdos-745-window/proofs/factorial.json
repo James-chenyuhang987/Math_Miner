@@ -1,0 +1,3 @@
+{
+  "tree-factorial": "by\n  simp_rw [treeComponentCount_eq_window]\n  rw [expectation_card_filter_factorial, sum_offDiag_eq]\n  let μ := ∑ j ∈ I, treeMean lam n j\n  let p := fun S : Finset (Fin n) ↦ probability lam n (fun G ↦ IsTreeComponentSet G S)\n  have hsum : ∑ S ∈ vertexWindow n I, p S = μ := by\n    rw [sum_vertexWindow]\n    exact Finset.sum_congr rfl fun j _ ↦ sum_treeComponentSet_probabilities lam n j\n  calc\n    _ ≤ ∑ S ∈ vertexWindow n I, p S * μ := by\n      apply Finset.sum_le_sum\n      intro S hs\n      have hp := Finset.card_pos.mp (hI _ (Finset.mem_filter.mp hs).2)\n      unfold μ\n      rw [sum_vertexWindow, Finset.mul_sum]\n      exact Finset.sum_le_sum fun j _ ↦ pair_row hn h0 h1 hp j\n    _ = _ := by rw [← Finset.sum_mul, hsum, pow_two]"
+}

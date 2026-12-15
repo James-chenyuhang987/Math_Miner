@@ -1,0 +1,3 @@
+{
+  "from-prime": "by\n  have hpp : PrimePower q := ⟨q, 1, hq, by decide, (pow_one _).symm⟩\n  have h := (projective q hpp).trans\n    (extend hs (by have := hq.two_le; omega))\n  unfold countLists\n  exact (power q hq.two_le).trans (by exact_mod_cast h)"
+}

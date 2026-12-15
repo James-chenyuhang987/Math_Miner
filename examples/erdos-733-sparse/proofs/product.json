@@ -1,0 +1,4 @@
+{
+  "card-codes": "by\n  letI : Finite (Bin n e d) :=\n    Finite.of_injective encodeCappedDyadicMultiset use_encodeCappedDyadicMultiset_injective\n  choose w hw using fun X : rare n e => package hd X.property\n  have hi : Function.Injective w := by\n    intro X Y he\n    apply Subtype.ext\n    apply use_core_inj n ((cover n e).2 X.property) ((cover n e).2 Y.property)\n    rw [hw X, hw Y, he]\n  have h := Nat.card_le_card_of_injective w hi\n  rw [Nat.card_prod, Nat.card_coe_set_eq, Nat.card_eq_fintype_card] at h\n  exact h",
+  "finite-bound": "by\n  apply le_trans _ (mul_le_mul_of_nonneg_left (bin_size n e d)\n    (show 0 ≤ PartitionGrowth.p (room n d) by unfold PartitionGrowth.p; positivity))\n  unfold PartitionGrowth.p\n  exact_mod_cast card_codes hd"
+}

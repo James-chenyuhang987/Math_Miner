@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "repo": "plby/lean-proofs",
+  "revision": "8822f7ddef30fadbd92e1c6ab4ed897af356af5e",
+  "prefix": "src/latest",
+  "modules": [
+    {
+      "name": "ErdosProblems.Erdos745.BernoulliUnion",
+      "upstream_sha256": "b45db239417440345a08b842906714d33e28ea9e50a2ea922964b3e5776f9e4e",
+      "sha256": "b45db239417440345a08b842906714d33e28ea9e50a2ea922964b3e5776f9e4e"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.ComponentCountUpper",
+      "upstream_sha256": "0f21cb18dbf0cf19c149d31cf69d5e0517f44f0cebf07298d7de4cc842656fba",
+      "sha256": "0f21cb18dbf0cf19c149d31cf69d5e0517f44f0cebf07298d7de4cc842656fba"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.ComponentExponential",
+      "upstream_sha256": "059694bd2c0dc5cb18672f4eca916e318d383bd1ab7845e74103a41896c9ccfe",
+      "sha256": "059694bd2c0dc5cb18672f4eca916e318d383bd1ab7845e74103a41896c9ccfe"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.ComponentLaw",
+      "upstream_sha256": "9832fae3e9c46803dfb09a9cde802ba48724601316081acb7fcf736197e2b1b0",
+      "sha256": "9832fae3e9c46803dfb09a9cde802ba48724601316081acb7fcf736197e2b1b0"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.ComponentPair",
+      "upstream_sha256": "5f5fdac83434eee9adfcd32eb07dd88fb5133dd244803763cb7dfd6a2c84f008",
+      "sha256": "5f5fdac83434eee9adfcd32eb07dd88fb5133dd244803763cb7dfd6a2c84f008"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.ComponentUpper",
+      "upstream_sha256": "b7ba87b8dbfc4bde51a1f0c68feb532ef7d23e52ef9010f569a403b0420226d0",
+      "sha256": "b7ba87b8dbfc4bde51a1f0c68feb532ef7d23e52ef9010f569a403b0420226d0"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.Components",
+      "upstream_sha256": "3cb28a329ff2ba5d68d2331e1a6b72b370f0b89d53755b749b604edc3fa08040",
+      "sha256": "3cb28a329ff2ba5d68d2331e1a6b72b370f0b89d53755b749b604edc3fa08040"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.Core",
+      "upstream_sha256": "c5374aa3ad06b0dfe0c0395d7505a366507186dbdd3d4a9b067021f87d7f86f5",
+      "sha256": "710ab9f9022f9bb884113cb70e8a4680fb9670787e013cc7340b77796cb7cf5b",
+      "keep_lines": [
+        [
+          1,
+          165
+        ],
+        [
+          198,
+          202
+        ],
+        [
+          224,
+          224
+        ]
+      ]
+    },
+    {
+      "name": "ErdosProblems.Erdos745.CriticalLower",
+      "upstream_sha256": "f19716b46ccba05ef05bec5b331fcae65ee794d105f261940b8c70592aacf2c3",
+      "sha256": "0488c00e944ecfde94acd30f3c902f8407cf649b1644b87f36e43a688dca9af5",
+      "keep_lines": [
+        [
+          1,
+          113
+        ],
+        [
+          167,
+          167
+        ]
+      ]
+    },
+    {
+      "name": "ErdosProblems.Erdos745.CriticalUpper",
+      "upstream_sha256": "32a56d75f772249d05767d43ac38b846506f8f8598725a4f56d2a36eded7190a",
+      "sha256": "ac68915d5ea1e6797543421491b9950a69e6b8f771688822cff21650c38e07d6",
+      "replace": [
+        [
+          "convert criticalScale_cube n using 1; ring",
+          "convert criticalScale_cube n using 1"
+        ]
+      ],
+      "keep_lines": [
+        [
+          1,
+          61
+        ],
+        [
+          100,
+          100
+        ]
+      ]
+    },
+    {
+      "name": "ErdosProblems.Erdos745.EdgeIndependence",
+      "upstream_sha256": "c6058951015ea3f95b9bf213ac26d448ed25ba2d07a5317f5cc12eeabc79d41c",
+      "sha256": "c6058951015ea3f95b9bf213ac26d448ed25ba2d07a5317f5cc12eeabc79d41c"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.EdgeLaw",
+      "upstream_sha256": "db4fc63bdbb3053259151f56ac3827e6c0abc4ef92bc8109c655794c035b7956",
+      "sha256": "db4fc63bdbb3053259151f56ac3827e6c0abc4ef92bc8109c655794c035b7956"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.FinitePaths",
+      "upstream_sha256": "fb37eaf94a44899bcf7bce9131857187bb27eb4ae5b226a9b9811e053999b5fa",
+      "sha256": "fb37eaf94a44899bcf7bce9131857187bb27eb4ae5b226a9b9811e053999b5fa"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.FixedComponentMean",
+      "upstream_sha256": "0cf2fbe0a828042a84dbcadcc2ea0bf43e6a664d73b9dfa643d533e90b08137e",
+      "sha256": "0cf2fbe0a828042a84dbcadcc2ea0bf43e6a664d73b9dfa643d533e90b08137e"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.FixedTreeMean",
+      "upstream_sha256": "5927f21ba8aa943d571e9dbf5fa18a52f35d00fde66b1cb9ee163a2da4f7da1b",
+      "sha256": "5927f21ba8aa943d571e9dbf5fa18a52f35d00fde66b1cb9ee163a2da4f7da1b"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.Harris",
+      "upstream_sha256": "3b3c9bc6b44a606d0927529d37f0d4725f8cc106fce5d21b8a328e6a0e750fb6",
+      "sha256": "3b3c9bc6b44a606d0927529d37f0d4725f8cc106fce5d21b8a328e6a0e750fb6"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.IntermediateComponents",
+      "upstream_sha256": "7e229d6fc5a92fb28a2a64a2895f8e1f36887c8a92a988f42bfc72b6142ccb27",
+      "sha256": "7e229d6fc5a92fb28a2a64a2895f8e1f36887c8a92a988f42bfc72b6142ccb27"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.JointMoments",
+      "upstream_sha256": "c82b9b1bd19e497d12c8a9dec78f33c24e000a5277646a6588e9862ed45110eb",
+      "sha256": "c82b9b1bd19e497d12c8a9dec78f33c24e000a5277646a6588e9862ed45110eb"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.LogarithmicLower",
+      "upstream_sha256": "612f1de54d887048c59bc76b7338f4825c366352ee76d32929facc026fc3b884",
+      "sha256": "324c8f7dcc80d355aeab7e222ebe85035c3cf2157316cfa92b18fd60cb0f2d06",
+      "keep_lines": [
+        [
+          1,
+          54
+        ],
+        [
+          76,
+          78
+        ]
+      ]
+    },
+    {
+      "name": "ErdosProblems.Erdos745.LogarithmicMean",
+      "upstream_sha256": "ba46b16687e9b296903f0388ecd381586f7e6517cfd0eda323c091ced7906f09",
+      "sha256": "ba46b16687e9b296903f0388ecd381586f7e6517cfd0eda323c091ced7906f09"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.LogarithmicScale",
+      "upstream_sha256": "2971499e378c838dd9614599140aee8718d0391d3d6e96aac39278816ec94ce0",
+      "sha256": "2971499e378c838dd9614599140aee8718d0391d3d6e96aac39278816ec94ce0"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.MacroscopicUniqueness",
+      "upstream_sha256": "94354b3a2d70aced861cfd25c4230c863ac97e65356349a1204e20c01fb778c4",
+      "sha256": "e10e98924b20f763c532076bfdaf18bacfd345318305bd327aa0e82159514f27",
+      "keep_lines": [
+        [
+          1,
+          110
+        ],
+        [
+          117,
+          119
+        ]
+      ]
+    },
+    {
+      "name": "ErdosProblems.Erdos745.MeanBounds",
+      "upstream_sha256": "4395b4b0c55a804a4df844924453e2405ca1a4aa7ec28acc0c9dbc84a8b62fd5",
+      "sha256": "63682ff8dc422f0146cc95c5d2141652e49bb4b9306dcbd76f9892d4fbbe6b2a",
+      "replace": [
+        [
+          "  convert h using 1\n  · congr 1\n  · ring_nf",
+          "  convert h using 1\n  congr 1\n  ring"
+        ]
+      ]
+    },
+    {
+      "name": "ErdosProblems.Erdos745.Model",
+      "upstream_sha256": "9bb9cdde937a1efb891b9472cedf17d3b9829f6acb17b518eedf54f2c1ddcecb",
+      "sha256": "9bb9cdde937a1efb891b9472cedf17d3b9829f6acb17b518eedf54f2c1ddcecb"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.Moments",
+      "upstream_sha256": "0c17f5b1701e109e9d6bb1f96e95110ad443e255e2dcc7360e61b8dc01616cb1",
+      "sha256": "0c17f5b1701e109e9d6bb1f96e95110ad443e255e2dcc7360e61b8dc01616cb1"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.NonTreeComponents",
+      "upstream_sha256": "cf046adb50f618eec9809def738c956e1010f7684e105c62bd2f4dd8a23afb89",
+      "sha256": "cf046adb50f618eec9809def738c956e1010f7684e105c62bd2f4dd8a23afb89"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.PairRatio",
+      "upstream_sha256": "685ed53051cdcb38997b7e64ea89aed30ce9ac022ee097875a524f9ecdbc378d",
+      "sha256": "685ed53051cdcb38997b7e64ea89aed30ce9ac022ee097875a524f9ecdbc378d"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.PathHeightBound",
+      "upstream_sha256": "785fdcece33e218fe04b4a9ad8724b19d9148adc7f9e1d9081492a824115c129",
+      "sha256": "785fdcece33e218fe04b4a9ad8724b19d9148adc7f9e1d9081492a824115c129"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.PathProbability",
+      "upstream_sha256": "31a156f75418942d2adf444902949e0defa75868aeb4954e543abf0f661bdbc0",
+      "sha256": "31a156f75418942d2adf444902949e0defa75868aeb4954e543abf0f661bdbc0"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.ProbabilityBounds",
+      "upstream_sha256": "35d53fddda59f3c361aab722eb85dbdf2ef401f2f746478afba4597845ffdbe9",
+      "sha256": "35d53fddda59f3c361aab722eb85dbdf2ef401f2f746478afba4597845ffdbe9"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.Prufer",
+      "upstream_sha256": "92b4466f2680993ce29976bfe25248c5801fb315d0fd5531e6c9f558296ab825",
+      "sha256": "01c9f1fce96ef7c14bfc0886788b635e07dd955df9fd24c537e90311fdb19e81",
+      "replace": [
+        [
+          "symm := ⟨fun _ _ h ↦ ⟨h.2.1, h.1, h.2.2.symm⟩⟩",
+          "symm := fun _ _ h ↦ ⟨h.2.1, h.1, h.2.2.symm⟩"
+        ],
+        [
+          "  rw [← SimpleGraph.card_neighborFinset_eq_degree, SimpleGraph.neighborFinset_sup,",
+          "  have hsup : (G ⊔ SimpleGraph.edge a b).neighborFinset u =\n      G.neighborFinset u ∪ (SimpleGraph.edge a b).neighborFinset u := by\n    ext v\n    simp only [SimpleGraph.mem_neighborFinset, Finset.mem_union, SimpleGraph.sup_adj]\n  rw [← SimpleGraph.card_neighborFinset_eq_degree, hsup,"
+        ]
+      ]
+    },
+    {
+      "name": "ErdosProblems.Erdos745.SmallComponentVertices",
+      "upstream_sha256": "816a6d8dd289b576c7616f847c72789a3dcda6527640545a4cf01715d5136470",
+      "sha256": "816a6d8dd289b576c7616f847c72789a3dcda6527640545a4cf01715d5136470"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.SmallMassSeries",
+      "upstream_sha256": "32fdfc268f14371aeaf5a31e910f188c33a99a58df52aff18c0f8fbfd6bccbd0",
+      "sha256": "32fdfc268f14371aeaf5a31e910f188c33a99a58df52aff18c0f8fbfd6bccbd0"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.SprinklingBound",
+      "upstream_sha256": "4559c6a65b92cfe59b922e14c6f84915d4e87517cff77016d2a9cfd98416ea12",
+      "sha256": "4559c6a65b92cfe59b922e14c6f84915d4e87517cff77016d2a9cfd98416ea12"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.SprinklingCoupling",
+      "upstream_sha256": "c1d191060cde94023aee4a43c227fa958426cba7c48435be859536ef5807a535",
+      "sha256": "c1d191060cde94023aee4a43c227fa958426cba7c48435be859536ef5807a535"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.SprinklingCut",
+      "upstream_sha256": "0b81f49936c98c9b175bfe8492a367ab5afc441c5511d24e51432c3dfcd9ada1",
+      "sha256": "0b81f49936c98c9b175bfe8492a367ab5afc441c5511d24e51432c3dfcd9ada1"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.SprinklingGeometry",
+      "upstream_sha256": "4867e7ad939bbbccd2fe51983280335442cf6704d27cfbedbeca1eb030dfeb02",
+      "sha256": "4867e7ad939bbbccd2fe51983280335442cf6704d27cfbedbeca1eb030dfeb02"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.SubcriticalUpper",
+      "upstream_sha256": "ce72fad29609cd3110afdf7ea6c526265b6d37b1f545a330bd66d85abe6a9357",
+      "sha256": "dc1f88750fe4a4ead5ed686b2c783afc629f120280a320b7071974b989057c7b",
+      "keep_lines": [
+        [
+          1,
+          190
+        ],
+        [
+          197,
+          199
+        ]
+      ]
+    },
+    {
+      "name": "ErdosProblems.Erdos745.SupercriticalAssembly",
+      "upstream_sha256": "97cb4861850a2e896010b22e9beb3097aba421cd61d942dd30288a4b2f82a782",
+      "sha256": "fb0e8fc0d54bdb83816be6482e686c7779fc044afdd85e1ec7d04140cb974c04",
+      "keep_lines": [
+        [
+          1,
+          55
+        ],
+        [
+          61,
+          61
+        ]
+      ]
+    },
+    {
+      "name": "ErdosProblems.Erdos745.TreeComponents",
+      "upstream_sha256": "ad3d14c32ddeccb006ab25ea983412f63486ac00f80b6f24d31e50eeb73f32e8",
+      "sha256": "ad3d14c32ddeccb006ab25ea983412f63486ac00f80b6f24d31e50eeb73f32e8"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.TreeCounting",
+      "upstream_sha256": "4a020537059442e2bf53d77346a32078141f137a25c3b3112754fab66d3ffe67",
+      "sha256": "5d1a8d19654ebc71dcbe436d358f11e1808f3f532e6556accd288606ddfc2553",
+      "replace": [
+        [
+          "symm := ⟨fun _ _ h ↦ ⟨h.1.symm, h.2.symm⟩⟩",
+          "symm := fun _ _ h ↦ ⟨h.1.symm, h.2.symm⟩"
+        ]
+      ]
+    },
+    {
+      "name": "ErdosProblems.Erdos745.TreeMoments",
+      "upstream_sha256": "4081dda32274a151570eafa7e451349af7ebfd51797bdeeb40571de68fad4af8",
+      "sha256": "217d4a101b0f316d8dcaac8a92ea90764cd95d308a3ef1a177622000484fa42d",
+      "keep_lines": [
+        [
+          1,
+          196
+        ],
+        [
+          197,
+          202
+        ],
+        [
+          215,
+          217
+        ]
+      ]
+    },
+    {
+      "name": "ErdosProblems.Erdos745.TreeSecondMoment",
+      "upstream_sha256": "37dee0cd8038bc0a4c0fae5a1f62083c61032602d9a2c4a41ac6c7d654a2751f",
+      "sha256": "37dee0cd8038bc0a4c0fae5a1f62083c61032602d9a2c4a41ac6c7d654a2751f"
+    },
+    {
+      "name": "ErdosProblems.Erdos745.VertexSetSums",
+      "upstream_sha256": "2850b5f15e7ccf3850efe57b5b236d721a8d1e468eb0d7a9159e9fcdd8b96e24",
+      "sha256": "2850b5f15e7ccf3850efe57b5b236d721a8d1e468eb0d7a9159e9fcdd8b96e24"
+    },
+    {
+      "name": "ErdosProblems.Erdos746.BernoulliFinset",
+      "upstream_sha256": "92dc77315820e003bd2415fe5ff9e3d8d588541d940f4f24b1b5bdc5cadb2c29",
+      "sha256": "92dc77315820e003bd2415fe5ff9e3d8d588541d940f4f24b1b5bdc5cadb2c29"
+    },
+    {
+      "name": "ErdosProblems.Erdos746.BinomialBounds",
+      "upstream_sha256": "1933713cc77157f00b7890e5bacd22e50d5d08ccdf00036d2fcfbac4cd676ec6",
+      "sha256": "1933713cc77157f00b7890e5bacd22e50d5d08ccdf00036d2fcfbac4cd676ec6"
+    },
+    {
+      "name": "ErdosProblems.Erdos746.Model",
+      "upstream_sha256": "f5dff75efd7842279895aaea4e159dae5e898e6ea92f77530e041eeda65590d6",
+      "sha256": "f5dff75efd7842279895aaea4e159dae5e898e6ea92f77530e041eeda65590d6"
+    },
+    {
+      "name": "ErdosProblems.Erdos746.NeighborhoodCount",
+      "upstream_sha256": "335dd2057cc323683db30e5eb5db624184ceb18c8dcbb05aedf2e7984894b374",
+      "sha256": "335dd2057cc323683db30e5eb5db624184ceb18c8dcbb05aedf2e7984894b374"
+    }
+  ]
+}

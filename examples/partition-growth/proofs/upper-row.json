@@ -1,0 +1,4 @@
+{
+  "term-upper": "by\n  rw [term, summand]\n  split\n  · rename_i h\n    apply mul_le_mul_of_nonneg_left _ (by positivity)\n    apply Real.exp_le_exp.mpr\n    have e : (k : ℝ) * j ≤ 2 * Real.sqrt n * (Real.sqrt n - Real.sqrt (↑(n-k*j) : ℝ)) := by\n      have e₁ := Real.sq_sqrt (by positivity : (0 : ℝ) ≤ n)\n      have e₂ := Real.sq_sqrt (by positivity : (0 : ℝ) ≤ ↑(n-k*j))\n      rw [Nat.cast_sub h, Nat.cast_mul] at e₂ ⊢\n      nlinarith [sq_nonneg (Real.sqrt n - Real.sqrt ((n : ℝ) - k*j))]\n    have hb := mul_le_mul_of_nonneg_left e beta_pos.le\n    rw [div_mul_eq_mul_div, ← neg_div, le_div_iff₀ (by positivity)]\n    linarith\n  · positivity",
+  "row-upper": "by\n  have hb := beta_pos\n  have ht : 0 < beta*k / Real.sqrt n := by positivity\n  have h := hasSum_le (term_upper hn k) (term_hasSum _ _ _ hk) (geometric ht)\n  refine le_trans (h.trans (geom_upper ht)) (le_of_eq ?_)\n  rw [div_pow, Real.sq_sqrt (by positivity), mul_pow]\n  field_simp"
+}

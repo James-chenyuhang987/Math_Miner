@@ -1,0 +1,4 @@
+{
+  "threshold-bounds": "by\n  have hx : 7 ≤ n.sqrt := Nat.le_sqrt.mpr hn\n  have hs : 3 * threshold n + 1 ≤ n.sqrt := by unfold threshold; omega\n  refine ⟨by unfold threshold; omega,?_⟩\n  have h := Nat.mul_le_mul_right (n.sqrt+1) hs\n  nlinarith [Nat.sqrt_le n]",
+  "missing": "by\n  obtain ⟨ht,hs⟩ := threshold_bounds hn\n  obtain ⟨X,hX,hM,_⟩ := obstruction (by rw [sq];exact (Nat.lt_succ_sqrt n).le) ht hs\n  exact ⟨X,hX,hM,fun hh => hM.not_ge (mass_upper ht he hh)⟩"
+}

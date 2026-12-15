@@ -1,0 +1,4 @@
+{
+  "light-floor": "by\n  have hq1 := (order_large hk hq).2\n  have h : q ≤ (q / (50*k)) * (100*k) := by\n    have hdiv := Nat.lt_div_mul_add (a:=q) (show 0 < 50*k by omega)\n    nlinarith\n  calc\n    _ ≤ ((q / (50*k) : ℕ) : ℝ) * (100 * (k:ℝ)) := by exact_mod_cast h\n    _ ≤ _ := by gcongr; exact scale_large hk",
+  "light-cost": "by\n  have hs : 1 ≤ escape k * scale k := by\n    unfold escape scale\n    rw [one_div, inv_pow, inv_mul_eq_div, le_div_iff₀ (by positivity), one_mul]\n    exact pow_le_pow_right₀ (by norm_num) (by nlinarith)\n  have hw := scale_pos hk\n  calc\n    _ ≤ ((q / (50*k) : ℕ) : ℝ) * scale k := light_floor hk hq\n    _ ≤ ((q / (50*k) : ℕ) : ℝ) * scale k * (escape k * scale k) :=\n      le_mul_of_one_le_right (by positivity) hs\n    _ = _ := by ring"
+}

@@ -1,0 +1,4 @@
+{
+  "mean-equal": "by\n  rw [sum_miss, fibres h, mul_assoc, mul_sum]\n  congr 1\n  apply sum_congr rfl\n  intro Y _\n  rw [sum_congr (s₂:=F.powerset) (g:=fun _ => f Y) rfl\n    (fun Z hZ => hf Y Z (mem_powerset.mp hZ))]\n  simp",
+  "mean-le": "by\n  rw [sum_miss, fibres h, mul_assoc, mul_sum]\n  refine mul_le_mul_of_nonneg_left (sum_le_sum fun Y _ => ?_) hp\n  calc\n    _ = ∑ _Z ∈ F.powerset, f Y := by simp\n    _ ≤ _ := sum_le_sum fun Z _ => hf subset_union_left"
+}

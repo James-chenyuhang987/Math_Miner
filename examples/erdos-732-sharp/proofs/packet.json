@@ -1,0 +1,4 @@
+{
+  "packet-weight": "by\n  change Multiset.sumAddMonoidHom (∑ k ∈ range (n+1),\n    Multiset.replicate (xs.count k / base s k) (symbol s k)) = _\n  rw [map_sum]\n  apply sum_congr rfl\n  intro k _\n  exact (Multiset.sum_replicate _ _).trans (Nat.nsmul_eq_mul ..)",
+  "packet-count": "by\n  change (Multiset.countAddMonoidHom (symbol s k)) (∑ j ∈ range (n+1),\n    Multiset.replicate (xs.count j / base s j) (symbol s j)) = _\n  rw [map_sum, sum_eq_single k]\n  · exact Multiset.count_replicate_self ..\n  · intro j _ hj\n    exact Multiset.count_eq_zero.mpr (fun h =>\n      hj (Sharp732.symbol_inj s j k (Multiset.eq_of_mem_replicate h).symm))\n  · exact fun h => (h (mem_range.mpr (Nat.lt_succ_of_le hk))).elim"
+}

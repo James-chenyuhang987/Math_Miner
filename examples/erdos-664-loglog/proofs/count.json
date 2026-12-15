@@ -1,0 +1,4 @@
+{
+  "memory-cap": "by\n  unfold memory width zeta\n  refine le_trans (Nat.floor_le (by positivity)) ?_\n  apply div_le_div_of_nonneg_right _ (by positivity)\n  have e : ((k+1:ℕ):ℝ) ≤ 2 * (k:ℝ) := by exact_mod_cast (show k+1 ≤ 2*k by omega)\n  calc\n    _ ≤ 64 * (2 * (k:ℝ))^3 * q := by gcongr\n    _ = _ := by ring",
+  "log-count": "by\n  have h0 : 0 < (k:ℝ) := by positivity\n  have h : 512 ≤ (k:ℝ)^3 := by\n    have a : (8:ℝ) ≤ k := by exact_mod_cast (show 8 ≤ k by omega)\n    exact (by norm_num : (512:ℝ) ≤ 8^3).trans (by gcongr)\n  unfold num stop\n  rw [Nat.cast_pow,Real.log_pow]\n  push_cast\n  have ha := (plane_log hk hub).2\n  calc\n    _ ≤ (memory q k:ℝ) * (k:ℝ)^3 * (k:ℝ)^3 := by gcongr\n    _ ≤ (512 * (k:ℝ)^3 * q / (k:ℝ)^20) * (k:ℝ)^3 * (k:ℝ)^3 := by\n      gcongr\n      exact memory_cap hk q\n    _ ≤ ((k:ℝ)^3 * (k:ℝ)^3 * q / (k:ℝ)^20) * (k:ℝ)^3 * (k:ℝ)^3 := by gcongr\n    _ = _ := by field_simp"
+}

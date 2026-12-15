@@ -1,0 +1,110 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Square733.split_square",
+    "Square733.cost_square",
+    "Square733.columns_inj",
+    "Square733.tag_mass",
+    "Square733.recover_tags",
+    "Square733.dominance",
+    "Square733.double_family",
+    "Square733.finite_bound",
+    "Square733.log_cost",
+    "Square733.lower_eventually",
+    "Square733.improved",
+    "Square733.full_growth",
+    "Square733.full_not_pencil",
+    "Square733.ratio_gap",
+    "Square733.ratio_not_zero",
+    "Square733.value",
+    "Square733.value_bound",
+    "Square733.gap_positive"
+  ],
+  "solution_sha256": "9e8f0034775131cc4b29f8a8060e03bda338d97374bf2770dc906758d249facb",
+  "challenge_sha256": "08fb761a913bdaa1dd1fd78e4418c49822d818f33e8b7bfb4d2654b5e876ad65",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "7657f23b17a49133d1086b36fc0c4ddc3e5b828d5f4add20c387f19013ea6f26",
+  "target_contracts": {
+    "split-square": {
+      "spec": "SquareTarget.decomposition",
+      "scope": "exact"
+    },
+    "cost-square": {
+      "spec": "SquareTarget.area",
+      "scope": "exact"
+    },
+    "columns-inj": {
+      "spec": "SquareTarget.transpose",
+      "scope": "exact"
+    },
+    "tag-mass": {
+      "spec": "SquareTarget.budget",
+      "scope": "exact"
+    },
+    "recover-tags": {
+      "spec": "SquareTarget.recovery",
+      "scope": "exact"
+    },
+    "dominance": {
+      "spec": "SquareTarget.dominance",
+      "scope": "exact"
+    },
+    "double-family": {
+      "spec": "SquareTarget.double",
+      "scope": "exact"
+    },
+    "finite-bound": {
+      "spec": "SquareTarget.finite",
+      "scope": "exact"
+    },
+    "log-cost": {
+      "spec": "SquareTarget.lossRate",
+      "scope": "exact"
+    },
+    "lower-eventually": {
+      "spec": "SquareTarget.eventual",
+      "scope": "exact"
+    },
+    "value": {
+      "spec": "SquareTarget.growth",
+      "scope": "exact"
+    },
+    "value-bound": {
+      "spec": "SquareTarget.fullLower",
+      "scope": "exact"
+    },
+    "full-growth": {
+      "spec": "SquareTarget.exponential",
+      "scope": "exact"
+    },
+    "improved": {
+      "spec": "SquareTarget.strict",
+      "scope": "exact"
+    },
+    "full-not-pencil": {
+      "spec": "SquareTarget.nonconvergence",
+      "scope": "exact"
+    },
+    "ratio-gap": {
+      "spec": "SquareTarget.gap",
+      "scope": "exact"
+    },
+    "ratio-not-zero": {
+      "spec": "SquareTarget.nonzero",
+      "scope": "exact"
+    },
+    "gap-positive": {
+      "spec": "SquareTarget.numerical",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "2cbd03edc5f7be9faedc2df86e3ba01cc9371a53c501d7bca0778425b84e4c47",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "inputs": {
+    "CheckedHC.lean": "f934652e422921d64cfcf8b934bdd5a8961990870168b79db434badd6d098ad4",
+    "case.json": "5d057eb42b14b3090c65ffa2377e0dfd1acad062dd68cef1afe6c31d72ecb085",
+    "derivation.md": "6c73b8dabac1f977cbfa0badaa8ef470ee0c0eef92a80a87fced6d40f0059e09",
+    "foundation.lean": "4a8f43551393d9198cd9017942a5c4d60ac2631e55a95dc8f0631393bf3d954c",
+    "references.md": "622969d3e0dea53873a3a325b5566a4745a20896a75390b851c1034501a50419",
+    "statement-check.lean": "6044fc72cacb2fdf53f2c1ac7f5a6c320757050dea497f407867f6296ee51a08",
+    "target-spec.lean": "260690fffca1d41fc6786502658bcd5d09689e13cd89107f5a47d0fa3c49c767"
+  },
+  "artifacts": {
+    "Solution.lean": "5c0996da94a4eaec849e4c3a76b722a48dcf1a3cc92ab48be47eed3b4bb743ba",
+    "receipt.json": "22073d935973ae4e6af09c6477068bb372f6f6a80da8730672d39c3e3510597e",
+    "history.json": "fc6e90366c2de2100656557adcc4322396bb71bd1240dc0264964178c35c8869",
+    "consistency.log": "bd10dc780257ccb8cccf2276b85eb340f07d573eb7d9870f20302035c88e86c4",
+    "dependencies.json": "34365c5c107aa7f1d1680f79a0cec7713daedc9a2da4778269f24ed9525ae363",
+    "axioms.log": "a730c52ff6e4bc725c54524954222ecc278652d31390a7336609e431dceec937",
+    "leanchecker-modules.log": "9caad9f1fdd1a79b06ed87dbb4218a16da6d0939112b68896573681760af7eb3"
+  },
+  "leanchecker": [
+    "Solution",
+    "TargetSpec",
+    "Reuse",
+    "Foundation",
+    "CheckedHC"
+  ]
+}

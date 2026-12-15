@@ -1,0 +1,3 @@
+{
+  "uniform-start": "by\n  constructor\n  · constructor\n    · intro E he\n      exact ⟨(h E he).1,by rw [(h E he).2]; exact hr,(h E he).2.le⟩\n    · intro E he B hb heb\n      exact eq_of_subset_of_card_le heb (by rw [(h E he).2,(h B hb).2])\n  · apply eq_empty_iff_forall_notMem.mpr\n    intro E he\n    obtain ⟨he,hlt⟩ := mem_filter.mp he\n    exact (h E he).2.not_lt hlt"
+}

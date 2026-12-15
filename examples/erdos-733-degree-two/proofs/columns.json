@@ -1,0 +1,6 @@
+{
+  "height-anti": "by\n  intro i j h\n  apply Multiset.card_le_card\n  apply Multiset.le_iff_count.mpr\n  intro x\n  simp only [Multiset.count_filter]\n  split_ifs <;> omega",
+  "columns-step": "by\n  rw [columns, use_range_zero, Multiset.map_cons, Multiset.map_map, columns]\n  congr 1\n  apply Multiset.map_congr rfl\n  intro i _\n  exact (use_strip_height M i).symm",
+  "columns-sum": "by\n  induction k generalizing M with\n  | zero => simp [columns, (use_zero_strip h).2]\n  | succ k ih =>\n    rw [columns_step, Multiset.sum_cons, ih (use_strip_bound h), add_comm, use_strip_sum]",
+  "head-max": "by\n  obtain ⟨x,_,rfl⟩ := Multiset.mem_map.mp h\n  exact height_anti M (Nat.zero_le x)"
+}

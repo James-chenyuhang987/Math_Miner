@@ -1,0 +1,3 @@
+{
+  "small-threshold": "by\n  have bound := (h.add (criticalScale_tendsto.const_div_atTop 2)).const_mul lowK\n  simp only [← add_div, add_zero, mul_zero] at bound\n  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds bound\n    (Eventually.of_forall fun n ↦ criticalProbability_nonneg _ _) ?_\n  filter_upwards [eventually_ge_atTop (64 : ℕ), hb] with n hn hbn\n  exact finite_lower_tail hn hbn"
+}

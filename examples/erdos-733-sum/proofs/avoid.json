@@ -1,0 +1,6 @@
+{
+  "path-inj": "by\n  intro u t h\n  have := congrArg (fun p : Point => p 0) h\n  simpa [path] using this",
+  "path-neg": "by\n  ext i\n  fin_cases i <;> simp [path]",
+  "fiber-small": "by\n  obtain ⟨j,_,hj⟩ := use_graph_fiber a (slopeCoord a x)\n  have hne : l ≠ j := by\n    rintro rfl\n    obtain ⟨p,hp,q,hq,hn⟩ := Finset.one_lt_card.mp hl\n    obtain ⟨hp₁,hp₂⟩ := Finset.mem_filter.mp hp\n    obtain ⟨hq₁,hq₂⟩ := Finset.mem_filter.mp hq\n    exact hn (ha hp₁ hq₁ (((hj p).mp hp₂).trans ((hj q).mp hq₂).symm))\n  let f := fun t => path a t + x\n  have hi : Function.Injective f := fun _ _ h => path_inj a (add_right_cancel h)\n  refine ((use_meet_finite hne).preimage hi.injOn).subset ?_\n  intro t ht\n  refine ⟨(hj _).mpr ?_,ht⟩\n  simp [slopeCoord,f,path]\n  ring",
+  "finite-forbidden": "by\n  let R := {l : Line | 2 ≤ lineCount P l}\n  have hr : R.Finite := (use_all_rich_lines P 2 le_rfl).1\n  have h : (⋃ x ∈ (Q : Set Point), ⋃ l ∈ R, {t | path a t + x ∈ l.val}).Finite :=\n    Q.finite_toSet.biUnion fun x _ => hr.biUnion fun l hl => fiber_small ha x l hl\n  apply h.subset\n  rintro t ⟨x,hx,l,hl,ht⟩\n  exact Set.mem_biUnion hx (Set.mem_biUnion hl ht)"
+}

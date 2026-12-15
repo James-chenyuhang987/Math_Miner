@@ -1,0 +1,5 @@
+{
+  "root-power": "by\n  have hkp : 0 < (k : ℝ) := by exact_mod_cast (show 0 < k by omega)\n  unfold root\n  constructor\n  · rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity)]\n    push_cast\n    rw [one_div_mul_cancel (by positivity), Real.rpow_one]\n  · rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity)]\n    congr 1\n    push_cast\n    field_simp",
+  "root-lower": "by\n  refine le_of_pow_le_pow_left₀ (by omega : 4*k ≠ 0) (by unfold root; positivity) ?_\n  rw [(root_power hk).1]\n  unfold scale\n  rw [← pow_mul, ← pow_mul, show 32*k^2*(32*(4*k)) = 4096*k^3 by ring]\n  unfold threshold at hq\n  exact_mod_cast hq",
+  "root-order": "by\n  have hs : 1 ≤ scale k := by linarith [scale_pos hk]\n  have hl : scale k ≤ root q k :=\n    (le_self_pow₀ hs (by decide : 32 ≠ 0)).trans (root_lower hk hq)\n  have h := pow_le_pow_right₀ (hs.trans hl) (show 5 ≤ 4*k by omega)\n  exact ⟨hs,hl,h.trans_eq (root_power hk).1⟩"
+}

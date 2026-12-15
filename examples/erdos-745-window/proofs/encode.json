@@ -1,0 +1,5 @@
+{
+  "endpoint-surjective": "by\n  rintro ⟨e,he⟩\n  induction e using Sym2.inductionOn with\n  | _ u v =>\n    have hne : u ≠ v := SimpleGraph.mem_edgeFinset.mp he\n    rcases lt_or_gt_of_ne hne with lt | gt\n    · exact ⟨⟨(u,v), lt⟩, rfl⟩\n    · exact ⟨⟨(v,u), gt⟩, Subtype.ext Sym2.eq_swap⟩",
+  "decode-size": "by\n  rw [decode, size, Erdos746.ncard_edgeSet_graphOfEdges, Finset.card_map]",
+  "decode-bijective": "by\n  constructor\n  · intro A B h\n    exact Finset.map_injective (pairMap n) (graphOfEdges_injective h)\n  · intro G\n    let e := Equiv.ofBijective (pairMap n) ⟨(pairMap n).injective, endpoint_surjective n⟩\n    let A := (edgeCoordinates G).map e.symm.toEmbedding\n    refine ⟨A, ?_⟩\n    have he : A.map (pairMap n) = edgeCoordinates G := by\n      change ((edgeCoordinates G).map e.symm.toEmbedding).map e.toEmbedding = _\n      ext x\n      simp\n    rw [decode,he,graphOfEdges_edgeCoordinates]"
+}

@@ -1,0 +1,5 @@
+{
+  "line-independent": "by\n  exact hρ s hs x t hx _ (((hφ.comp hs).eventually_ge_atTop 1).mono fun _ hn ↦ index_param hn _)",
+  "line-specified": "by\n  have hn := hφ.comp hs\n  apply hρ s hs _ t (round_limit hn hx)\n  filter_upwards [moving_window hn hx,hn.eventually_ge_atTop 6] with i hi hn'\n  have hc := (round_valid hn' hi.2).2\n  simp only [Function.comp_apply] at hc\n  exact Or.inr ⟨_,hc,rfl,by simp only [specified,dif_pos hc]; rfl⟩",
+  "line-lipschitz": "by\n  have hm (x : ℝ) : ∀ᶠ i in atTop, atParam 2 (φ i) x (independent 2 (φ i) x) :=\n    (hφ.eventually_ge_atTop 1).mono fun _ hn ↦ index_param hn x\n  exact limit_lipschitz hφ tendsto_const_nhds tendsto_const_nhds (hm t) (hm u)\n    (hρ id tendsto_id _ _ tendsto_const_nhds _ (hm t))\n    (hρ id tendsto_id _ _ tendsto_const_nhds _ (hm u)) J f hbd hf"
+}

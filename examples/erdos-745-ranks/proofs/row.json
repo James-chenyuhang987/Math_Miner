@@ -1,0 +1,4 @@
+{
+  "hit-volume": "by\n  refine Eq.trans ?_ (expectation_card_filter lam n Finset.univ\n    (fun v G ↦ P G ∧ k ≤ rootComponentOrder G v))\n  congr 1\n  funext G\n  by_cases h : P G\n  · simp only [h,if_true,true_and]\n    unfold volume largeComponentVertexCount\n    congr 2\n  simp [h]",
+  "row-sum": "by\n  let p := probability lam n (fun G ↦ groupOf G r = S)\n  rw [hit_volume,ref_volume_expectation,mul_add,Finset.mul_sum]\n  have h : p * S.card = ∑ v : Fin n, if v ∈ S then p else 0 := by\n    rw [← Finset.sum_filter]\n    simp [mul_comm]\n  rw [h,← Finset.sum_add_distrib]\n  apply Finset.sum_le_sum\n  intro v _\n  by_cases hv : v ∈ S\n  · rw [if_pos hv]\n    exact (probability_mono (fun G h ↦ h.1)).trans\n      (le_add_of_nonneg_right (mul_nonneg (probability_nonneg ..) (probability_nonneg ..)))\n  rw [if_neg hv, zero_add]\n  exact (probability_mono fun G h ↦ ⟨h.1,hv,h.2⟩).trans (disjoint_root_bound lam S r v k)"
+}

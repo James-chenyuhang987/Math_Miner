@@ -1,0 +1,4 @@
+{
+  "full-growth": "by\n  filter_upwards [lower_eventually hc,eventually_gt_atTop 0] with n hn hn0\n  have hf : 1 ≤ f n := (use_sandwich n).2.1.trans (use_sandwich n).2.2\n  apply (Real.lt_log_iff_exp_lt (by positivity)).mp\n  exact (lt_div_iff₀ (by positivity : 0 < Real.sqrt n)).mp (hn.trans_le (rate_compare n))",
+  "full-not-pencil": "by\n  intro h\n  exact improved.not_ge (h.liminf_eq ▸ full_bound)"
+}

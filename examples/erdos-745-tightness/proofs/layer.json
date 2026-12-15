@@ -1,0 +1,6 @@
+{
+  "layer-apply": "by\n  rw [fixedLaw, Measure.smul_apply,smul_eq_mul, Measure.finsetSum_apply,div_eq_mul_inv,mul_comm]\n  simp only [Measure.dirac_apply' _ hK, Set.indicator, Pi.one_apply, Finset.sum_boole]",
+  "layer-prob": "by\n  constructor\n  rw [layer_apply _ _ _ MeasurableSet.univ]\n  simp only [Set.mem_univ, Finset.filter_true,ref_card_graphs]\n  exact ENNReal.div_self (by exact_mod_cast (Nat.choose_pos hm).ne') (ENNReal.natCast_ne_top _)",
+  "layer-real": "by\n  rw [Measure.real_def,layer_apply _ _ _ hK,ENNReal.toReal_div,uniform]\n  simp",
+  "central-layer": "by\n  constructor\n  · rw [Nat.choose_two_right]\n    have h : 2*k ≤ 2*k * (2*k - 1) := Nat.le_mul_of_pos_right _ (by omega)\n    omega\n  unfold band\n  push_cast\n  rw [show (k:ℝ) - 2*k/2 = 0 by ring,abs_zero]\n  exact mul_nonneg hA (criticalScale_nonneg _)"
+}

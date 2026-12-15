@@ -1,0 +1,5 @@
+{
+  "weak-law": "by\n  refine ge_of_tendsto (cdf_mono.tendsto_rightLim x) ?_\n  filter_upwards [self_mem_nhdsWithin] with y hxy\n  obtain ⟨z,hz,hxz,hzy⟩ :=\n    (cdf_mono.countable_not_continuousAt.dense_compl ℝ).exists_between (show x < y from hxy)\n  have hc : ContinuousAt cdf z := not_not.mp hz\n  have hsub : {n | ratio n ≤ x} ⊆ {n | ratio n ≤ z} := fun _ hn ↦ le_trans hn hxz.le\n  refine le_trans ?_ (cdf_mono hzy.le)\n  exact (limsup_le_limsup (Eventually.of_forall (freq_mono hsub))\n    (freq_bounds _).1.isCoboundedUnder_le (freq_bounds _).2).trans_eq (cdf_at hc).limsup_eq",
+  "law-at-cont": "by\n  have he := law.mono.continuousAt_iff_leftLim_eq_rightLim.mp hz\n  rw [law.rightLim_eq] at he\n  have hc : ContinuousAt cdf z := cdf_mono.continuousAt_iff_leftLim_eq_rightLim.mpr\n    ((leftLim_rightLim (cdf_mono.tendsto_leftLim z)).symm.trans he)\n  exact ⟨hc, cdf_mono.continuousWithinAt_Ioi_iff_rightLim_eq.mp hc.continuousWithinAt⟩",
+  "law-density": "by\n  rw [(law_at_cont hz).2]\n  exact cdf_at (law_at_cont hz).1"
+}

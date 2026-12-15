@@ -1,0 +1,3 @@
+{
+  "reject-layer": "by\n  obtain ⟨ha,h1⟩ := const_small hr hb\n  refine (mass_mono hp.le (show layer {L} L.card M ⊆ {L} from filter_subset _ _)).trans ?_\n  rw [mass,sum_singleton]\n  calc\n    _ ≤ p ^ (M.card + 1) := pow_le_pow_of_le_one hp.le (ha.trans h1) hu\n    _ ≤ _ := by\n      rw [pow_succ']\n      exact mul_le_mul_of_nonneg_right ha (by positivity)"
+}

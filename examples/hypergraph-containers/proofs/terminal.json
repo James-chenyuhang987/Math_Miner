@@ -1,0 +1,3 @@
+{
+  "terminal": "by\n  refine ⟨fun _ => out U H,?_⟩\n  intro I hi hf\n  refine ⟨∅, empty_subset _, ?_, out U H, ?_, out_cert h hw, fun _ _ _ => rfl⟩\n  · simp only [card_empty, Nat.cast_zero, zero_add, mul_assoc]\n    exact mul_le_mul_of_nonneg_left\n      (mul_le_mul_of_nonneg_left (final_mass hp h hw) (by positivity)) (by norm_num)\n  · intro x hx\n    exact mem_filter.mpr ⟨hi hx,fun he => hf {x} he (singleton_subset_iff.mpr hx)⟩"
+}

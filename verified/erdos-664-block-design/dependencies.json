@@ -1,0 +1,205 @@
+{
+  "solution_sha256": "af7d9ff3cacdb651d3d87f61e56f4d2f47e556d6c49bd2a4bf0f4c32e025641c",
+  "status": "matched",
+  "targets": [
+    "miss-count",
+    "line-error",
+    "samples-hit",
+    "cap-control",
+    "error-small",
+    "chosen-points",
+    "dense-total",
+    "prime-design",
+    "witness",
+    "all-density",
+    "no-bound",
+    "block-design",
+    "partial-of-balanced",
+    "no-partial-bound",
+    "erdos-664",
+    "cube-bound"
+  ],
+  "declarations": 55,
+  "edges": 87,
+  "reachable": 55,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "card-pg": [],
+    "mem-linepts": [],
+    "existsunique-line": [],
+    "linepts-card": [],
+    "sum-linepts-inter-card": [],
+    "containerbeta-nonneg": [],
+    "iterated-containers": [],
+    "card-powerset-hit-disjoint": [],
+    "exists-disjoint-light-lines": [],
+    "miss-sub": [],
+    "miss-count": [
+      "miss-sub"
+    ],
+    "plane-exp": [],
+    "line-error": [
+      "card-pg",
+      "linepts-card",
+      "miss-count",
+      "plane-exp"
+    ],
+    "proj-meets": [],
+    "lift-disjoint": [],
+    "escape-le": [],
+    "samples-hit": [
+      "card-powerset-hit-disjoint",
+      "exists-disjoint-light-lines",
+      "lift-disjoint",
+      "proj-meets"
+    ],
+    "bad-union": [
+      "escape-le",
+      "samples-hit"
+    ],
+    "cap-lower": [],
+    "cap-step": [],
+    "cap-control": [
+      "cap-lower",
+      "cap-step"
+    ],
+    "scale-large": [],
+    "scale-pos": [
+      "scale-large"
+    ],
+    "control-scaled": [
+      "cap-control"
+    ],
+    "order-large": [
+      "scale-large"
+    ],
+    "root-power": [],
+    "root-lower": [
+      "root-power"
+    ],
+    "root-order": [
+      "root-lower",
+      "root-power",
+      "scale-pos"
+    ],
+    "container-ready": [
+      "control-scaled",
+      "root-order",
+      "root-power"
+    ],
+    "log-order": [
+      "order-large",
+      "root-order",
+      "root-power"
+    ],
+    "steps-bound": [
+      "control-scaled",
+      "log-order",
+      "root-order",
+      "scale-large",
+      "scale-pos"
+    ],
+    "digits-bound": [
+      "containerbeta-nonneg",
+      "control-scaled",
+      "order-large",
+      "root-power",
+      "scale-large",
+      "scale-pos"
+    ],
+    "cost-log": [
+      "digits-bound",
+      "log-order",
+      "root-order",
+      "scale-large",
+      "steps-bound"
+    ],
+    "cost-small": [
+      "cost-log",
+      "root-lower",
+      "root-order"
+    ],
+    "light-floor": [
+      "order-large",
+      "scale-large"
+    ],
+    "light-cost": [
+      "light-floor",
+      "scale-pos"
+    ],
+    "error-log": [
+      "cost-small",
+      "light-cost",
+      "root-order",
+      "scale-pos"
+    ],
+    "error-small": [
+      "error-log",
+      "escape-le"
+    ],
+    "chosen-points": [
+      "bad-union",
+      "container-ready",
+      "error-small",
+      "iterated-containers",
+      "line-error",
+      "order-large"
+    ],
+    "dense-line": [],
+    "dense-total": [
+      "card-pg",
+      "dense-line",
+      "linepts-card",
+      "sum-linepts-inter-card"
+    ],
+    "size-sqrt": [],
+    "induced": [
+      "card-pg",
+      "existsunique-line",
+      "mem-linepts"
+    ],
+    "prime-design": [
+      "card-pg",
+      "chosen-points",
+      "dense-line",
+      "dense-total",
+      "induced",
+      "linepts-card",
+      "size-sqrt"
+    ],
+    "n-lower": [
+      "order-large"
+    ],
+    "log-plane": [],
+    "witness": [
+      "log-plane",
+      "n-lower",
+      "prime-design"
+    ],
+    "choose-k": [],
+    "all-density": [
+      "choose-k",
+      "witness"
+    ],
+    "no-bound": [
+      "all-density"
+    ],
+    "block-design": [
+      "no-bound"
+    ],
+    "partial-of-balanced": [],
+    "no-partial-bound": [
+      "no-bound",
+      "partial-of-balanced"
+    ],
+    "erdos-664": [
+      "no-partial-bound"
+    ],
+    "cube-bound": [
+      "all-density"
+    ]
+  }
+}

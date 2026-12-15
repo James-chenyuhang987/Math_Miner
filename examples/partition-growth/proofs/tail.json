@@ -1,0 +1,3 @@
+{
+  "tail-term": "by\n  rw [summand, summand, mul_left_comm, ← Real.exp_add]\n  apply mul_le_mul_of_nonneg_left _ (by positivity)\n  rw [Real.exp_le_exp]\n  have e : b*δ * Real.sqrt n ≤ b*k / Real.sqrt n * j := by\n    rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity), mul_assoc,\n      ← sq, Real.sq_sqrt (by positivity)]\n    linarith [mul_le_mul_of_nonneg_left hs hb.le]\n  linarith"
+}

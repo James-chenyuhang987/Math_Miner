@@ -1,0 +1,3 @@
+{
+  "exact-constant": "by\n  have hpos : ∀ᶠ n : ℕ in atTop, 0 < √(n:ℝ) * log n := by\n    filter_upwards [eventually_gt_atTop 1] with n hn\n    exact mul_pos (Real.sqrt_pos.mpr (by positivity)) (Real.log_pos (by exact_mod_cast hn))\n  apply tendsto_order.2\n  constructor\n  · intro a ha\n    filter_upwards [Sharp732.below ha, hpos] with n hl hp\n    rw [normalized, lt_div_iff₀ hp, ← mul_assoc]\n    exact (lt_log_iff_exp_lt ((exp_pos _).trans hl)).mpr hl\n  · intro b hb\n    filter_upwards [Sharp732.above hb, Sharp732.below (show (0:ℝ) < 1/2 by norm_num),\n      hpos] with n hu hl hp\n    rw [normalized, div_lt_iff₀ hp, ← mul_assoc]\n    exact (log_lt_iff_lt_exp ((exp_pos _).trans hl)).mpr hu"
+}

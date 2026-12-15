@@ -1,0 +1,4 @@
+{
+  "share-log": "by\n  have h := (same_rate he).neg\n  rw [neg_zero] at h\n  apply h.congr'\n  filter_upwards [half (d:=2) le_rfl he] with n hn\n  have hp : 0 < (missed n (e n)).ncard := by omega\n  have hf : 0 < f n := (use_sandwich n).2.1.trans (use_sandwich n).2.2\n  change -(Real.log (f n) / Real.sqrt n - Real.log (missed n (e n)).ncard / Real.sqrt n) = _\n  rw [Real.log_div (by positivity) (by positivity),sub_div,neg_sub]",
+  "share-lower": "by\n  filter_upwards [(share_log he).eventually (lt_mem_nhds (neg_lt_zero.mpr ha)),\n    half (d:=2) le_rfl he,eventually_gt_atTop 0] with n hn hh ht\n  have hp : 0 < (missed n (e n)).ncard := by omega\n  have hf : 0 < f n := (use_sandwich n).2.1.trans (use_sandwich n).2.2\n  exact (Real.lt_log_iff_exp_lt (by positivity)).mp ((lt_div_iff₀ (by positivity)).mp hn)"
+}

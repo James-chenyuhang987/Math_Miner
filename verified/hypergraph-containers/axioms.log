@@ -1,0 +1,6 @@
+'HC.fewer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HC.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HC.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HC.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HC.small_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HC.containers' depends on axioms: [propext, Classical.choice, Quot.sound]

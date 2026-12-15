@@ -1,0 +1,3 @@
+{
+  "plane-scale": "by\n  obtain ⟨b, hab, hb⟩ := exists_between ha'\n  obtain ⟨c, hbc, hc⟩ := exists_between hb\n  have hi := Sharp732.root_infty.eventually (Sharp732.short_interval (ha.trans hab) hbc)\n  have aux {u : ℝ} (h : 0 < u) : ∀ᶠ n : ℕ in atTop, 2 < u*√(n:ℝ) :=\n    (Sharp732.root_infty.const_mul_atTop h).eventually (eventually_gt_atTop 2)\n  filter_upwards [hi, aux (sub_pos.mpr hab), aux (sub_pos.mpr hc)] with n hi hl hr\n  obtain ⟨q, hq, hlo, hhi⟩ := hi\n  refine ⟨q, hq, ?_, by linarith⟩\n  have t : (q:ℝ)+1 ≤ √(n:ℝ) := by linarith\n  have ub : (q:ℝ)^2+q+1 ≤ n := by\n    nlinarith [Real.sq_sqrt (Nat.cast_nonneg (α := ℝ) n)]\n  exact_mod_cast ub"
+}

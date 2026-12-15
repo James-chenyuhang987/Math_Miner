@@ -1,0 +1,4 @@
+{
+  "improvement": "by\n  have hs : Real.sqrt 2 < 1.42 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)\n  have he : Real.log 4 < 1.39 := by\n    rw [show (4 : ℝ) = 2*2 by norm_num, Real.log_mul (by norm_num) (by norm_num)]\n    linarith [Real.log_two_lt_d9]\n  have hh : (0.8 : ℝ) < Real.sqrt (2/3) :=\n    (Real.lt_sqrt (by norm_num)).mpr (by norm_num)\n  constructor\n  · nlinarith [mul_lt_mul_of_pos_left he (by positivity : 0 < Real.sqrt 2)]\n  · nlinarith [Real.pi_gt_three]",
+  "all-subsequences": "by\n  exact liminf_bound.trans ((use_limit_interval x).mp ⟨φ, hφ, h⟩).1"
+}

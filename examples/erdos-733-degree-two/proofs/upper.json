@@ -1,0 +1,4 @@
+{
+  "upper-scale": "by\n  have ht : Tendsto (fun n : ℕ => 2*n) atTop atTop :=\n    tendsto_atTop_mono (f := id) (fun _ => by simp; omega) tendsto_id\n  apply ((use_part_log_limit.comp ht).mul_const (Real.sqrt 2)).congr'\n  filter_upwards [eventually_gt_atTop 0] with n hn\n  simp only [Function.comp_apply,Nat.cast_mul,Nat.cast_ofNat,Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 2)]\n  field_simp",
+  "exact-limit": "by\n  apply tendsto_order.2\n  refine ⟨fun _ hc => lower_eventually hc, fun b hb => ?_⟩\n  filter_upwards [upper_scale.eventually (gt_mem_nhds hb)] with n hn\n  have hg : 1 ≤ (g n : ℝ) := by exact_mod_cast (use_sandwich n).2.1\n  have he : (g n : ℝ) ≤ PartitionGrowth.p (2*n) := by\n    unfold PartitionGrowth.p\n    exact_mod_cast use_upper n\n  exact lt_of_le_of_lt (div_le_div_of_nonneg_right\n    (Real.log_le_log (by linarith) he) (Real.sqrt_nonneg _)) hn"
+}

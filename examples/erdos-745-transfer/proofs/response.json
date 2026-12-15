@@ -1,0 +1,4 @@
+{
+  "compress-delta": "by\n  have ha' := hz.trans ha\n  have hb' := hz.trans hb\n  have he : b/(d+b) - a/(d+a) = (b-a)*d / ((d+a)*(d+b)) := by\n    field_simp\n    ring\n  rw [he]\n  refine ⟨by positivity,div_le_div₀ (by have hc := h1.trans h2; positivity)\n    (mul_le_mul_of_nonneg_right h2 hd.le) (by positivity) ?_⟩\n  rw [pow_two]\n  exact mul_le_mul (by linarith) (by linarith) (by positivity) (by positivity)",
+  "signal-step": "by\n  have hn := Fin.pos u\n  rw [graph_signal hn,graph_signal hn]\n  have hd := criticalScale_pos hn\n  have hs := energy_step G u v r\n  exact compress_delta (by positivity) (total_nonneg G) (energy_ge G r)\n    ((energy_ge G r).trans (sub_nonneg.mp hs.1)) hs.1 hs.2"
+}

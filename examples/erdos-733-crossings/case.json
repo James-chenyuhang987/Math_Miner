@@ -1,0 +1,1572 @@
+{
+  "version": 1,
+  "title": "Erdős #733 · 每个配置点至多属于两条大直线的构造与计数",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://www.renyi.hu/~p_erdos/1981-16.pdf#page=12"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://doi.org/10.1007/BF01202789"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "给定两个取值不超过 k 的自然数多重集 A,B。",
+      "argument": "记 H(A,i) 为 A 中严格大于 i 的项数。用 k 条主线和 B 的每个部件所对应的一条副线实现目标。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "all-rich-lines",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "所有 k 富点直线构成有限集且满足上述两段界，k≥2。",
+      "argument": "复用 erdos-733 中的 Miner733.all_rich_lines。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "meet-finite",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "两条不同直线的交集至多一个点。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.meet_finite。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "recover",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "将完整列表中过滤出至少 3 的项，恰好恢复多重集。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.recover。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "finite-both",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "两种列表集合都有限，且 f(n)≤d(n)。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.finite_both。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "core-inj",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "给定 n 后，完整列表可从 M 唯一恢复。",
+      "argument": "复用 erdos-733-profile 中的 Profile733.core_inj。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "add-ray",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "沿指定直线添加 k 个点，保留全部旧点，且其他直线达到 3 点的情况和已有的大小不变。",
+      "argument": "复用 erdos-733-pencil 中的 Pencil733.add_ray。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "core-bound",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "在 n+1 点上，有共点见证的列表满足费用不超过 n。",
+      "argument": "复用 erdos-733-pencil 中的 Pencil733.core_bound。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subset-full",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "有共点见证的列表一定是全直线列表。",
+      "argument": "复用 erdos-733-pencil 中的 Pencil733.subset_full。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pencil-count",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "g(n+1)=p(n)，且列表族有限。",
+      "argument": "复用 erdos-733-pencil 中的 Pencil733.pencil_count。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "separating",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "线性函数 y−ax 可在旧点上取互异值。",
+      "argument": "避开每对横坐标不同的旧点所确定的斜率。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "graph-fiber",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "任一水平集 y−ax=b 是一条无限直线。",
+      "argument": "以横坐标为参数，核对锚点和仿射参数式。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "hits",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "每条旧点对所确定的直线都与该水平集相交。",
+      "argument": "两个端点的投影不同，可以解出交点的仿射参数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "transverse",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "可同时避开全部旧点以及任意两条不同的旧确定直线的交点。",
+      "argument": "这些点的投影构成有限禁集。从实数中取一个禁集外的截距。",
+      "proof_dependencies": [
+        "all-rich-lines",
+        "graph-fiber",
+        "hits",
+        "meet-finite",
+        "separating"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "preserve",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "新线之外的大直线均为旧大直线时，新配置依然没有三条大直线共点。",
+      "argument": "只需考虑新线上的点，旧直线在这里至多经过一条。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pick-crossings",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "可对指定的每条旧大直线各选一个互异的交点。",
+      "argument": "横截线上没有两条不同的旧确定直线共点，故所选的点也不会落入其他旧确定直线。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "meet-one",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "任意其他直线最多含一个选出的交点。",
+      "argument": "若有两个不同交点，则该线就是横截线。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "disjoint-counts",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "点数可分旧点与交点两部分逐线相加。",
+      "argument": "横截线不经过旧点，过滤到任何直线后两部分仍不交。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "insert-line",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "可以增加 k 个新点，并选择是否分别与所有旧大直线共享一个新点。",
+      "argument": "若选择共享，先取所有交点，要求旧大直线数不超过 k。其余点依次避开非目标直线。旧二点线不含所选交点，其他直线最多增加一个交点。",
+      "proof_dependencies": [
+        "add-ray",
+        "disjoint-counts",
+        "meet-one",
+        "pick-crossings",
+        "preserve",
+        "transverse"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "isolated",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "可追加任意多条大小均为 v 的独立直线。",
+      "argument": "取 v≥3，逐条选择不共享。",
+      "proof_dependencies": [
+        "insert-line"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pad",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "可增加点数而保持大直线列表不变。",
+      "argument": "逐次添加一个不共享的孤立点。",
+      "proof_dependencies": [
+        "insert-line"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "empty",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "空点集满足条件。",
+      "argument": "每条直线的点数都为零。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "strip-height",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          39,
+          39
+        ]
+      },
+      "statement": "去零并将其他部件减一后，高度函数左移一项。",
+      "argument": "过滤条件 i<j−1 且 j>0 等价于 i+1<j。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "strip-sum",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          40,
+          40
+        ]
+      },
+      "statement": "减去的总量等于正部件个数。",
+      "argument": "逐项归纳。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "strip-card",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "新部件数等于原部件数减去零项数。",
+      "argument": "按零项和正项分开计数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "range-zero",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "0 到 k 的多重集可写成 0 与 1 到 k 的并。",
+      "argument": "对 k 归纳。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "big-step",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "第 i 条主线大小为 k+2+H(A,i)，其中 0≤i<k。",
+      "argument": "去掉第一条主线，其余主线退回旧配置时都少一个点。",
+      "proof_dependencies": [
+        "range-zero",
+        "strip-height"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "small-step",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "每个 j∈B 对应一条大小为 j+v 的副线。",
+      "argument": "正部件对应的线随主线加入而增加一点，零部件对应的线独立加入。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "zero-strip",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "当 k 为零时只能出现零部件。",
+      "argument": "全部副线可以独立放置。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "strip-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "剥去一层使最大许可部件也减少一。",
+      "argument": "直接对正部件减一。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "step-bill",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          47,
+          47
+        ]
+      },
+      "statement": "总点数为 k(k−1)/2+3k+∑A+v|B|。",
+      "argument": "相邻两层的费用差恰为新主线大小和新零部件对应副线的总大小。",
+      "proof_dependencies": [
+        "strip-card",
+        "strip-sum"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "build-lines",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          48,
+          48
+        ]
+      },
+      "statement": "若对所有 i 有 H(B,i)≤H(A,i)，则上述点数和列表可同时实现。",
+      "argument": "按 k 归纳。新增主线时每条旧大直线都增加一个点，所需交点数不超过新主线的容量。",
+      "proof_dependencies": [
+        "big-step",
+        "empty",
+        "insert-line",
+        "isolated",
+        "small-step",
+        "step-bill",
+        "strip-bound",
+        "strip-card",
+        "strip-height",
+        "zero-strip"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "list-of-simple",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "将一个点集实现扩张为给定点数的完整列表。",
+      "argument": "先补点，接着选全部确定直线，压缩后恢复目标多重集。",
+      "proof_dependencies": [
+        "all-rich-lines",
+        "pad",
+        "recover"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "realize-pair",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          50,
+          50
+        ]
+      },
+      "statement": "在给定预算内可生成规定的主线与副线列表。",
+      "argument": "先按费用公式构造，再补齐点数。",
+      "proof_dependencies": [
+        "build-lines",
+        "list-of-simple"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subset-lists",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "statement": "该子族属于全部确定直线列表。",
+      "argument": "忘掉对每点的限制。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sandwich",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          52,
+          52
+        ]
+      },
+      "statement": "每个 n 都有 1≤h(n)≤f(n)，且列表族有限。",
+      "argument": "从空点集补到 n 个点。",
+      "proof_dependencies": [
+        "empty",
+        "finite-both",
+        "list-of-simple",
+        "subset-lists"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pair-count",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          53,
+          53
+        ]
+      },
+      "statement": "有限参数集若到主副线合并列表的映射为单射，则其基数不超过 h(n)。",
+      "argument": "对每个参数选一份完整列表，经过压缩可取回原来编码。",
+      "proof_dependencies": [
+        "realize-pair",
+        "sandwich"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "incidence",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          57,
+          57
+        ]
+      },
+      "statement": "大直线点数之和至多为点数的两倍。",
+      "argument": "入射对先按直线、再按点求和。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "incidence-core",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          58,
+          58
+        ]
+      },
+      "statement": "去掉二点线后的列表元素之和不超过 2n。",
+      "argument": "对受限见证应用入射估计。",
+      "proof_dependencies": [
+        "incidence"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "list-partition",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          59,
+          59
+        ]
+      },
+      "statement": "可把压缩列表补成 2n 的分拆。",
+      "argument": "补入若干个 1。去掉小于 3 的部件可以还原压缩列表。",
+      "proof_dependencies": [
+        "incidence-core"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "upper",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          60,
+          60
+        ]
+      },
+      "statement": "h(n)≤p(2n)。",
+      "argument": "给定 n 时，二点线重数由点对总数唯一确定。",
+      "proof_dependencies": [
+        "core-inj",
+        "list-partition",
+        "sandwich",
+        "subset-lists"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "triangle",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          61,
+          61
+        ]
+      },
+      "statement": "每个 m≥0 都有一份 m+12 个点的列表，大直线大小为 5、5、m+5，且不可能有共点见证。",
+      "argument": "取 k=v=3，A 由 m 个 1 组成，B 为空。若改成共点，每条线删掉中心后的总点数仍为 m+12，超过可用点数。",
+      "proof_dependencies": [
+        "core-bound",
+        "realize-pair"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "strict-pencil",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          62,
+          62
+        ]
+      },
+      "statement": "每个 n≥12 都有 f(n)>p(n−1)。",
+      "argument": "共点列表全都可取，此外还有上述见证。",
+      "proof_dependencies": [
+        "finite-both",
+        "pencil-count",
+        "subset-full",
+        "subset-lists",
+        "triangle"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "transverse",
+    "insert-line",
+    "build-lines",
+    "realize-pair",
+    "sandwich",
+    "pair-count",
+    "incidence",
+    "incidence-core",
+    "list-partition",
+    "upper",
+    "triangle",
+    "strict-pencil"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "modules": [
+      "Miner733.Drawings",
+      "Miner733.Profiles",
+      "Miner733.Estimates"
+    ],
+    "module_license": "LICENSE.upstream",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Filter Set EuclideanGeometry Erdos733 Erdos211 Miner733 Lower733 Profile733 Pencil733 Cross733\nopen scoped Topology Classical",
+    "verified_modules": {
+      "PriorUpper": {
+        "case": "erdos-733",
+        "declarations": [
+          "all-rich-lines",
+          "erdos-733"
+        ],
+        "solution_sha256": "c90d622092f4faece8936a341ee6c175e32f128ad363c7177bb54f96d187b414",
+        "sha256": "9004d39befaa886ace5363da6256b37b5eb5099ff3eb6fc7f5becaa3c1cde5ba"
+      },
+      "PriorLower": {
+        "case": "erdos-733-lower",
+        "declarations": [
+          "extend",
+          "recover",
+          "one-le",
+          "finite-both",
+          "envelope",
+          "rate-lower"
+        ],
+        "solution_sha256": "7114bee7a25543aa076830ff988bb40193c943b16d923c0cc434b74ba0b82537",
+        "sha256": "aadbf831aa5f3ecb5075cb2e575b4f1766ba47f2a112eeffa8e875242296c37a"
+      },
+      "PriorGrowth": {
+        "case": "partition-growth",
+        "declarations": [
+          "log-limit",
+          "one-le"
+        ],
+        "solution_sha256": "2c190f475de3e2af1a4e10a977578200f479be187dfb0a30cd980830108b4ae5",
+        "sha256": "eb3ce00f4f430aa52870e8fb47f772f874eb4f68ad04227d20ffec1c9421e461"
+      },
+      "PriorProfile": {
+        "case": "erdos-733-profile",
+        "declarations": [
+          "core-inj",
+          "limit-interval",
+          "bound"
+        ],
+        "solution_sha256": "1cf0f4643c46f870e1d8bcbfb8ec86350cadc8245b24fd20eecac52d4fec8ade",
+        "sha256": "624fb357c7b11a50116d82f22981b638df4c162b00354bc63cfa842fb99d5e46"
+      },
+      "PriorPencil": {
+        "case": "erdos-733-pencil",
+        "declarations": [
+          "pencil-limit",
+          "encode-inj",
+          "fresh-ray",
+          "add-ray",
+          "log-ratio-eq"
+        ],
+        "solution_sha256": "471ab3b98103c08b9474a35c1a0c3d3ac0fab07e905f8648b1ba85a278f06ef2",
+        "sha256": "e7c4577fa83e8e827d27e4e70c01c4e6f8886414c4f27d1a81f9867347999414"
+      }
+    },
+    "shared_modules": {
+      "Miner733.Drawings": "erdos-733",
+      "Miner733.Profiles": "erdos-733",
+      "Miner733.Estimates": "erdos-733"
+    },
+    "declarations": [
+      {
+        "id": "all-rich-lines",
+        "name": "Cross733.use_all_rich_lines",
+        "signature": "(P : Finset Point) (k : ℕ) (hk : 2 ≤ k) :\n    let R := {l : Line | k ≤ lineCount P l}\n    R.Finite ∧ (k ^ 2 ≤ P.card → k ^ 3 * R.ncard ≤ 2304 * P.card ^ 2) ∧\n      (P.card ≤ k ^ 2 → k * R.ncard ≤ 2304 * P.card)",
+        "coverage": "reuse",
+        "reuse_from": "Miner733.all_rich_lines",
+        "term": "Miner733.all_rich_lines P k hk",
+        "references": [
+          "erdos-733/all-rich-lines"
+        ],
+        "node": "all-rich-lines"
+      },
+      {
+        "id": "meet-finite",
+        "name": "Cross733.use_meet_finite",
+        "signature": "{l j : Line} (h : j ≠ l) :\n    ((l.val : Set Point) ∩ (j.val : Set Point)).Finite",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.meet_finite",
+        "term": "Lower733.meet_finite h",
+        "references": [
+          "erdos-733-lower/meet-finite"
+        ],
+        "node": "meet-finite"
+      },
+      {
+        "id": "recover",
+        "name": "Cross733.use_recover",
+        "signature": "{P : Finset Point} {M : Multiset ℕ} (h : Realizes P M)\n    {L : Finset Line} (hL : ∀ l : Line, l ∈ L ↔ 2 ≤ lineCount P l) :\n    Multiset.filter (3 ≤ ·) (lineSizeSequence P L : Multiset ℕ) = M",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.recover",
+        "term": "Lower733.recover h hL",
+        "references": [
+          "erdos-733-lower/recover"
+        ],
+        "node": "recover"
+      },
+      {
+        "id": "finite-both",
+        "name": "Cross733.use_finite_both",
+        "signature": "(n : ℕ) :\n    (allLinesSequences n).Finite ∧ (compatibleSequences n).Finite ∧\n      (allLinesSequences n).ncard ≤ (compatibleSequences n).ncard",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.finite_both",
+        "term": "Lower733.finite_both n",
+        "references": [
+          "erdos-733-lower/finite-both"
+        ],
+        "node": "finite-both"
+      },
+      {
+        "id": "core-inj",
+        "name": "Cross733.use_core_inj",
+        "signature": "(n : ℕ) : Set.InjOn core (allLinesSequences n)",
+        "coverage": "reuse",
+        "reuse_from": "Profile733.core_inj",
+        "term": "Profile733.core_inj n",
+        "references": [
+          "erdos-733-profile/core-inj"
+        ],
+        "node": "core-inj"
+      },
+      {
+        "id": "add-ray",
+        "name": "Cross733.use_add_ray",
+        "signature": "(P : Finset Point) (l : Line) (hl : (l.val : Set Point).Infinite)\n    (k : ℕ) :\n    ∃ Q : Finset Point, P ⊆ Q ∧ Q.card = P.card + k ∧\n      lineCount Q l = lineCount P l + k ∧\n      ∀ j : Line, j ≠ l → (3 ≤ lineCount Q j ↔ 3 ≤ lineCount P j) ∧\n        (3 ≤ lineCount P j → lineCount Q j = lineCount P j)",
+        "coverage": "reuse",
+        "reuse_from": "Pencil733.add_ray",
+        "term": "Pencil733.add_ray P l hl k",
+        "references": [
+          "erdos-733-pencil/add-ray"
+        ],
+        "node": "add-ray"
+      },
+      {
+        "id": "core-bound",
+        "name": "Cross733.use_core_bound",
+        "signature": "{n : ℕ} {X : List ℕ} (hX : X ∈ pencils (n+1)) :\n    cost (core X) ≤ n",
+        "coverage": "reuse",
+        "reuse_from": "Pencil733.core_bound",
+        "term": "Pencil733.core_bound hX",
+        "references": [
+          "erdos-733-pencil/core-bound"
+        ],
+        "node": "core-bound"
+      },
+      {
+        "id": "subset-full",
+        "name": "Cross733.use_subset_full",
+        "signature": "(n : ℕ) : pencils n ⊆ allLinesSequences n",
+        "coverage": "reuse",
+        "reuse_from": "Pencil733.subset_full",
+        "term": "Pencil733.subset_full n",
+        "references": [
+          "erdos-733-pencil/subset-full"
+        ],
+        "node": "subset-full"
+      },
+      {
+        "id": "pencil-count",
+        "name": "Cross733.use_pencil_count",
+        "signature": "(n : ℕ) :\n    (pencils (n+1)).Finite ∧ (pencils (n+1)).ncard = Fintype.card n.Partition",
+        "coverage": "reuse",
+        "reuse_from": "Pencil733.pencil_count",
+        "term": "Pencil733.pencil_count n",
+        "references": [
+          "erdos-733-pencil/pencil-count"
+        ],
+        "node": "pencil-count"
+      },
+      {
+        "id": "separating",
+        "name": "Cross733.separating",
+        "signature": "(P : Finset Point) :\n    ∃ a : ℝ, Set.InjOn (slopeCoord a) P",
+        "coverage": "bridge",
+        "node": "separating",
+        "references": [
+          "Set.Finite.exists_notMem"
+        ]
+      },
+      {
+        "id": "graph-fiber",
+        "name": "Cross733.graph_fiber",
+        "signature": "(a b : ℝ) :\n    ∃ l : Line, (l.val : Set Point).Infinite ∧ ∀ x, x ∈ l.val ↔ slopeCoord a x = b",
+        "coverage": "bridge",
+        "node": "graph-fiber",
+        "references": [
+          "AffineMap.lineMap_injective"
+        ]
+      },
+      {
+        "id": "hits",
+        "name": "Cross733.hits",
+        "signature": "{P : Finset Point} {a : ℝ} (ha : Set.InjOn (slopeCoord a) P)\n    (b : ℝ) (j : Line) (hj : 2 ≤ lineCount P j) :\n    ∃ x ∈ j.val, slopeCoord a x = b",
+        "coverage": "new",
+        "node": "hits"
+      },
+      {
+        "id": "transverse",
+        "name": "Cross733.transverse",
+        "signature": "(P : Finset Point) :\n    ∃ l : Line, (l.val : Set Point).Infinite ∧ lineCount P l = 0 ∧\n      (∀ j : Line, 2 ≤ lineCount P j → ∃ x ∈ j.val, x ∈ l.val) ∧\n      ∀ x ∈ l.val, ∀ i j : Line, 2 ≤ lineCount P i → 2 ≤ lineCount P j →\n        x ∈ i.val → x ∈ j.val → i = j",
+        "coverage": "new",
+        "node": "transverse",
+        "requires": [
+          "all-rich-lines",
+          "graph-fiber",
+          "hits",
+          "meet-finite",
+          "separating"
+        ]
+      },
+      {
+        "id": "preserve",
+        "name": "Cross733.preserve",
+        "signature": "{P Q : Finset Point} {l : Line} (hp : simple P)\n    (hu : ∀ x ∈ l.val, ∀ i j : Line, 2 ≤ lineCount P i → 2 ≤ lineCount P j →\n      x ∈ i.val → x ∈ j.val → i = j)\n    (hQ : ∀ j : Line, j ≠ l → 3 ≤ lineCount Q j → 3 ≤ lineCount P j) :\n    simple Q",
+        "coverage": "new",
+        "node": "preserve"
+      },
+      {
+        "id": "pick-crossings",
+        "name": "Cross733.pick_crossings",
+        "signature": "{P : Finset Point} (R : Finset Line)\n    (hr : ∀ i ∈ R, 3 ≤ lineCount P i) {l : Line}\n    (ht : ∀ j : Line, 2 ≤ lineCount P j → ∃ x ∈ j.val, x ∈ l.val)\n    (hu : ∀ x ∈ l.val, ∀ i j : Line, 2 ≤ lineCount P i → 2 ≤ lineCount P j →\n      x ∈ i.val → x ∈ j.val → i = j) :\n    ∃ S : Finset Point, S.card = R.card ∧ (∀ x ∈ S, x ∈ l.val) ∧\n      (∀ i ∈ R, ∃ x ∈ S, x ∈ i.val) ∧\n      ∀ j : Line, 2 ≤ lineCount P j → (∃ x ∈ S, x ∈ j.val) → j ∈ R",
+        "coverage": "new",
+        "node": "pick-crossings"
+      },
+      {
+        "id": "meet-one",
+        "name": "Cross733.meet_one",
+        "signature": "{S : Finset Point} {l : Line} (hs : ∀ x ∈ S, x ∈ l.val)\n    {j : Line} (hn : j ≠ l) : lineCount S j ≤ 1",
+        "coverage": "new",
+        "node": "meet-one"
+      },
+      {
+        "id": "disjoint-counts",
+        "name": "Cross733.disjoint_counts",
+        "signature": "{P S : Finset Point} {l : Line}\n    (hl : lineCount P l = 0) (hs : ∀ x ∈ S, x ∈ l.val) :\n    (P ∪ S).card = P.card + S.card ∧ lineCount (P ∪ S) l = S.card ∧\n      ∀ j, lineCount (P ∪ S) j = lineCount P j + lineCount S j",
+        "coverage": "bridge",
+        "node": "disjoint-counts",
+        "references": [
+          "Finset.card_union_of_disjoint"
+        ]
+      },
+      {
+        "id": "insert-line",
+        "name": "Cross733.insert_line",
+        "signature": "{P : Finset Point} {M : Multiset ℕ} (hp : simple P)\n    (hM : Realizes P M) (share : Bool) {k : ℕ} (hk : share = true → M.card ≤ k) :\n    ∃ Q : Finset Point, Q.card = P.card + k ∧ simple Q ∧\n      Realizes Q ((if 3 ≤ k then {k} else 0) + (if share then liftAll M else M))",
+        "coverage": "new",
+        "node": "insert-line",
+        "requires": [
+          "add-ray",
+          "disjoint-counts",
+          "meet-one",
+          "pick-crossings",
+          "preserve",
+          "transverse"
+        ]
+      },
+      {
+        "id": "strip-height",
+        "name": "Cross733.strip_height",
+        "signature": "(M : Multiset ℕ) (i : ℕ) :\n    height (stripOne M) i = height M (i+1)",
+        "coverage": "new",
+        "node": "strip-height"
+      },
+      {
+        "id": "strip-sum",
+        "name": "Cross733.strip_sum",
+        "signature": "(M : Multiset ℕ) :\n    (stripOne M).sum + height M 0 = M.sum",
+        "coverage": "new",
+        "node": "strip-sum"
+      },
+      {
+        "id": "range-zero",
+        "name": "Cross733.range_zero",
+        "signature": "(k : ℕ) :\n    Multiset.range (k+1) = 0 ::ₘ (Multiset.range k).map Nat.succ",
+        "coverage": "new",
+        "node": "range-zero"
+      },
+      {
+        "id": "big-step",
+        "name": "Cross733.big_step",
+        "signature": "(k : ℕ) (A : Multiset ℕ) :\n    big (k+1) A = (height A 0 + (k+3)) ::ₘ liftAll (big k (stripOne A))",
+        "coverage": "new",
+        "node": "big-step",
+        "requires": [
+          "range-zero",
+          "strip-height"
+        ]
+      },
+      {
+        "id": "small-step",
+        "name": "Cross733.small_step",
+        "signature": "(v : ℕ) (B : Multiset ℕ) :\n    small v B = Multiset.replicate (B.count 0) v + liftAll (small v (stripOne B))",
+        "coverage": "new",
+        "node": "small-step"
+      },
+      {
+        "id": "strip-card",
+        "name": "Cross733.strip_card",
+        "signature": "(M : Multiset ℕ) :\n    (stripOne M).card = height M 0 ∧ M.card = (stripOne M).card + M.count 0",
+        "coverage": "new",
+        "node": "strip-card"
+      },
+      {
+        "id": "isolated",
+        "name": "Cross733.isolated",
+        "signature": "{P : Finset Point} {M : Multiset ℕ} (hp : simple P)\n    (hM : Realizes P M) {v : ℕ} (hv : 3 ≤ v) (r : ℕ) :\n    ∃ Q : Finset Point, Q.card = P.card + v*r ∧ simple Q ∧\n      Realizes Q (Multiset.replicate r v + M)",
+        "coverage": "new",
+        "node": "isolated",
+        "requires": [
+          "insert-line"
+        ]
+      },
+      {
+        "id": "pad",
+        "name": "Cross733.pad",
+        "signature": "{P : Finset Point} {M : Multiset ℕ} (hp : simple P)\n    (hM : Realizes P M) {n : ℕ} (hn : P.card ≤ n) :\n    ∃ Q : Finset Point, Q.card = n ∧ simple Q ∧ Realizes Q M",
+        "coverage": "new",
+        "node": "pad",
+        "requires": [
+          "insert-line"
+        ]
+      },
+      {
+        "id": "empty",
+        "name": "Cross733.empty",
+        "signature": ":\n    simple ∅ ∧ Realizes ∅ 0",
+        "coverage": "new",
+        "node": "empty"
+      },
+      {
+        "id": "zero-strip",
+        "name": "Cross733.zero_strip",
+        "signature": "{M : Multiset ℕ} (hm : ∀ j ∈ M, j ≤ 0) :\n    M = Multiset.replicate M.card 0 ∧ M.sum = 0",
+        "coverage": "new",
+        "node": "zero-strip"
+      },
+      {
+        "id": "strip-bound",
+        "name": "Cross733.strip_bound",
+        "signature": "{M : Multiset ℕ} {k : ℕ} (hm : ∀ j ∈ M, j ≤ k+1) :\n    ∀ j ∈ stripOne M, j ≤ k",
+        "coverage": "new",
+        "node": "strip-bound"
+      },
+      {
+        "id": "step-bill",
+        "name": "Cross733.step_bill",
+        "signature": "(k v : ℕ) (A B : Multiset ℕ) :\n    bill k v (stripOne A) (stripOne B) + (height A 0 + (k+3)) + v * (B.count 0)\n    = bill (k+1) v A B",
+        "coverage": "bridge",
+        "node": "step-bill",
+        "references": [
+          "Nat.choose_succ_succ"
+        ],
+        "requires": [
+          "strip-card",
+          "strip-sum"
+        ]
+      },
+      {
+        "id": "build-lines",
+        "name": "Cross733.build_lines",
+        "signature": "{k v : ℕ} (hv : 3 ≤ v) {A B : Multiset ℕ}\n    (ha : ∀ j ∈ A, j ≤ k) (hb : ∀ j ∈ B, j ≤ k) (hh : ∀ i, height B i ≤ height A i) :\n    ∃ P : Finset Point, P.card = bill k v A B ∧ simple P ∧ Realizes P (small v B + big k A)",
+        "coverage": "new",
+        "node": "build-lines",
+        "requires": [
+          "big-step",
+          "empty",
+          "insert-line",
+          "isolated",
+          "small-step",
+          "step-bill",
+          "strip-bound",
+          "strip-card",
+          "strip-height",
+          "zero-strip"
+        ]
+      },
+      {
+        "id": "list-of-simple",
+        "name": "Cross733.list_of_simple",
+        "signature": "{P : Finset Point} {M : Multiset ℕ} (hp : simple P)\n    (hM : Realizes P M) {n : ℕ} (hn : P.card ≤ n) :\n    ∃ X ∈ boundedLists n, core X = M",
+        "coverage": "new",
+        "node": "list-of-simple",
+        "requires": [
+          "all-rich-lines",
+          "pad",
+          "recover"
+        ]
+      },
+      {
+        "id": "realize-pair",
+        "name": "Cross733.realize_pair",
+        "signature": "{n k v : ℕ} (hv : 3 ≤ v) {A B : Multiset ℕ}\n    (ha : ∀ j ∈ A, j ≤ k) (hb : ∀ j ∈ B, j ≤ k) (hh : ∀ i, height B i ≤ height A i)\n    (hn : bill k v A B ≤ n) :\n    ∃ X ∈ boundedLists n, core X = small v B + big k A",
+        "coverage": "new",
+        "node": "realize-pair",
+        "requires": [
+          "build-lines",
+          "list-of-simple"
+        ]
+      },
+      {
+        "id": "subset-lists",
+        "name": "Cross733.subset_lists",
+        "signature": "(n : ℕ) : boundedLists n ⊆ allLinesSequences n",
+        "coverage": "new",
+        "node": "subset-lists"
+      },
+      {
+        "id": "sandwich",
+        "name": "Cross733.sandwich",
+        "signature": "(n : ℕ) :\n    (boundedLists n).Finite ∧ 1 ≤ g n ∧ g n ≤ f n",
+        "coverage": "new",
+        "node": "sandwich",
+        "requires": [
+          "empty",
+          "finite-both",
+          "list-of-simple",
+          "subset-lists"
+        ]
+      },
+      {
+        "id": "incidence",
+        "name": "Cross733.incidence",
+        "signature": "{P : Finset Point} {M : Multiset ℕ}\n    (hp : ∀ x ∈ P, degreeTwo P x) (hM : Realizes P M) :\n    M.sum ≤ 2*P.card",
+        "coverage": "bridge",
+        "node": "incidence",
+        "references": [
+          "Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow"
+        ]
+      },
+      {
+        "id": "incidence-core",
+        "name": "Cross733.incidence_core",
+        "signature": "{n : ℕ} {X : List ℕ} (hX : X ∈ boundedLists n) :\n    (core X).sum ≤ 2*n",
+        "coverage": "new",
+        "node": "incidence-core",
+        "requires": [
+          "incidence"
+        ]
+      },
+      {
+        "id": "list-partition",
+        "name": "Cross733.list_partition",
+        "signature": "{n : ℕ} {X : List ℕ} (hX : X ∈ boundedLists n) :\n    ∃ p : (2*n).Partition, p.parts.filter (3 ≤ ·) = core X",
+        "coverage": "new",
+        "node": "list-partition",
+        "requires": [
+          "incidence-core"
+        ]
+      },
+      {
+        "id": "upper",
+        "name": "Cross733.upper",
+        "signature": "(n : ℕ) : g n ≤ Fintype.card (2*n).Partition",
+        "coverage": "new",
+        "node": "upper",
+        "requires": [
+          "core-inj",
+          "list-partition",
+          "sandwich",
+          "subset-lists"
+        ]
+      },
+      {
+        "id": "pair-count",
+        "name": "Cross733.pair_count",
+        "signature": "{T : Type} [Fintype T] {n k v : ℕ} (hv : 3 ≤ v)\n    (A B : T → Multiset ℕ)\n    (ha : ∀ t, ∀ j ∈ A t, j ≤ k) (hb : ∀ t, ∀ j ∈ B t, j ≤ k)\n    (hh : ∀ t i, height (B t) i ≤ height (A t) i)\n    (hn : ∀ t, bill k v (A t) (B t) ≤ n)\n    (hi : Function.Injective fun t => small v (B t) + big k (A t)) : Fintype.card T ≤ g n",
+        "coverage": "new",
+        "node": "pair-count",
+        "requires": [
+          "realize-pair",
+          "sandwich"
+        ]
+      },
+      {
+        "id": "triangle",
+        "name": "Cross733.triangle",
+        "signature": "(m : ℕ) :\n    ∃ X ∈ boundedLists (m+12), core X = {5,5,m+5} ∧ X ∉ pencils (m+12)",
+        "coverage": "new",
+        "node": "triangle",
+        "requires": [
+          "core-bound",
+          "realize-pair"
+        ]
+      },
+      {
+        "id": "strict-pencil",
+        "name": "Cross733.strict_pencil",
+        "signature": "{n : ℕ} (hn : 12 ≤ n) :\n    (pencils n).ncard < f n ∧ Fintype.card (n-1).Partition < f n",
+        "coverage": "new",
+        "node": "strict-pencil",
+        "requires": [
+          "finite-both",
+          "pencil-count",
+          "subset-full",
+          "subset-lists",
+          "triangle"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "projection",
+        "declarations": [
+          "separating",
+          "graph-fiber",
+          "hits"
+        ],
+        "estimated_lines": 64
+      },
+      {
+        "id": "transverse",
+        "declarations": [
+          "transverse"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "preserve",
+        "declarations": [
+          "preserve"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "locations",
+        "declarations": [
+          "pick-crossings",
+          "meet-one",
+          "disjoint-counts"
+        ],
+        "estimated_lines": 49
+      },
+      {
+        "id": "append",
+        "declarations": [
+          "insert-line"
+        ],
+        "estimated_lines": 75
+      },
+      {
+        "id": "extension",
+        "declarations": [
+          "isolated",
+          "pad",
+          "empty"
+        ],
+        "estimated_lines": 35
+      },
+      {
+        "id": "strip",
+        "declarations": [
+          "strip-height",
+          "strip-sum",
+          "strip-card"
+        ],
+        "estimated_lines": 29
+      },
+      {
+        "id": "shift",
+        "declarations": [
+          "range-zero",
+          "big-step",
+          "small-step"
+        ],
+        "estimated_lines": 32
+      },
+      {
+        "id": "cost",
+        "declarations": [
+          "zero-strip",
+          "strip-bound",
+          "step-bill"
+        ],
+        "estimated_lines": 25
+      },
+      {
+        "id": "configuration",
+        "declarations": [
+          "build-lines"
+        ],
+        "estimated_lines": 29
+      },
+      {
+        "id": "lists",
+        "declarations": [
+          "list-of-simple",
+          "realize-pair"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "inclusion",
+        "declarations": [
+          "subset-lists",
+          "sandwich"
+        ],
+        "estimated_lines": 12
+      },
+      {
+        "id": "count",
+        "declarations": [
+          "pair-count"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "budget",
+        "declarations": [
+          "incidence",
+          "incidence-core"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "partition",
+        "declarations": [
+          "list-partition",
+          "upper"
+        ],
+        "estimated_lines": 31
+      },
+      {
+        "id": "triangle",
+        "declarations": [
+          "triangle",
+          "strict-pencil"
+        ],
+        "estimated_lines": 39
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "transverse": {
+          "spec": "CrossTarget.transversal",
+          "scope": "exact"
+        },
+        "insert-line": {
+          "spec": "CrossTarget.appendLine",
+          "scope": "exact"
+        },
+        "build-lines": {
+          "spec": "CrossTarget.configuration",
+          "scope": "exact"
+        },
+        "realize-pair": {
+          "spec": "CrossTarget.lists",
+          "scope": "exact"
+        },
+        "sandwich": {
+          "spec": "CrossTarget.inclusion",
+          "scope": "exact"
+        },
+        "incidence": {
+          "spec": "CrossTarget.incidences",
+          "scope": "exact"
+        },
+        "incidence-core": {
+          "spec": "CrossTarget.budget",
+          "scope": "exact"
+        },
+        "list-partition": {
+          "spec": "CrossTarget.compression",
+          "scope": "exact"
+        },
+        "upper": {
+          "spec": "CrossTarget.cap",
+          "scope": "exact"
+        },
+        "pair-count": {
+          "spec": "CrossTarget.counting",
+          "scope": "exact"
+        },
+        "triangle": {
+          "spec": "CrossTarget.witness",
+          "scope": "exact"
+        },
+        "strict-pencil": {
+          "spec": "CrossTarget.separation",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

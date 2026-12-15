@@ -1,0 +1,3 @@
+{
+  "log-error": "by\n  have h : Tendsto (fun n : ℕ => Real.log n / Real.sqrt n) atTop (𝓝 0) := by\n    simp only [Real.sqrt_eq_rpow]\n    exact (isLittleO_log_rpow_atTop (by norm_num : (0 : ℝ) < 1/2)).tendsto_div_nhds_zero.comp\n      tendsto_natCast_atTop_atTop\n  have h' : Tendsto (fun n : ℕ => 4 * Real.log 4 / Real.sqrt n) atTop (𝓝 0) :=\n    tendsto_const_nhds.div_atTop (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop)\n  simpa only [add_div, add_zero] using h'.add h"
+}

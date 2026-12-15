@@ -1,0 +1,4 @@
+{
+  "large-box": "by\n  intro i\n  by_cases hi : i < n\n  · apply (coord_compare p G hi C).1.mpr\n    by_cases ho : 0 < Rank745.order G (i+1)\n    · exact (hp _ (Nat.succ_pos _) hi ho).2\n    rw [Nat.eq_zero_of_not_pos ho, Nat.cast_zero]\n    positivity\n  rw [path_apply, if_neg hi, norm_zero]\n  exact weight_nonneg hc.le i",
+  "small-box": "by\n  intro i\n  by_cases hi : i < n\n  · apply (coord_compare p G hi n).1.mpr\n    refine (Nat.cast_le.mpr (ref_rank_bound _ (Nat.succ_pos i))).trans ?_\n    refine le_mul_of_one_le_right (Nat.cast_nonneg _) (Real.one_le_rpow ?_ (by norm_num))\n    exact (one_le_div (by positivity)).mpr (Nat.cast_le.mpr hi)\n  rw [path_apply, if_neg hi, norm_zero]\n  exact weight_nonneg (Nat.cast_nonneg _) i"
+}

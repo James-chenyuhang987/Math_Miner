@@ -1,0 +1,4 @@
+{
+  "encode-decompose": "by\n  have h : q.parts = q.parts.filter (2 ≤ ·) + Multiset.replicate (q.parts.count 1) 1 := by\n    rw [← Multiset.filter_eq']\n    have e : q.parts.filter (fun j => j=1) = q.parts.filter (fun j => ¬ 2 ≤ j) :=\n      Multiset.filter_congr fun j hj => by have := q.parts_pos hj; omega\n    rw [e, Multiset.filter_add_not]\n  have he : (encode q.parts).map Nat.pred = q.parts.filter (2 ≤ ·) := by\n    rw [encode, Multiset.map_map]\n    exact Multiset.map_id _\n  have hs := congrArg Multiset.sum h\n  rw [q.parts_sum, Multiset.sum_add, Multiset.sum_replicate, smul_eq_mul, mul_one] at hs\n  rw [cost, he, show n - (q.parts.filter (2 ≤ ·)).sum = q.parts.count 1 by omega]\n  exact h",
+  "encode-inj": "by\n  intro a b h\n  apply Nat.Partition.ext\n  change encode a.parts = encode b.parts at h\n  rw [encode_decompose a, encode_decompose b, h]"
+}

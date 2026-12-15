@@ -1,0 +1,4 @@
+{
+  "half-parameter": "by\n  refine squeeze_zero_norm' ?_\n    ((tendsto_const_nhds (x := (1:ℝ))).div_atTop criticalScale_tendsto)\n  filter_upwards with n\n  rw [Real.norm_eq_abs,abs_div,abs_of_nonneg (criticalScale_nonneg _)]\n  apply div_le_div_of_nonneg_right _ (criticalScale_nonneg n)\n  have hl : (n:ℝ) ≤ 2 * ((n / 2 : ℕ) : ℝ) + 1 := by\n    exact_mod_cast (show n ≤ 2 * (n / 2) + 1 by omega)\n  have hu : 2 * ((n / 2 : ℕ) : ℝ) ≤ (n:ℝ) := by\n    exact_mod_cast (show 2 * (n / 2) ≤ n by omega)\n  rw [abs_le]\n  constructor <;> linarith",
+  "critical-distance": "by\n  exact metric_actual (lam := fun _ ↦ 1) (m := fun n ↦ n / 2) hp (by simp) half_parameter"
+}

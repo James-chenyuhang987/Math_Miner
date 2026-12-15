@@ -1,0 +1,7 @@
+{
+  "erdos-tenenbaum": "by\n  exact exponent (F := strictUpper) (fun x ↦ (density_sandwich x).1)\n    (fun x ↦ (density_sandwich x).2.1)",
+  "strict-lower-exponent": "by\n  exact exponent (F := strictLower) (fun _ ↦ le_rfl)\n    (fun x ↦ (density_sandwich x).1.trans (density_sandwich x).2.1)",
+  "weak-upper-exponent": "by\n  exact exponent (F := weakUpper)\n    (fun x ↦ (density_sandwich x).1.trans (density_sandwich x).2.1) (fun _ ↦ le_rfl)",
+  "cdf-exponent": "by\n  exact exponent (F := cdf) (fun x ↦ (density_sandwich x).2.2.1)\n    (fun x ↦ (density_sandwich x).2.2.2)",
+  "interval-exponent": "by\n  simp_rw [ref_event_eq]\n  exact erdos_tenenbaum"
+}

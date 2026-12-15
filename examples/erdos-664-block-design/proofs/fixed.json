@@ -1,0 +1,4 @@
+{
+  "no-bound": "by\n  rintro ⟨K,hK⟩\n  obtain ⟨n,m,A,_,_,_,hbal,hcard,hdense⟩ := all_density hc K\n  obtain ⟨B,hB,hle⟩ := hK n m A hcard hbal\n  obtain ⟨i,hgt,_⟩ := hdense B hB\n  exact (hle i).not_gt hgt",
+  "block-design": "by\n  intro h\n  exact no_bound (by norm_num : (3:ℝ)/5 < 1) (h _ (by norm_num))"
+}

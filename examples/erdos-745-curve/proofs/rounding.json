@@ -1,0 +1,6 @@
+{
+  "scale-product": "by\n  rw [← use_rs_sq,← use_rs_cube]; ring",
+  "round-interval": "by\n  have hs := criticalScale_nonneg n\n  have hy := mul_le_mul_of_nonneg_right (abs_le.mp hx).1 hs\n  have hz := mul_le_mul_of_nonneg_right (abs_le.mp hx).2 hs\n  rw [neg_mul,scale_product] at hy\n  rw [scale_product] at hz\n  have hc : 0 ≤ ((n:ℝ)+x*criticalScale n)/2 := by linarith\n  have hm : (count n x:ℝ) ≤ ((n:ℝ)+x*criticalScale n)/2 := Nat.floor_le hc\n  exact ⟨hm,Nat.lt_floor_add_one _,by exact_mod_cast (show (count n x:ℝ) ≤ n by linarith)⟩",
+  "round-valid": "by\n  have hm := (round_interval hx).2.2\n  have ht := (use_remaining_edges hn hm).1\n  rw [Erdos746.card_edge,Erdos746.edgeCount] at ht\n  exact ⟨hm,ht.le⟩",
+  "round-error": "by\n  obtain ⟨ha,hb,_⟩ := round_interval hx\n  have hs := criticalScale_pos hn\n  rw [layerParam,div_sub' hs.ne',abs_div,abs_of_pos hs,div_le_div_iff_of_pos_right hs,abs_le]\n  constructor <;> nlinarith"
+}

@@ -1,0 +1,1402 @@
+{
+  "version": 1,
+  "title": "Erdős #733 · 共点直线列表的精确计数与分拆常数",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://www.renyi.hu/~p_erdos/1981-16.pdf#page=12"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://www.renyi.hu/~p_erdos/1942-02.pdf#page=1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "把 n 的一份整数分拆映为一个 n+1 点配置。",
+      "argument": "预留一个中心点 o，每个部件 k 对应一条过 o 的直线，在这条线上另放 k 个点。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "all-rich-lines",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "所有 k 富点直线构成有限集且满足上述两段界，k≥2。",
+      "argument": "复用 erdos-733 中的 Miner733.all_rich_lines。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fresh-line",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "有限点集之外存在整条不经过旧点的无限直线。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.fresh_line。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "avoid",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "任意给定无限直线上，总能选到一个新点，避开其他所有已由旧点确定的直线。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.avoid。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "count-insert",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "插入新点时，每条经过它的直线恰多一个点。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.count_insert。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "recover",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "将完整列表中过滤出至少 3 的项，恰好恢复多重集。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.recover。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "finite-both",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "两种列表集合都有限，且 f(n)≤d(n)。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.finite_both。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "one-le",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "对每个 n，f(n)≥1。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.one_le。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "core-inj",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "给定 n 后，完整列表可从 M 唯一恢复。",
+      "argument": "复用 erdos-733-profile 中的 Profile733.core_inj。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bound",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "分子 log f(n) 单调，a(n) 非负且全体有统一上界。",
+      "argument": "复用 erdos-733-profile 中的 Profile733.bound。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "limit-interval",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "全序列子列极限组成闭区间。",
+      "argument": "复用 erdos-733-profile 中的 Profile733.limit_interval。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "part-log-limit",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "log p(n)/√n→π√(2/3)。",
+      "argument": "复用 partition-growth 中的 PartitionGrowth.log_limit。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "part-one-le",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "任意自然数至少有一个分拆。",
+      "argument": "复用 partition-growth 中的 PartitionGrowth.one_le。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fresh-ray",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "存在过 o 的无限直线，其上只有 o 一个旧点。",
+      "argument": "先在不经过旧点的辅助线上选一个避开所有旧点对确定直线的新点，再与 o 连线。",
+      "proof_dependencies": [
+        "avoid",
+        "fresh-line"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "add-ray",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "沿指定直线添加 k 个点，保留全部旧点，且其他直线达到 3 点的情况和已有的大小不变。",
+      "argument": "逐次排除旧点与其他确定直线，每次都记录旧点集包含在新点集内。",
+      "proof_dependencies": [
+        "avoid",
+        "count-insert"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "new-spoke",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "新增一组 k 个点后中心不变。如果 k≥2，就向 M 新增一次 k+1。",
+      "argument": "选一条只经过中心的直线，添加新点。原来的大直线都保留，且不会生成其他大直线。",
+      "proof_dependencies": [
+        "add-ray",
+        "fresh-ray"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "build",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "statement": "任一多重集可以按上述方式绕预先给定的中心实现。",
+      "argument": "从单个中心点出发，对多重集归纳，每步加入一个部件。",
+      "proof_dependencies": [
+        "new-spoke"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subset-full",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "有共点见证的列表一定是全直线列表。",
+      "argument": "忘掉中心点条件。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cost-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "若有共点见证，则 M 中各项 k 的 k−1 之和至多为点数减 1。",
+      "argument": "每条大直线删除中心点。所得集合两两不交，且并集包含在所有非中心点中。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "core-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "在 n+1 点上，有共点见证的列表满足费用不超过 n。",
+      "argument": "过滤掉二点直线后应用上一步。",
+      "proof_dependencies": [
+        "cost-bound"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "encode-decompose",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "分拆中至少为 2 的部件正是 M 中各项减 1 后得到的多重集，其余用 1 补足。",
+      "argument": "按大小拆开分拆，并利用部件和恢复 1 的重数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "encode-inj",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "两个不同的 n 的分拆给出不同的 M。",
+      "argument": "从编码重新得到全部部件，再用分拆外延性。",
+      "proof_dependencies": [
+        "encode-decompose"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "decode",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "每项至少为 3 且费用不超过 n 的 M 都能编码为一份 n 的分拆。",
+      "argument": "逐项减 1，加上 n 减去费用那么多个 1。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "encoded-realization",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          37,
+          37
+        ]
+      },
+      "statement": "每个 n 的分拆都能通过完整的 n+1 点列表实现编码。",
+      "argument": "选择全部至少含两个点的直线，再恢复 M。",
+      "proof_dependencies": [
+        "all-rich-lines",
+        "build",
+        "recover"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "characterize",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          38,
+          38
+        ]
+      },
+      "statement": "对已有的完整列表，存在共点见证当且仅当费用不超过 n。",
+      "argument": "解码并重建另一个配置。由于 n+1 固定，压缩列表相同就意味着完整列表相同。",
+      "proof_dependencies": [
+        "core-bound",
+        "core-inj",
+        "decode",
+        "encoded-realization",
+        "subset-full"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "image-core",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          39,
+          39
+        ]
+      },
+      "statement": "共点列表的压缩像恰为分拆编码的值域。",
+      "argument": "两个方向分别用解码和配置实现。",
+      "proof_dependencies": [
+        "core-bound",
+        "decode",
+        "encoded-realization"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pencil-count",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          40,
+          40
+        ]
+      },
+      "statement": "g(n+1)=p(n)，且列表族有限。",
+      "argument": "压缩映射和分拆编码都是单射，像集又相等。",
+      "proof_dependencies": [
+        "core-inj",
+        "encode-inj",
+        "finite-both",
+        "image-core",
+        "subset-full"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "full-lower",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "对全部 n，p(n)≤f(n+1)。",
+      "argument": "有共点见证的列表构成子集。",
+      "proof_dependencies": [
+        "finite-both",
+        "pencil-count",
+        "subset-full"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pencil-limit",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "log g(n)/√n→C。",
+      "argument": "代入 g(n+1)=p(n)，再用 √n/√(n+1)→1。",
+      "proof_dependencies": [
+        "part-log-limit",
+        "pencil-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pencil-rate-le",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "正点数下，共点列表的归一化对数不大于全体列表的。",
+      "argument": "用包含关系与对数的单调性。",
+      "proof_dependencies": [
+        "full-lower",
+        "part-one-le",
+        "pencil-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "liminf-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          47,
+          47
+        ]
+      },
+      "statement": "log f(n)/√n 的下极限至少为 C。",
+      "argument": "利用有界性与下极限单调性。",
+      "proof_dependencies": [
+        "bound",
+        "pencil-limit",
+        "pencil-rate-le"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lower-exp",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          48,
+          48
+        ]
+      },
+      "statement": "对每个 c<C，最终有 exp(c√n)<f(n)。",
+      "argument": "利用共点列表的精确增长率。",
+      "proof_dependencies": [
+        "one-le",
+        "pencil-limit",
+        "pencil-rate-le"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "improvement",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "√2 log 4<2<C，严格改进先前的下界常数。",
+      "argument": "对 π、√2 和 log 2 分别用显式界。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "all-subsequences",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          50,
+          50
+        ]
+      },
+      "statement": "全序列任意收敛子列的极限都不小于 C。",
+      "argument": "使用上一案例的聚点区间。",
+      "proof_dependencies": [
+        "liminf-bound",
+        "limit-interval"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "log-ratio-eq",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "statement": "正点数上，数量比的对数等于两种计数的对数差。",
+      "argument": "两个计数都为正。",
+      "proof_dependencies": [
+        "one-le",
+        "part-one-le",
+        "pencil-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ratio-criterion",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          52,
+          52
+        ]
+      },
+      "statement": "全体列表的归一化对数趋于 x 当且仅当 log(f(n)/g(n))/√n 趋于 x−C。",
+      "argument": "加减已经收敛的共点列表归一化对数。",
+      "proof_dependencies": [
+        "log-ratio-eq",
+        "pencil-limit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "equality-criterion",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          53,
+          53
+        ]
+      },
+      "statement": "要证明全体的极限为 C，等价于证明相对增长的归一化对数趋零。",
+      "argument": "取 x=C，等价命题的任一方向都没有被当作已知条件。",
+      "proof_dependencies": [
+        "ratio-criterion"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "build",
+    "cost-bound",
+    "encode-inj",
+    "encoded-realization",
+    "characterize",
+    "image-core",
+    "pencil-count",
+    "full-lower",
+    "pencil-limit",
+    "liminf-bound",
+    "lower-exp",
+    "improvement",
+    "all-subsequences",
+    "ratio-criterion",
+    "equality-criterion"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "modules": [
+      "Miner733.Drawings",
+      "Miner733.Profiles",
+      "Miner733.Estimates"
+    ],
+    "module_license": "LICENSE.upstream",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Filter Set EuclideanGeometry Erdos733 Erdos211 Miner733 Lower733 Profile733 Pencil733\nopen scoped Topology Classical",
+    "verified_modules": {
+      "PriorUpper": {
+        "case": "erdos-733",
+        "declarations": [
+          "all-rich-lines",
+          "erdos-733"
+        ],
+        "solution_sha256": "c90d622092f4faece8936a341ee6c175e32f128ad363c7177bb54f96d187b414",
+        "sha256": "9004d39befaa886ace5363da6256b37b5eb5099ff3eb6fc7f5becaa3c1cde5ba"
+      },
+      "PriorLower": {
+        "case": "erdos-733-lower",
+        "declarations": [
+          "extend",
+          "recover",
+          "one-le",
+          "finite-both",
+          "envelope",
+          "rate-lower"
+        ],
+        "solution_sha256": "7114bee7a25543aa076830ff988bb40193c943b16d923c0cc434b74ba0b82537",
+        "sha256": "aadbf831aa5f3ecb5075cb2e575b4f1766ba47f2a112eeffa8e875242296c37a"
+      },
+      "PriorGrowth": {
+        "case": "partition-growth",
+        "declarations": [
+          "log-limit",
+          "one-le"
+        ],
+        "solution_sha256": "2c190f475de3e2af1a4e10a977578200f479be187dfb0a30cd980830108b4ae5",
+        "sha256": "eb3ce00f4f430aa52870e8fb47f772f874eb4f68ad04227d20ffec1c9421e461"
+      },
+      "PriorProfile": {
+        "case": "erdos-733-profile",
+        "declarations": [
+          "core-inj",
+          "limit-interval",
+          "bound"
+        ],
+        "solution_sha256": "1cf0f4643c46f870e1d8bcbfb8ec86350cadc8245b24fd20eecac52d4fec8ade",
+        "sha256": "624fb357c7b11a50116d82f22981b638df4c162b00354bc63cfa842fb99d5e46"
+      }
+    },
+    "shared_modules": {
+      "Miner733.Drawings": "erdos-733",
+      "Miner733.Profiles": "erdos-733",
+      "Miner733.Estimates": "erdos-733"
+    },
+    "declarations": [
+      {
+        "id": "all-rich-lines",
+        "name": "Pencil733.use_all_rich_lines",
+        "signature": "(P : Finset Point) (k : ℕ) (hk : 2 ≤ k) :\n    let R := {l : Line | k ≤ lineCount P l}\n    R.Finite ∧ (k ^ 2 ≤ P.card → k ^ 3 * R.ncard ≤ 2304 * P.card ^ 2) ∧\n      (P.card ≤ k ^ 2 → k * R.ncard ≤ 2304 * P.card)",
+        "coverage": "reuse",
+        "reuse_from": "Miner733.all_rich_lines",
+        "term": "Miner733.all_rich_lines P k hk",
+        "references": [
+          "erdos-733/all-rich-lines"
+        ],
+        "node": "all-rich-lines"
+      },
+      {
+        "id": "fresh-line",
+        "name": "Pencil733.use_fresh_line",
+        "signature": "(P : Finset Point) :\n    ∃ l : Line, (l.val : Set Point).Infinite ∧ lineCount P l = 0",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.fresh_line",
+        "term": "Lower733.fresh_line P",
+        "references": [
+          "erdos-733-lower/fresh-line"
+        ],
+        "node": "fresh-line"
+      },
+      {
+        "id": "avoid",
+        "name": "Pencil733.use_avoid",
+        "signature": "(P : Finset Point) (l : Line) (hl : (l.val : Set Point).Infinite) :\n    ∃ x : Point, x ∈ l.val ∧ x ∉ P ∧ ∀ j : Line, j ≠ l → 2 ≤ lineCount P j → x ∉ j.val",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.avoid",
+        "term": "Lower733.avoid P l hl",
+        "references": [
+          "erdos-733-lower/avoid"
+        ],
+        "node": "avoid"
+      },
+      {
+        "id": "count-insert",
+        "name": "Pencil733.use_count_insert",
+        "signature": "{P : Finset Point} {x : Point} (hx : x ∉ P) (l : Line) :\n    lineCount (insert x P) l = lineCount P l + if x ∈ l.val then 1 else 0",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.count_insert",
+        "term": "Lower733.count_insert hx l",
+        "references": [
+          "erdos-733-lower/count-insert"
+        ],
+        "node": "count-insert"
+      },
+      {
+        "id": "recover",
+        "name": "Pencil733.use_recover",
+        "signature": "{P : Finset Point} {M : Multiset ℕ} (h : Realizes P M)\n    {L : Finset Line} (hL : ∀ l : Line, l ∈ L ↔ 2 ≤ lineCount P l) :\n    Multiset.filter (3 ≤ ·) (lineSizeSequence P L : Multiset ℕ) = M",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.recover",
+        "term": "Lower733.recover h hL",
+        "references": [
+          "erdos-733-lower/recover"
+        ],
+        "node": "recover"
+      },
+      {
+        "id": "finite-both",
+        "name": "Pencil733.use_finite_both",
+        "signature": "(n : ℕ) :\n    (allLinesSequences n).Finite ∧ (compatibleSequences n).Finite ∧\n      (allLinesSequences n).ncard ≤ (compatibleSequences n).ncard",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.finite_both",
+        "term": "Lower733.finite_both n",
+        "references": [
+          "erdos-733-lower/finite-both"
+        ],
+        "node": "finite-both"
+      },
+      {
+        "id": "one-le",
+        "name": "Pencil733.use_one_le",
+        "signature": "(n : ℕ) : 1 ≤ (allLinesSequences n).ncard",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.one_le",
+        "term": "Lower733.one_le n",
+        "references": [
+          "erdos-733-lower/one-le"
+        ],
+        "node": "one-le"
+      },
+      {
+        "id": "core-inj",
+        "name": "Pencil733.use_core_inj",
+        "signature": "(n : ℕ) : Set.InjOn core (allLinesSequences n)",
+        "coverage": "reuse",
+        "reuse_from": "Profile733.core_inj",
+        "term": "Profile733.core_inj n",
+        "references": [
+          "erdos-733-profile/core-inj"
+        ],
+        "node": "core-inj"
+      },
+      {
+        "id": "bound",
+        "name": "Pencil733.use_bound",
+        "signature": ":\n    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 0 ≤ rate n ∧ rate n ≤ C",
+        "coverage": "reuse",
+        "reuse_from": "Profile733.bound",
+        "term": "Profile733.bound",
+        "references": [
+          "erdos-733-profile/bound"
+        ],
+        "node": "bound"
+      },
+      {
+        "id": "limit-interval",
+        "name": "Pencil733.use_limit_interval",
+        "signature": "(x : ℝ) :\n    (∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (rate ∘ φ) atTop (𝓝 x)) ↔\n      x ∈ Set.Icc (liminf rate atTop) (limsup rate atTop)",
+        "coverage": "reuse",
+        "reuse_from": "Profile733.limit_interval",
+        "term": "Profile733.limit_interval x",
+        "references": [
+          "erdos-733-profile/limit-interval"
+        ],
+        "node": "limit-interval"
+      },
+      {
+        "id": "part-log-limit",
+        "name": "Pencil733.use_part_log_limit",
+        "signature": ":\n    Tendsto (fun n : ℕ => Real.log (PartitionGrowth.p n) / Real.sqrt n) atTop\n      (𝓝 (Real.pi * Real.sqrt (2 / 3)))",
+        "coverage": "reuse",
+        "reuse_from": "PartitionGrowth.log_limit",
+        "term": "PartitionGrowth.log_limit",
+        "references": [
+          "partition-growth/log-limit"
+        ],
+        "node": "part-log-limit"
+      },
+      {
+        "id": "part-one-le",
+        "name": "Pencil733.use_part_one_le",
+        "signature": "(n : ℕ) : 1 ≤ PartitionGrowth.p n",
+        "coverage": "reuse",
+        "reuse_from": "PartitionGrowth.one_le",
+        "term": "PartitionGrowth.one_le n",
+        "references": [
+          "partition-growth/one-le"
+        ],
+        "node": "part-one-le"
+      },
+      {
+        "id": "fresh-ray",
+        "name": "Pencil733.fresh_ray",
+        "signature": "{P : Finset Point} {o : Point} (ho : o ∈ P) :\n    ∃ l : Line, o ∈ l.val ∧ (l.val : Set Point).Infinite ∧ lineCount P l = 1",
+        "coverage": "bridge",
+        "node": "fresh-ray",
+        "references": [
+          "AffineMap.lineMap_injective"
+        ],
+        "requires": [
+          "avoid",
+          "fresh-line"
+        ]
+      },
+      {
+        "id": "add-ray",
+        "name": "Pencil733.add_ray",
+        "signature": "(P : Finset Point) (l : Line) (hl : (l.val : Set Point).Infinite)\n    (k : ℕ) :\n    ∃ Q : Finset Point, P ⊆ Q ∧ Q.card = P.card + k ∧\n      lineCount Q l = lineCount P l + k ∧\n      ∀ j : Line, j ≠ l → (3 ≤ lineCount Q j ↔ 3 ≤ lineCount P j) ∧\n        (3 ≤ lineCount P j → lineCount Q j = lineCount P j)",
+        "coverage": "new",
+        "node": "add-ray",
+        "requires": [
+          "avoid",
+          "count-insert"
+        ]
+      },
+      {
+        "id": "new-spoke",
+        "name": "Pencil733.new_spoke",
+        "signature": "{P : Finset Point} {o : Point} {M : Multiset ℕ}\n    (ho : o ∈ P) (hc : centered P o) (hM : Realizes P M) (k : ℕ) :\n    ∃ Q : Finset Point, Q.card = P.card + k ∧ o ∈ Q ∧ centered Q o ∧\n      Realizes Q (if 2 ≤ k then (k+1) ::ₘ M else M)",
+        "coverage": "new",
+        "node": "new-spoke",
+        "requires": [
+          "add-ray",
+          "fresh-ray"
+        ]
+      },
+      {
+        "id": "build",
+        "name": "Pencil733.build",
+        "signature": "(s : Multiset ℕ) (o : Point) :\n    ∃ P : Finset Point, P.card = s.sum + 1 ∧ o ∈ P ∧ centered P o ∧ Realizes P (encode s)",
+        "coverage": "new",
+        "node": "build",
+        "requires": [
+          "new-spoke"
+        ]
+      },
+      {
+        "id": "subset-full",
+        "name": "Pencil733.subset_full",
+        "signature": "(n : ℕ) : pencils n ⊆ allLinesSequences n",
+        "coverage": "new",
+        "node": "subset-full"
+      },
+      {
+        "id": "cost-bound",
+        "name": "Pencil733.cost_bound",
+        "signature": "{P : Finset Point} {o : Point} {M : Multiset ℕ}\n    (ho : o ∈ P) (hc : centered P o) (hM : Realizes P M) : cost M ≤ P.card - 1",
+        "coverage": "bridge",
+        "node": "cost-bound",
+        "references": [
+          "Finset.card_biUnion"
+        ]
+      },
+      {
+        "id": "core-bound",
+        "name": "Pencil733.core_bound",
+        "signature": "{n : ℕ} {X : List ℕ} (hX : X ∈ pencils (n+1)) :\n    cost (core X) ≤ n",
+        "coverage": "new",
+        "node": "core-bound",
+        "requires": [
+          "cost-bound"
+        ]
+      },
+      {
+        "id": "encode-decompose",
+        "name": "Pencil733.encode_decompose",
+        "signature": "{n : ℕ} (q : n.Partition) :\n    q.parts = (encode q.parts).map Nat.pred +\n      Multiset.replicate (n - cost (encode q.parts)) 1",
+        "coverage": "new",
+        "node": "encode-decompose"
+      },
+      {
+        "id": "encode-inj",
+        "name": "Pencil733.encode_inj",
+        "signature": "(n : ℕ) :\n    Function.Injective (fun q : n.Partition => encode q.parts)",
+        "coverage": "new",
+        "node": "encode-inj",
+        "requires": [
+          "encode-decompose"
+        ]
+      },
+      {
+        "id": "decode",
+        "name": "Pencil733.decode",
+        "signature": "{M : Multiset ℕ} {n : ℕ} (hM : ∀ j ∈ M, 3 ≤ j)\n    (hn : cost M ≤ n) : ∃ q : n.Partition, encode q.parts = M",
+        "coverage": "new",
+        "node": "decode"
+      },
+      {
+        "id": "encoded-realization",
+        "name": "Pencil733.encoded_realization",
+        "signature": "{n : ℕ} (q : n.Partition) :\n    ∃ X ∈ pencils (n+1), core X = encode q.parts",
+        "coverage": "new",
+        "node": "encoded-realization",
+        "requires": [
+          "all-rich-lines",
+          "build",
+          "recover"
+        ]
+      },
+      {
+        "id": "characterize",
+        "name": "Pencil733.characterize",
+        "signature": "{n : ℕ} {X : List ℕ} (hx : X ∈ allLinesSequences (n+1)) :\n    X ∈ pencils (n+1) ↔ cost (core X) ≤ n",
+        "coverage": "new",
+        "node": "characterize",
+        "requires": [
+          "core-bound",
+          "core-inj",
+          "decode",
+          "encoded-realization",
+          "subset-full"
+        ]
+      },
+      {
+        "id": "image-core",
+        "name": "Pencil733.image_core",
+        "signature": "(n : ℕ) :\n    core '' pencils (n+1) = Set.range (fun q : n.Partition => encode q.parts)",
+        "coverage": "new",
+        "node": "image-core",
+        "requires": [
+          "core-bound",
+          "decode",
+          "encoded-realization"
+        ]
+      },
+      {
+        "id": "pencil-count",
+        "name": "Pencil733.pencil_count",
+        "signature": "(n : ℕ) :\n    (pencils (n+1)).Finite ∧ (pencils (n+1)).ncard = Fintype.card n.Partition",
+        "coverage": "new",
+        "node": "pencil-count",
+        "requires": [
+          "core-inj",
+          "encode-inj",
+          "finite-both",
+          "image-core",
+          "subset-full"
+        ]
+      },
+      {
+        "id": "full-lower",
+        "name": "Pencil733.full_lower",
+        "signature": "(n : ℕ) :\n    Fintype.card n.Partition ≤ f (n+1)",
+        "coverage": "new",
+        "node": "full-lower",
+        "requires": [
+          "finite-both",
+          "pencil-count",
+          "subset-full"
+        ]
+      },
+      {
+        "id": "pencil-limit",
+        "name": "Pencil733.pencil_limit",
+        "signature": ":\n    Tendsto (fun n : ℕ => Real.log (pencils n).ncard / Real.sqrt n) atTop\n      (𝓝 (Real.pi * Real.sqrt (2 / 3)))",
+        "coverage": "new",
+        "node": "pencil-limit",
+        "requires": [
+          "part-log-limit",
+          "pencil-count"
+        ]
+      },
+      {
+        "id": "pencil-rate-le",
+        "name": "Pencil733.pencil_rate_le",
+        "signature": "{n : ℕ} (hn : 0 < n) :\n    Real.log (pencils n).ncard / Real.sqrt n ≤ rate n",
+        "coverage": "new",
+        "node": "pencil-rate-le",
+        "requires": [
+          "full-lower",
+          "part-one-le",
+          "pencil-count"
+        ]
+      },
+      {
+        "id": "liminf-bound",
+        "name": "Pencil733.liminf_bound",
+        "signature": ":\n    Real.pi * Real.sqrt (2/3) ≤ liminf rate atTop",
+        "coverage": "new",
+        "node": "liminf-bound",
+        "requires": [
+          "bound",
+          "pencil-limit",
+          "pencil-rate-le"
+        ]
+      },
+      {
+        "id": "lower-exp",
+        "name": "Pencil733.lower_exp",
+        "signature": "{c : ℝ} (hc : c < Real.pi * Real.sqrt (2/3)) :\n    ∀ᶠ n : ℕ in atTop, Real.exp (c * Real.sqrt n) < (f n : ℝ)",
+        "coverage": "new",
+        "node": "lower-exp",
+        "requires": [
+          "one-le",
+          "pencil-limit",
+          "pencil-rate-le"
+        ]
+      },
+      {
+        "id": "improvement",
+        "name": "Pencil733.improvement",
+        "signature": ":\n    Real.sqrt 2 * Real.log 4 < 2 ∧ 2 < Real.pi * Real.sqrt (2/3)",
+        "coverage": "bridge",
+        "node": "improvement",
+        "references": [
+          "Real.log_two_lt_d9"
+        ]
+      },
+      {
+        "id": "all-subsequences",
+        "name": "Pencil733.all_subsequences",
+        "signature": "{x : ℝ} {φ : ℕ → ℕ} (hφ : StrictMono φ)\n    (h : Tendsto (rate ∘ φ) atTop (𝓝 x)) :\n    Real.pi * Real.sqrt (2/3) ≤ x",
+        "coverage": "new",
+        "node": "all-subsequences",
+        "requires": [
+          "liminf-bound",
+          "limit-interval"
+        ]
+      },
+      {
+        "id": "log-ratio-eq",
+        "name": "Pencil733.log_ratio_eq",
+        "signature": "{n : ℕ} (hn : 0 < n) :\n    Real.log ((f n : ℝ) / (pencils n).ncard) / Real.sqrt n =\n      rate n - Real.log (pencils n).ncard / Real.sqrt n",
+        "coverage": "new",
+        "node": "log-ratio-eq",
+        "requires": [
+          "one-le",
+          "part-one-le",
+          "pencil-count"
+        ]
+      },
+      {
+        "id": "ratio-criterion",
+        "name": "Pencil733.ratio_criterion",
+        "signature": "(x : ℝ) :\n    Tendsto rate atTop (𝓝 x) ↔\n      Tendsto (fun n : ℕ => Real.log ((f n : ℝ) / (pencils n).ncard) / Real.sqrt n)\n        atTop (𝓝 (x - Real.pi * Real.sqrt (2/3)))",
+        "coverage": "new",
+        "node": "ratio-criterion",
+        "requires": [
+          "log-ratio-eq",
+          "pencil-limit"
+        ]
+      },
+      {
+        "id": "equality-criterion",
+        "name": "Pencil733.equality_criterion",
+        "signature": ":\n    Tendsto rate atTop (𝓝 (Real.pi * Real.sqrt (2/3))) ↔\n      Tendsto (fun n : ℕ => Real.log ((f n : ℝ) / (pencils n).ncard) / Real.sqrt n)\n        atTop (𝓝 0)",
+        "coverage": "new",
+        "node": "equality-criterion",
+        "requires": [
+          "ratio-criterion"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "ray",
+        "declarations": [
+          "fresh-ray",
+          "add-ray"
+        ],
+        "estimated_lines": 41
+      },
+      {
+        "id": "spoke",
+        "declarations": [
+          "new-spoke",
+          "build"
+        ],
+        "estimated_lines": 51
+      },
+      {
+        "id": "budget",
+        "declarations": [
+          "subset-full",
+          "cost-bound",
+          "core-bound"
+        ],
+        "estimated_lines": 42
+      },
+      {
+        "id": "encode",
+        "declarations": [
+          "encode-decompose",
+          "encode-inj"
+        ],
+        "estimated_lines": 23
+      },
+      {
+        "id": "decode",
+        "declarations": [
+          "decode"
+        ],
+        "estimated_lines": 30
+      },
+      {
+        "id": "realize",
+        "declarations": [
+          "encoded-realization"
+        ],
+        "estimated_lines": 8
+      },
+      {
+        "id": "classify",
+        "declarations": [
+          "characterize",
+          "image-core"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "count",
+        "declarations": [
+          "pencil-count",
+          "full-lower"
+        ],
+        "estimated_lines": 12
+      },
+      {
+        "id": "asymptotic",
+        "declarations": [
+          "pencil-limit",
+          "pencil-rate-le"
+        ],
+        "estimated_lines": 34
+      },
+      {
+        "id": "lower",
+        "declarations": [
+          "liminf-bound",
+          "lower-exp"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "improve",
+        "declarations": [
+          "improvement",
+          "all-subsequences"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "criterion",
+        "declarations": [
+          "log-ratio-eq",
+          "ratio-criterion",
+          "equality-criterion"
+        ],
+        "estimated_lines": 33
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "build": {
+          "spec": "PencilTarget.construction",
+          "scope": "exact"
+        },
+        "cost-bound": {
+          "spec": "PencilTarget.cost",
+          "scope": "exact"
+        },
+        "encode-inj": {
+          "spec": "PencilTarget.injection",
+          "scope": "exact"
+        },
+        "encoded-realization": {
+          "spec": "PencilTarget.realize",
+          "scope": "exact"
+        },
+        "characterize": {
+          "spec": "PencilTarget.criterion",
+          "scope": "exact"
+        },
+        "image-core": {
+          "spec": "PencilTarget.image",
+          "scope": "exact"
+        },
+        "pencil-count": {
+          "spec": "PencilTarget.exactNumber",
+          "scope": "exact"
+        },
+        "full-lower": {
+          "spec": "PencilTarget.lower",
+          "scope": "exact"
+        },
+        "pencil-limit": {
+          "spec": "PencilTarget.exactLimit",
+          "scope": "exact"
+        },
+        "liminf-bound": {
+          "spec": "PencilTarget.liminfBound",
+          "scope": "exact"
+        },
+        "lower-exp": {
+          "spec": "PencilTarget.exponential",
+          "scope": "exact"
+        },
+        "improvement": {
+          "spec": "PencilTarget.improved",
+          "scope": "exact"
+        },
+        "all-subsequences": {
+          "spec": "PencilTarget.subsequences",
+          "scope": "exact"
+        },
+        "ratio-criterion": {
+          "spec": "PencilTarget.ratio",
+          "scope": "exact"
+        },
+        "equality-criterion": {
+          "spec": "PencilTarget.equality",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

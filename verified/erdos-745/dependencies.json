@@ -1,0 +1,89 @@
+{
+  "solution_sha256": "92e18cf4a276980e9933f9ae9dc7dcd99414f70b7be966e1d83a59886d7f3e80",
+  "status": "matched",
+  "targets": [
+    "small-threshold",
+    "no-log-bound",
+    "large-threshold",
+    "effective-interval",
+    "erdos-745",
+    "supercritical",
+    "noncritical",
+    "below-constant"
+  ],
+  "declarations": 26,
+  "edges": 26,
+  "reachable": 26,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "critical-window-mean-scaled": [],
+    "critical-second-largest-lt-le": [],
+    "second-moment-ratio-le": [],
+    "critical-second-largest-tail": [],
+    "critical-tail-scale-bound": [],
+    "tendsto-second-largest-lt-logarithmic-order": [],
+    "subcritical-macroscopic-uniqueness": [],
+    "supercritical-macroscopic-uniqueness": [],
+    "logarithmic-upper-of-macroscopic-uniqueness-of-ne-one": [],
+    "low-k-ge-one": [],
+    "mean-to-tail": [
+      "critical-second-largest-lt-le",
+      "critical-window-mean-scaled",
+      "low-k-ge-one",
+      "second-moment-ratio-le"
+    ],
+    "finite-lower-tail": [
+      "mean-to-tail"
+    ],
+    "small-threshold": [
+      "finite-lower-tail"
+    ],
+    "no-log-bound": [
+      "small-threshold"
+    ],
+    "finite-upper-tail": [
+      "critical-second-largest-tail",
+      "critical-tail-scale-bound"
+    ],
+    "large-threshold": [
+      "finite-upper-tail"
+    ],
+    "reverse-tail": [],
+    "finite-interval": [
+      "finite-lower-tail",
+      "finite-upper-tail",
+      "reverse-tail"
+    ],
+    "effective-interval": [
+      "finite-interval",
+      "low-k-ge-one"
+    ],
+    "erdos-745": [
+      "effective-interval",
+      "low-k-ge-one"
+    ],
+    "away-lower": [
+      "tendsto-second-largest-lt-logarithmic-order"
+    ],
+    "away-upper": [
+      "logarithmic-upper-of-macroscopic-uniqueness-of-ne-one",
+      "subcritical-macroscopic-uniqueness",
+      "supercritical-macroscopic-uniqueness"
+    ],
+    "supercritical": [
+      "away-upper"
+    ],
+    "whp-from-two": [],
+    "noncritical": [
+      "away-lower",
+      "away-upper",
+      "whp-from-two"
+    ],
+    "below-constant": [
+      "noncritical"
+    ]
+  }
+}

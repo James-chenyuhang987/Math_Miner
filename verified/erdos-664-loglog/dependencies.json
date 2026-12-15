@@ -1,0 +1,161 @@
+{
+  "solution_sha256": "5ae76f0fe8651051ce9df24d48f9a930b736d80c71769fe16abea6aa0b0e72f3",
+  "status": "matched",
+  "targets": [
+    "log-count",
+    "errors",
+    "straight",
+    "small-family",
+    "light-many",
+    "tag-neighbors",
+    "hit-small",
+    "family-error",
+    "select",
+    "build",
+    "log-interval",
+    "witness",
+    "near-full",
+    "fixed",
+    "nie"
+  ],
+  "declarations": 47,
+  "edges": 61,
+  "reachable": 47,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "pg-size": [],
+    "belongs": [],
+    "join-line": [],
+    "line-size": [],
+    "sum-lines": [],
+    "line-fail": [],
+    "lift-hit": [],
+    "preserve": [],
+    "total-size": [],
+    "from-density": [],
+    "relabel": [],
+    "adjust": [],
+    "estimate": [],
+    "iterate-boxes": [],
+    "start": [],
+    "order-large": [],
+    "z-range": [],
+    "plane-range": [],
+    "plane-steps": [
+      "plane-range"
+    ],
+    "plane-log": [
+      "plane-range",
+      "plane-steps"
+    ],
+    "memory-cap": [],
+    "log-count": [
+      "memory-cap",
+      "plane-log"
+    ],
+    "enough": [
+      "order-large"
+    ],
+    "errors": [
+      "enough",
+      "log-count"
+    ],
+    "straight": [
+      "belongs",
+      "join-line"
+    ],
+    "through": [
+      "sum-lines"
+    ],
+    "small-family": [
+      "iterate-boxes",
+      "order-large",
+      "pg-size",
+      "plane-steps",
+      "straight",
+      "sum-lines",
+      "z-range"
+    ],
+    "light-many": [
+      "pg-size",
+      "sum-lines"
+    ],
+    "tag-size": [],
+    "tag-pair": [
+      "straight"
+    ],
+    "tag-neighbors": [
+      "through"
+    ],
+    "rate-size": [
+      "order-large"
+    ],
+    "rate-degree": [
+      "order-large"
+    ],
+    "mem-hits": [],
+    "bad-sub": [
+      "lift-hit",
+      "mem-hits"
+    ],
+    "hit-small": [
+      "bad-sub",
+      "estimate",
+      "light-many",
+      "order-large",
+      "rate-degree",
+      "rate-size",
+      "tag-neighbors",
+      "tag-pair",
+      "tag-size"
+    ],
+    "family-error": [
+      "errors",
+      "hit-small"
+    ],
+    "select": [
+      "family-error",
+      "line-fail",
+      "order-large",
+      "small-family"
+    ],
+    "build": [
+      "from-density",
+      "line-size",
+      "pg-size",
+      "preserve",
+      "relabel",
+      "select",
+      "start",
+      "total-size"
+    ],
+    "dimensions": [],
+    "log-interval": [
+      "plane-log"
+    ],
+    "index-limit": [],
+    "witness": [
+      "build",
+      "dimensions",
+      "index-limit",
+      "log-interval",
+      "order-large",
+      "start"
+    ],
+    "coefficients": [],
+    "near-full": [
+      "adjust",
+      "coefficients",
+      "witness"
+    ],
+    "fixed": [
+      "near-full"
+    ],
+    "nie": [
+      "fixed"
+    ]
+  }
+}

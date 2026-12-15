@@ -1,0 +1,4 @@
+{
+  "allowance-strict": "by\n  intro i j hij\n  have h1 := Nat.pow_lt_pow_left hij (by decide : 6 ≠ 0)\n  have h2 := Nat.pow_lt_pow_left hij (by decide : 5 ≠ 0)\n  unfold allowance\n  omega",
+  "lower-eventually": "by\n  obtain ⟨M,hM⟩ := eventually_atTop.1 (lower_scale.eventually (lt_mem_nhds hc))\n  filter_upwards [eventually_ge_atTop (allowance (M+1)), eventually_gt_atTop 0] with n hn hn0\n  obtain ⟨i,hi,hl,hu⟩ := use_bracket allowance_strict hn\n  have h1 : 0 < i := by omega\n  have h2 : 0 < allowance (i+1) := by omega\n  apply lt_of_lt_of_le (hM i (by omega))\n  apply le_trans (div_le_div_of_nonneg_right (log_estimate h1 hl) (Real.sqrt_nonneg _))\n  exact div_le_div_of_nonneg_left (Real.log_natCast_nonneg _) (by positivity : 0 < Real.sqrt n)\n    (Real.sqrt_le_sqrt (by exact_mod_cast hu.le))"
+}

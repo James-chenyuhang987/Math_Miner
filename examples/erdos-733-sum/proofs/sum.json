@@ -1,0 +1,4 @@
+{
+  "core-realized": "by\n  obtain ⟨P,hp,L,hl,rfl⟩ := hx\n  refine ⟨P,hp,L.filter (fun j => 3 ≤ lineCount P j),fun j => ?_,?_⟩\n  · simp only [Finset.mem_filter,hl]\n    omega\n  · rw [core,lineSizeSequence_toMultiset,lineSizeMultiset,Multiset.filter_map,← Finset.filter_val]\n    rfl",
+  "adjoin": "by\n  obtain ⟨P,hp,ha⟩ := core_realized hx\n  obtain ⟨Q,hq,hb⟩ := core_realized hy\n  obtain ⟨v,hv⟩ := translate_apart P Q\n  let U := P ∪ shift v Q\n  have hu : U.card = n+m := by\n    rw [show U = _ from rfl,Finset.card_union_of_disjoint hv.1,shift,\n      Finset.card_image_of_injective _ (add_right_injective v),hp,hq]\n  have hf := (use_all_rich_lines U 2 le_rfl).1\n  have hl : ∀ j : Line, j ∈ hf.toFinset ↔ 2 ≤ lineCount U j := fun _ => hf.mem_toFinset\n  exact ⟨_,⟨U,hu,_,hl,rfl⟩,use_recover (combine hv ha (move hb v)) hl⟩"
+}

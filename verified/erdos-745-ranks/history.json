@@ -1,0 +1,603 @@
+[
+  {
+    "id": 1,
+    "block": "rank",
+    "worker": "replay-ce64c77c13c24a029533868b2c7033db",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244256.5500212,
+    "started_at": 1797244256.5507782,
+    "finished_at": 1797244259.487057,
+    "check_seconds": 2.935984375071712,
+    "diagnostics": "",
+    "declarations": [
+      "filter-threshold",
+      "threshold",
+      "antitone-rank",
+      "rank-bound",
+      "pair-order"
+    ],
+    "paper_nodes": [
+      "filter-threshold",
+      "threshold",
+      "antitone-rank",
+      "rank-bound"
+    ]
+  },
+  {
+    "id": 2,
+    "block": "scale",
+    "worker": "replay-9d0979d0fb1a4be29263dc67fe01ba66",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244256.550682,
+    "started_at": 1797244256.5532959,
+    "finished_at": 1797244259.5312881,
+    "check_seconds": 2.9777249159524217,
+    "diagnostics": "",
+    "declarations": [
+      "rs-one",
+      "length-pos",
+      "scale-pos",
+      "length-sq",
+      "mass-eq",
+      "size-eq",
+      "scale-rpow",
+      "round-scale"
+    ],
+    "paper_nodes": [
+      "rs-one",
+      "mass-eq"
+    ]
+  },
+  {
+    "id": 3,
+    "block": "local",
+    "worker": "replay-c93c3041ae4d454bbcc74f141a61ed64",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244259.53207,
+    "started_at": 1797244259.532845,
+    "finished_at": 1797244262.2102919,
+    "check_seconds": 2.6771680830279365,
+    "diagnostics": "",
+    "declarations": [
+      "mem-group",
+      "group-size",
+      "group-inherit"
+    ],
+    "paper_nodes": [
+      "mem-group"
+    ]
+  },
+  {
+    "id": 4,
+    "block": "transfer",
+    "worker": "replay-7292cbeeeff9487fb08437f3de0c7f68",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244259.4909272,
+    "started_at": 1797244259.4916391,
+    "finished_at": 1797244262.382117,
+    "check_seconds": 2.8902204589685425,
+    "diagnostics": "",
+    "declarations": [
+      "room",
+      "transfer-event"
+    ],
+    "paper_nodes": [
+      "room"
+    ]
+  },
+  {
+    "id": 5,
+    "block": "series",
+    "worker": "replay-b62e84bf279b499faf78deca83ef3596",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244262.211307,
+    "started_at": 1797244262.2141309,
+    "finished_at": 1797244264.812258,
+    "check_seconds": 2.597812832915224,
+    "diagnostics": "",
+    "declarations": [
+      "eight-root",
+      "sum-inverse",
+      "total-failure"
+    ],
+    "paper_nodes": [
+      "eight-root",
+      "total-failure"
+    ]
+  },
+  {
+    "id": 6,
+    "block": "choices",
+    "worker": "replay-e6191d01370a40c38d7a2bb5625a97d9",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244262.3854232,
+    "started_at": 1797244262.386063,
+    "finished_at": 1797244265.027617,
+    "check_seconds": 2.6412974999984726,
+    "diagnostics": "",
+    "declarations": [
+      "choose-all"
+    ],
+    "paper_nodes": [
+      "choose-all"
+    ]
+  },
+  {
+    "id": 7,
+    "block": "volume",
+    "worker": "replay-a8f6bb2175bc4db9b0abccb49fcc80c8",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244264.813349,
+    "started_at": 1797244264.815157,
+    "finished_at": 1797244267.489702,
+    "check_seconds": 2.674259291961789,
+    "diagnostics": "",
+    "declarations": [
+      "volume-sum",
+      "volume-lower",
+      "volume-gap",
+      "volume-to-rank"
+    ],
+    "paper_nodes": [
+      "volume-sum",
+      "volume-lower",
+      "volume-to-rank"
+    ]
+  },
+  {
+    "id": 8,
+    "block": "joint-pair",
+    "worker": "replay-cbb227e64df24933b761b00a8259dce0",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244265.0287519,
+    "started_at": 1797244265.0305212,
+    "finished_at": 1797244267.668278,
+    "check_seconds": 2.637322208029218,
+    "diagnostics": "",
+    "declarations": [
+      "joint-count",
+      "joint-distribution"
+    ],
+    "paper_nodes": [
+      "joint-count",
+      "joint-distribution"
+    ]
+  },
+  {
+    "id": 9,
+    "block": "means",
+    "worker": "replay-33c7ad9552454879ae0dffc8a4efbf8f",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244267.490876,
+    "started_at": 1797244267.492667,
+    "finished_at": 1797244270.171695,
+    "check_seconds": 2.6787406250368804,
+    "diagnostics": "",
+    "declarations": [
+      "path-balance",
+      "volume-mean"
+    ],
+    "paper_nodes": [
+      "path-balance"
+    ]
+  },
+  {
+    "id": 10,
+    "block": "gain",
+    "worker": "replay-ffb16acacc47455089ab85e0391869cc",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244267.671695,
+    "started_at": 1797244267.673079,
+    "finished_at": 1797244270.311523,
+    "check_seconds": 2.6381622090702876,
+    "diagnostics": "",
+    "declarations": [
+      "rescale",
+      "volume-gain"
+    ],
+    "paper_nodes": [
+      "rescale"
+    ]
+  },
+  {
+    "id": 11,
+    "block": "restriction",
+    "worker": "replay-d45d02a765c742bcaabfd0fe5d3840ec",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244270.172874,
+    "started_at": 1797244270.1747031,
+    "finished_at": 1797244272.904896,
+    "check_seconds": 2.7296667919727042,
+    "diagnostics": "",
+    "declarations": [
+      "group-local",
+      "outside-le",
+      "outside-exact"
+    ],
+    "paper_nodes": [
+      "group-local"
+    ]
+  },
+  {
+    "id": 12,
+    "block": "gain-all",
+    "worker": "replay-d3be0e58c3c24a68ba6f18852839ad51",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244270.312734,
+    "started_at": 1797244270.3144379,
+    "finished_at": 1797244273.3442812,
+    "check_seconds": 3.0295634999638423,
+    "diagnostics": "",
+    "declarations": [
+      "dense-prob",
+      "dense-all"
+    ],
+    "paper_nodes": [
+      "dense-prob",
+      "dense-all"
+    ]
+  },
+  {
+    "id": 13,
+    "block": "markov",
+    "worker": "replay-763a0270c6e4470a9378033175d430ed",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244273.345506,
+    "started_at": 1797244273.3472,
+    "finished_at": 1797244276.044707,
+    "check_seconds": 2.697193625033833,
+    "diagnostics": "",
+    "declarations": [
+      "volume-tail"
+    ],
+    "paper_nodes": [
+      "volume-tail"
+    ]
+  },
+  {
+    "id": 14,
+    "block": "edges",
+    "worker": "replay-b6898b8a20a34ee5a6b26d6dae94ec1a",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244272.906497,
+    "started_at": 1797244272.907576,
+    "finished_at": 1797244276.264269,
+    "check_seconds": 3.356439374969341,
+    "diagnostics": "",
+    "declarations": [
+      "edge-budget",
+      "count-budget",
+      "order-min",
+      "order-max"
+    ],
+    "paper_nodes": [
+      "edge-budget",
+      "count-budget",
+      "order-min"
+    ]
+  },
+  {
+    "id": 15,
+    "block": "outside",
+    "worker": "replay-5c208e03664d49299d44a7d667ce1dde",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244276.0459032,
+    "started_at": 1797244276.047745,
+    "finished_at": 1797244278.6229389,
+    "check_seconds": 2.5749171670759097,
+    "diagnostics": "",
+    "declarations": [
+      "outside-local",
+      "independent-outside",
+      "disjoint-root-bound"
+    ],
+    "paper_nodes": [
+      "outside-local",
+      "disjoint-root-bound"
+    ]
+  },
+  {
+    "id": 16,
+    "block": "small",
+    "worker": "replay-febaefcdcf974684854312f95ee94b71",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244276.265329,
+    "started_at": 1797244276.267164,
+    "finished_at": 1797244279.561163,
+    "check_seconds": 3.293704916955903,
+    "diagnostics": "",
+    "declarations": [
+      "short-scale",
+      "uniform-full",
+      "constants"
+    ],
+    "paper_nodes": [
+      "short-scale"
+    ]
+  },
+  {
+    "id": 17,
+    "block": "finite",
+    "worker": "replay-383d1eb6be62491b9dd212105d107160",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244278.6240451,
+    "started_at": 1797244278.6258821,
+    "finished_at": 1797244281.387582,
+    "check_seconds": 2.7613976249704137,
+    "diagnostics": "",
+    "declarations": [
+      "finite-rank"
+    ],
+    "paper_nodes": [
+      "finite-rank"
+    ]
+  },
+  {
+    "id": 18,
+    "block": "row",
+    "worker": "replay-7e746cd095e3432da03e9ba87e143c2c",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244279.562436,
+    "started_at": 1797244279.564325,
+    "finished_at": 1797244282.12948,
+    "check_seconds": 2.5648738750023767,
+    "diagnostics": "",
+    "declarations": [
+      "hit-volume",
+      "row-sum"
+    ],
+    "paper_nodes": [
+      "hit-volume"
+    ]
+  },
+  {
+    "id": 19,
+    "block": "row-window",
+    "worker": "replay-9e07eb85d45d4e2c8a14757fd2c98207",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244282.130717,
+    "started_at": 1797244282.132465,
+    "finished_at": 1797244284.707349,
+    "check_seconds": 2.574602417065762,
+    "diagnostics": "",
+    "declarations": [
+      "row-window"
+    ],
+    "paper_nodes": [
+      "row-window"
+    ]
+  },
+  {
+    "id": 20,
+    "block": "each",
+    "worker": "replay-426db5a719fe4f63acb1d735e871e2aa",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244281.388764,
+    "started_at": 1797244281.3916311,
+    "finished_at": 1797244284.7879739,
+    "check_seconds": 3.3961053749080747,
+    "diagnostics": "",
+    "declarations": [
+      "fixed-ranks"
+    ],
+    "paper_nodes": [
+      "fixed-ranks"
+    ]
+  },
+  {
+    "id": 21,
+    "block": "moment",
+    "worker": "replay-0bdf33b652db4441af0933097fe06e0e",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244284.708378,
+    "started_at": 1797244284.710359,
+    "finished_at": 1797244287.456913,
+    "check_seconds": 2.7462558750994503,
+    "diagnostics": "",
+    "declarations": [
+      "chunk-cross",
+      "chunk-parts",
+      "chunk-deviation"
+    ],
+    "paper_nodes": [
+      "chunk-cross",
+      "chunk-deviation"
+    ]
+  },
+  {
+    "id": 22,
+    "block": "independent",
+    "worker": "replay-f122dccf2c4f4aeeb1c96e5c521a63fe",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244284.789069,
+    "started_at": 1797244284.791021,
+    "finished_at": 1797244288.342361,
+    "check_seconds": 3.551015167031437,
+    "diagnostics": "",
+    "declarations": [
+      "independent-ranks"
+    ],
+    "paper_nodes": [
+      "independent-ranks"
+    ]
+  },
+  {
+    "id": 23,
+    "block": "trunc",
+    "worker": "replay-08c3343cbc5b443aa83ce39ec3efcc51",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244287.4582,
+    "started_at": 1797244287.460046,
+    "finished_at": 1797244290.103504,
+    "check_seconds": 2.6432510840240866,
+    "diagnostics": "",
+    "declarations": [
+      "volume-down",
+      "chunk-small",
+      "mean-rank",
+      "scale-antitone",
+      "scale-first"
+    ],
+    "paper_nodes": [
+      "volume-down"
+    ]
+  },
+  {
+    "id": 24,
+    "block": "deviation",
+    "worker": "replay-929c0a4c7e194f51ba4aae8e9193c822",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244290.104491,
+    "started_at": 1797244290.108199,
+    "finished_at": 1797244293.354927,
+    "check_seconds": 3.2464525420218706,
+    "diagnostics": "",
+    "declarations": [
+      "truncated-second",
+      "deviation-tail"
+    ],
+    "paper_nodes": [
+      "truncated-second",
+      "deviation-tail"
+    ]
+  },
+  {
+    "id": 25,
+    "block": "ladder",
+    "worker": "replay-d44375099b1140ab9cff248a0b243158",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244290.105055,
+    "started_at": 1797244290.108596,
+    "finished_at": 1797244294.014441,
+    "check_seconds": 3.905563208973035,
+    "diagnostics": "",
+    "declarations": [
+      "ladder-scale",
+      "one-rung",
+      "all-rungs"
+    ],
+    "paper_nodes": [
+      "ladder-scale",
+      "all-rungs"
+    ]
+  },
+  {
+    "id": 26,
+    "block": "tail-all",
+    "worker": "replay-afca573cfc944b658d038ecc5e7f46b2",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244293.356166,
+    "started_at": 1797244293.3570619,
+    "finished_at": 1797244296.377701,
+    "check_seconds": 3.0204196659615263,
+    "diagnostics": "",
+    "declarations": [
+      "sparse-all"
+    ],
+    "paper_nodes": [
+      "sparse-all"
+    ]
+  },
+  {
+    "id": 27,
+    "block": "profile",
+    "worker": "replay-d477ddd7d79f4b4a9c8b86783e3fb143",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244296.378604,
+    "started_at": 1797244296.379662,
+    "finished_at": 1797244300.3512902,
+    "check_seconds": 3.9712950830580667,
+    "diagnostics": "",
+    "declarations": [
+      "profile-bound",
+      "fixed-profile"
+    ],
+    "paper_nodes": [
+      "profile-bound",
+      "fixed-profile"
+    ]
+  },
+  {
+    "id": 28,
+    "block": "joint",
+    "worker": "replay-533da95a265c40dfa60f52e38bfc8342",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244300.352345,
+    "started_at": 1797244300.35341,
+    "finished_at": 1797244304.159095,
+    "check_seconds": 3.805405708029866,
+    "diagnostics": "",
+    "declarations": [
+      "fixed-simultaneous"
+    ],
+    "paper_nodes": [
+      "fixed-simultaneous"
+    ]
+  },
+  {
+    "id": 29,
+    "block": "sequence",
+    "worker": "replay-9dedf84eb5204fdf9ae1ff0c9fed49de",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244304.160696,
+    "started_at": 1797244304.162786,
+    "finished_at": 1797244308.663303,
+    "check_seconds": 4.5001955409534276,
+    "diagnostics": "",
+    "declarations": [
+      "pair-sequence"
+    ],
+    "paper_nodes": [
+      "pair-sequence"
+    ]
+  },
+  {
+    "id": 30,
+    "block": "joint-free",
+    "worker": "replay-6fbde22d17e5415587196490e9d53c3e",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797244304.160117,
+    "started_at": 1797244304.165647,
+    "finished_at": 1797244308.758076,
+    "check_seconds": 4.59219508303795,
+    "diagnostics": "",
+    "declarations": [
+      "independent-simultaneous",
+      "independent-profile"
+    ],
+    "paper_nodes": [
+      "independent-simultaneous",
+      "independent-profile"
+    ]
+  }
+]

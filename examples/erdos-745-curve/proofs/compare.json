@@ -1,0 +1,4 @@
+{
+  "level-gap": "by\n  have hs := criticalScale_pos (n := n) (by omega)\n  have he : layerParam n m - layerParam n k = 2*((m:ℝ)-k)/criticalScale n := by\n    rw [layerParam,layerParam,← sub_div]\n    ring\n  rw [level,level,use_fixed_integral,use_fixed_integral,he,abs_div,abs_mul,abs_of_pos hs,abs_of_pos (by norm_num : (0:ℝ)<2)]\n  exact (use_layer_change hn hm hk J f hf).trans (by apply le_of_eq; ring)",
+  "round-mean": "by\n  have h0 := use_rs_pos (n := n) (by omega)\n  have hs : x * criticalScale n = (l-1) * (n:ℝ) := by\n    rw [hl,edgeParam,mul_assoc,scale_product]\n  have hv := hx\n  rw [hl,edgeParam,abs_mul,abs_of_pos h0] at hv\n  have hb : |l-1| ≤ 1 := le_of_mul_le_mul_right (by simpa using hv) h0\n  obtain ⟨ha,hc,_⟩ := round_interval hx\n  rw [hs] at ha hc\n  have h1 : 0 ≤ l := by linarith [(abs_le.mp hb).1]\n  have h2 : l ≤ 2 := by linarith [(abs_le.mp hb).2]\n  rw [use_near_avg hn h1 h2,abs_le]\n  constructor <;> nlinarith"
+}

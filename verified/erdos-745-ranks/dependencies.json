@@ -1,0 +1,357 @@
+{
+  "solution_sha256": "5845a0ffdfdb0e2d8a1a4ac796a5a4689eaac22445a333500fde0efa925a57c9",
+  "status": "matched",
+  "targets": [
+    "threshold",
+    "antitone-rank",
+    "count-budget",
+    "fixed-ranks",
+    "independent-ranks",
+    "fixed-profile",
+    "fixed-simultaneous",
+    "independent-simultaneous",
+    "independent-profile",
+    "joint-distribution",
+    "pair-sequence"
+  ],
+  "declarations": 98,
+  "edges": 177,
+  "reachable": 98,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "card-graphs": [],
+    "on-bound": [],
+    "outside-eq": [],
+    "u-mono": [],
+    "u-not": [],
+    "u-inter": [],
+    "rs-pos": [],
+    "rs-sq": [],
+    "rs-cube": [],
+    "rs-tendsto": [],
+    "near-concentration": [],
+    "sandwich": [],
+    "shift-root": [],
+    "volume-expectation": [],
+    "shift-big": [],
+    "root-mono": [],
+    "volume-mono": [],
+    "gain-window": [],
+    "volume-likely": [],
+    "enough-volume": [],
+    "decode-size": [],
+    "decode-bijective": [],
+    "count-eq": [],
+    "near-band": [],
+    "filter-threshold": [],
+    "threshold": [
+      "filter-threshold"
+    ],
+    "antitone-rank": [
+      "threshold"
+    ],
+    "rank-bound": [
+      "threshold"
+    ],
+    "pair-order": [
+      "count-eq",
+      "rank-bound",
+      "threshold"
+    ],
+    "volume-sum": [],
+    "volume-lower": [
+      "volume-sum"
+    ],
+    "volume-gap": [
+      "volume-sum"
+    ],
+    "volume-to-rank": [
+      "threshold",
+      "volume-gap",
+      "volume-lower"
+    ],
+    "rs-one": [
+      "rs-cube",
+      "rs-pos"
+    ],
+    "length-pos": [
+      "rs-pos"
+    ],
+    "scale-pos": [],
+    "length-sq": [
+      "rs-sq"
+    ],
+    "mass-eq": [
+      "rs-cube",
+      "rs-pos",
+      "rs-sq"
+    ],
+    "size-eq": [
+      "mass-eq",
+      "rs-cube",
+      "rs-pos",
+      "rs-sq"
+    ],
+    "scale-rpow": [],
+    "round-scale": [],
+    "path-balance": [],
+    "volume-mean": [
+      "length-pos",
+      "length-sq",
+      "path-balance",
+      "rs-one",
+      "rs-pos",
+      "scale-pos",
+      "shift-root",
+      "size-eq",
+      "volume-expectation"
+    ],
+    "volume-tail": [
+      "sandwich",
+      "scale-pos",
+      "u-mono",
+      "u-not",
+      "volume-mean",
+      "volume-mono"
+    ],
+    "rescale": [
+      "mass-eq",
+      "rs-one",
+      "rs-pos",
+      "rs-sq"
+    ],
+    "volume-gain": [
+      "enough-volume",
+      "rescale",
+      "rs-one",
+      "rs-pos"
+    ],
+    "finite-rank": [
+      "round-scale",
+      "scale-pos",
+      "u-inter",
+      "u-mono",
+      "volume-gain",
+      "volume-tail",
+      "volume-to-rank"
+    ],
+    "edge-budget": [],
+    "count-budget": [
+      "edge-budget"
+    ],
+    "order-min": [
+      "count-budget",
+      "threshold"
+    ],
+    "order-max": [
+      "threshold",
+      "volume-lower"
+    ],
+    "short-scale": [
+      "length-sq",
+      "order-max",
+      "rank-bound",
+      "scale-pos",
+      "size-eq"
+    ],
+    "uniform-full": [
+      "card-graphs"
+    ],
+    "constants": [],
+    "fixed-ranks": [
+      "constants",
+      "finite-rank",
+      "order-min",
+      "rs-pos",
+      "rs-tendsto",
+      "scale-pos",
+      "scale-rpow",
+      "short-scale",
+      "u-mono",
+      "uniform-full"
+    ],
+    "room": [
+      "rs-tendsto"
+    ],
+    "transfer-event": [
+      "near-band",
+      "near-concentration",
+      "on-bound",
+      "outside-eq",
+      "rs-pos",
+      "u-not"
+    ],
+    "independent-ranks": [
+      "fixed-ranks",
+      "room",
+      "rs-pos",
+      "rs-tendsto",
+      "transfer-event"
+    ],
+    "mem-group": [],
+    "group-size": [],
+    "group-inherit": [
+      "mem-group"
+    ],
+    "group-local": [
+      "group-inherit",
+      "mem-group"
+    ],
+    "outside-le": [],
+    "outside-exact": [
+      "group-inherit",
+      "group-size",
+      "mem-group"
+    ],
+    "outside-local": [],
+    "independent-outside": [
+      "group-local",
+      "outside-local"
+    ],
+    "disjoint-root-bound": [
+      "independent-outside",
+      "outside-exact",
+      "outside-le",
+      "root-mono"
+    ],
+    "hit-volume": [],
+    "row-sum": [
+      "disjoint-root-bound",
+      "hit-volume",
+      "volume-expectation"
+    ],
+    "row-window": [
+      "group-size",
+      "row-sum"
+    ],
+    "chunk-cross": [
+      "row-window"
+    ],
+    "chunk-parts": [],
+    "chunk-deviation": [
+      "chunk-cross",
+      "chunk-parts"
+    ],
+    "volume-down": [],
+    "chunk-small": [
+      "chunk-parts"
+    ],
+    "mean-rank": [
+      "mass-eq",
+      "volume-mean"
+    ],
+    "scale-antitone": [],
+    "scale-first": [],
+    "truncated-second": [
+      "chunk-deviation",
+      "mean-rank",
+      "scale-antitone",
+      "scale-first",
+      "volume-down"
+    ],
+    "deviation-tail": [
+      "chunk-small",
+      "mean-rank",
+      "rs-pos",
+      "scale-antitone",
+      "scale-first",
+      "truncated-second"
+    ],
+    "eight-root": [
+      "rs-cube"
+    ],
+    "sum-inverse": [
+      "eight-root"
+    ],
+    "dense-prob": [
+      "gain-window",
+      "round-scale",
+      "rs-one",
+      "rs-pos",
+      "rs-sq",
+      "volume-likely"
+    ],
+    "total-failure": [
+      "sum-inverse"
+    ],
+    "dense-all": [
+      "dense-prob",
+      "sandwich",
+      "total-failure",
+      "volume-mono"
+    ],
+    "sparse-all": [
+      "deviation-tail",
+      "sandwich",
+      "shift-big",
+      "total-failure",
+      "u-not",
+      "volume-mono"
+    ],
+    "choose-all": [],
+    "ladder-scale": [
+      "eight-root",
+      "rs-sq",
+      "scale-antitone"
+    ],
+    "one-rung": [
+      "ladder-scale",
+      "mass-eq",
+      "rank-bound",
+      "round-scale",
+      "scale-pos",
+      "short-scale",
+      "volume-to-rank"
+    ],
+    "all-rungs": [
+      "one-rung",
+      "scale-rpow"
+    ],
+    "profile-bound": [
+      "all-rungs",
+      "dense-all",
+      "sparse-all",
+      "u-inter",
+      "u-mono"
+    ],
+    "fixed-profile": [
+      "choose-all",
+      "profile-bound",
+      "rs-pos",
+      "rs-tendsto"
+    ],
+    "fixed-simultaneous": [
+      "fixed-profile",
+      "order-min"
+    ],
+    "independent-simultaneous": [
+      "fixed-simultaneous",
+      "room",
+      "rs-pos",
+      "rs-tendsto",
+      "transfer-event",
+      "u-mono"
+    ],
+    "independent-profile": [
+      "fixed-profile",
+      "rs-pos",
+      "rs-tendsto",
+      "transfer-event"
+    ],
+    "joint-count": [
+      "decode-bijective",
+      "decode-size",
+      "pair-order"
+    ],
+    "joint-distribution": [
+      "joint-count"
+    ],
+    "pair-sequence": [
+      "fixed-simultaneous",
+      "joint-distribution"
+    ]
+  }
+}

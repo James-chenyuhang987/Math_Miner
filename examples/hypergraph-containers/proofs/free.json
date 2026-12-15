@@ -1,0 +1,4 @@
+{
+  "yes-free": "by\n  apply move_free hI\n  intro B hb hbi\n  obtain ⟨E,he,rfl⟩ := mem_image.mp hb\n  obtain ⟨he,_,hle⟩ := mem_filter.mp he\n  exact hI E he (sdiff_union_of_subset hle ▸ union_subset hbi hl)",
+  "no-free": "by\n  apply move_free hI\n  intro B hb\n  rwa [mem_singleton.mp hb]"
+}

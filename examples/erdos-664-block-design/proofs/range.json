@@ -1,0 +1,4 @@
+{
+  "n-lower": "by\n  have hh : k ≤ 2*(k-1) := by omega\n  have hm : planeN q < 2*n := by\n    apply Nat.lt_of_mul_lt_mul_left (a:=k)\n    nlinarith only [hc,Nat.mul_le_mul_right (planeN q) hh]\n  have hq1 := (order_large hk hq).2\n  have h : q ≤ planeN q := by unfold planeN; omega\n  omega",
+  "log-plane": "by\n  have hk' : (2:ℝ) ≤ k := by exact_mod_cast hk\n  have h1 : 1 ≤ threshold k := Nat.one_le_pow _ _ (by decide)\n  have hq' : planeN q ≤ (2 ^ (4096*k^3+2))^2 := by\n    rw [pow_add, show (2:ℕ)^2 = 4 by decide]\n    change planeN q ≤ (threshold k * 4)^2\n    unfold planeN\n    nlinarith\n  have hle : (planeN q:ℝ) ≤ ((2:ℝ) ^ (4096*k^3+2))^2 := by exact_mod_cast hq'\n  have hh := Real.log_le_log (by unfold planeN; positivity) hle\n  rw [Real.log_pow, Real.log_pow] at hh\n  push_cast at hh\n  have hlog := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 2)\n  have hc : (1:ℝ) ≤ (k:ℝ)^3 := one_le_pow₀ (by linarith)\n  nlinarith"
+}

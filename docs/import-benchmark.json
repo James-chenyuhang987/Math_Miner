@@ -1,0 +1,222 @@
+[
+  {
+    "per_edge": {
+      "case": "erdos-733-degree-two",
+      "modules": 6,
+      "archives": 35,
+      "by_case": {
+        "erdos-733": 16,
+        "erdos-733-lower": 8,
+        "partition-growth": 4,
+        "erdos-733-profile": 4,
+        "erdos-733-pencil": 2,
+        "erdos-733-crossings": 1
+      },
+      "seconds": [
+        0.0805,
+        0.0771,
+        0.0767
+      ],
+      "generated_sha256": "1d7980cbfbd1e0430a6b7f2284af47aaa40eb55ed576680147898fc808473c12"
+    },
+    "per_load": {
+      "case": "erdos-733-degree-two",
+      "modules": 6,
+      "archives": 6,
+      "by_case": {
+        "erdos-733": 1,
+        "erdos-733-lower": 1,
+        "partition-growth": 1,
+        "erdos-733-profile": 1,
+        "erdos-733-pencil": 1,
+        "erdos-733-crossings": 1
+      },
+      "seconds": [
+        0.02,
+        0.0217,
+        0.0186
+      ],
+      "generated_sha256": "1d7980cbfbd1e0430a6b7f2284af47aaa40eb55ed576680147898fc808473c12"
+    }
+  },
+  {
+    "per_edge": {
+      "case": "erdos-733-sparse",
+      "modules": 7,
+      "archives": 71,
+      "by_case": {
+        "erdos-733": 32,
+        "erdos-733-lower": 16,
+        "partition-growth": 8,
+        "erdos-733-profile": 8,
+        "erdos-733-pencil": 4,
+        "erdos-733-crossings": 2,
+        "erdos-733-degree-two": 1
+      },
+      "seconds": [
+        0.1545,
+        0.155,
+        0.1531
+      ],
+      "generated_sha256": "d1352462356e8a557a0556002c2ec5cd681f72f57f7d72d4dad138884894d755"
+    },
+    "per_load": {
+      "case": "erdos-733-sparse",
+      "modules": 7,
+      "archives": 7,
+      "by_case": {
+        "erdos-733": 1,
+        "erdos-733-lower": 1,
+        "partition-growth": 1,
+        "erdos-733-profile": 1,
+        "erdos-733-pencil": 1,
+        "erdos-733-crossings": 1,
+        "erdos-733-degree-two": 1
+      },
+      "seconds": [
+        0.0231,
+        0.0224,
+        0.0219
+      ],
+      "generated_sha256": "d1352462356e8a557a0556002c2ec5cd681f72f57f7d72d4dad138884894d755"
+    }
+  },
+  {
+    "per_edge": {
+      "case": "erdos-733-grid",
+      "modules": 8,
+      "archives": 143,
+      "by_case": {
+        "erdos-733": 64,
+        "erdos-733-lower": 32,
+        "partition-growth": 16,
+        "erdos-733-profile": 16,
+        "erdos-733-pencil": 8,
+        "erdos-733-crossings": 4,
+        "erdos-733-degree-two": 2,
+        "erdos-733-sparse": 1
+      },
+      "seconds": [
+        0.3096,
+        0.3111,
+        0.3099
+      ],
+      "generated_sha256": "a635d192ca203b2e38813fb891c903879f50e09b06643e5a201047339c6214bd"
+    },
+    "per_load": {
+      "case": "erdos-733-grid",
+      "modules": 8,
+      "archives": 8,
+      "by_case": {
+        "erdos-733": 1,
+        "erdos-733-lower": 1,
+        "partition-growth": 1,
+        "erdos-733-profile": 1,
+        "erdos-733-pencil": 1,
+        "erdos-733-crossings": 1,
+        "erdos-733-degree-two": 1,
+        "erdos-733-sparse": 1
+      },
+      "seconds": [
+        0.0268,
+        0.0263,
+        0.0264
+      ],
+      "generated_sha256": "a635d192ca203b2e38813fb891c903879f50e09b06643e5a201047339c6214bd"
+    }
+  },
+  {
+    "per_edge": {
+      "case": "erdos-733-sum",
+      "modules": 9,
+      "archives": 287,
+      "by_case": {
+        "erdos-733": 128,
+        "erdos-733-lower": 64,
+        "partition-growth": 32,
+        "erdos-733-profile": 32,
+        "erdos-733-pencil": 16,
+        "erdos-733-crossings": 8,
+        "erdos-733-degree-two": 4,
+        "erdos-733-sparse": 2,
+        "erdos-733-grid": 1
+      },
+      "seconds": [
+        0.6406,
+        0.6269,
+        0.6607
+      ],
+      "generated_sha256": "5bf7214a7415aaacf7ccad6687d7bf278f9007703c5faddf8c627130566f6297"
+    },
+    "per_load": {
+      "case": "erdos-733-sum",
+      "modules": 9,
+      "archives": 9,
+      "by_case": {
+        "erdos-733": 1,
+        "erdos-733-lower": 1,
+        "partition-growth": 1,
+        "erdos-733-profile": 1,
+        "erdos-733-pencil": 1,
+        "erdos-733-crossings": 1,
+        "erdos-733-degree-two": 1,
+        "erdos-733-sparse": 1,
+        "erdos-733-grid": 1
+      },
+      "seconds": [
+        0.0315,
+        0.0309,
+        0.0311
+      ],
+      "generated_sha256": "5bf7214a7415aaacf7ccad6687d7bf278f9007703c5faddf8c627130566f6297"
+    }
+  },
+  {
+    "per_edge": {
+      "case": "erdos-733-dense",
+      "modules": 10,
+      "archives": 575,
+      "by_case": {
+        "erdos-733": 256,
+        "erdos-733-lower": 128,
+        "partition-growth": 64,
+        "erdos-733-profile": 64,
+        "erdos-733-pencil": 32,
+        "erdos-733-crossings": 16,
+        "erdos-733-degree-two": 8,
+        "erdos-733-sparse": 4,
+        "erdos-733-grid": 2,
+        "erdos-733-sum": 1
+      },
+      "seconds": [
+        1.3334,
+        1.2278,
+        1.378
+      ],
+      "generated_sha256": "cb09588bb5856b2cf25b9caa6d99a899c5d47a77d6e74be09dc7f95a9136c423"
+    },
+    "per_load": {
+      "case": "erdos-733-dense",
+      "modules": 10,
+      "archives": 10,
+      "by_case": {
+        "erdos-733": 1,
+        "erdos-733-lower": 1,
+        "partition-growth": 1,
+        "erdos-733-profile": 1,
+        "erdos-733-pencil": 1,
+        "erdos-733-crossings": 1,
+        "erdos-733-degree-two": 1,
+        "erdos-733-sparse": 1,
+        "erdos-733-grid": 1,
+        "erdos-733-sum": 1
+      },
+      "seconds": [
+        0.0372,
+        0.0363,
+        0.0364
+      ],
+      "generated_sha256": "cb09588bb5856b2cf25b9caa6d99a899c5d47a77d6e74be09dc7f95a9136c423"
+    }
+  }
+]

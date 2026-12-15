@@ -1,0 +1,3 @@
+{
+  "enough-volume": "by\n  have hB : 0 ≤ width A := by unfold width; positivity\n  have hsum := (mul_le_mul_of_nonneg_right hsize (criticalScale_nonneg n)).trans\n    (gain_window hn hk hB ht ha ha1 hks)\n  have hk' := hks.trans (mul_le_of_le_one_left (criticalScale_nonneg n) (pow_le_one₀ ha.le ha1))\n  have h := volume_likely hn hk hB ht hC hd hk' hsum\n  refine (sub_le_sub_right h _).trans (sandwich hA (by omega) ht hm hcap _ ?_).1\n  exact fun G H he hv ↦ hv.trans_le (volume_mono he)"
+}

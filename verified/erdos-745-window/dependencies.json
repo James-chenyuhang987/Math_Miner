@@ -1,0 +1,320 @@
+{
+  "solution_sha256": "f0caa402db29d1a1a75168e412c0e4848608f7bcb9a6655a20949b0c2f79097c",
+  "status": "matched",
+  "targets": [
+    "binomial",
+    "conditional",
+    "mixture",
+    "chebyshev",
+    "critical-variance-bound",
+    "transfer",
+    "good-slice",
+    "uniform-window",
+    "pair-probability",
+    "pair-window",
+    "near-independent"
+  ],
+  "declarations": 90,
+  "edges": 141,
+  "reachable": 90,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "probability-edge-cylinder": [],
+    "graph-property-probability-mono": [],
+    "path-height-bound-le": [],
+    "expectation-short-path-count-le-geometric": [],
+    "critical-tail-scale-bound": [],
+    "critical-window-mean-bound": [],
+    "critical-choose-pair-div-le": [],
+    "size-coordinates": [],
+    "capacity": [
+      "size-coordinates"
+    ],
+    "card-fiber": [
+      "size-coordinates"
+    ],
+    "card-graphs": [
+      "card-fiber"
+    ],
+    "uniform-fixed": [
+      "card-fiber",
+      "card-graphs"
+    ],
+    "atom": [
+      "size-coordinates"
+    ],
+    "fiber-mass": [
+      "atom"
+    ],
+    "binomial": [
+      "card-graphs",
+      "fiber-mass"
+    ],
+    "split": [
+      "binomial",
+      "card-graphs",
+      "fiber-mass"
+    ],
+    "conditional": [
+      "split"
+    ],
+    "mixture-on": [
+      "split"
+    ],
+    "mixture": [
+      "capacity",
+      "mixture-on"
+    ],
+    "all-present": [
+      "probability-edge-cylinder"
+    ],
+    "one-edge": [
+      "all-present"
+    ],
+    "two-edges": [
+      "all-present"
+    ],
+    "edge-filter": [],
+    "mean": [
+      "edge-filter",
+      "one-edge",
+      "size-coordinates"
+    ],
+    "factorial": [
+      "edge-filter",
+      "size-coordinates",
+      "two-edges"
+    ],
+    "var-edges": [
+      "factorial",
+      "mean"
+    ],
+    "chebyshev": [
+      "mean",
+      "var-edges"
+    ],
+    "mean-one": [],
+    "critical-variance-bound": [
+      "mean-one"
+    ],
+    "total-on": [],
+    "on-bound": [
+      "mixture-on",
+      "total-on"
+    ],
+    "outside-eq": [
+      "capacity"
+    ],
+    "transfer": [
+      "chebyshev",
+      "on-bound",
+      "outside-eq"
+    ],
+    "rare-slices": [
+      "mixture-on",
+      "total-on"
+    ],
+    "good-slice": [
+      "rare-slices"
+    ],
+    "u-nonneg": [
+      "uniform-fixed"
+    ],
+    "u-mono": [
+      "uniform-fixed"
+    ],
+    "u-not": [
+      "card-graphs"
+    ],
+    "u-inter": [
+      "card-graphs"
+    ],
+    "u-increasing": [
+      "graph-property-probability-mono",
+      "uniform-fixed"
+    ],
+    "increasing-lower": [
+      "on-bound",
+      "u-increasing",
+      "u-nonneg"
+    ],
+    "increasing-upper": [
+      "capacity",
+      "on-bound",
+      "u-increasing",
+      "u-nonneg",
+      "u-not"
+    ],
+    "rs-pos": [],
+    "rs-sq": [],
+    "rs-cube": [
+      "rs-sq"
+    ],
+    "rs-tendsto": [],
+    "near-avg": [],
+    "near-concentration": [
+      "chebyshev",
+      "near-avg",
+      "rs-cube",
+      "rs-pos",
+      "rs-sq"
+    ],
+    "shifts": [
+      "rs-pos"
+    ],
+    "gap": [
+      "near-avg",
+      "rs-cube",
+      "rs-pos",
+      "rs-sq",
+      "shifts"
+    ],
+    "sandwich": [
+      "gap",
+      "increasing-lower",
+      "increasing-upper",
+      "near-concentration",
+      "shifts"
+    ],
+    "branch-scale": [],
+    "branch-step": [],
+    "path-shift": [
+      "branch-scale",
+      "branch-step"
+    ],
+    "shift-power": [
+      "rs-pos"
+    ],
+    "shift-root": [
+      "expectation-short-path-count-le-geometric",
+      "path-height-bound-le",
+      "path-shift",
+      "shift-power",
+      "shifts"
+    ],
+    "volume-expectation": [],
+    "shift-big": [
+      "critical-tail-scale-bound",
+      "rs-pos",
+      "shift-root",
+      "volume-expectation"
+    ],
+    "absence-change": [],
+    "presence-change": [],
+    "mean-compare": [
+      "absence-change",
+      "presence-change"
+    ],
+    "exponent-bound": [
+      "rs-cube",
+      "rs-pos",
+      "rs-sq"
+    ],
+    "shift-tree": [
+      "exponent-bound",
+      "mean-compare",
+      "shifts"
+    ],
+    "pair-weight": [
+      "critical-choose-pair-div-le"
+    ],
+    "pair-row": [
+      "pair-weight"
+    ],
+    "tree-factorial": [
+      "pair-row"
+    ],
+    "half-mean": [],
+    "root-mono": [],
+    "big-mono": [
+      "root-mono"
+    ],
+    "volume-mono": [
+      "root-mono"
+    ],
+    "tree-volume": [],
+    "two-from-volume": [],
+    "gain-window": [
+      "critical-window-mean-bound",
+      "rs-pos",
+      "rs-sq",
+      "shift-tree"
+    ],
+    "volume-likely": [
+      "half-mean",
+      "shifts",
+      "tree-factorial",
+      "tree-volume"
+    ],
+    "enough-volume": [
+      "gain-window",
+      "sandwich",
+      "volume-likely",
+      "volume-mono"
+    ],
+    "no-giant": [
+      "big-mono",
+      "sandwich",
+      "shift-big",
+      "u-not"
+    ],
+    "window-bound": [
+      "enough-volume",
+      "no-giant",
+      "two-from-volume",
+      "u-inter",
+      "u-mono"
+    ],
+    "uniform-window": [
+      "rs-pos",
+      "rs-tendsto",
+      "window-bound"
+    ],
+    "endpoint-surjective": [],
+    "decode-size": [],
+    "decode-bijective": [
+      "endpoint-surjective"
+    ],
+    "linked-iff": [],
+    "support-eq": [
+      "linked-iff"
+    ],
+    "count-eq": [
+      "support-eq"
+    ],
+    "rank-two": [
+      "count-eq"
+    ],
+    "pair-count": [
+      "decode-bijective",
+      "decode-size",
+      "rank-two"
+    ],
+    "pair-probability": [
+      "pair-count"
+    ],
+    "pair-window": [
+      "pair-probability",
+      "uniform-window"
+    ],
+    "near-band": [
+      "near-avg",
+      "rs-cube",
+      "rs-pos",
+      "rs-sq"
+    ],
+    "near-independent": [
+      "near-band",
+      "near-concentration",
+      "on-bound",
+      "outside-eq",
+      "rs-pos",
+      "rs-tendsto",
+      "u-not",
+      "uniform-window"
+    ]
+  }
+}

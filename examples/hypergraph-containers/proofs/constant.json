@@ -1,0 +1,5 @@
+{
+  "const-pos": "by\n  unfold a\n  positivity",
+  "const-mul": "by\n  have h : (r:ℝ) ≠ 0 := by positivity\n  unfold a\n  field_simp",
+  "const-small": "by\n  have h : (1:ℝ) ≤ r := by exact_mod_cast hr\n  unfold a\n  constructor\n  · exact hp.trans (one_div_le_one_div_of_le (by positivity) (by nlinarith))\n  exact (div_le_one (by positivity)).mpr (by linarith)"
+}

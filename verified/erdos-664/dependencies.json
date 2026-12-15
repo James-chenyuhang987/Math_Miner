@@ -1,0 +1,102 @@
+{
+  "solution_sha256": "3f6a729dca8f2c00240b725052676d5016c6e3c6a1e34381ec2b057279facaa0",
+  "status": "matched",
+  "targets": [
+    "erdos-664-two-fifths",
+    "logarithmic-bound"
+  ],
+  "declarations": 29,
+  "edges": 41,
+  "reachable": 29,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "plane-provider": [],
+    "plane-inter-le-one": [],
+    "plane-degree": [],
+    "plane-size-bounds": [],
+    "row-tail": [],
+    "degree-tail": [],
+    "many-thin-rows": [],
+    "plane-small-family-incidence-bound": [
+      "plane-degree",
+      "plane-size-bounds"
+    ],
+    "hit-product": [],
+    "fixed-transversal-bound": [
+      "hit-product",
+      "many-thin-rows"
+    ],
+    "small-transversal-bound": [
+      "fixed-transversal-bound"
+    ],
+    "quadratic-exponential-decay": [],
+    "transversal-error-lt": [],
+    "error-sum-eventually": [
+      "quadratic-exponential-decay",
+      "transversal-error-lt"
+    ],
+    "sample-plane": [
+      "degree-tail",
+      "plane-degree",
+      "plane-size-bounds",
+      "plane-small-family-incidence-bound",
+      "row-tail",
+      "small-transversal-bound"
+    ],
+    "transversal-large-intersection": [
+      "plane-size-bounds"
+    ],
+    "projective-counterexample": [
+      "error-sum-eventually",
+      "plane-provider",
+      "sample-plane",
+      "transversal-large-intersection"
+    ],
+    "exists-counterexample": [
+      "plane-inter-le-one",
+      "plane-size-bounds",
+      "projective-counterexample"
+    ],
+    "erdos-664-two-fifths": [
+      "exists-counterexample"
+    ],
+    "degree-two-fifths-tail": [],
+    "thin-rows-fraction": [],
+    "logarithmic-rows-hit-bound": [
+      "hit-product",
+      "thin-rows-fraction"
+    ],
+    "transversal-measure-le": [],
+    "logarithmic-incidence-bound": [
+      "plane-degree"
+    ],
+    "logarithmic-transversal-bound": [
+      "logarithmic-incidence-bound",
+      "logarithmic-rows-hit-bound",
+      "transversal-measure-le"
+    ],
+    "logarithmic-error-eventually": [],
+    "logarithmic-sampling": [
+      "degree-two-fifths-tail",
+      "logarithmic-error-eventually",
+      "logarithmic-transversal-bound",
+      "plane-degree",
+      "plane-size-bounds",
+      "quadratic-exponential-decay",
+      "row-tail"
+    ],
+    "logarithmic-intersection": [
+      "plane-size-bounds"
+    ],
+    "logarithmic-bound": [
+      "logarithmic-intersection",
+      "logarithmic-sampling",
+      "plane-inter-le-one",
+      "plane-provider",
+      "plane-size-bounds"
+    ]
+  }
+}

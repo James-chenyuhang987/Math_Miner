@@ -1,0 +1,5 @@
+{
+  "padded-sum": "by\n  induction l generalizing n with\n  | nil => simp [h0]\n  | cons a l ih =>\n    cases n with\n    | zero => simp at hn\n    | succ n =>\n      have ht : l.length ≤ n := Nat.le_of_succ_le_succ hn\n      rw [Finset.sum_range_succ']\n      simp only [List.getD_cons_zero,List.getD_cons_succ,List.map_cons,List.sum_cons]\n      rw [ih _ ht,add_comm]",
+  "list-bound": "by\n  have hf : Function.Surjective G.connectedComponentMk := by\n    intro C\n    obtain ⟨u,hu⟩ := C.nonempty_supp\n    exact ⟨u,(C.mem_supp_iff _).mp hu⟩\n  simpa [rankedComponentOrders,componentOrders] using Fintype.card_le_of_surjective _ hf",
+  "ranks-square": "by\n  have ho (i : ℕ) : order G (i+1) = (rankedComponentOrders G).getD i 0 := by\n    simp [order]\n  simp_rw [ho]\n  rw [padded_sum _ (fun a ↦ (a:ℝ)^2) (by simp) n (list_bound G),total_square]\n  change (Multiset.map (fun a : ℕ ↦ (a:ℝ)^2)\n    (↑(rankedComponentOrders G) : Multiset ℕ)).sum = _\n  rw [rankedComponentOrders,Multiset.sort_eq,componentOrders,Multiset.map_map]\n  rfl"
+}

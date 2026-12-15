@@ -1,0 +1,5 @@
+{
+  "power-samples": "by\n  refine ⟨fun _ _ h => Nat.pow_lt_pow_left h hk.ne', ?_⟩\n  have h : Tendsto (fun n : ℕ => ((n+1 : ℕ) : ℝ) / n) atTop (𝓝 1) := by\n    have h' : Tendsto (fun n : ℕ => (1 : ℝ) + 1 / n) atTop (𝓝 (1+0)) :=\n      tendsto_const_nhds.add (tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop)\n    rw [add_zero] at h'\n    apply h'.congr'\n    filter_upwards [eventually_gt_atTop 0] with n hn\n    push_cast\n    field_simp\n  simpa only [one_pow, div_pow, Nat.cast_pow] using h.pow k",
+  "power-limit": "by\n  exact transfer_limit (power_samples hk).1 (power_samples hk).2 c",
+  "power-interval": "by\n  exact sample_interval (power_samples hk).1 (power_samples hk).2 x"
+}

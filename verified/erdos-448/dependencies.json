@@ -1,0 +1,137 @@
+{
+  "solution_sha256": "ecf2de0953f6a3b078b1afe7f18bc33e7c0d4b7a0718bcc81eb782f88087a477",
+  "status": "matched",
+  "targets": [
+    "theorem-one",
+    "hall-tenenbaum",
+    "fixed-gap",
+    "erdos-448",
+    "negative-answer",
+    "no-zero-density-exception"
+  ],
+  "declarations": 45,
+  "edges": 47,
+  "reachable": 45,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "scale-pair-bound": [],
+    "scale-mean-uniform": [],
+    "exceptional-count": [],
+    "small-scale-sum": [],
+    "large-scale-mean": [],
+    "active-scales": [],
+    "choose-cutoff": [],
+    "finite-rankin-sum": [],
+    "occupied-iff": [],
+    "bin-limit": [],
+    "bins-eq": [
+      "bin-limit",
+      "occupied-iff"
+    ],
+    "powerful-split": [],
+    "bad-subset": [
+      "powerful-split"
+    ],
+    "powerful-mass": [],
+    "energy-bound": [],
+    "energy-eq-collision-pairs": [],
+    "energy-le-lifts": [
+      "energy-eq-collision-pairs"
+    ],
+    "energy-div-le-reduced-sum": [
+      "energy-le-lifts"
+    ],
+    "reduced-sum-scales": [
+      "scale-pair-bound"
+    ],
+    "bad-energy": [
+      "energy-bound",
+      "energy-div-le-reduced-sum",
+      "reduced-sum-scales"
+    ],
+    "exceptional-scale-decay": [
+      "exceptional-count"
+    ],
+    "small-scale-decay": [
+      "small-scale-sum"
+    ],
+    "actual-mean": [
+      "scale-mean-uniform"
+    ],
+    "ordinary-mean": [
+      "large-scale-mean",
+      "small-scale-decay"
+    ],
+    "finite-markov": [],
+    "square-bad-count-eq": [],
+    "squarefree-finite": [
+      "active-scales",
+      "actual-mean",
+      "bad-energy",
+      "choose-cutoff",
+      "exceptional-scale-decay",
+      "finite-markov",
+      "finite-rankin-sum",
+      "ordinary-mean",
+      "square-bad-count-eq"
+    ],
+    "finite-transfer": [
+      "bad-subset",
+      "powerful-mass"
+    ],
+    "finite-bound": [
+      "finite-transfer",
+      "squarefree-finite"
+    ],
+    "bad-pos": [],
+    "strict-prefix": [
+      "bad-pos"
+    ],
+    "strict-uniform": [
+      "finite-bound",
+      "strict-prefix"
+    ],
+    "prefix-mono": [],
+    "density-nonneg": [],
+    "hall-tenenbaum": [
+      "density-nonneg",
+      "strict-uniform"
+    ],
+    "small-power": [],
+    "low-uniform": [
+      "prefix-mono",
+      "small-power",
+      "strict-uniform"
+    ],
+    "theorem-one": [
+      "low-uniform"
+    ],
+    "fixed-gap": [
+      "bad-pos",
+      "low-uniform",
+      "prefix-mono"
+    ],
+    "erdos-448": [
+      "fixed-gap"
+    ],
+    "event-eq": [
+      "bins-eq"
+    ],
+    "density-eq": [
+      "event-eq",
+      "strict-prefix"
+    ],
+    "negative-answer": [
+      "density-eq",
+      "erdos-448"
+    ],
+    "cover-prefix": [],
+    "no-zero-density-exception": [
+      "cover-prefix",
+      "fixed-gap"
+    ]
+  }
+}

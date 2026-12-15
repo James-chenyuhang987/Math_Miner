@@ -1,0 +1,3 @@
+{
+  "add-up": "by\n  induction s using Multiset.induction_on with\n  | empty => simp\n  | @cons a s ih =>\n    have ha : a ∈ Finset.range (n+1) :=\n      Finset.mem_range.mpr (Nat.lt_succ_of_le (h _ (Multiset.mem_cons_self _ _)))\n    simp only [Multiset.count_cons, mul_add, mul_ite, mul_one, mul_zero, Finset.sum_add_distrib,\n      ih (fun j hj => h j (Multiset.mem_cons_of_mem hj)), Multiset.sum_cons]\n    simp [ha, add_comm]"
+}

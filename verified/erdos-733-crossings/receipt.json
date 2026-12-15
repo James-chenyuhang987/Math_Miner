@@ -1,0 +1,80 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Cross733.transverse",
+    "Cross733.insert_line",
+    "Cross733.build_lines",
+    "Cross733.realize_pair",
+    "Cross733.sandwich",
+    "Cross733.pair_count",
+    "Cross733.incidence",
+    "Cross733.incidence_core",
+    "Cross733.list_partition",
+    "Cross733.upper",
+    "Cross733.triangle",
+    "Cross733.strict_pencil"
+  ],
+  "solution_sha256": "404a9bd0148d1e16a9730719516e46f47877ff8dbd4f5d20087061a43f357ee0",
+  "challenge_sha256": "d7177ad176d6cab3496ee0ab4fd22dc55cc58965b1237efe6f25a7d39034c9e0",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "ee6ecaf9ff9a8e09bc62eb252cde54ec6f59c190eda42ead36430f216ca2ac93",
+  "target_contracts": {
+    "transverse": {
+      "spec": "CrossTarget.transversal",
+      "scope": "exact"
+    },
+    "insert-line": {
+      "spec": "CrossTarget.appendLine",
+      "scope": "exact"
+    },
+    "build-lines": {
+      "spec": "CrossTarget.configuration",
+      "scope": "exact"
+    },
+    "realize-pair": {
+      "spec": "CrossTarget.lists",
+      "scope": "exact"
+    },
+    "sandwich": {
+      "spec": "CrossTarget.inclusion",
+      "scope": "exact"
+    },
+    "incidence": {
+      "spec": "CrossTarget.incidences",
+      "scope": "exact"
+    },
+    "incidence-core": {
+      "spec": "CrossTarget.budget",
+      "scope": "exact"
+    },
+    "list-partition": {
+      "spec": "CrossTarget.compression",
+      "scope": "exact"
+    },
+    "upper": {
+      "spec": "CrossTarget.cap",
+      "scope": "exact"
+    },
+    "pair-count": {
+      "spec": "CrossTarget.counting",
+      "scope": "exact"
+    },
+    "triangle": {
+      "spec": "CrossTarget.witness",
+      "scope": "exact"
+    },
+    "strict-pencil": {
+      "spec": "CrossTarget.separation",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "e31150962c1d6e9fd73b0228fdbf8d2c1d6d53df340b41970b2e71503cd6ecfa",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

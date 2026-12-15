@@ -1,0 +1,406 @@
+{
+  "solution_sha256": "b6e19c97a43cd6f93841d30b1a131d542361b1804819e5c1b2760b943fbc4610",
+  "status": "matched",
+  "targets": [
+    "total-join",
+    "rank-squared",
+    "norm-total",
+    "signal-step",
+    "layer-limit",
+    "integral-bound",
+    "integral-limit",
+    "joint-limits",
+    "joint-subsequence",
+    "metric-limit",
+    "all-integrals",
+    "subsequence-equivalence",
+    "metric-actual",
+    "critical-distance",
+    "universal-pair"
+  ],
+  "declarations": 119,
+  "edges": 183,
+  "reachable": 119,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "size-coordinates": [],
+    "capacity": [],
+    "card-graphs": [],
+    "atom": [],
+    "mean": [],
+    "var-edges": [],
+    "transfer": [],
+    "rs-pos": [],
+    "rs-sq": [],
+    "rs-cube": [],
+    "rs-tendsto": [],
+    "near-avg": [],
+    "threshold": [],
+    "path-apply": [],
+    "measurable-path": [],
+    "law-prob": [],
+    "layer-prob": [],
+    "coord-continuous": [],
+    "separable": [],
+    "subsequence": [],
+    "sequence-map": [],
+    "shared-subsequence": [],
+    "mem-cluster": [],
+    "cluster-size": [],
+    "equal-size": [],
+    "closed-reach": [],
+    "connected-edge": [],
+    "merged": [
+      "closed-reach",
+      "connected-edge",
+      "mem-cluster"
+    ],
+    "outside-unchanged": [
+      "closed-reach",
+      "cluster-size",
+      "mem-cluster"
+    ],
+    "root-pos": [
+      "cluster-size",
+      "mem-cluster"
+    ],
+    "inside-size": [
+      "cluster-size",
+      "equal-size",
+      "mem-cluster",
+      "merged"
+    ],
+    "same-order": [
+      "cluster-size",
+      "equal-size",
+      "inside-size",
+      "mem-cluster",
+      "outside-unchanged"
+    ],
+    "disjoint-clusters": [
+      "mem-cluster"
+    ],
+    "root-sum": [
+      "cluster-size",
+      "equal-size",
+      "mem-cluster"
+    ],
+    "join-sum": [
+      "cluster-size",
+      "disjoint-clusters",
+      "inside-size",
+      "outside-unchanged",
+      "root-sum"
+    ],
+    "total-join": [
+      "join-sum"
+    ],
+    "sum-roots": [
+      "mem-cluster",
+      "root-sum"
+    ],
+    "total-square": [
+      "sum-roots"
+    ],
+    "count-roots": [
+      "root-pos",
+      "sum-roots"
+    ],
+    "count-join": [
+      "count-roots",
+      "join-sum",
+      "root-pos"
+    ],
+    "rank-same": [
+      "count-roots",
+      "same-order",
+      "threshold"
+    ],
+    "flag-gap": [],
+    "growing": [
+      "count-join",
+      "flag-gap",
+      "threshold"
+    ],
+    "shrinking": [
+      "count-join",
+      "flag-gap",
+      "threshold"
+    ],
+    "square-gain": [],
+    "rank-squared": [
+      "growing",
+      "rank-same",
+      "shrinking",
+      "square-gain"
+    ],
+    "padded-sum": [],
+    "list-bound": [],
+    "ranks-square": [
+      "list-bound",
+      "padded-sum",
+      "total-square"
+    ],
+    "norm-total": [
+      "path-apply",
+      "ranks-square"
+    ],
+    "zero-rank": [
+      "list-bound"
+    ],
+    "actual-coordinate": [
+      "path-apply",
+      "zero-rank"
+    ],
+    "entry-le": [],
+    "score-nonneg": [
+      "entry-le"
+    ],
+    "signal-cont": [
+      "coord-continuous",
+      "score-nonneg"
+    ],
+    "signal-injective": [
+      "score-nonneg"
+    ],
+    "total-nonneg": [],
+    "energy-ge": [],
+    "graph-signal": [
+      "actual-coordinate",
+      "energy-ge",
+      "norm-total",
+      "total-nonneg"
+    ],
+    "energy-step": [
+      "rank-same",
+      "rank-squared",
+      "same-order",
+      "total-join"
+    ],
+    "endpoints-mk": [],
+    "endpoints-inj": [
+      "endpoints-mk"
+    ],
+    "graph-insert": [
+      "endpoints-mk"
+    ],
+    "mass-sum": [
+      "endpoints-inj"
+    ],
+    "compress-delta": [],
+    "signal-step": [
+      "compress-delta",
+      "energy-ge",
+      "energy-step",
+      "graph-signal",
+      "total-nonneg"
+    ],
+    "sample-dist": [
+      "graph-insert",
+      "signal-step",
+      "total-nonneg"
+    ],
+    "drift": [
+      "mass-sum",
+      "sample-dist",
+      "total-nonneg"
+    ],
+    "in-pool": [],
+    "after-sum": [
+      "in-pool"
+    ],
+    "before-sum": [
+      "in-pool"
+    ],
+    "mean-diff": [
+      "after-sum",
+      "before-sum"
+    ],
+    "pool-pos": [],
+    "from-drift": [
+      "mean-diff",
+      "pool-pos"
+    ],
+    "remaining-edges": [],
+    "scale-cube": [
+      "rs-cube",
+      "rs-sq"
+    ],
+    "expectation-step": [
+      "drift",
+      "from-drift",
+      "remaining-edges",
+      "scale-cube"
+    ],
+    "telescope": [],
+    "layer-change": [
+      "expectation-step",
+      "telescope"
+    ],
+    "layer-limit": [
+      "layer-change"
+    ],
+    "graph-fiber": [
+      "in-pool",
+      "size-coordinates"
+    ],
+    "layer-mean": [
+      "card-graphs",
+      "graph-fiber"
+    ],
+    "fixed-integral": [
+      "layer-mean"
+    ],
+    "random-integral": [
+      "measurable-path"
+    ],
+    "expectation-layer": [
+      "atom",
+      "capacity",
+      "card-graphs",
+      "layer-mean"
+    ],
+    "mean-bound": [],
+    "large-gap": [],
+    "any-layer": [
+      "large-gap",
+      "layer-change",
+      "mean-bound"
+    ],
+    "absolute-deviation": [
+      "mean"
+    ],
+    "deviation-root": [
+      "absolute-deviation",
+      "near-avg",
+      "var-edges"
+    ],
+    "expectation-abs": [],
+    "distance-mean": [
+      "deviation-root"
+    ],
+    "graph-expectation": [
+      "any-layer",
+      "distance-mean",
+      "expectation-abs",
+      "expectation-layer"
+    ],
+    "integral-bound": [
+      "fixed-integral",
+      "graph-expectation",
+      "random-integral",
+      "signal-cont"
+    ],
+    "root-error": [
+      "rs-cube",
+      "rs-pos",
+      "rs-sq",
+      "rs-tendsto"
+    ],
+    "room-eventual": [
+      "rs-cube",
+      "rs-sq",
+      "rs-tendsto"
+    ],
+    "unit-eventual": [
+      "rs-pos",
+      "rs-tendsto"
+    ],
+    "integral-limit": [
+      "integral-bound",
+      "room-eventual",
+      "root-error",
+      "unit-eventual"
+    ],
+    "observe-cont": [
+      "signal-cont"
+    ],
+    "observe-unique": [
+      "separable",
+      "signal-cont",
+      "signal-injective"
+    ],
+    "match-by-tests": [
+      "observe-cont",
+      "observe-unique"
+    ],
+    "test-limit": [
+      "observe-cont"
+    ],
+    "same-limits": [
+      "match-by-tests",
+      "test-limit"
+    ],
+    "compare-models": [
+      "integral-limit"
+    ],
+    "eligible-models": [],
+    "hilbert-pair": [
+      "law-prob",
+      "layer-prob"
+    ],
+    "windows": [
+      "remaining-edges",
+      "room-eventual",
+      "rs-pos"
+    ],
+    "parameter-match": [
+      "near-avg",
+      "rs-cube",
+      "rs-sq",
+      "unit-eventual",
+      "windows"
+    ],
+    "joint-limits": [
+      "compare-models",
+      "hilbert-pair",
+      "same-limits",
+      "separable",
+      "sequence-map",
+      "transfer"
+    ],
+    "joint-subsequence": [
+      "eligible-models",
+      "joint-limits",
+      "subsequence"
+    ],
+    "metric-limit": [
+      "joint-subsequence",
+      "separable"
+    ],
+    "all-integrals": [
+      "joint-subsequence"
+    ],
+    "eventual-pair": [
+      "law-prob",
+      "layer-prob"
+    ],
+    "metric-actual": [
+      "eventual-pair",
+      "metric-limit",
+      "parameter-match"
+    ],
+    "subsequence-equivalence": [
+      "all-integrals"
+    ],
+    "half-parameter": [],
+    "critical-distance": [
+      "half-parameter",
+      "metric-actual"
+    ],
+    "canonical-window": [
+      "rs-pos"
+    ],
+    "universal-pair": [
+      "canonical-window",
+      "law-prob",
+      "parameter-match",
+      "sequence-map",
+      "shared-subsequence",
+      "subsequence-equivalence"
+    ]
+  }
+}

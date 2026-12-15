@@ -1,0 +1,3 @@
+{
+  "explicit": "by\n  have sp : 0 < s := by by_contra! h; simp [Nat.eq_zero_of_le_zero h] at hs; omega\n  have ep := partitions (n := 6*n) (by positivity)\n  unfold PartitionGrowth.p at ep\n  push_cast at ep\n  rw [exp_add, exp_add, exp_nat_mul, exp_log (by positivity)]\n  refine le_trans (b := (Fintype.card (∀ i : Fin s, Fin (base s (i.val+1))) : ℝ) *\n      (Fintype.card (6*n).Partition : ℝ)) ?_ ?_\n  · unfold countLists\n    exact_mod_cast Sharp732.encoded hn hs\n  · exact mul_le_mul (Sharp732.radix_exp sp) ep.le (by positivity) (by positivity)"
+}

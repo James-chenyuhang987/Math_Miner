@@ -1,0 +1,3 @@
+{
+  "below-constant": "by\n  let a := 1 / (lam - 1 - Real.log lam)\n  have lim := (tendsto_const_nhds (x := (1:ℝ))).sub (noncritical lam hp hne _ (sub_pos.mpr hA))\n  rw [sub_self] at lim\n  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds lim\n    (Eventually.of_forall fun n ↦ probability_nonneg _ _ _)\n  filter_upwards [eventually_gt_atTop (1 : ℕ)] with n hn\n  rw [← probability_not]\n  apply probability_mono\n  intro G h hc\n  have hlog := Real.log_pos (show (1:ℝ) < n by exact_mod_cast hn)\n  have bound := (div_le_iff₀ hlog).mpr h\n  change |secondOrder n G / Real.log n - a| < a - A at hc\n  linarith only [(abs_lt.mp hc).1, bound]"
+}

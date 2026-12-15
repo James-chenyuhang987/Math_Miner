@@ -1,0 +1,3 @@
+{
+  "radius": "by\n  let r := Nat.sqrt (2 * n) - 3\n  have h : 7 ≤ Nat.sqrt (2 * n) := Nat.le_sqrt.mpr (by omega)\n  have hr : 4 ≤ r := by unfold r; omega\n  have e : Nat.sqrt (2 * n) = r + 3 := by unfold r; omega\n  have hs := Nat.sqrt_le (2 * n)\n  rw [e] at hs\n  refine ⟨r, hr, by nlinarith, by nlinarith, ?_⟩\n  have hp := Nat.lt_succ_sqrt (2 * n)\n  rw [e, Nat.succ_eq_add_one, add_assoc, show (3 + 1 : ℕ) = 4 by rfl] at hp\n  rw [← Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2), Real.sqrt_lt' (by positivity), sq]\n  exact_mod_cast hp"
+}

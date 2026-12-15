@@ -1,0 +1,4 @@
+{
+  "disjoint-pairs": "by\n  intro x _ y _ h\n  apply Finset.disjoint_left.mpr\n  intro a hx hy\n  obtain ⟨h1,h2,hne⟩ := Finset.mem_offDiag.mp hx\n  obtain ⟨h3,h4,_⟩ := Finset.mem_offDiag.mp hy\n  apply hne\n  apply Subtype.ext\n  exact (Erdos211.line_pair_eq a.1.property.2 (Finset.mem_filter.mp h1).2\n    (Finset.mem_filter.mp h3).2 h).symm.trans\n    (Erdos211.line_pair_eq a.2.property.2 (Finset.mem_filter.mp h2).2\n    (Finset.mem_filter.mp h4).2 h)",
+  "excess-card": "by\n  rw [Finset.offDiag_card,excess]\n  generalize (incidenceSet L x).card = d\n  by_cases h : d ≤ 2\n  · rw [Nat.sub_eq_zero_of_le h]\n    simp\n  obtain ⟨a,ha⟩ := Nat.exists_eq_add_of_le (by omega : 2 ≤ d)\n  rw [ha,Nat.add_sub_cancel_left]\n  apply le_tsub_of_add_le_left\n  nlinarith"
+}

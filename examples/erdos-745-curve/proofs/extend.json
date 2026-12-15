@@ -1,0 +1,4 @@
+{
+  "extension-exists": "by\n  have he : ∀ᶠ i in atTop, atParam 2 (φ i) t (independent 2 (φ i) t) :=\n    (hφ.eventually_ge_atTop 1).mono fun _ hi ↦ index_param hi _\n  obtain ⟨ρ,ψ,hψ,hρ⟩ := extract (by norm_num) hφ tendsto_const_nhds he\n  have h' := tends_extends hφ hν hψ.tendsto_atTop tendsto_const_nhds (hψ.tendsto_atTop.eventually he) hρ\n  exact ⟨ρ,h',fun _ h ↦ extension_unique h h'⟩",
+  "extend-grid": "by\n  choose ρ hρ using fun t ↦ (extension_exists hφ hν t).exists\n  refine ⟨ρ,?_⟩\n  intro s hs x t hx μ hμ\n  refine tendsto_of_subseq_tendsto ?_\n  intro ψ hψ\n  obtain ⟨a,ξ,hξ,ha⟩ := extract (by norm_num) (hφ.comp (hs.comp hψ))\n    (hx.comp hψ) (μ := μ ∘ ψ) (hψ.eventually hμ)\n  have ht : extendsGrid ν t a := tends_extends hφ hν (hs.comp (hψ.comp hξ.tendsto_atTop))\n    (hx.comp (hψ.comp hξ.tendsto_atTop)) (hξ.tendsto_atTop.eventually (hψ.eventually hμ)) ha\n  have he : a = ρ t := extension_unique ht (hρ t)\n  exact ⟨ξ,he ▸ ha⟩"
+}

@@ -1,0 +1,95 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Sparse733.zero_family",
+    "Sparse733.full_family",
+    "Sparse733.compare_counts",
+    "Sparse733.bad_set",
+    "Sparse733.not_cheap",
+    "Sparse733.charge",
+    "Sparse733.scaled_rich",
+    "Sparse733.finite_bound",
+    "Sparse733.uniform_upper",
+    "Sparse733.sparse_limit",
+    "Sparse733.fixed_limit",
+    "Sparse733.sqrt_limit",
+    "Sparse733.criterion",
+    "Sparse733.concentration",
+    "Sparse733.alternative_iff"
+  ],
+  "solution_sha256": "28d96661680abd2250fe57184e62d91b91e55e09d10c638a9e73e5d4299d733d",
+  "challenge_sha256": "56388062c535331d9c9325a638aea87d9d1d94b3e9e9653ec368139e32c18737",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "371063c58880c172e7efc25f8a9d358f5e256070b0f01d7af81bfda532ce4146",
+  "target_contracts": {
+    "zero-family": {
+      "spec": "SparseTarget.noExceptions",
+      "scope": "exact"
+    },
+    "full-family": {
+      "spec": "SparseTarget.allExceptions",
+      "scope": "exact"
+    },
+    "compare-counts": {
+      "spec": "SparseTarget.bounds",
+      "scope": "exact"
+    },
+    "bad-set": {
+      "spec": "SparseTarget.exactSet",
+      "scope": "exact"
+    },
+    "not-cheap": {
+      "spec": "SparseTarget.rich",
+      "scope": "exact"
+    },
+    "charge": {
+      "spec": "SparseTarget.budget",
+      "scope": "exact"
+    },
+    "scaled-rich": {
+      "spec": "SparseTarget.dilation",
+      "scope": "exact"
+    },
+    "finite-bound": {
+      "spec": "SparseTarget.finite",
+      "scope": "exact"
+    },
+    "uniform-upper": {
+      "spec": "SparseTarget.uniform",
+      "scope": "exact"
+    },
+    "sparse-limit": {
+      "spec": "SparseTarget.growth",
+      "scope": "exact"
+    },
+    "fixed-limit": {
+      "spec": "SparseTarget.fixed",
+      "scope": "exact"
+    },
+    "sqrt-limit": {
+      "spec": "SparseTarget.squareRoot",
+      "scope": "exact"
+    },
+    "criterion": {
+      "spec": "SparseTarget.criterion",
+      "scope": "exact"
+    },
+    "concentration": {
+      "spec": "SparseTarget.concentration",
+      "scope": "exact"
+    },
+    "alternative-iff": {
+      "spec": "SparseTarget.alternative",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "f869128fa94c363833116f5f6c1a7cfa85337ad3d7e7b11b591530f62bc501cf",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

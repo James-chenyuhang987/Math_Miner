@@ -1,0 +1,1991 @@
+{
+  "version": 1,
+  "title": "Erdős #733 · 允许稀少例外点的列表增长常数",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://www.renyi.hu/~p_erdos/1981-16.pdf#page=12"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://www.renyi.hu/~p_erdos/1942-02.pdf#page=1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "对列表选择一个实现和一个例外点集合 E。",
+      "argument": "对于大直线，记 x 为线长，r 为线上的例外点数，s=x−r 为其余点数。正整数 d 在整次编码中固定。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "rich-lines",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "任意 k 富点直线族在 k²≤n 时满足 k³t≤2304n²，在 n≤k² 时满足 kt≤2304n。",
+      "argument": "复用 erdos-733 中的 Miner733.rich_lines。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bucket-card",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "每个兼容列表的第 i 桶重数不超过分段整数容量 cᵢ(2304,n)。",
+      "argument": "复用 erdos-733 中的 Miner733.bucket_card。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "profile-support",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "若有逐桶容量，则兼容列表有限，列表总数至多为相应组合数乘积。",
+      "argument": "复用 erdos-733 中的 Miner733.profile_support。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bucket-product",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "任意桶数 b 的组合数乘积 ≤ exp(D(A)√n)，A≥1。",
+      "argument": "复用 erdos-733 中的 Miner733.bucket_product。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "nat-card-capped-dyadic-multisets-le",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "所有受约束多重集的基数至多为 ∏ᵢ C(qᵢ+cᵢ,cᵢ)。",
+      "argument": "复用 erdos-733 中的 Miner733.natCard_cappedDyadicMultisets_le。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "encode-capped-dyadic-multiset-injective",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "任意受容量约束的多重集可单射到定长桶编码。",
+      "argument": "复用 erdos-733 中的 Miner733.encodeCappedDyadicMultiset_injective。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "finite-both",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "两种列表集合都有限，且 f(n)≤d(n)。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.finite_both。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "core-inj",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "给定 n 后，完整列表可从 M 唯一恢复。",
+      "argument": "复用 erdos-733-profile 中的 Profile733.core_inj。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "part-log-limit",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "log p(n)/√n→π√(2/3)。",
+      "argument": "复用 partition-growth 中的 PartitionGrowth.log_limit。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "part-one-le",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "任意自然数至少有一个分拆。",
+      "argument": "复用 partition-growth 中的 PartitionGrowth.one_le。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sandwich",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "每个 n 都有 1≤h(n)≤f(n)，且列表族有限。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.sandwich。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "evaluate",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "C√2=2π/√3。",
+      "argument": "复用 erdos-733-degree-two 中的 Square733.evaluate。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "value",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "受限列表的归一化对数极限为 2π/√3。",
+      "argument": "复用 erdos-733-degree-two 中的 Square733.value。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cover",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "无例外点的子族包含于允许 e 个例外点的族，后者包含于全部列表。",
+      "argument": "分别取空集和忘掉例外点集合。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "zero-family",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "H(n,0) 计数的列表族恰是第 31 批的受限列表族。",
+      "argument": "基数为零的有限集是空集。",
+      "proof_dependencies": [
+        "cover"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "full-family",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "statement": "允许 n 个例外点时得到全体列表。",
+      "argument": "取整个配置为例外集。",
+      "proof_dependencies": [
+        "cover"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "compare-counts",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "statement": "三个列表族均有限，且 1≤H(n,0)≤H(n,e)≤f(n)。",
+      "argument": "全体有限，最小子族非空。",
+      "proof_dependencies": [
+        "cover",
+        "finite-both",
+        "sandwich"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bad-set",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "允许的例外集合可以直接取为落在至少三条大直线上的配置点。",
+      "argument": "这些点须属于任意可行的 E，它们自己组成的集合又满足所有要求。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cut-count",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "每条直线有 x=s+r。",
+      "argument": "用 E 与其补集分割线上点。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "not-cheap",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "若 d(x−1)>(d+1)s，则 r≥2 且 x≤(d+1)r。",
+      "argument": "若 r≤1 就有 x−1≤s。另由严格不等式得到 (d+1)s<dx。",
+      "proof_dependencies": [
+        "cut-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "regular-sum",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "任意一组大直线的非例外点数之和至多 2n。",
+      "argument": "按点换序求和，每个非例外点至多被计算两次。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "divide-room",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "dt≤(d+1)2n 时 t≤R=2n+⌊2n/d⌋。",
+      "argument": "自然数中分离 2n，处理向下取整。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "charge",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          37,
+          37
+        ]
+      },
+      "statement": "第一类大直线满足 d(x−1)≤(d+1)s，其 x−1 之和至多 R。",
+      "argument": "逐线求和并应用非例外点的关联数上界。",
+      "proof_dependencies": [
+        "divide-room",
+        "regular-sum"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "save-partition",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          38,
+          38
+        ]
+      },
+      "statement": "第一类线长可用 R 的一份整数分拆无损保存。",
+      "argument": "所有 x−1 至少为 2，用 1 补齐。删去 1 后将每项加一。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "scale-le",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "若 q≤(d+1)k，则 k 的两段式关联界给出 q 的两段式界，系数 A=2304(d+1)³。",
+      "argument": "分别放大三次项和一次项。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cap-alternative",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "若 q³m≤Ae² 或 qm≤Ae，就有 m 不超过对应二进桶容量。",
+      "argument": "比较 q² 与 e，将任一成立的界转换为对应区间的界。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "scaled-rich",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "一组 m 条直线每条经过至少两个例外点且 q≤(d+1)r 时，q³m≤Ae² 或 qm≤Ae。",
+      "argument": "非空时取最小 r 作为富点阈值 k，把 Szemerédi–Trotter 界用于 E。空集直接成立。",
+      "proof_dependencies": [
+        "rich-lines",
+        "scale-le"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "expensive-cap",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "第二类大直线在每个二进桶中的条数都不超过用 e 计算的容量。",
+      "argument": "桶下端为 q。对桶内原始大小 x 有 q≤x≤(d+1)r。",
+      "proof_dependencies": [
+        "bucket-card",
+        "cap-alternative",
+        "not-cheap",
+        "scaled-rich"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "save-bins",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "第二类大直线的原始大小多重集属于带容量限制的二进桶空间。",
+      "argument": "支持范围由 n 决定，容量由 e 决定。",
+      "proof_dependencies": [
+        "expensive-cap",
+        "profile-support"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cut-core",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          50,
+          50
+        ]
+      },
+      "statement": "去掉全部 2 后的大小多重集，等于两类大直线大小多重集之和。",
+      "argument": "在映射到线长之前按直线分类，因此保留了每个长度的重数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "package",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "statement": "每个列表有一对编码，能恢复去掉 2 后的多重集。",
+      "argument": "选择一种实现，用分拆保存第一类，用二进桶保存第二类。",
+      "proof_dependencies": [
+        "charge",
+        "cut-core",
+        "save-bins",
+        "save-partition"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "card-codes",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          52,
+          52
+        ]
+      },
+      "statement": "H(n,e) 至多为两种编码空间的基数之积。",
+      "argument": "用点对数恢复 2 的重数，推出所选编码为单射。",
+      "proof_dependencies": [
+        "core-inj",
+        "cover",
+        "encode-capped-dyadic-multiset-injective",
+        "package"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bin-size",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          53,
+          53
+        ]
+      },
+      "statement": "第二类的编码空间大小至多 exp(D(A)√e)。",
+      "argument": "直接用已有的二进桶乘积估计，即使 n 与 e 不同也成立。",
+      "proof_dependencies": [
+        "bucket-product",
+        "nat-card-capped-dyadic-multisets-le"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "finite-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          54,
+          54
+        ]
+      },
+      "statement": "对任意 d≥1，H(n,e)≤p(R) exp(D(A)√e)。",
+      "argument": "相乘并转为实数。",
+      "proof_dependencies": [
+        "bin-size",
+        "card-codes"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "room-upper",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          58,
+          58
+        ]
+      },
+      "statement": "R≤(2+2/d)n。",
+      "argument": "去掉向下取整。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "money-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          59,
+          59
+        ]
+      },
+      "statement": "正点数时，log p(R)/√n 不超过 log p(R)/√R 乘 √(2+2/d)。",
+      "argument": "分子非负，使用 R 的线性上界。",
+      "proof_dependencies": [
+        "part-one-le",
+        "room-upper"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "edge-tendsto",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          60,
+          60
+        ]
+      },
+      "statement": "K(d)=π√(2/3)√(2+2/d) 随 d 增大趋于 K。",
+      "argument": "用平方根连续性和第 31 批的常数化简。",
+      "proof_dependencies": [
+        "evaluate"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "money-eventually",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          61,
+          61
+        ]
+      },
+      "statement": "固定 d 后，log p(R)/√n 最终小于任意严格大于 K(d) 的数。",
+      "argument": "R≥n 趋于无穷，用分拆渐近式。",
+      "proof_dependencies": [
+        "money-bound",
+        "part-log-limit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rate-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          62,
+          62
+        ]
+      },
+      "statement": "log H(n,e)/√n ≤ log p(R)/√n + D(A)√(e/n)。",
+      "argument": "检查对数正参数，再用乘积与平方根商公式。",
+      "proof_dependencies": [
+        "compare-counts",
+        "finite-bound",
+        "part-one-le"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "small-error",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          63,
+          63
+        ]
+      },
+      "statement": "固定 D 后，D√t 在 t≥0 充分小时小于任意正容差。",
+      "argument": "在零点使用连续性。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "uniform-upper",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          64,
+          64
+        ]
+      },
+      "statement": "对任意 a>K，存在 δ>0，使充分大的 n 和所有 e<δn 都有 log H(n,e)/√n<a。",
+      "argument": "先取固定 d 使 K(d)<a，给分拆项留一半余量，再取足够小的 δ 控制第二项。",
+      "proof_dependencies": [
+        "edge-tendsto",
+        "money-eventually",
+        "rate-bound",
+        "small-error"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sparse-limit",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          65,
+          65
+        ]
+      },
+      "statement": "若 e(n)/n→0 则 log H(n,e(n))/√n→K。",
+      "argument": "用零例外子族给出下界，统一上界给出上极限。",
+      "proof_dependencies": [
+        "compare-counts",
+        "sandwich",
+        "uniform-upper",
+        "value"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fixed-limit",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          66,
+          66
+        ]
+      },
+      "statement": "例外点数量上限固定时常数也为 K。",
+      "argument": "固定自然数除以 n 趋于零。",
+      "proof_dependencies": [
+        "sparse-limit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sqrt-fraction",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          67,
+          67
+        ]
+      },
+      "statement": "⌊√n⌋/n→0。",
+      "argument": "在正整数上用 1/√n 夹逼。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sqrt-limit",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          68,
+          68
+        ]
+      },
+      "statement": "允许 ⌊√n⌋ 个例外点时常数仍为 K。",
+      "argument": "将平方根上限代入一般结论。",
+      "proof_dependencies": [
+        "sparse-limit",
+        "sqrt-fraction"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "criterion",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          69,
+          69
+        ]
+      },
+      "statement": "若存在 e(n)=o(n) 使充分大时每个列表都有满足该上限的实现，则全体归一化对数也趋于 K。",
+      "argument": "此时两族最终相等，假设本身没有证明。",
+      "proof_dependencies": [
+        "cover",
+        "sparse-limit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "floor-upper",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          73,
+          73
+        ]
+      },
+      "statement": "可取 δ>0 使 e=⌊δn⌋ 的上界最终严格小于给定的 a>K。",
+      "argument": "将统一上界中的 δ 减半以满足严格不等号。",
+      "proof_dependencies": [
+        "uniform-upper"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "proportion",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          74,
+          74
+        ]
+      },
+      "statement": "若受限族的归一化对数小于 a，而全部的至少为 b，则二者比例小于 exp(−(b−a)√n)。",
+      "argument": "在 n>0 时两项均可取对数。",
+      "proof_dependencies": [
+        "compare-counts"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "concentration",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          75,
+          75
+        ]
+      },
+      "statement": "给定 b>K，存在 δ,c>0，使充分大且全体归一化对数至少为 b 的 n 上，H(n,⌊δn⌋)/f(n)<exp(−c√n)。",
+      "argument": "取 K<a<b，令 c=b−a。",
+      "proof_dependencies": [
+        "floor-upper",
+        "proportion"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "often-large",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          76,
+          76
+        ]
+      },
+      "statement": "若全体归一化对数不趋于 K，则某个 b>K 被无穷多次达到或超过。",
+      "argument": "下界由无例外子族保证，反设可得收敛。",
+      "proof_dependencies": [
+        "sandwich",
+        "value"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "dichotomy",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          77,
+          77
+        ]
+      },
+      "statement": "全体归一化对数趋于 K，或存在固定 δ,c>0 使上述比例界无穷多次成立。",
+      "argument": "在达到 b 的无穷多个点数上应用比例估计。",
+      "proof_dependencies": [
+        "concentration",
+        "often-large"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "uniform-lower",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          78,
+          78
+        ]
+      },
+      "statement": "若全体归一化对数趋于 K，则对每个 c>0，最终对一切 e 有 H(n,e)/f(n)>exp(−c√n)。",
+      "argument": "零例外子族与全体归一化对数之差趋于零，比例对所有 e 有同一下界。",
+      "proof_dependencies": [
+        "compare-counts",
+        "sandwich",
+        "value"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "alternative-iff",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          79,
+          79
+        ]
+      },
+      "statement": "不趋于 K 当且仅当某个固定线性例外上限下的比例在无穷多点数上以严格正的归一化指数衰减。",
+      "argument": "合并两个方向。此等价式没有判定哪一侧成立。",
+      "proof_dependencies": [
+        "dichotomy",
+        "uniform-lower"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "zero-family",
+    "full-family",
+    "compare-counts",
+    "bad-set",
+    "not-cheap",
+    "charge",
+    "scaled-rich",
+    "finite-bound",
+    "uniform-upper",
+    "sparse-limit",
+    "fixed-limit",
+    "sqrt-limit",
+    "criterion",
+    "concentration",
+    "alternative-iff"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "modules": [
+      "Miner733.Drawings",
+      "Miner733.Profiles",
+      "Miner733.Estimates"
+    ],
+    "module_license": "LICENSE.upstream",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Filter Set EuclideanGeometry Erdos733 Erdos211 Miner733 Lower733 Profile733 Pencil733 Cross733 Square733 Sparse733\nopen scoped Topology Classical",
+    "verified_modules": {
+      "PriorUpper": {
+        "case": "erdos-733",
+        "declarations": [
+          "all-rich-lines",
+          "erdos-733"
+        ],
+        "solution_sha256": "c90d622092f4faece8936a341ee6c175e32f128ad363c7177bb54f96d187b414",
+        "sha256": "9004d39befaa886ace5363da6256b37b5eb5099ff3eb6fc7f5becaa3c1cde5ba"
+      },
+      "PriorLower": {
+        "case": "erdos-733-lower",
+        "declarations": [
+          "extend",
+          "recover",
+          "one-le",
+          "finite-both",
+          "envelope",
+          "rate-lower"
+        ],
+        "solution_sha256": "7114bee7a25543aa076830ff988bb40193c943b16d923c0cc434b74ba0b82537",
+        "sha256": "aadbf831aa5f3ecb5075cb2e575b4f1766ba47f2a112eeffa8e875242296c37a"
+      },
+      "PriorGrowth": {
+        "case": "partition-growth",
+        "declarations": [
+          "log-limit",
+          "one-le"
+        ],
+        "solution_sha256": "2c190f475de3e2af1a4e10a977578200f479be187dfb0a30cd980830108b4ae5",
+        "sha256": "eb3ce00f4f430aa52870e8fb47f772f874eb4f68ad04227d20ffec1c9421e461"
+      },
+      "PriorProfile": {
+        "case": "erdos-733-profile",
+        "declarations": [
+          "core-inj",
+          "limit-interval",
+          "bound"
+        ],
+        "solution_sha256": "1cf0f4643c46f870e1d8bcbfb8ec86350cadc8245b24fd20eecac52d4fec8ade",
+        "sha256": "624fb357c7b11a50116d82f22981b638df4c162b00354bc63cfa842fb99d5e46"
+      },
+      "PriorPencil": {
+        "case": "erdos-733-pencil",
+        "declarations": [
+          "pencil-limit",
+          "encode-inj",
+          "fresh-ray",
+          "add-ray",
+          "log-ratio-eq"
+        ],
+        "solution_sha256": "471ab3b98103c08b9474a35c1a0c3d3ac0fab07e905f8648b1ba85a278f06ef2",
+        "sha256": "e7c4577fa83e8e827d27e4e70c01c4e6f8886414c4f27d1a81f9867347999414"
+      },
+      "PriorCross": {
+        "case": "erdos-733-crossings",
+        "declarations": [
+          "pair-count",
+          "upper",
+          "sandwich",
+          "pad"
+        ],
+        "solution_sha256": "404a9bd0148d1e16a9730719516e46f47877ff8dbd4f5d20087061a43f357ee0",
+        "sha256": "5841b32c3093fce558b61df0fa29930b23918546eb39d355f2859faa1d535e1d"
+      },
+      "PriorSquare": {
+        "case": "erdos-733-degree-two",
+        "declarations": [
+          "value",
+          "value-bound"
+        ],
+        "solution_sha256": "9e8f0034775131cc4b29f8a8060e03bda338d97374bf2770dc906758d249facb",
+        "sha256": "437d06467e00a9b07f718ab059fcc9746626ebcbd3679f9291355e88a9927142"
+      }
+    },
+    "shared_modules": {
+      "Miner733.Drawings": "erdos-733",
+      "Miner733.Profiles": "erdos-733",
+      "Miner733.Estimates": "erdos-733"
+    },
+    "declarations": [
+      {
+        "id": "rich-lines",
+        "name": "Sparse733.use_rich_lines",
+        "signature": "(P : Finset Point) (L : Finset Line) (k : ℕ)\n    (hk : 2 ≤ k) (hl : ∀ l ∈ L, k ≤ lineCount P l) :\n    (k ^ 2 ≤ P.card → k ^ 3 * L.card ≤ 2304 * P.card ^ 2) ∧\n    (P.card ≤ k ^ 2 → k * L.card ≤ 2304 * P.card)",
+        "coverage": "reuse",
+        "reuse_from": "Miner733.rich_lines",
+        "term": "Miner733.rich_lines P L k hk hl",
+        "references": [
+          "erdos-733/rich-lines"
+        ],
+        "node": "rich-lines"
+      },
+      {
+        "id": "bucket-card",
+        "name": "Sparse733.use_bucket_card",
+        "signature": "(P : Finset Point) (L : Finset Line) (i : ℕ) :\n    (dyadicBucket i (lineSizeSequence P L : Multiset ℕ)).card =\n      (L.filter fun l => InDyadicBucket i (lineCount P l)).card",
+        "coverage": "reuse",
+        "reuse_from": "Miner733.bucket_card",
+        "term": "Miner733.bucket_card P L i",
+        "references": [
+          "erdos-733/bucket-card"
+        ],
+        "node": "bucket-card"
+      },
+      {
+        "id": "profile-support",
+        "name": "Sparse733.use_profile_support",
+        "signature": "{n : ℕ} {X : List ℕ} (h : LineCompatible n X) :\n    SupportedInDyadicBuckets n.log2 (X : Multiset ℕ)",
+        "coverage": "reuse",
+        "reuse_from": "Miner733.profile_support",
+        "term": "Miner733.profile_support h",
+        "references": [
+          "erdos-733/profile-support"
+        ],
+        "node": "profile-support"
+      },
+      {
+        "id": "bucket-product",
+        "name": "Sparse733.use_bucket_product",
+        "signature": "(A b n : ℕ) (hA : 1 ≤ A) :\n    ((∏ i : Fin b, (dyadicScale i + dyadicAnalyticCap A n i).choose\n        (dyadicAnalyticCap A n i) : ℕ) : ℝ) ≤\n      Real.exp (dyadicAnalyticConstant A * Real.sqrt n)",
+        "coverage": "reuse",
+        "reuse_from": "Miner733.bucket_product",
+        "term": "Miner733.bucket_product A b n hA",
+        "references": [
+          "erdos-733/bucket-product"
+        ],
+        "node": "bucket-product"
+      },
+      {
+        "id": "nat-card-capped-dyadic-multisets-le",
+        "name": "Sparse733.use_natCard_cappedDyadicMultisets_le",
+        "signature": "(b : ℕ) (cap : Fin b → ℕ) :\n    Nat.card (CappedDyadicMultisets b cap) ≤\n      ∏ i : Fin b, (dyadicScale i + cap i).choose (cap i)",
+        "coverage": "reuse",
+        "reuse_from": "Miner733.natCard_cappedDyadicMultisets_le",
+        "term": "Miner733.natCard_cappedDyadicMultisets_le b cap",
+        "references": [
+          "erdos-733/nat-card-capped-dyadic-multisets-le"
+        ],
+        "node": "nat-card-capped-dyadic-multisets-le"
+      },
+      {
+        "id": "encode-capped-dyadic-multiset-injective",
+        "name": "Sparse733.use_encodeCappedDyadicMultiset_injective",
+        "signature": "{b : ℕ} {cap : Fin b → ℕ} :\n    Function.Injective (encodeCappedDyadicMultiset (b := b) (cap := cap))",
+        "coverage": "reuse",
+        "reuse_from": "Miner733.encodeCappedDyadicMultiset_injective",
+        "term": "Miner733.encodeCappedDyadicMultiset_injective (b := b) (cap := cap)",
+        "references": [
+          "erdos-733/encode-capped-dyadic-multiset-injective"
+        ],
+        "node": "encode-capped-dyadic-multiset-injective"
+      },
+      {
+        "id": "finite-both",
+        "name": "Sparse733.use_finite_both",
+        "signature": "(n : ℕ) :\n    (allLinesSequences n).Finite ∧ (compatibleSequences n).Finite ∧\n      (allLinesSequences n).ncard ≤ (compatibleSequences n).ncard",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.finite_both",
+        "term": "Lower733.finite_both n",
+        "references": [
+          "erdos-733-lower/finite-both"
+        ],
+        "node": "finite-both"
+      },
+      {
+        "id": "core-inj",
+        "name": "Sparse733.use_core_inj",
+        "signature": "(n : ℕ) : Set.InjOn core (allLinesSequences n)",
+        "coverage": "reuse",
+        "reuse_from": "Profile733.core_inj",
+        "term": "Profile733.core_inj n",
+        "references": [
+          "erdos-733-profile/core-inj"
+        ],
+        "node": "core-inj"
+      },
+      {
+        "id": "part-log-limit",
+        "name": "Sparse733.use_part_log_limit",
+        "signature": ":\n    Tendsto (fun n : ℕ => Real.log (PartitionGrowth.p n) / Real.sqrt n) atTop\n      (𝓝 (Real.pi * Real.sqrt (2 / 3)))",
+        "coverage": "reuse",
+        "reuse_from": "PartitionGrowth.log_limit",
+        "term": "PartitionGrowth.log_limit",
+        "references": [
+          "partition-growth/log-limit"
+        ],
+        "node": "part-log-limit"
+      },
+      {
+        "id": "part-one-le",
+        "name": "Sparse733.use_part_one_le",
+        "signature": "(n : ℕ) : 1 ≤ PartitionGrowth.p n",
+        "coverage": "reuse",
+        "reuse_from": "PartitionGrowth.one_le",
+        "term": "PartitionGrowth.one_le n",
+        "references": [
+          "partition-growth/one-le"
+        ],
+        "node": "part-one-le"
+      },
+      {
+        "id": "sandwich",
+        "name": "Sparse733.use_sandwich",
+        "signature": "(n : ℕ) :\n    (boundedLists n).Finite ∧ 1 ≤ g n ∧ g n ≤ f n",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.sandwich",
+        "term": "Cross733.sandwich n",
+        "references": [
+          "erdos-733-crossings/sandwich"
+        ],
+        "node": "sandwich"
+      },
+      {
+        "id": "evaluate",
+        "name": "Sparse733.use_evaluate",
+        "signature": ": constant * Real.sqrt 2 = 2 * Real.pi / Real.sqrt 3",
+        "coverage": "reuse",
+        "reuse_from": "Square733.evaluate",
+        "term": "Square733.evaluate",
+        "references": [
+          "erdos-733-degree-two/evaluate"
+        ],
+        "node": "evaluate"
+      },
+      {
+        "id": "value",
+        "name": "Sparse733.use_value",
+        "signature": ":\n    Tendsto (fun n : ℕ => Real.log (boundedLists n).ncard / Real.sqrt n)\n      atTop (𝓝 (2 * Real.pi / Real.sqrt 3))",
+        "coverage": "reuse",
+        "reuse_from": "Square733.value",
+        "term": "Square733.value",
+        "references": [
+          "erdos-733-degree-two/value"
+        ],
+        "node": "value"
+      },
+      {
+        "id": "cover",
+        "name": "Sparse733.cover",
+        "signature": "(n e : ℕ) :\n    boundedLists n ⊆ rare n e ∧ rare n e ⊆ allLinesSequences n",
+        "coverage": "new",
+        "node": "cover"
+      },
+      {
+        "id": "zero-family",
+        "name": "Sparse733.zero_family",
+        "signature": "(n : ℕ) : rare n 0 = boundedLists n",
+        "coverage": "new",
+        "node": "zero-family",
+        "requires": [
+          "cover"
+        ]
+      },
+      {
+        "id": "full-family",
+        "name": "Sparse733.full_family",
+        "signature": "(n : ℕ) : rare n n = allLinesSequences n",
+        "coverage": "new",
+        "node": "full-family",
+        "requires": [
+          "cover"
+        ]
+      },
+      {
+        "id": "compare-counts",
+        "name": "Sparse733.compare_counts",
+        "signature": "(n e : ℕ) :\n    (rare n e).Finite ∧ 1 ≤ countLists n e ∧ g n ≤ countLists n e ∧ countLists n e ≤ f n",
+        "coverage": "new",
+        "node": "compare-counts",
+        "requires": [
+          "cover",
+          "finite-both",
+          "sandwich"
+        ]
+      },
+      {
+        "id": "cut-count",
+        "name": "Sparse733.cut_count",
+        "signature": "{P E : Finset Point} (he : E ⊆ P) (l : Line) :\n    lineCount (P \\ E) l + lineCount E l = lineCount P l",
+        "coverage": "bridge",
+        "node": "cut-count",
+        "references": [
+          "Finset.card_sdiff_add_card_eq_card"
+        ]
+      },
+      {
+        "id": "not-cheap",
+        "name": "Sparse733.not_cheap",
+        "signature": "{P E : Finset Point} {d : ℕ} {l : Line}\n    (he : E ⊆ P) (h : ¬cheap P E d l) :\n    2 ≤ lineCount E l ∧ lineCount P l ≤ (d+1)*lineCount E l",
+        "coverage": "new",
+        "node": "not-cheap",
+        "requires": [
+          "cut-count"
+        ]
+      },
+      {
+        "id": "regular-sum",
+        "name": "Sparse733.regular_sum",
+        "signature": "{P E : Finset Point} {A : Finset Line}\n    (hc : ∀ x ∈ P \\ E, degreeTwo P x) (ha : ∀ l ∈ A, 3 ≤ lineCount P l) :\n    ∑ l ∈ A, lineCount (P \\ E) l ≤ 2 * P.card",
+        "coverage": "new",
+        "node": "regular-sum"
+      },
+      {
+        "id": "divide-room",
+        "name": "Sparse733.divide_room",
+        "signature": "{t n d : ℕ} (hd : 0 < d) (ht : d*t ≤ (d+1)*(2*n)) :\n    t ≤ room n d",
+        "coverage": "bridge",
+        "node": "divide-room",
+        "references": [
+          "Nat.le_div_iff_mul_le"
+        ]
+      },
+      {
+        "id": "charge",
+        "name": "Sparse733.charge",
+        "signature": "{P E : Finset Point} {A : Finset Line} {d : ℕ} (hd : 0 < d)\n    (hc : ∀ x ∈ P \\ E, degreeTwo P x) (ha : ∀ l ∈ A, 3 ≤ lineCount P l)\n    (hk : ∀ l ∈ A, cheap P E d l) :\n    ((lineSizeMultiset P A).map Nat.pred).sum ≤ room P.card d",
+        "coverage": "new",
+        "node": "charge",
+        "requires": [
+          "divide-room",
+          "regular-sum"
+        ]
+      },
+      {
+        "id": "save-partition",
+        "name": "Sparse733.save_partition",
+        "signature": "{M : Multiset ℕ} {N : ℕ} (hm : ∀ j ∈ M, 3 ≤ j)\n    (he : (M.map Nat.pred).sum ≤ N) : ∃ a : N.Partition, decode N a = M",
+        "coverage": "new",
+        "node": "save-partition"
+      },
+      {
+        "id": "scale-le",
+        "name": "Sparse733.scale_le",
+        "signature": "{d k q e m : ℕ} (hs : q ≤ (d+1)*k)\n    (hb : k^3*m ≤ 2304*e^2 ∨ k*m ≤ 2304*e) :\n    q^3*m ≤ factor d*e^2 ∨ q*m ≤ factor d*e",
+        "coverage": "new",
+        "node": "scale-le"
+      },
+      {
+        "id": "cap-alternative",
+        "name": "Sparse733.cap_alternative",
+        "signature": "{e A m i : ℕ}\n    (h : dyadicScale i ^ 3 * m ≤ A*e^2 ∨ dyadicScale i * m ≤ A*e) :\n    m ≤ dyadicAnalyticCap A e i",
+        "coverage": "new",
+        "node": "cap-alternative"
+      },
+      {
+        "id": "scaled-rich",
+        "name": "Sparse733.scaled_rich",
+        "signature": "{E : Finset Point} {R : Finset Line} {e d q : ℕ}\n    (he : E.card ≤ e)\n    (hr : ∀ l ∈ R, 2 ≤ lineCount E l ∧ q ≤ (d+1)*lineCount E l) :\n    q^3*R.card ≤ factor d*e^2 ∨ q*R.card ≤ factor d*e",
+        "coverage": "new",
+        "node": "scaled-rich",
+        "requires": [
+          "rich-lines",
+          "scale-le"
+        ]
+      },
+      {
+        "id": "expensive-cap",
+        "name": "Sparse733.expensive_cap",
+        "signature": "{P E : Finset Point} {B : Finset Line} {e d : ℕ}\n    (he : E ⊆ P) (hs : E.card ≤ e) (hb : ∀ l ∈ B, ¬cheap P E d l) (i : ℕ) :\n    (dyadicBucket i (lineSizeMultiset P B)).card ≤ dyadicAnalyticCap (factor d) e i",
+        "coverage": "new",
+        "node": "expensive-cap",
+        "requires": [
+          "bucket-card",
+          "cap-alternative",
+          "not-cheap",
+          "scaled-rich"
+        ]
+      },
+      {
+        "id": "save-bins",
+        "name": "Sparse733.save_bins",
+        "signature": "{P E : Finset Point} {B : Finset Line} {e d : ℕ}\n    (he : E ⊆ P) (hs : E.card ≤ e) (ha : ∀ l ∈ B, 3 ≤ lineCount P l)\n    (hb : ∀ l ∈ B, ¬cheap P E d l) :\n    ∃ b : Bin P.card e d, b.val = lineSizeMultiset P B",
+        "coverage": "new",
+        "node": "save-bins",
+        "requires": [
+          "expensive-cap",
+          "profile-support"
+        ]
+      },
+      {
+        "id": "cut-core",
+        "name": "Sparse733.cut_core",
+        "signature": "{P : Finset Point} {L : Finset Line} (r : Line → Prop) :\n    let R := L.filter (fun l => 3 ≤ lineCount P l)\n    core (lineSizeSequence P L) = lineSizeMultiset P (R.filter r) +\n      lineSizeMultiset P (R.filter (fun l => ¬r l))",
+        "coverage": "new",
+        "node": "cut-core"
+      },
+      {
+        "id": "package",
+        "name": "Sparse733.package",
+        "signature": "{n e d : ℕ} {X : List ℕ} (hd : 0 < d) (hx : X ∈ rare n e) :\n    ∃ w : (room n d).Partition × Bin n e d,\n      core X = decode (room n d) w.1 + w.2.val",
+        "coverage": "new",
+        "node": "package",
+        "requires": [
+          "charge",
+          "cut-core",
+          "save-bins",
+          "save-partition"
+        ]
+      },
+      {
+        "id": "card-codes",
+        "name": "Sparse733.card_codes",
+        "signature": "{n e d : ℕ} (hd : 0 < d) :\n    countLists n e ≤ Fintype.card (room n d).Partition * Nat.card (Bin n e d)",
+        "coverage": "new",
+        "node": "card-codes",
+        "requires": [
+          "core-inj",
+          "cover",
+          "encode-capped-dyadic-multiset-injective",
+          "package"
+        ]
+      },
+      {
+        "id": "bin-size",
+        "name": "Sparse733.bin_size",
+        "signature": "(n e d : ℕ) :\n    (Nat.card (Bin n e d) : ℝ) ≤ Real.exp (dyadicAnalyticConstant (factor d) * Real.sqrt e)",
+        "coverage": "new",
+        "node": "bin-size",
+        "requires": [
+          "bucket-product",
+          "nat-card-capped-dyadic-multisets-le"
+        ]
+      },
+      {
+        "id": "finite-bound",
+        "name": "Sparse733.finite_bound",
+        "signature": "{n e d : ℕ} (hd : 0 < d) :\n    (countLists n e : ℝ) ≤ PartitionGrowth.p (room n d) *\n      Real.exp (dyadicAnalyticConstant (factor d) * Real.sqrt e)",
+        "coverage": "new",
+        "node": "finite-bound",
+        "requires": [
+          "bin-size",
+          "card-codes"
+        ]
+      },
+      {
+        "id": "room-upper",
+        "name": "Sparse733.room_upper",
+        "signature": "{d : ℕ} (hd : 0 < d) (n : ℕ) :\n    (room n d : ℝ) ≤ (2+2/(d : ℝ))*n",
+        "coverage": "bridge",
+        "node": "room-upper",
+        "references": [
+          "Nat.div_mul_le_self"
+        ]
+      },
+      {
+        "id": "money-bound",
+        "name": "Sparse733.money_bound",
+        "signature": "{n d : ℕ} (hn : 0 < n) (hd : 0 < d) :\n    Real.log (PartitionGrowth.p (room n d)) / Real.sqrt n ≤\n    Real.log (PartitionGrowth.p (room n d)) / Real.sqrt (room n d) *\n      Real.sqrt (2 + 2 / (d : ℝ))",
+        "coverage": "new",
+        "node": "money-bound",
+        "requires": [
+          "part-one-le",
+          "room-upper"
+        ]
+      },
+      {
+        "id": "edge-tendsto",
+        "name": "Sparse733.edge_tendsto",
+        "signature": ":\n    Tendsto edgeLimit atTop (𝓝 (2 * Real.pi / Real.sqrt 3))",
+        "coverage": "new",
+        "node": "edge-tendsto",
+        "requires": [
+          "evaluate"
+        ]
+      },
+      {
+        "id": "money-eventually",
+        "name": "Sparse733.money_eventually",
+        "signature": "{d : ℕ} (hd : 0 < d) {a : ℝ} (ha : edgeLimit d < a) :\n    ∀ᶠ n : ℕ in atTop, Real.log (PartitionGrowth.p (room n d)) / Real.sqrt n < a",
+        "coverage": "new",
+        "node": "money-eventually",
+        "requires": [
+          "money-bound",
+          "part-log-limit"
+        ]
+      },
+      {
+        "id": "rate-bound",
+        "name": "Sparse733.rate_bound",
+        "signature": "{n e d : ℕ} (hd : 0 < d) :\n    Real.log (countLists n e) / Real.sqrt n ≤\n    Real.log (PartitionGrowth.p (room n d)) / Real.sqrt n +\n      dyadicAnalyticConstant (factor d) * Real.sqrt ((e : ℝ) / n)",
+        "coverage": "new",
+        "node": "rate-bound",
+        "requires": [
+          "compare-counts",
+          "finite-bound",
+          "part-one-le"
+        ]
+      },
+      {
+        "id": "small-error",
+        "name": "Sparse733.small_error",
+        "signature": "(D : ℝ) {x : ℝ} (hx : 0 < x) :\n    ∃ δ : ℝ, 0 < δ ∧ ∀ t : ℝ, 0 ≤ t → t < δ → D * Real.sqrt t < x",
+        "coverage": "bridge",
+        "node": "small-error",
+        "references": [
+          "Real.continuous_sqrt"
+        ]
+      },
+      {
+        "id": "uniform-upper",
+        "name": "Sparse733.uniform_upper",
+        "signature": "{a : ℝ} (ha : 2 * Real.pi / Real.sqrt 3 < a) :\n    ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ n : ℕ in atTop, ∀ e : ℕ, (e : ℝ) < δ*n →\n      Real.log (countLists n e) / Real.sqrt n < a",
+        "coverage": "new",
+        "node": "uniform-upper",
+        "requires": [
+          "edge-tendsto",
+          "money-eventually",
+          "rate-bound",
+          "small-error"
+        ]
+      },
+      {
+        "id": "sparse-limit",
+        "name": "Sparse733.sparse_limit",
+        "signature": "{e : ℕ → ℕ}\n    (he : Tendsto (fun n : ℕ => (e n : ℝ) / n) atTop (𝓝 0)) :\n    Tendsto (sparseRate e) atTop (𝓝 (2 * Real.pi / Real.sqrt 3))",
+        "coverage": "new",
+        "node": "sparse-limit",
+        "requires": [
+          "compare-counts",
+          "sandwich",
+          "uniform-upper",
+          "value"
+        ]
+      },
+      {
+        "id": "fixed-limit",
+        "name": "Sparse733.fixed_limit",
+        "signature": "(e : ℕ) :\n    Tendsto (fun n : ℕ => Real.log (countLists n e) / Real.sqrt n)\n      atTop (𝓝 (2 * Real.pi / Real.sqrt 3))",
+        "coverage": "new",
+        "node": "fixed-limit",
+        "requires": [
+          "sparse-limit"
+        ]
+      },
+      {
+        "id": "criterion",
+        "name": "Sparse733.criterion",
+        "signature": "{e : ℕ → ℕ}\n    (he : Tendsto (fun n : ℕ => (e n : ℝ) / n) atTop (𝓝 0))\n    (hf : ∀ᶠ n in atTop, allLinesSequences n ⊆ rare n (e n)) :\n    Tendsto rate atTop (𝓝 (2 * Real.pi / Real.sqrt 3))",
+        "coverage": "new",
+        "node": "criterion",
+        "requires": [
+          "cover",
+          "sparse-limit"
+        ]
+      },
+      {
+        "id": "floor-upper",
+        "name": "Sparse733.floor_upper",
+        "signature": "{a : ℝ} (ha : 2 * Real.pi / Real.sqrt 3 < a) :\n    ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ n : ℕ in atTop,\n      Real.log (countLists n ⌊δ*n⌋₊) / Real.sqrt n < a",
+        "coverage": "new",
+        "node": "floor-upper",
+        "requires": [
+          "uniform-upper"
+        ]
+      },
+      {
+        "id": "proportion",
+        "name": "Sparse733.proportion",
+        "signature": "{n e : ℕ} {a b : ℝ} (hn : 0 < n)\n    (ha : Real.log (countLists n e) / Real.sqrt n < a) (hb : b ≤ rate n) :\n    (countLists n e : ℝ) / f n < Real.exp (-(b-a)*Real.sqrt n)",
+        "coverage": "new",
+        "node": "proportion",
+        "requires": [
+          "compare-counts"
+        ]
+      },
+      {
+        "id": "concentration",
+        "name": "Sparse733.concentration",
+        "signature": "{b : ℝ} (hb : 2 * Real.pi / Real.sqrt 3 < b) :\n    ∃ δ c : ℝ, 0 < δ ∧ 0 < c ∧ ∀ᶠ n : ℕ in atTop, b ≤ rate n →\n      (countLists n ⌊δ*n⌋₊ : ℝ) / f n < Real.exp (-c * Real.sqrt n)",
+        "coverage": "new",
+        "node": "concentration",
+        "requires": [
+          "floor-upper",
+          "proportion"
+        ]
+      },
+      {
+        "id": "often-large",
+        "name": "Sparse733.often_large",
+        "signature": "(h : ¬Tendsto rate atTop (𝓝 (2 * Real.pi / Real.sqrt 3))) :\n    ∃ b : ℝ, 2 * Real.pi / Real.sqrt 3 < b ∧ ∃ᶠ n in atTop, b ≤ rate n",
+        "coverage": "new",
+        "node": "often-large",
+        "requires": [
+          "sandwich",
+          "value"
+        ]
+      },
+      {
+        "id": "dichotomy",
+        "name": "Sparse733.dichotomy",
+        "signature": ":\n    Tendsto rate atTop (𝓝 (2 * Real.pi / Real.sqrt 3)) ∨\n    ∃ δ c : ℝ, 0 < δ ∧ 0 < c ∧ ∃ᶠ n : ℕ in atTop,\n      (countLists n ⌊δ*n⌋₊ : ℝ) / f n < Real.exp (-c * Real.sqrt n)",
+        "coverage": "new",
+        "node": "dichotomy",
+        "requires": [
+          "concentration",
+          "often-large"
+        ]
+      },
+      {
+        "id": "bad-set",
+        "name": "Sparse733.bad_set",
+        "signature": "(n e : ℕ) :\n    rare n e = {X | ∃ P : Finset Point, P.card = n ∧\n      (P.filter (fun x => ¬degreeTwo P x)).card ≤ e ∧\n      ∃ L : Finset Line, (∀ l : Line, l ∈ L ↔ 2 ≤ lineCount P l) ∧ X = lineSizeSequence P L}",
+        "coverage": "new",
+        "node": "bad-set"
+      },
+      {
+        "id": "sqrt-fraction",
+        "name": "Sparse733.sqrt_fraction",
+        "signature": ":\n    Tendsto (fun n : ℕ => (n.sqrt : ℝ) / n) atTop (𝓝 0)",
+        "coverage": "bridge",
+        "node": "sqrt-fraction",
+        "references": [
+          "Nat.sqrt_le"
+        ]
+      },
+      {
+        "id": "sqrt-limit",
+        "name": "Sparse733.sqrt_limit",
+        "signature": ":\n    Tendsto (fun n : ℕ => Real.log (countLists n n.sqrt) / Real.sqrt n)\n      atTop (𝓝 (2 * Real.pi / Real.sqrt 3))",
+        "coverage": "new",
+        "node": "sqrt-limit",
+        "requires": [
+          "sparse-limit",
+          "sqrt-fraction"
+        ]
+      },
+      {
+        "id": "uniform-lower",
+        "name": "Sparse733.uniform_lower",
+        "signature": "(h : Tendsto rate atTop (𝓝 (2 * Real.pi / Real.sqrt 3)))\n    {c : ℝ} (hc : 0 < c) : ∀ᶠ n : ℕ in atTop, ∀ e : ℕ,\n      Real.exp (-c * Real.sqrt n) < (countLists n e : ℝ) / f n",
+        "coverage": "new",
+        "node": "uniform-lower",
+        "requires": [
+          "compare-counts",
+          "sandwich",
+          "value"
+        ]
+      },
+      {
+        "id": "alternative-iff",
+        "name": "Sparse733.alternative_iff",
+        "signature": ":\n    ¬Tendsto rate atTop (𝓝 (2 * Real.pi / Real.sqrt 3)) ↔\n    ∃ δ c : ℝ, 0 < δ ∧ 0 < c ∧ ∃ᶠ n : ℕ in atTop,\n      (countLists n ⌊δ*n⌋₊ : ℝ) / f n < Real.exp (-c * Real.sqrt n)",
+        "coverage": "new",
+        "node": "alternative-iff",
+        "requires": [
+          "dichotomy",
+          "uniform-lower"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "family",
+        "declarations": [
+          "cover",
+          "zero-family",
+          "full-family",
+          "compare-counts"
+        ],
+        "estimated_lines": 27
+      },
+      {
+        "id": "meaning",
+        "declarations": [
+          "bad-set"
+        ],
+        "estimated_lines": 19
+      },
+      {
+        "id": "split",
+        "declarations": [
+          "cut-count",
+          "not-cheap"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "charge",
+        "declarations": [
+          "regular-sum",
+          "divide-room",
+          "charge"
+        ],
+        "estimated_lines": 35
+      },
+      {
+        "id": "part",
+        "declarations": [
+          "save-partition"
+        ],
+        "estimated_lines": 35
+      },
+      {
+        "id": "scale",
+        "declarations": [
+          "scale-le",
+          "cap-alternative"
+        ],
+        "estimated_lines": 42
+      },
+      {
+        "id": "rich",
+        "declarations": [
+          "scaled-rich"
+        ],
+        "estimated_lines": 13
+      },
+      {
+        "id": "buckets",
+        "declarations": [
+          "expensive-cap",
+          "save-bins"
+        ],
+        "estimated_lines": 21
+      },
+      {
+        "id": "encode",
+        "declarations": [
+          "cut-core",
+          "package"
+        ],
+        "estimated_lines": 33
+      },
+      {
+        "id": "product",
+        "declarations": [
+          "card-codes",
+          "finite-bound"
+        ],
+        "estimated_lines": 22
+      },
+      {
+        "id": "bin-size",
+        "declarations": [
+          "bin-size"
+        ],
+        "estimated_lines": 6
+      },
+      {
+        "id": "scale-room",
+        "declarations": [
+          "room-upper",
+          "money-bound"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "limit-room",
+        "declarations": [
+          "edge-tendsto",
+          "money-eventually"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "rate",
+        "declarations": [
+          "rate-bound"
+        ],
+        "estimated_lines": 11
+      },
+      {
+        "id": "uniform",
+        "declarations": [
+          "small-error",
+          "uniform-upper"
+        ],
+        "estimated_lines": 22
+      },
+      {
+        "id": "limit",
+        "declarations": [
+          "sparse-limit",
+          "fixed-limit",
+          "criterion"
+        ],
+        "estimated_lines": 30
+      },
+      {
+        "id": "root",
+        "declarations": [
+          "sqrt-fraction",
+          "sqrt-limit"
+        ],
+        "estimated_lines": 19
+      },
+      {
+        "id": "ratio",
+        "declarations": [
+          "floor-upper",
+          "proportion",
+          "concentration"
+        ],
+        "estimated_lines": 32
+      },
+      {
+        "id": "alternative",
+        "declarations": [
+          "often-large",
+          "dichotomy"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "converse",
+        "declarations": [
+          "uniform-lower",
+          "alternative-iff"
+        ],
+        "estimated_lines": 29
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "zero-family": {
+          "spec": "SparseTarget.noExceptions",
+          "scope": "exact"
+        },
+        "full-family": {
+          "spec": "SparseTarget.allExceptions",
+          "scope": "exact"
+        },
+        "compare-counts": {
+          "spec": "SparseTarget.bounds",
+          "scope": "exact"
+        },
+        "bad-set": {
+          "spec": "SparseTarget.exactSet",
+          "scope": "exact"
+        },
+        "not-cheap": {
+          "spec": "SparseTarget.rich",
+          "scope": "exact"
+        },
+        "charge": {
+          "spec": "SparseTarget.budget",
+          "scope": "exact"
+        },
+        "scaled-rich": {
+          "spec": "SparseTarget.dilation",
+          "scope": "exact"
+        },
+        "finite-bound": {
+          "spec": "SparseTarget.finite",
+          "scope": "exact"
+        },
+        "uniform-upper": {
+          "spec": "SparseTarget.uniform",
+          "scope": "exact"
+        },
+        "sparse-limit": {
+          "spec": "SparseTarget.growth",
+          "scope": "exact"
+        },
+        "fixed-limit": {
+          "spec": "SparseTarget.fixed",
+          "scope": "exact"
+        },
+        "sqrt-limit": {
+          "spec": "SparseTarget.squareRoot",
+          "scope": "exact"
+        },
+        "criterion": {
+          "spec": "SparseTarget.criterion",
+          "scope": "exact"
+        },
+        "concentration": {
+          "spec": "SparseTarget.concentration",
+          "scope": "exact"
+        },
+        "alternative-iff": {
+          "spec": "SparseTarget.alternative",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

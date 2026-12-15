@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "repo": "AlexKontorovich/PrimeNumberTheoremAnd",
+  "revision": "80c12dfd932e99874e004d65537c57ef6421ff2b",
+  "prefix": "",
+  "modules": [
+    {
+      "name": "PrimeNumberTheoremAnd.Mathlib.Analysis.Asymptotics.Asymptotics",
+      "upstream_sha256": "c1cdb6bb509c6178bf17868c57e5b53721b87fb2774ef8562bc5945ffe5b11ae",
+      "sha256": "c1cdb6bb509c6178bf17868c57e5b53721b87fb2774ef8562bc5945ffe5b11ae"
+    },
+    {
+      "name": "PrimeNumberTheoremAnd.Mathlib.Algebra.Notation.Support",
+      "upstream_sha256": "e688bf925c2130b291c536d3b93b72c20e41ae95d530c90915921d75a6f52504",
+      "sha256": "e688bf925c2130b291c536d3b93b72c20e41ae95d530c90915921d75a6f52504"
+    },
+    {
+      "name": "PrimeNumberTheoremAnd.Sobolev",
+      "upstream_sha256": "60e7e53c002dccc110ce5f099b6298a7aadcd205d7aa0c01069bb5ecbcae3605",
+      "sha256": "60e7e53c002dccc110ce5f099b6298a7aadcd205d7aa0c01069bb5ecbcae3605"
+    },
+    {
+      "name": "PrimeNumberTheoremAnd.Fourier",
+      "upstream_sha256": "ba55038e69b0e2ca35cbd1bc5572ab022e3f626b694723f6071af78b03fde66c",
+      "sha256": "ba55038e69b0e2ca35cbd1bc5572ab022e3f626b694723f6071af78b03fde66c"
+    },
+    {
+      "name": "PrimeNumberTheoremAnd.SmoothExistence",
+      "upstream_sha256": "e689045a2d7f92c71c68fda6aa69a89d4a8692187475ba432ed010f453110ea0",
+      "replace": [
+        [
+          "import Architect\n",
+          "-- Math Miner selects the proof components below and omits the Architect annotations.\n"
+        ]
+      ],
+      "keep_lines": [
+        [
+          1,
+          45
+        ],
+        [
+          49,
+          49
+        ],
+        [
+          61,
+          107
+        ]
+      ],
+      "sha256": "e3e48070a4fa81ae2bf343ccb743d858e840ba8df0677b20ee65bafbc3c7acc3"
+    },
+    {
+      "name": "PrimeNumberTheoremAnd.Wiener",
+      "upstream_sha256": "7cabce495aad8c0d0cb44a8eaec953cc049172f80657f9fd438c746d477ac439",
+      "replace": [
+        [
+          "import Architect\n",
+          "-- Math Miner selects the proof components below and omits the Architect annotations.\n"
+        ]
+      ],
+      "keep_lines": [
+        [
+          1,
+          30
+        ],
+        [
+          40,
+          109
+        ],
+        [
+          129,
+          218
+        ],
+        [
+          238,
+          285
+        ],
+        [
+          296,
+          298
+        ],
+        [
+          386,
+          420
+        ],
+        [
+          438,
+          1108
+        ],
+        [
+          1128,
+          1166
+        ],
+        [
+          1181,
+          1194
+        ],
+        [
+          1208,
+          1787
+        ],
+        [
+          1811,
+          1824
+        ],
+        [
+          1841,
+          1944
+        ],
+        [
+          1963,
+          2221
+        ],
+        [
+          2226,
+          2226
+        ],
+        [
+          2235,
+          2392
+        ],
+        [
+          2402,
+          2429
+        ],
+        [
+          2434,
+          2438
+        ],
+        [
+          2446,
+          2461
+        ]
+      ],
+      "sha256": "c2ce27aa9c739815d6950e35cc8b4d91057b97d90b769ec03adbf1c06e0a9702"
+    },
+    {
+      "name": "PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "upstream_sha256": "7e3e2b8f84e6c170051a6474272455bed2432e6fddac5660072318b9b4eda7ec",
+      "sha256": "7e3e2b8f84e6c170051a6474272455bed2432e6fddac5660072318b9b4eda7ec"
+    },
+    {
+      "name": "PrimeNumberTheoremAnd.Consequences",
+      "upstream_sha256": "edd5c140e515c9b0cb56b13e22f59b48c5143e926e3dd884f4dcbb9b14090092",
+      "replace": [
+        [
+          "import Architect",
+          "-- Math Miner retains the Chebyshev asymptotic and its proof dependencies."
+        ],
+        [
+          "open Nat hiding log",
+          "open Nat hiding log\nopen scoped Chebyshev"
+        ]
+      ],
+      "keep_lines": [
+        [
+          1,
+          3
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          78,
+          140
+        ],
+        [
+          178,
+          186
+        ]
+      ],
+      "sha256": "870388ca3d2cb99f3793f54638e223f4422d90eb518eddfe5f302bacc6124204"
+    }
+  ]
+}

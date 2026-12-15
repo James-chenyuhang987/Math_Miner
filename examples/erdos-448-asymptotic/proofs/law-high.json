@@ -1,0 +1,4 @@
+{
+  "law-upper": "by\n  obtain ⟨C,hC,hu⟩ := weak_uniform h hh\n  refine ⟨C,hC,fun x hx hx1 ↦ ?_⟩\n  have ht : Tendsto (fun y : ℝ ↦ y) (𝓝[>] x) (𝓝 x) := nhdsWithin_le_nhds\n  refine le_of_tendsto_of_tendsto (cdf_mono.tendsto_rightLim x)\n    ((ht.rpow_const (p := 1-h) (Or.inl hx.ne')).const_mul C) ?_\n  filter_upwards [Ioo_mem_nhdsGT hx1] with y hy\n  exact (density_sandwich y).2.2.2.trans (hu y (hx.trans hy.1).le hy.2.le)",
+  "law-exponent": "by\n  have lo : ∀ x, strictLower x ≤ law x :=\n    fun x ↦ (density_sandwich x).1.trans ((density_sandwich x).2.1.trans (weak_law x))\n  have hp : ∀ x > 0, 0 < law x :=\n    fun x hx ↦ (cdf_positive hx).trans_le (cdf_mono.le_rightLim le_rfl)\n  exact tendsto_order.mpr ⟨fun _ ha ↦ exponent_lower hp law_upper ha,\n    fun _ hb ↦ exponent_upper lo hb⟩"
+}

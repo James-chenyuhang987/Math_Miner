@@ -1,0 +1,4 @@
+{
+  "test-family": "by\n  have h : ∑ l ∈ R, (lineCount P l - t) ≤ mass (lineSizeSequence P L) t := by\n    rw [mass_eq]\n    refine le_trans (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_union_left (s₂:=L))\n      (fun _ _ _ => Nat.zero_le _)) ?_\n    apply le_of_eq\n    symm\n    apply Finset.sum_subset Finset.subset_union_right\n    intro l _ hn\n    exact Nat.sub_eq_zero_of_le ((le_of_not_ge (mt (hl l).mpr hn)).trans ht)\n  refine le_trans ?_ (Nat.add_le_add_right h (t*R.card))\n  rw [show t*R.card = ∑ _ ∈ R, t by simp [mul_comm],← Finset.sum_add_distrib]\n  exact Finset.sum_le_sum (fun l _ => by omega)",
+  "grid-mass": "by\n  obtain ⟨R,hR,hr⟩ := four_covers hp\n  exact hr.trans ((test_family hl R ht).trans (Nat.add_le_add_left (Nat.mul_le_mul_left t hR) _))"
+}

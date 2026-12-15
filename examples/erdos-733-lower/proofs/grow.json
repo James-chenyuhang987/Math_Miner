@@ -1,0 +1,4 @@
+{
+  "count-insert": "by\n  unfold lineCount\n  rw [Finset.filter_insert]\n  split\n  · exact Finset.card_insert_of_notMem fun h => hx (Finset.mem_filter.mp h).1\n  · simp",
+  "grow": "by\n  induction k with\n  | zero => exact ⟨P, rfl, rfl, fun _ _ => ⟨Iff.rfl, fun _ => rfl⟩⟩\n  | succ k ih =>\n    obtain ⟨Q, hc, hq, hg⟩ := ih\n    obtain ⟨x, hx, h, ha⟩ := avoid Q l hl\n    refine ⟨insert x Q, ?_, ?_, ?_⟩\n    · rw [Finset.card_insert_of_notMem h, hc, ← Nat.add_assoc]\n    · rw [count_insert h, if_pos hx, hq, ← Nat.add_assoc]\n    intro j hj\n    obtain ⟨e, f⟩ := hg j hj\n    rw [count_insert h]\n    split\n    · rename_i hm\n      have hn : ¬ 2 ≤ lineCount Q j := fun h2 => ha j hj h2 hm\n      omega\n    · simpa only [add_zero] using And.intro e f"
+}

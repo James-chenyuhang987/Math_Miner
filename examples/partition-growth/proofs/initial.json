@@ -1,0 +1,4 @@
+{
+  "p-zero": "by\n  unfold p\n  simp [Fintype.card_unique]",
+  "one-le": "by\n  letI : Nonempty n.Partition := ⟨Nat.Partition.indiscrete n⟩\n  have h : 1 ≤ Fintype.card n.Partition := Fintype.card_pos\n  unfold p\n  exact_mod_cast h"
+}

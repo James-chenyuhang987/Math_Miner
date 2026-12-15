@@ -1,0 +1,5 @@
+{
+  "base-positive": "by\n  unfold base\n  split <;> exact Nat.succ_pos _",
+  "symbol-inj": "by\n  unfold symbol at h\n  split_ifs at h <;> omega",
+  "symbol-min": "by\n  unfold symbol\n  split <;> omega"
+}

@@ -1,0 +1,39 @@
+{
+  "case": "erdos-745-transfer",
+  "add_requires": {
+    "energy-step": [
+      "rank-squared",
+      "total-join"
+    ],
+    "critical-distance": [
+      "metric-actual"
+    ],
+    "universal-pair": [
+      "subsequence-equivalence"
+    ]
+  },
+  "changed_blocks": [
+    "actual",
+    "adjacent",
+    "center",
+    "common",
+    "drift",
+    "energy",
+    "equiv",
+    "estimate",
+    "identify",
+    "large",
+    "layers",
+    "limit",
+    "metric",
+    "partners",
+    "response"
+  ],
+  "base_attempts": 0,
+  "revision_attempts": 37,
+  "targets": 15,
+  "edges": 183,
+  "source_sha256": "b6e19c97a43cd6f93841d30b1a131d542361b1804819e5c1b2760b943fbc4610",
+  "verified_matches_original": true,
+  "dependencies_match_original": true
+}

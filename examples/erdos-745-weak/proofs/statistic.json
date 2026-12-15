@@ -1,0 +1,4 @@
+{
+  "power-cont": "by\n  simp_rw [← lp.norm_rpow_eq_tsum hp]\n  exact continuous_norm.rpow_const (fun _ ↦ Or.inr hp.le)",
+  "power-limit": "by\n  obtain ⟨ρ,hρ,_⟩ := exists_limit hp A hA s μ h hl\n  refine ⟨ρ,hρ,?_⟩\n  rintro f hf ⟨C,hC⟩\n  let g := fun x : Seq p ↦ f (∑' i, ‖x i‖ ^ p.toReal)\n  have hg : Continuous g := hf.comp (power_cont (by linarith : 0 < p.toReal))\n  let g' := BoundedContinuousFunction.ofNormedAddCommGroup g hg C (fun _ ↦ hC _)\n  exact ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mp hρ g'"
+}

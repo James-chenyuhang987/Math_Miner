@@ -1,0 +1,19 @@
+{
+  "consistency": "passed",
+  "legacy_receipt": false,
+  "compilation": "not_run",
+  "targets": 8,
+  "blocks": 15,
+  "coverage": {
+    "reuse": 9,
+    "new": 11,
+    "bridge": 6
+  },
+  "proof_terms": 17,
+  "graphs": [
+    "PROOF_GRAPH.md",
+    "paper/PROOF_GRAPH.md"
+  ],
+  "run_checked": true,
+  "missing_locked_sources": 0
+}

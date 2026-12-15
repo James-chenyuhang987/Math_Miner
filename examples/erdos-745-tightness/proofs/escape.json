@@ -1,0 +1,4 @@
+{
+  "escape-independent": "by\n  obtain ⟨c,C,hc,_,N,hN⟩ := ref_independent_simultaneous A hA (α := 1/4) (by norm_num) ε he\n  obtain ⟨k,hk⟩ := norm_threshold hp hu hc M\n  filter_upwards [eventually_ge_atTop N,eventually_ge_atTop (4*k)] with n hn h\n  intro lam hl\n  refine (hN n hn lam hl).trans (probability_mono ?_)\n  exact fun G hg ↦ hk _ (first_ranks h G fun r hr hr' ↦ (hg r hr hr').1)",
+  "escape-fixed": "by\n  obtain ⟨c,C,hc,_,N,hN⟩ := ref_fixed_simultaneous A hA ε he\n  obtain ⟨k,hk⟩ := norm_threshold hp hu hc M\n  filter_upwards [eventually_ge_atTop N,eventually_ge_atTop (4*k),\n    ref_room (A := A) (α := 1/4) (by norm_num)] with n hn h hroom\n  intro m hcap hm\n  refine (hN n hn m hcap hm).trans (ref_u_mono ?_)\n  exact fun G hg ↦ hk _ (first_ranks h G fun r hr hr' ↦ (hg r hr (hroom m r hm hr')).1)"
+}

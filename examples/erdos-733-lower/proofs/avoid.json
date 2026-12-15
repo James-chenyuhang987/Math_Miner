@@ -1,0 +1,4 @@
+{
+  "meet-finite": "by\n  apply Set.Subsingleton.finite\n  intro a ha b hb\n  by_contra hab\n  apply h\n  apply Subtype.ext\n  exact (Erdos211.line_pair_eq j.property.2 ha.2 hb.2 hab).symm.trans\n    (Erdos211.line_pair_eq l.property.2 ha.1 hb.1 hab)",
+  "avoid": "by\n  let S := {j : Line | 2 ≤ lineCount P j ∧ j ≠ l}\n  have hs : S.Finite := (use_all_rich_lines P 2 le_rfl).1.subset fun _ h => h.1\n  let B := ⋃ j ∈ S, ((l.val : Set Point) ∩ (j.val : Set Point))\n  have hb : B.Finite := hs.biUnion fun _ hj => meet_finite hj.2\n  obtain ⟨x, hx, h⟩ := hl.exists_notMem_finite (P.finite_toSet.union hb)\n  refine ⟨x, hx, fun hp => h (Or.inl hp), fun j hj h2 hmem => h (Or.inr ?_)⟩\n  exact Set.mem_biUnion ⟨h2, hj⟩ ⟨hx, hmem⟩"
+}

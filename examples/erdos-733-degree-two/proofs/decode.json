@@ -1,0 +1,5 @@
+{
+  "shift-back": "by\n  rw [small,shiftDown,Multiset.map_map]\n  apply Multiset.map_congr rfl\n  intro i hi\n  have h : m^2 ≤ i := (Multiset.mem_filter.mp hi).2\n  have := Nat.le_self_pow (by decide : 2 ≠ 0) m\n  change i-m+(m+3) = i+3\n  omega",
+  "discern": "by\n  rw [shift_back,Multiset.filter_add,Multiset.filter_eq_self.mpr,Multiset.filter_eq_nil.mpr,add_zero]\n  · intro j hj\n    obtain ⟨i,_,rfl⟩ := Multiset.mem_map.mp hj\n    omega\n  · intro j hj\n    obtain ⟨i,hi,rfl⟩ := Multiset.mem_map.mp hj\n    have := hN.1 i (Multiset.mem_filter.mp hi).1\n    omega",
+  "high-big": "by\n  have hi (c : ℕ) : Function.Injective (fun j : ℕ => j+c) :=\n    fun _ _ h => Nat.add_right_cancel h\n  have hb (S : Multiset ℕ) (h : admissible (m^6) k S) :\n      ∀ j ∈ high m S, j ≤ 2*k+3 := by\n    intro j hj\n    have := h.1 j (Multiset.mem_filter.mp hj).1\n    omega\n  have hh (S : Multiset ℕ) : (high m S).filter (0 < ·) = high m S :=\n    Multiset.filter_eq_self.mpr fun _ hj => lt_of_lt_of_le (by positivity : 0 < m^2)\n      (Multiset.mem_filter.mp hj).2\n  have eq := column_recovery (hb M hM) (hb N hN) (Multiset.map_injective (hi _) he)\n  simpa only [hh] using eq"
+}

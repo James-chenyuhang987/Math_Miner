@@ -1,0 +1,4 @@
+{
+  "core-inj": "by\n  intro X hX Y hY e\n  apply List.Perm.eq_of_pairwise' (LineCompatible.sorted (use_subset_all n hX))\n    (LineCompatible.sorted (use_subset_all n hY))\n  apply Multiset.coe_eq_coe.mp\n  rw [reconstruct hX, reconstruct hY, e]",
+  "core-count": "by\n  exact ⟨(use_finite_both n).1.image core, (core_inj n).ncard_image⟩"
+}

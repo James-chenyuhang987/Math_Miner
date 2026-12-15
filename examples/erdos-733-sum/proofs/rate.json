@@ -1,0 +1,4 @@
+{
+  "quarter-rate": "by\n  have ht : Tendsto (fun n : ℕ => n/4) atTop atTop := by\n    apply tendsto_atTop.2\n    intro b\n    filter_upwards [eventually_ge_atTop (4*b)] with n hn\n    omega\n  have h := g_scale ht (div_scale 4 (by decide))\n  rw [show 2*Real.pi/Real.sqrt 3 * Real.sqrt (1/(↑(4:ℕ):ℝ)) = Real.pi/Real.sqrt 3 by\n    rw [Real.sqrt_div (by norm_num)]\n    norm_num\n    ring] at h\n  exact h",
+  "abundant": "by\n  filter_upwards [quarter_eventually hc,quarter_rate.eventually (lt_mem_nhds ha),\n    eventually_gt_atTop 0] with n hn hh hp\n  intro e he\n  have hg : 1 ≤ (g (n/4) : ℝ) := by exact_mod_cast (use_sandwich _).2.1\n  have hx : (g (n/4) : ℝ) ≤ (missed n e).ncard := by\n    exact_mod_cast ((use_sandwich (n/4)).2.2.trans (hn e he))\n  apply lt_of_lt_of_le _ hx\n  rw [← Real.lt_log_iff_exp_lt (lt_of_lt_of_le zero_lt_one hg)]\n  exact (lt_div_iff₀ (by positivity : (0:ℝ) < Real.sqrt n)).mp hh"
+}

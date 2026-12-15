@@ -1,0 +1,4 @@
+{
+  "two-stage": "by\n  have h : {n | η < |f n - k n|} ⊆ {n | η/2 < |f n - g n|} ∪ {n | η/2 < |g n - k n|} := by\n    intro n hn\n    by_cases h₁ : η/2 < |f n - g n|\n    · exact Or.inl h₁\n    right\n    by_contra h₂\n    exact hn.not_ge ((abs_sub_le (f n) (g n) (k n)).trans\n      ((add_le_add (not_lt.mp h₁) (not_lt.mp h₂)).trans_eq (add_halves η)))\n  filter_upwards [ha,hb] with N h₁ h₂\n  exact (freq_cover h N).trans ((add_le_add h₁ h₂).trans_eq (add_halves δ))",
+  "ratio-approximable": "by\n  intro η hη δ hδ\n  obtain ⟨y,hc⟩ := collision_freq (half_pos hη) (half_pos hδ)\n  refine ⟨fun n ↦ phaseMean (smoothPart y.primesLE n), fun t ↦ ⟨{n | phaseMean (smoothPart y.primesLE n) ≤ t}.lowerDensity,?_⟩,\n    two_stage hc (ref_splitAverage_mixing y (half_pos hη) (half_pos hδ))⟩\n  exact ref_smooth_level_density _ (fun _ hp ↦ (Nat.mem_primesLE.mp hp).2) phaseMean t"
+}

@@ -1,0 +1,45 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "LineBox.ratio",
+    "LineBox.cost_line",
+    "LineBox.charge_once",
+    "LineBox.one_step",
+    "LineBox.cascade"
+  ],
+  "solution_sha256": "5c0996da94a4eaec849e4c3a76b722a48dcf1a3cc92ab48be47eed3b4bb743ba",
+  "challenge_sha256": "262d263e7a56d2f02e64f8b41740a30ee80cb4121851c77e643ba3cf54a024f6",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "260690fffca1d41fc6786502658bcd5d09689e13cd89107f5a47d0fa3c49c767",
+  "target_contracts": {
+    "ratio": {
+      "spec": "LineTarget.binom",
+      "scope": "exact"
+    },
+    "cost-line": {
+      "spec": "LineTarget.cost",
+      "scope": "exact"
+    },
+    "charge-once": {
+      "spec": "LineTarget.unique",
+      "scope": "exact"
+    },
+    "one-step": {
+      "spec": "LineTarget.oneStep",
+      "scope": "exact"
+    },
+    "cascade": {
+      "spec": "LineTarget.allSteps",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "6044fc72cacb2fdf53f2c1ac7f5a6c320757050dea497f407867f6296ee51a08",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

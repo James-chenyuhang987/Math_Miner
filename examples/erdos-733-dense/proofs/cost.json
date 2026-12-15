@@ -1,0 +1,4 @@
+{
+  "bundle-sum": "by\n  have he := (sum_le (bundle_le M t d)).trans h\n  rw [Multiset.sum_nsmul,smul_eq_mul] at he\n  rw [Nat.le_div_iff_mul_le hd,mul_comm]\n  exact he",
+  "bundle-lower": "by\n  have h := Multiset.count_pos.mpr hj\n  rw [bundle_count] at h\n  by_contra! hh\n  have hz : M.count j = 0 := Multiset.count_eq_zero_of_notMem (fun h => hh.not_ge\n    (le_trans (by decide : 2 ≤ 3) (hm j h)))\n  simp [hz] at h"
+}

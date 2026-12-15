@@ -1,0 +1,630 @@
+{
+  "version": 1,
+  "source": "Local Lean 4.30.0, macOS arm64",
+  "sg_date": "2026-12-15",
+  "archive_reports": {
+    "erdos-448": {
+      "manifest": "absent",
+      "blocks": 17,
+      "observed": {
+        "attempts": 17,
+        "elapsed_check_span": 70.57,
+        "cumulative_check_seconds": 70.51,
+        "peak_checks": 1
+      },
+      "simulation": {
+        "jobs": 2,
+        "excluded_attempts": 0,
+        "successful_work_seconds": 70.514,
+        "critical_path": [
+          "energy",
+          "reduction",
+          "scales",
+          "squarefree",
+          "prefix",
+          "density",
+          "power",
+          "negative",
+          "c4"
+        ],
+        "critical_path_seconds": 39.378,
+        "lower_bound_seconds": 39.378,
+        "makespan_seconds": {
+          "plan": 47.663,
+          "depth": 43.588
+        }
+      }
+    },
+    "erdos-448-asymptotic": {
+      "manifest": "absent",
+      "blocks": 23,
+      "observed": {
+        "attempts": 23,
+        "elapsed_check_span": 52.44,
+        "cumulative_check_seconds": 100.81,
+        "peak_checks": 2
+      },
+      "simulation": {
+        "jobs": 2,
+        "excluded_attempts": 0,
+        "successful_work_seconds": 100.811,
+        "critical_path": [
+          "zero",
+          "shift",
+          "approx",
+          "at",
+          "right",
+          "law-high",
+          "measure",
+          "unique"
+        ],
+        "critical_path_seconds": 34.995,
+        "lower_bound_seconds": 50.405,
+        "makespan_seconds": {
+          "plan": 52.405,
+          "depth": 51.929
+        }
+      }
+    },
+    "erdos-733-lower": {
+      "manifest": "passed",
+      "blocks": 17,
+      "observed": {
+        "attempts": 17,
+        "elapsed_check_span": 43.18,
+        "cumulative_check_seconds": 68.54,
+        "peak_checks": 2
+      },
+      "simulation": {
+        "jobs": 2,
+        "excluded_attempts": 0,
+        "successful_work_seconds": 68.54,
+        "critical_path": [
+          "avoid",
+          "grow",
+          "blocks",
+          "recover",
+          "encode",
+          "rectangle",
+          "square",
+          "log",
+          "lower",
+          "envelope"
+        ],
+        "critical_path_seconds": 38.793,
+        "lower_bound_seconds": 38.793,
+        "makespan_seconds": {
+          "plan": 43.15,
+          "depth": 38.793
+        }
+      }
+    },
+    "erdos-733-profile": {
+      "manifest": "passed",
+      "blocks": 15,
+      "observed": {
+        "attempts": 15,
+        "elapsed_check_span": 41.12,
+        "cumulative_check_seconds": 57.99,
+        "peak_checks": 2
+      },
+      "simulation": {
+        "jobs": 2,
+        "excluded_attempts": 0,
+        "successful_work_seconds": 57.986,
+        "critical_path": [
+          "double",
+          "recover",
+          "lossless",
+          "monotone",
+          "bounds",
+          "gap",
+          "recurrent",
+          "cluster",
+          "powers",
+          "limits"
+        ],
+        "critical_path_seconds": 37.285,
+        "lower_bound_seconds": 37.285,
+        "makespan_seconds": {
+          "plan": 41.095,
+          "depth": 37.285
+        }
+      }
+    },
+    "erdos-745": {
+      "manifest": "absent",
+      "blocks": 15,
+      "observed": {
+        "attempts": 15,
+        "elapsed_check_span": 53.6,
+        "cumulative_check_seconds": 53.55,
+        "peak_checks": 1
+      },
+      "simulation": {
+        "jobs": 2,
+        "excluded_attempts": 0,
+        "successful_work_seconds": 53.551,
+        "critical_path": [
+          "second-moment",
+          "lower",
+          "joint",
+          "cutoff",
+          "critical"
+        ],
+        "critical_path_seconds": 18.486,
+        "lower_bound_seconds": 26.776,
+        "makespan_seconds": {
+          "plan": 29.281,
+          "depth": 28.399
+        }
+      }
+    },
+    "erdos-745-curve": {
+      "manifest": "passed",
+      "blocks": 19,
+      "observed": {
+        "attempts": 19,
+        "elapsed_check_span": 33.19,
+        "cumulative_check_seconds": 57.54,
+        "peak_checks": 2
+      },
+      "simulation": {
+        "jobs": 2,
+        "excluded_attempts": 0,
+        "successful_work_seconds": 57.542,
+        "critical_path": [
+          "rounding",
+          "compare",
+          "test",
+          "bound",
+          "canonical",
+          "continuous",
+          "uniform",
+          "combine",
+          "criterion"
+        ],
+        "critical_path_seconds": 28.225,
+        "lower_bound_seconds": 28.771,
+        "makespan_seconds": {
+          "plan": 33.159,
+          "depth": 30.776
+        }
+      }
+    },
+    "erdos-745-ranks": {
+      "manifest": "absent",
+      "blocks": 30,
+      "observed": {
+        "attempts": 30,
+        "elapsed_check_span": 52.21,
+        "cumulative_check_seconds": 92.31,
+        "peak_checks": 2
+      },
+      "simulation": {
+        "jobs": 2,
+        "excluded_attempts": 0,
+        "successful_work_seconds": 92.309,
+        "critical_path": [
+          "local",
+          "restriction",
+          "outside",
+          "row",
+          "row-window",
+          "moment",
+          "trunc",
+          "deviation",
+          "tail-all",
+          "profile",
+          "joint",
+          "joint-free"
+        ],
+        "critical_path_seconds": 37.147,
+        "lower_bound_seconds": 46.155,
+        "makespan_seconds": {
+          "plan": 52.15,
+          "depth": 47.19
+        }
+      }
+    },
+    "erdos-745-tightness": {
+      "manifest": "passed",
+      "blocks": 27,
+      "observed": {
+        "attempts": 27,
+        "elapsed_check_span": 74.55,
+        "cumulative_check_seconds": 143.98,
+        "peak_checks": 2
+      },
+      "simulation": {
+        "jobs": 2,
+        "excluded_attempts": 0,
+        "successful_work_seconds": 143.983,
+        "critical_path": [
+          "coordinates",
+          "boxes",
+          "uniform",
+          "common",
+          "tight",
+          "closure",
+          "subsequence",
+          "criterion"
+        ],
+        "critical_path_seconds": 41.457,
+        "lower_bound_seconds": 71.991,
+        "makespan_seconds": {
+          "plan": 74.499,
+          "depth": 72.647
+        }
+      }
+    },
+    "erdos-745-transfer": {
+      "manifest": "passed",
+      "blocks": 37,
+      "observed": {
+        "attempts": 37,
+        "elapsed_check_span": 102.09,
+        "cumulative_check_seconds": 148.78,
+        "peak_checks": 2
+      },
+      "simulation": {
+        "jobs": 2,
+        "excluded_attempts": 0,
+        "successful_work_seconds": 148.775,
+        "critical_path": [
+          "connected",
+          "merge",
+          "inside",
+          "roots",
+          "squares",
+          "counts",
+          "crossing",
+          "movement",
+          "energy",
+          "response",
+          "drift",
+          "adjacent",
+          "layers",
+          "large",
+          "estimate",
+          "limit",
+          "partners",
+          "identify",
+          "metric",
+          "equiv",
+          "common"
+        ],
+        "critical_path_seconds": 86.95,
+        "lower_bound_seconds": 86.95,
+        "makespan_seconds": {
+          "plan": 102.019,
+          "depth": 86.95
+        }
+      }
+    },
+    "erdos-745-weak": {
+      "manifest": "passed",
+      "blocks": 9,
+      "observed": {
+        "attempts": 9,
+        "elapsed_check_span": 26.67,
+        "cumulative_check_seconds": 34.88,
+        "peak_checks": 2
+      },
+      "simulation": {
+        "jobs": 2,
+        "excluded_attempts": 0,
+        "successful_work_seconds": 34.884,
+        "critical_path": [
+          "map",
+          "restrict",
+          "product",
+          "limits",
+          "exist",
+          "transfer",
+          "universal"
+        ],
+        "critical_path_seconds": 26.645,
+        "lower_bound_seconds": 26.645,
+        "makespan_seconds": {
+          "plan": 26.645,
+          "depth": 26.645
+        }
+      }
+    },
+    "erdos-745-window": {
+      "manifest": "absent",
+      "blocks": 38,
+      "observed": {
+        "attempts": 38,
+        "elapsed_check_span": 117.5,
+        "cumulative_check_seconds": 205.37,
+        "peak_checks": 2
+      },
+      "simulation": {
+        "jobs": 2,
+        "excluded_attempts": 0,
+        "successful_work_seconds": 205.368,
+        "critical_path": [
+          "coordinates",
+          "atoms",
+          "split",
+          "restricted",
+          "sum-bound",
+          "monotone",
+          "drift",
+          "exponent",
+          "gain",
+          "many",
+          "window-bound",
+          "fixed-window",
+          "center"
+        ],
+        "critical_path_seconds": 67.158,
+        "lower_bound_seconds": 102.684,
+        "makespan_seconds": {
+          "plan": 117.411,
+          "depth": 102.948
+        }
+      }
+    }
+  },
+  "actual_replays": [
+    {
+      "case": "erdos-733-profile",
+      "order": "plan",
+      "jobs": 2,
+      "solution_sha256": "1cf0f4643c46f870e1d8bcbfb8ec86350cadc8245b24fd20eecac52d4fec8ade",
+      "receipt_matched": true,
+      "targets": 16,
+      "prepare_seconds": 57.95,
+      "replay_and_verify_seconds": 56.25,
+      "attempts": 15,
+      "elapsed_check_span": 41.31,
+      "cumulative_check_seconds": 58.46,
+      "peak_checks": 2,
+      "start_order": [
+        "closure",
+        "double",
+        "bracket",
+        "crossing",
+        "recover",
+        "lossless",
+        "monotone",
+        "bounds",
+        "padding",
+        "gap",
+        "recurrent",
+        "transfer",
+        "cluster",
+        "powers",
+        "limits"
+      ]
+    },
+    {
+      "case": "erdos-733-profile",
+      "order": "depth",
+      "jobs": 2,
+      "solution_sha256": "1cf0f4643c46f870e1d8bcbfb8ec86350cadc8245b24fd20eecac52d4fec8ade",
+      "receipt_matched": true,
+      "targets": 16,
+      "prepare_seconds": 53.44,
+      "replay_and_verify_seconds": 54.51,
+      "attempts": 15,
+      "elapsed_check_span": 39.43,
+      "cumulative_check_seconds": 60.78,
+      "peak_checks": 2,
+      "start_order": [
+        "double",
+        "closure",
+        "bracket",
+        "recover",
+        "crossing",
+        "lossless",
+        "monotone",
+        "padding",
+        "bounds",
+        "gap",
+        "transfer",
+        "recurrent",
+        "cluster",
+        "powers",
+        "limits"
+      ]
+    },
+    {
+      "case": "erdos-733-profile",
+      "order": "depth",
+      "jobs": 2,
+      "solution_sha256": "1cf0f4643c46f870e1d8bcbfb8ec86350cadc8245b24fd20eecac52d4fec8ade",
+      "receipt_matched": true,
+      "targets": 16,
+      "prepare_seconds": 54.07,
+      "replay_and_verify_seconds": 54.5,
+      "attempts": 15,
+      "elapsed_check_span": 39.29,
+      "cumulative_check_seconds": 60.66,
+      "peak_checks": 2,
+      "start_order": [
+        "double",
+        "closure",
+        "bracket",
+        "recover",
+        "crossing",
+        "lossless",
+        "monotone",
+        "padding",
+        "bounds",
+        "gap",
+        "transfer",
+        "recurrent",
+        "cluster",
+        "powers",
+        "limits"
+      ]
+    },
+    {
+      "case": "erdos-733-profile",
+      "order": "plan",
+      "jobs": 2,
+      "solution_sha256": "1cf0f4643c46f870e1d8bcbfb8ec86350cadc8245b24fd20eecac52d4fec8ade",
+      "receipt_matched": true,
+      "targets": 16,
+      "prepare_seconds": 54.57,
+      "replay_and_verify_seconds": 57.1,
+      "attempts": 15,
+      "elapsed_check_span": 41.89,
+      "cumulative_check_seconds": 59.18,
+      "peak_checks": 2,
+      "start_order": [
+        "double",
+        "closure",
+        "bracket",
+        "crossing",
+        "recover",
+        "lossless",
+        "monotone",
+        "bounds",
+        "padding",
+        "gap",
+        "recurrent",
+        "transfer",
+        "cluster",
+        "powers",
+        "limits"
+      ]
+    },
+    {
+      "case": "erdos-733-lower",
+      "order": "depth",
+      "jobs": 2,
+      "solution_sha256": "7114bee7a25543aa076830ff988bb40193c943b16d923c0cc434b74ba0b82537",
+      "receipt_matched": true,
+      "targets": 11,
+      "prepare_seconds": 58.44,
+      "replay_and_verify_seconds": 56.51,
+      "attempts": 17,
+      "elapsed_check_span": 41.09,
+      "cumulative_check_seconds": 71.02,
+      "peak_checks": 2,
+      "start_order": [
+        "avoid",
+        "rows",
+        "grow",
+        "finite",
+        "radius",
+        "blocks",
+        "recover",
+        "error",
+        "positive",
+        "encode",
+        "rectangle",
+        "partition",
+        "square",
+        "log",
+        "lower",
+        "envelope",
+        "merge"
+      ]
+    },
+    {
+      "case": "erdos-733-lower",
+      "order": "plan",
+      "jobs": 2,
+      "solution_sha256": "7114bee7a25543aa076830ff988bb40193c943b16d923c0cc434b74ba0b82537",
+      "receipt_matched": true,
+      "targets": 11,
+      "prepare_seconds": 54.25,
+      "replay_and_verify_seconds": 59.45,
+      "attempts": 17,
+      "elapsed_check_span": 43.96,
+      "cumulative_check_seconds": 69.6,
+      "peak_checks": 2,
+      "start_order": [
+        "rows",
+        "avoid",
+        "finite",
+        "radius",
+        "error",
+        "grow",
+        "blocks",
+        "recover",
+        "positive",
+        "encode",
+        "partition",
+        "rectangle",
+        "square",
+        "log",
+        "lower",
+        "envelope",
+        "merge"
+      ]
+    },
+    {
+      "case": "erdos-733-lower",
+      "order": "plan",
+      "jobs": 2,
+      "solution_sha256": "7114bee7a25543aa076830ff988bb40193c943b16d923c0cc434b74ba0b82537",
+      "receipt_matched": true,
+      "targets": 11,
+      "prepare_seconds": 54.07,
+      "replay_and_verify_seconds": 59.32,
+      "attempts": 17,
+      "elapsed_check_span": 43.89,
+      "cumulative_check_seconds": 69.5,
+      "peak_checks": 2,
+      "start_order": [
+        "rows",
+        "avoid",
+        "finite",
+        "radius",
+        "error",
+        "grow",
+        "blocks",
+        "recover",
+        "positive",
+        "encode",
+        "rectangle",
+        "partition",
+        "square",
+        "log",
+        "lower",
+        "envelope",
+        "merge"
+      ]
+    },
+    {
+      "case": "erdos-733-lower",
+      "order": "depth",
+      "jobs": 2,
+      "solution_sha256": "7114bee7a25543aa076830ff988bb40193c943b16d923c0cc434b74ba0b82537",
+      "receipt_matched": true,
+      "targets": 11,
+      "prepare_seconds": 54.5,
+      "replay_and_verify_seconds": 56.95,
+      "attempts": 17,
+      "elapsed_check_span": 41.34,
+      "cumulative_check_seconds": 71.39,
+      "peak_checks": 2,
+      "start_order": [
+        "avoid",
+        "rows",
+        "grow",
+        "finite",
+        "radius",
+        "blocks",
+        "recover",
+        "error",
+        "positive",
+        "encode",
+        "partition",
+        "rectangle",
+        "square",
+        "log",
+        "lower",
+        "envelope",
+        "merge"
+      ]
+    }
+  ]
+}

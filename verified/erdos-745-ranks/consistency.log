@@ -1,0 +1,22 @@
+{
+  "consistency": "passed",
+  "legacy_receipt": false,
+  "compilation": "not_run",
+  "targets": 11,
+  "blocks": 30,
+  "coverage": {
+    "reuse": 24,
+    "new": 64,
+    "bridge": 10
+  },
+  "proof_terms": 74,
+  "graphs": [
+    "PROOF_GRAPH.md"
+  ],
+  "run_checked": true,
+  "missing_locked_sources": 0,
+  "attempts": 30,
+  "elapsed_check_span": 52.21,
+  "cumulative_check_seconds": 92.31,
+  "peak_checks": 2
+}

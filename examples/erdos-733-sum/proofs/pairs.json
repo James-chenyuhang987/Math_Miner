@@ -1,0 +1,4 @@
+{
+  "weigh": "by\n  simp only [weight,Nat.mul_sub,mul_one]\n  have h1 : n ≤ n*n := Nat.le_mul_self n\n  have h2 : m ≤ m*m := Nat.le_mul_self m\n  rw [show (n+m)*(n+m) = n*n + m*m + 2*(n*m) by ring]\n  omega",
+  "twos": "by\n  have ht := use_pair_total hx\n  rw [← use_split_core hx,total,Multiset.map_add,Multiset.sum_add,\n    Multiset.map_replicate,Multiset.sum_replicate,smul_eq_mul] at ht\n  exact ht"
+}

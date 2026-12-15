@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "inputs": {
+    "LICENSE.upstream": "4c413e1c6260cc38a588dfb5b46c6e4309c653e0bf6b10b0a27e4f24ae874752",
+    "Miner733/Drawings.lean": "778e4bd35cc2c6dbda44421f148a6a1b5bddb20485abd7e01ce85181dea9d0e9",
+    "Miner733/Estimates.lean": "98c22f286825abcf1291b497d10b40690723933d7793d95f82636737c3845050",
+    "Miner733/Profiles.lean": "639cd87c4b4ae543aa83659c5490f339e34634829f5ad215cb2c9f5c773d239e",
+    "PriorCross.lean": "5841b32c3093fce558b61df0fa29930b23918546eb39d355f2859faa1d535e1d",
+    "PriorGrowth.lean": "eb3ce00f4f430aa52870e8fb47f772f874eb4f68ad04227d20ffec1c9421e461",
+    "PriorLower.lean": "aadbf831aa5f3ecb5075cb2e575b4f1766ba47f2a112eeffa8e875242296c37a",
+    "PriorPencil.lean": "e7c4577fa83e8e827d27e4e70c01c4e6f8886414c4f27d1a81f9867347999414",
+    "PriorProfile.lean": "624fb357c7b11a50116d82f22981b638df4c162b00354bc63cfa842fb99d5e46",
+    "PriorSquare.lean": "437d06467e00a9b07f718ab059fcc9746626ebcbd3679f9291355e88a9927142",
+    "PriorUpper.lean": "9004d39befaa886ace5363da6256b37b5eb5099ff3eb6fc7f5becaa3c1cde5ba",
+    "case.json": "2b8c9596971e6623f1d6c18bae5504ed2414d2fe5d261507dc366b49a2f9196f",
+    "derivation.md": "961dc56a0f2a1fa2256cd31726aaa803a0f638d8a9d6ca8d92a70baca3d797da",
+    "foundation.lean": "fc813cb3fc6c5d0953787067dbd9af480a5cd3b44b5b7310de1956f51c4dd34a",
+    "references.md": "0ce31f7955735c93289e59fee2b6d2350fdb726bf7b2f129e3b9861ab2dfe015",
+    "statement-check.lean": "f869128fa94c363833116f5f6c1a7cfa85337ad3d7e7b11b591530f62bc501cf",
+    "target-spec.lean": "371063c58880c172e7efc25f8a9d358f5e256070b0f01d7af81bfda532ce4146"
+  },
+  "artifacts": {
+    "Solution.lean": "28d96661680abd2250fe57184e62d91b91e55e09d10c638a9e73e5d4299d733d",
+    "receipt.json": "59e24459ef3f484393ad7efd8203af9b6922e216ecbc439cc769c29471d6df56",
+    "history.json": "da95ecae6d10a127b7c30245e48b33cd0286c8a2ea151c8c14577149c6775774",
+    "consistency.log": "b4ae9f20afe43a3e86afcccf2645c80242f23eadcc9f965257826d1886f9e6be",
+    "dependencies.json": "5ee66447bde68c6e73c8f2ffcfd812eda4e5e7e7bc1630ebaaa6531ae281a72c",
+    "axioms.log": "d026ea8741449ca0289d3f1e8ff2d94c7322f9c3888f87ca28f60be3ddcc7dbc",
+    "leanchecker-modules.log": "197a2bab73db6bf63af182eae287213a15a34eb1a780805f63c6a52410536f6b"
+  },
+  "leanchecker": [
+    "Solution",
+    "TargetSpec",
+    "Reuse",
+    "Foundation",
+    "Miner733.Drawings",
+    "Miner733.Profiles",
+    "Miner733.Estimates",
+    "PriorUpper",
+    "PriorLower",
+    "PriorGrowth",
+    "PriorProfile",
+    "PriorPencil",
+    "PriorCross",
+    "PriorSquare"
+  ]
+}

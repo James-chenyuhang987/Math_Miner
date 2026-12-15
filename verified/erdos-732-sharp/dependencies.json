@@ -1,0 +1,119 @@
+{
+  "solution_sha256": "5ce87374fd2c433b5cb2e01444069ec0c314b75d4187317471f8ac79c5fc0d59",
+  "status": "matched",
+  "targets": [
+    "square-mass",
+    "excess-mass",
+    "budget",
+    "encoded",
+    "radix-count",
+    "explicit",
+    "linear-upper",
+    "short-interval",
+    "plane-scale",
+    "from-prime",
+    "linear-lower",
+    "below",
+    "above",
+    "exact-constant"
+  ],
+  "declarations": 36,
+  "edges": 38,
+  "reachable": 36,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "meet": [],
+    "projective": [],
+    "extend": [],
+    "partitions": [],
+    "theta": [],
+    "power": [],
+    "degrees": [],
+    "moment": [],
+    "square-mass": [
+      "degrees",
+      "moment"
+    ],
+    "remove-quadratic": [],
+    "excess-mass": [
+      "degrees",
+      "meet",
+      "moment",
+      "remove-quadratic"
+    ],
+    "weight": [],
+    "base-positive": [],
+    "symbol-inj": [],
+    "symbol-min": [],
+    "quotient-cost": [],
+    "packet-weight": [],
+    "packet-count": [
+      "symbol-inj"
+    ],
+    "budget": [
+      "excess-mass",
+      "packet-weight",
+      "quotient-cost",
+      "square-mass",
+      "weight"
+    ],
+    "pad": [],
+    "encoded": [
+      "base-positive",
+      "budget",
+      "packet-count",
+      "pad",
+      "symbol-min"
+    ],
+    "radix-count": [],
+    "radix-exp": [
+      "radix-count"
+    ],
+    "explicit": [
+      "encoded",
+      "partitions",
+      "radix-exp"
+    ],
+    "root-infty": [],
+    "scale-prime": [
+      "theta"
+    ],
+    "short-interval": [
+      "scale-prime"
+    ],
+    "plane-scale": [
+      "root-infty",
+      "short-interval"
+    ],
+    "from-prime": [
+      "extend",
+      "power",
+      "projective"
+    ],
+    "linear-lower": [
+      "from-prime",
+      "plane-scale"
+    ],
+    "swallow": [],
+    "below": [
+      "linear-lower",
+      "swallow"
+    ],
+    "round-bound": [],
+    "linear-upper": [
+      "explicit",
+      "round-bound"
+    ],
+    "above": [
+      "linear-upper",
+      "swallow"
+    ],
+    "exact-constant": [
+      "above",
+      "below"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+{
+  "fixed-simultaneous": "by\n  obtain ⟨c,C,hc,hcC,N,hN⟩ := fixed_profile A hA ε he\n  refine ⟨c,C,hc,hcC,N,fun n hn m hcap hm ↦ (hN n hn m hcap hm).trans ?_⟩\n  apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)\n  apply Nat.cast_le.mpr\n  apply Finset.card_le_card\n  intro G hG\n  obtain ⟨hg,hp⟩ := Finset.mem_filter.mp hG\n  refine Finset.mem_filter.mpr ⟨hg, fun r hr hmr ↦ hp r hr (by omega) ?_⟩\n  have hgm := (Finset.mem_filter.mp hg).2\n  exact order_min G hr (by omega)"
+}

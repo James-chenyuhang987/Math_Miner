@@ -1,0 +1,7 @@
+{
+  "path-apply": "by\n  simp only [path, lp.coeFn_sum, lp.coeFn_single, Finset.sum_apply,\n    Finset.sum_pi_single, Finset.mem_range]",
+  "coord-nonneg": "by\n  rw [path_apply]\n  split_ifs\n  · exact div_nonneg (Nat.cast_nonneg _) (criticalScale_nonneg n)\n  · exact le_rfl",
+  "weight-nonneg": "by\n  exact div_nonneg hC (criticalScale_nonneg _)",
+  "weight-mono": "by\n  exact div_le_div_of_nonneg_right h (criticalScale_nonneg _)",
+  "coord-compare": "by\n  have hs := criticalScale_pos (show 0 < n by omega)\n  have hc := criticalScale_pos (Nat.succ_pos i)\n  rw [Real.norm_eq_abs,abs_of_nonneg (coord_nonneg p G i),path_apply,if_pos hi,\n    weight, ← ref_scale_rpow, rankScale, div_le_iff₀ hs, le_div_iff₀ hs]\n  have he : C / criticalScale (i+1) * criticalScale n =\n      C * (criticalScale n / criticalScale (i+1)) := by ring\n  rw [he]\n  exact ⟨Iff.rfl,Iff.rfl⟩"
+}

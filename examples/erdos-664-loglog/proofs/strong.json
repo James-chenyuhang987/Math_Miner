@@ -1,0 +1,3 @@
+{
+  "near-full": "by\n  obtain ⟨s,hs,hsN,hcs⟩ := adjust hc N\n  obtain ⟨n,m,A,hn,hm,h2,hsize,h0,h,hb,ha,ht⟩ := Log664.witness s hs\n  obtain ⟨hmn,hcoef⟩ := coefficients hs hsize h0 h\n  have b := max_le hcs.le hcoef\n  refine ⟨n,m,A,hsN.trans_lt hn,hm,h2,h0,hb,\n    lt_of_le_of_lt (mul_le_mul_of_nonneg_right b (by positivity)) hmn,?_,?_⟩\n  · intro i\n    exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right b (by positivity)) (ha i)\n  intro B hit\n  obtain ⟨i,hi,hx⟩ := ht B hit\n  exact ⟨i,hsN.trans_lt hi,hx⟩"
+}

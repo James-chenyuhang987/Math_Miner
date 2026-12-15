@@ -1,0 +1,3 @@
+{
+  "pair-count": "by\n  letI := (sandwich n).1.fintype\n  choose X hx he using fun t => realize_pair hv (ha t) (hb t) (hh t) (hn t)\n  let code : T → boundedLists n := fun t => ⟨X t,hx t⟩\n  have hinj : Function.Injective code := by\n    intro t u htu\n    apply hi\n    change small v (B t) + big k (A t) = small v (B u) + big k (A u)\n    rw [← he, ← he u, show X t = X u from congrArg Subtype.val htu]\n  simpa only [g, ← Nat.card_coe_set_eq, Nat.card_eq_fintype_card] using\n    Fintype.card_le_of_injective code hinj"
+}

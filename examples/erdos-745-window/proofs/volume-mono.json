@@ -1,0 +1,5 @@
+{
+  "root-mono": "by\n  refine Set.ncard_le_ncard ?_\n  intro w hw\n  exact SimpleGraph.ConnectedComponent.sound ((SimpleGraph.ConnectedComponent.exact hw).mono h)",
+  "big-mono": "by\n  rintro ⟨v,hv⟩\n  exact ⟨v,hv.trans (root_mono h v)⟩",
+  "volume-mono": "by\n  apply Nat.cast_le.mpr\n  apply Finset.card_le_card\n  intro r hr\n  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hr).2.trans (root_mono h r)⟩"
+}

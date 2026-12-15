@@ -1,0 +1,5 @@
+{
+  "atom": "by\n  have h := atomWeight_graphOfEdges lam n (edgeCoordinates G)\n  rw [graphOfEdges_edgeCoordinates, Erdos746.BernoulliFinset.weight, Finset.card_univ,\n    Erdos746.card_edge] at h\n  rw [size_coordinates]\n  exact h",
+  "fiber-mass": "by\n  rw [probability_eq_sum, graphs, Finset.filter_filter]\n  rw [← nsmul_eq_mul, ← Finset.sum_const, Finset.sum_filter]\n  apply Finset.sum_congr rfl\n  intro G _\n  by_cases h : size G = m ∧ P G\n  · simp only [atom, h.1]\n  · simp only [if_neg h]",
+  "binomial": "by\n  simpa only [bin, and_true, Finset.filter_true, card_graphs] using\n    fiber_mass lam n m (fun _ ↦ True)"
+}

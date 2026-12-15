@@ -1,0 +1,3 @@
+{
+  "square-expansion": "(MathMinerDemo.expand_product n).trans (MathMinerDemo.sum_products n)"
+}

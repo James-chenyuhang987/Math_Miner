@@ -1,0 +1,5 @@
+{
+  "norm-total": "by\n  have hp : 0 < (2 : ℝ≥0∞).toReal := by norm_num\n  have he := lp.norm_rpow_eq_tsum hp (path 2 G)\n  simp only [ENNReal.toReal_ofNat,Real.rpow_two] at he\n  rw [he,tsum_eq_sum (s := Finset.range n)]\n  · rw [← ranks_square,Finset.sum_div]\n    refine Finset.sum_congr rfl (fun i hi ↦ ?_)\n    rw [ref_path_apply,if_pos (Finset.mem_range.mp hi),Real.norm_eq_abs,sq_abs,div_pow]\n  intro i hi\n  rw [ref_path_apply,if_neg (mt Finset.mem_range.mpr hi),norm_zero]\n  norm_num",
+  "zero-rank": "by\n  have ht := (list_bound G).trans hi\n  simp [order,List.getD,List.getElem?_eq_none ht]",
+  "actual-coordinate": "by\n  rw [ref_path_apply]\n  split_ifs with h\n  · rfl\n  rw [zero_rank G (le_of_not_gt h),Nat.cast_zero,zero_div]"
+}

@@ -1,0 +1,4 @@
+{
+  "transfer": "by\n  have he : ∀ k, Tendsto (first k ∘ ν) atTop (𝓝 (first k ρ)) := by\n    intro k\n    refine (prefix_limit hρ k).congr' ?_\n    filter_upwards [h] with i hi\n    exact paired_projection hi (Finset.range k)\n  have hν := h.mono fun n hn ↦ (paired_eligible hn).2\n  obtain ⟨σ,hσ,_⟩ := exists_limit hq A hA s ν hν (fun k ↦ ⟨_,he k⟩)\n  exact ⟨σ,hσ,same_sequence_law fun k ↦ tendsto_nhds_unique (he k) (prefix_limit hσ k)⟩",
+  "transfer-iff": "by\n  constructor\n  · rintro ⟨ρ,hρ⟩\n    obtain ⟨σ,hσ,_⟩ := transfer hq hA h hρ\n    exact ⟨σ,hσ⟩\n  rintro ⟨σ,hσ⟩\n  obtain ⟨ρ,hρ,_⟩ := transfer hp hA (h.mono fun _ hn ↦ paired_symm hn) hσ\n  exact ⟨ρ,hρ⟩"
+}

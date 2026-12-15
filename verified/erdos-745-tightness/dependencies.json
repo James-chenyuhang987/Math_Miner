@@ -1,0 +1,258 @@
+{
+  "solution_sha256": "3ba45e870a0f19b2bae2e546a564a4c159d3c7176ba878378250812404361f95",
+  "status": "matched",
+  "targets": [
+    "path-apply",
+    "compact-domination",
+    "compact-both",
+    "tight-two",
+    "law-compact",
+    "layers-compact",
+    "escape-independent",
+    "escape-fixed",
+    "tight-iff",
+    "layers-iff",
+    "endpoint-order",
+    "limit-envelope",
+    "limit-index",
+    "subseq-iff",
+    "critical-two"
+  ],
+  "declarations": 69,
+  "edges": 116,
+  "reachable": 69,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "antitone-rank": [],
+    "rank-bound": [],
+    "scale-rpow": [],
+    "uniform-full": [],
+    "room": [],
+    "fixed-profile": [],
+    "fixed-simultaneous": [],
+    "independent-simultaneous": [],
+    "independent-profile": [],
+    "card-graphs": [],
+    "u-mono": [],
+    "u-inter": [],
+    "path-apply": [],
+    "coord-nonneg": [
+      "path-apply"
+    ],
+    "weight-nonneg": [],
+    "weight-mono": [],
+    "coord-compare": [
+      "coord-nonneg",
+      "path-apply",
+      "scale-rpow"
+    ],
+    "large-box": [
+      "coord-compare",
+      "path-apply",
+      "weight-nonneg"
+    ],
+    "small-box": [
+      "coord-compare",
+      "path-apply",
+      "rank-bound",
+      "weight-nonneg"
+    ],
+    "weight-series": [],
+    "compact-domination": [],
+    "box-compact": [
+      "compact-domination",
+      "weight-series"
+    ],
+    "bound-independent": [
+      "independent-profile",
+      "large-box",
+      "small-box",
+      "weight-mono"
+    ],
+    "bound-fixed": [
+      "fixed-profile",
+      "large-box",
+      "small-box",
+      "u-mono",
+      "uniform-full",
+      "weight-mono"
+    ],
+    "compact-both": [
+      "bound-fixed",
+      "bound-independent",
+      "box-compact",
+      "u-mono"
+    ],
+    "measurable-path": [],
+    "law-prob": [
+      "measurable-path"
+    ],
+    "law-real": [
+      "measurable-path"
+    ],
+    "tight": [
+      "compact-both",
+      "law-prob",
+      "law-real"
+    ],
+    "law-compact": [
+      "tight"
+    ],
+    "tight-two": [
+      "tight"
+    ],
+    "weight-power": [],
+    "norm-lower": [
+      "weight-nonneg",
+      "weight-power"
+    ],
+    "norm-threshold": [
+      "norm-lower"
+    ],
+    "first-ranks": [
+      "coord-compare"
+    ],
+    "escape-independent": [
+      "first-ranks",
+      "independent-simultaneous",
+      "norm-threshold"
+    ],
+    "escape-fixed": [
+      "first-ranks",
+      "fixed-simultaneous",
+      "norm-threshold",
+      "room",
+      "u-mono"
+    ],
+    "not-tight": [
+      "escape-independent",
+      "law-prob",
+      "law-real"
+    ],
+    "tight-iff": [
+      "not-tight",
+      "tight"
+    ],
+    "layer-apply": [],
+    "layer-prob": [
+      "card-graphs",
+      "layer-apply"
+    ],
+    "layer-real": [
+      "layer-apply"
+    ],
+    "central-layer": [],
+    "layers-tight": [
+      "compact-both",
+      "layer-prob",
+      "layer-real"
+    ],
+    "layers-compact": [
+      "layers-tight"
+    ],
+    "layers-not-tight": [
+      "central-layer",
+      "escape-fixed",
+      "layer-prob",
+      "layer-real",
+      "u-mono"
+    ],
+    "layers-iff": [
+      "layers-not-tight",
+      "layers-tight"
+    ],
+    "harmonic-real": [],
+    "quarter-bound": [
+      "harmonic-real"
+    ],
+    "endpoint-power": [],
+    "endpoint-upper": [
+      "endpoint-power",
+      "harmonic-real",
+      "path-apply"
+    ],
+    "endpoint-lower": [
+      "first-ranks",
+      "harmonic-real",
+      "norm-lower",
+      "quarter-bound"
+    ],
+    "joint-good": [
+      "bound-fixed",
+      "bound-independent",
+      "fixed-simultaneous",
+      "independent-simultaneous",
+      "room",
+      "u-inter",
+      "u-mono",
+      "weight-mono"
+    ],
+    "transfer-good": [
+      "law-real",
+      "layer-real",
+      "u-mono"
+    ],
+    "endpoint-order": [
+      "endpoint-lower",
+      "endpoint-upper",
+      "joint-good",
+      "transfer-good"
+    ],
+    "decreasing": [
+      "antitone-rank",
+      "coord-nonneg",
+      "path-apply"
+    ],
+    "in-envelope": [
+      "coord-nonneg",
+      "decreasing",
+      "first-ranks"
+    ],
+    "coord-continuous": [],
+    "closed-envelope": [
+      "coord-continuous"
+    ],
+    "separable": [],
+    "subsequence": [
+      "law-compact",
+      "layers-compact",
+      "separable"
+    ],
+    "pass-closed": [],
+    "limit-box": [
+      "closed-envelope",
+      "in-envelope",
+      "joint-good",
+      "pass-closed",
+      "transfer-good"
+    ],
+    "limit-envelope": [
+      "closed-envelope",
+      "limit-box"
+    ],
+    "summability-index": [
+      "weight-nonneg",
+      "weight-power",
+      "weight-series"
+    ],
+    "limit-index": [
+      "limit-envelope",
+      "summability-index"
+    ],
+    "no-limit": [
+      "limit-index"
+    ],
+    "subseq-iff": [
+      "no-limit",
+      "subsequence"
+    ],
+    "critical-two": [
+      "law-prob",
+      "limit-envelope",
+      "subsequence"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+{
+  "extend-cdf": "by\n  have ht : Tendsto (fun y : ℝ ↦ y) (𝓝[>] x) (𝓝 x) := nhdsWithin_le_nhds\n  refine le_of_tendsto_of_tendsto (cdf_mono.tendsto_rightLim x)\n    ((ht.mul (((tendsto_const_nhds (x := (2:ℝ))).div ht hx0.ne').log\n      (by positivity))).const_mul K) ?_\n  filter_upwards [Ioo_mem_nhdsGT hx1] with y hy\n  exact hu y (hx0.trans hy.1) hy.2"
+}

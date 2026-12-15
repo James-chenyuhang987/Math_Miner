@@ -1,0 +1,3 @@
+{
+  "zero-error": "by\n  simp only [freq,Set.partialDensity,Set.inter_univ,Set.univ_inter, Set.ncard_Iio_nat]\n  apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)\n  exact_mod_cast (Set.ncard_le_ncard (Set.inter_subset_left (s := ({0} : Set ℕ)) (t := Iio N))).trans_eq\n    (Set.ncard_singleton _)"
+}

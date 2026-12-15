@@ -1,0 +1,3 @@
+{
+  "bad-set": "by\n  ext X\n  constructor\n  · rintro ⟨P,E,hp,_,hs,hc,h⟩\n    refine ⟨P,hp,le_trans (Finset.card_le_card ?_) hs,h⟩\n    intro x hx\n    obtain ⟨hm,hd⟩ := Finset.mem_filter.mp hx\n    by_contra hh\n    exact hd (hc x (Finset.mem_sdiff.mpr ⟨hm,hh⟩))\n  · rintro ⟨P,hp,hs,h⟩\n    refine ⟨P,_,hp,Finset.filter_subset _ _,hs,?_,h⟩\n    intro x hx\n    obtain ⟨hm,hn⟩ := Finset.mem_sdiff.mp hx\n    by_contra hh\n    exact hn (Finset.mem_filter.mpr ⟨hm,hh⟩)"
+}

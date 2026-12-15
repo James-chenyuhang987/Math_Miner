@@ -1,0 +1,4 @@
+{
+  "mem-hits": "by\n  exact mem_filter.mpr ⟨hu,h⟩",
+  "bad-sub": "by\n  intro X hx\n  obtain ⟨hu,hh⟩ := mem_filter.mp hx\n  refine mem_hits hu ?_\n  intro i _\n  obtain ⟨x,hx⟩ := lift_hit (hh i)\n  exact Finset.not_disjoint_iff.mpr ⟨x,mem_inter.mp hx⟩"
+}

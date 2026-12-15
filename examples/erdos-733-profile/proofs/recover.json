@@ -1,0 +1,4 @@
+{
+  "split-core": "by\n  rw [core, ← Multiset.filter_eq']\n  have h : Multiset.filter (fun a => a = 2) (X : Multiset ℕ) =\n      Multiset.filter (fun a => ¬ 3 ≤ a) (X : Multiset ℕ) := by\n    apply Multiset.filter_congr\n    intro a ha\n    have := LineCompatible.mem_bounds (use_subset_all n hX) ha\n    omega\n  rw [h, Multiset.filter_add_not]",
+  "reconstruct": "by\n  have ht := pair_total hX\n  rw [← split_core hX, total, Multiset.map_add, Multiset.sum_add, Multiset.map_replicate,\n    Multiset.sum_replicate, smul_eq_mul, show weight 2 = 2 from rfl, ← total] at ht\n  rw [show (weight n - total (core X)) / 2 = (X : Multiset ℕ).count 2 by omega]\n  exact (split_core hX).symm"
+}

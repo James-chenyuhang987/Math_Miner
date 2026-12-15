@@ -1,0 +1,6 @@
+{
+  "row-line": "by\n  apply Erdos211.isLine_pair\n  intro h\n  have e := congrArg (fun p : Point => p 0) h\n  norm_num at e",
+  "row-height": "by\n  obtain ⟨c, rfl⟩ := mem_affineSpan_pair_iff_exists_lineMap_eq.mp hp\n  rw [AffineMap.lineMap_apply_module]\n  simp\n  ring",
+  "row-infinite": "by\n  let f : ℝ → Point := fun x => !₂[x, t]\n  have hinj : Function.Injective f := by\n    intro x y h\n    simpa [f] using congrArg (fun p : Point => p 0) h\n  apply (Set.infinite_range_of_injective hinj).mono\n  rintro _ ⟨x, rfl⟩\n  apply mem_affineSpan_pair_iff_exists_lineMap_eq.mpr\n  refine ⟨x, ?_⟩\n  rw [AffineMap.lineMap_apply_module]\n  ext i\n  fin_cases i <;> simp [f]\n  ring",
+  "fresh-line": "by\n  obtain ⟨t, ht⟩ := (P.image fun p => p 1).finite_toSet.exists_notMem\n  let l : Line := ⟨row t, (row_infinite t).nonempty, row_line t⟩\n  refine ⟨l, row_infinite t, Finset.card_eq_zero.mpr (Finset.filter_eq_empty_iff.mpr ?_)⟩\n  intro p hp hl\n  exact ht (Finset.mem_image.mpr ⟨p, hp, row_height hl⟩)"
+}

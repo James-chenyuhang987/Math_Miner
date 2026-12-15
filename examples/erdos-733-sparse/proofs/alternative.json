@@ -1,0 +1,4 @@
+{
+  "often-large": "by\n  by_contra! hc\n  apply h\n  refine tendsto_order.2 ⟨?_,?_⟩\n  · intro a ha\n    filter_upwards [use_value.eventually (lt_mem_nhds ha)] with n hn\n    have hp : 1 ≤ (g n : ℝ) := by exact_mod_cast (use_sandwich n).2.1\n    have hle : (g n : ℝ) ≤ f n := by exact_mod_cast (use_sandwich n).2.2\n    exact hn.trans_le (div_le_div_of_nonneg_right\n      (Real.log_le_log (lt_of_lt_of_le zero_lt_one hp) hle) (Real.sqrt_nonneg _))\n  · intro b hb\n    exact hc b hb",
+  "dichotomy": "by\n  by_cases h : Tendsto rate atTop (𝓝 (2 * Real.pi / Real.sqrt 3))\n  · exact Or.inl h\n  obtain ⟨b,hb,hf⟩ := often_large h\n  obtain ⟨δ,c,hδ,hc,hu⟩ := concentration hb\n  exact Or.inr ⟨δ,c,hδ,hc,(hf.and_eventually hu).mono (fun _ hi => hi.2 hi.1)⟩"
+}

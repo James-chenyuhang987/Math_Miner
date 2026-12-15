@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Math Miner · 控制台方案</title>
+  <link rel="stylesheet" href="console.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="case.js"></script>
+  <script defer src="replay.js"></script>
+  <script defer src="layout.js"></script>
+  <script defer src="console.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <header class="gallery-header">
+    <div class="gallery-title"><a href="index.html">← 返回星图</a><h1>调度演练</h1></div>
+    <nav aria-label="切换方案">
+      <a href="#compare">四款对比</a><a href="#graph">星图</a><a href="#queue">白瓷</a><a href="#notes">手札</a><a href="#board">棱镜</a>
+    </nav>
+  </header>
+  <main id="math-miner-732" class="gallery">
+    <div class="mm-live" role="status" aria-live="polite"></div>
+    <section class="study">
+      <div class="stage"><div class="mm-view" data-design="graph" aria-label="星图依赖图谱"></div></div>
+      <a href="#graph" class="caption"><b>星图</b><span>沿证明依赖图定位卡点</span><i>↗</i></a>
+    </section>
+    <section class="study">
+      <div class="stage"><div class="mm-view" data-design="queue" aria-label="白瓷调度队列"></div></div>
+      <a href="#queue" class="caption"><b>白瓷</b><span>筛选队列，按优先级分配</span><i>↗</i></a>
+    </section>
+    <section class="study">
+      <div class="stage"><div class="mm-view" data-design="notes" aria-label="手札证明阅读"></div></div>
+      <a href="#notes" class="caption"><b>手札</b><span>对照数学论证与 Lean 声明</span><i>↗</i></a>
+    </section>
+    <section class="study">
+      <div class="stage"><div class="mm-view" data-design="board" aria-label="棱镜协作看板"></div></div>
+      <a href="#board" class="caption"><b>棱镜</b><span>拖动任务卡，分配空闲工作槽</span><i>↗</i></a>
+    </section>
+  </main>
+  <noscript>请在浏览器中启用 JavaScript 以使用离线调度演练。</noscript>
+</body>
+</html>

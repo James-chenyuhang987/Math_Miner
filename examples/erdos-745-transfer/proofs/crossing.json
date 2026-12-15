@@ -1,0 +1,5 @@
+{
+  "flag-gap": "by\n  unfold flag\n  split_ifs <;> norm_num <;> omega",
+  "growing": "by\n  have hk : 0 < k := by omega\n  have hl : largeComponentCount G k < r := lt_of_not_ge fun he ↦\n    h1.not_ge ((ref_threshold G hr hk).mpr he)\n  have hu := (ref_threshold _ hr hk).mp h2\n  have hx : (largeComponentCount G k : ℝ) < largeComponentCount (joined G u v) k :=\n    Nat.cast_lt.mpr (hl.trans_le hu)\n  exact (flag_gap).1.mp (by linarith only [hx,count_join h k])",
+  "shrinking": "by\n  have hk : 0 < order G r := by omega\n  have hl : largeComponentCount (joined G u v) (order G r) < r := lt_of_not_ge fun he ↦\n    ht.not_ge ((ref_threshold _ hr hk).mpr he)\n  have hu := (ref_threshold G hr hk).mp le_rfl\n  have hx : (largeComponentCount (joined G u v) (order G r) : ℝ) < largeComponentCount G (order G r) :=\n    Nat.cast_lt.mpr (hl.trans_le hu)\n  exact flag_gap.2.mp (by linarith only [hx,count_join h (order G r)])"
+}

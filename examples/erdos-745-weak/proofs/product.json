@@ -1,0 +1,6 @@
+{
+  "sequence-map": "by\n  exact continuous_pi fun i ↦ ref_coord_continuous p i",
+  "projective": "by\n  intro J; dsimp only\n  rw [project_measure,Measure.map_map J.continuous_restrict.measurable sequence_map.measurable]\n  rfl",
+  "same-sequence-law": "by\n  have he : (fun J : Finset ℕ ↦ (project J μ : Measure (J → ℝ))) =\n      (fun J : Finset ℕ ↦ (project J ν : Measure (J → ℝ))) := funext fun J ↦ congrArg ProbabilityMeasure.toMeasure (extend_prefix h J)\n  have hm := projective μ\n  rw [he] at hm\n  exact hm.unique (projective ν)",
+  "law-ext": "by\n  haveI := ref_separable hp\n  have he : MeasurableEmbedding (fun x : Seq p ↦ fun i ↦ x i) :=\n    sequence_map.measurableEmbedding fun _ _ he ↦ Subtype.ext he\n  exact ProbabilityMeasure.toMeasure_injective (he.map_injective (same_sequence_law h))"
+}

@@ -1,0 +1,4 @@
+{
+  "term-nonneg": "by\n  unfold term\n  split <;> positivity",
+  "term-has-sum": "by\n  apply hasSum_sum_of_ne_finset_zero\n  intro j hj\n  have hn := Nat.mul_le_mul_right j (show 1 ≤ k from hk)\n  rw [Finset.mem_range] at hj\n  exact if_neg (by omega)"
+}

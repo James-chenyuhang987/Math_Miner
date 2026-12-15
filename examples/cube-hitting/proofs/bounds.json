@@ -1,0 +1,5 @@
+{
+  "miss-bounds": "by\n  unfold miss\n  split\n  · exact ⟨by positivity, h⟩\n  exact ⟨le_rfl, zero_le_one⟩",
+  "weight-bounds": "by\n  have a : ∀ i ∈ I, 0 ≤ 1 - miss p (S i) X :=\n    fun i hi => sub_nonneg.mpr (miss_bounds hp (h i hi) X).2\n  exact ⟨prod_nonneg a, prod_le_one a fun i hi =>\n    sub_le_self _ (miss_bounds hp (h i hi) X).1⟩",
+  "weight-mono": "by\n  intro X Y hXY\n  refine prod_le_prod (fun i hi => sub_nonneg.mpr (miss_bounds hp (h i hi) X).2) ?_\n  intro i hi\n  refine sub_le_sub_left ?_ _\n  by_cases d : Disjoint Y (S i)\n  · simp [miss, d, d.mono_left hXY]\n  · simpa [miss, d] using (miss_bounds hp (h i hi) X).1"
+}

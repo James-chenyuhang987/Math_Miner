@@ -1,0 +1,6 @@
+{
+  "decreasing": "by\n  intro i j hij\n  by_cases h : j < n\n  · simp only [path_apply,if_pos (lt_of_le_of_lt hij h),if_pos h]\n    exact div_le_div_of_nonneg_right\n      (Nat.cast_le.mpr (ref_antitone_rank _ (Nat.succ_pos _) (Nat.succ_le_succ hij)))\n      (criticalScale_nonneg _)\n  dsimp only\n  rw [path_apply,if_neg h]\n  exact coord_nonneg p G i",
+  "in-envelope": "by\n  refine ⟨decreasing _ _,fun i hi ↦ ?_⟩\n  have hu := h.1 i\n  have hl := first_ranks (p := p) hn G h.2 i hi\n  rw [Real.norm_eq_abs,abs_of_nonneg (coord_nonneg p G i)] at hu hl\n  exact ⟨hl,hu⟩",
+  "coord-continuous": "by\n  exact (lp.evalCLM ℝ (fun _ : ℕ ↦ ℝ) p i).continuous",
+  "closed-envelope": "by\n  change IsClosed ({x : Seq p | ∀ i j : ℕ, i ≤ j → x j ≤ x i} ∩\n    {x : Seq p | ∀ i < k, weight c i ≤ x i ∧ x i ≤ weight C i})\n  simp only [Set.setOf_forall]\n  apply IsClosed.inter\n  · exact isClosed_iInter fun i ↦ isClosed_iInter fun j ↦ isClosed_iInter fun _ ↦\n      isClosed_le (coord_continuous p j) (coord_continuous p i)\n  exact isClosed_iInter fun i ↦ isClosed_iInter fun _ ↦\n    (isClosed_le continuous_const (coord_continuous p i)).inter\n      (isClosed_le (coord_continuous p i) continuous_const)"
+}

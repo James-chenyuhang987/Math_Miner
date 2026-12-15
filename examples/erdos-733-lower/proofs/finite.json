@@ -1,0 +1,4 @@
+{
+  "subset-all": "by\n  rintro X ⟨P, h, L, hL, rfl⟩\n  exact ⟨P, h, L, fun j hj => (hL j).mp hj, rfl⟩",
+  "finite-both": "by\n  obtain ⟨_, _, hu⟩ := use_erdos_733\n  exact ⟨(hu n).1.subset (subset_all n), (hu n).1, Set.ncard_le_ncard (subset_all n) (hu n).1⟩"
+}

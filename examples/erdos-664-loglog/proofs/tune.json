@@ -1,0 +1,3 @@
+{
+  "z-range": "by\n  have a : 8 * (k+1)^2 ≤ k^20 := by\n    calc\n      _ ≤ 8 * (2*k)^2 := by gcongr; omega\n      _ = 32 * k^2 := by ring\n      _ ≤ k * k^2 := by gcongr; omega\n      _ = k^3 := by ring\n      _ ≤ _ := Nat.pow_le_pow_right (by omega) (by decide)\n  have b : 2 * (k+1) * (k^20)^(k+1) ≤ q := by\n    calc\n      _ ≤ k^2 * (k^20)^(k+1) := Nat.mul_le_mul_right _ (by nlinarith)\n      _ = k^(2+20*(k+1)) := by rw [pow_add k 2,pow_mul k 20]\n      _ ≤ orderMin k := Nat.pow_le_pow_right (by omega) (by omega : 2+20*(k+1) ≤ 24*k)\n      _ ≤ _ := hq\n  unfold zeta\n  constructor\n  · exact_mod_cast a\n  exact_mod_cast b"
+}

@@ -1,0 +1,3 @@
+{
+  "below": "by\n  obtain ⟨a, ha, h'⟩ := exists_between (show max 0 (2*c) < (1:ℝ) by\n    rw [max_lt_iff]; constructor <;> linarith)\n  obtain ⟨hp, hc'⟩ := max_lt_iff.mp ha\n  filter_upwards [Sharp732.linear_lower hp h',\n    Sharp732.swallow (show 0 < a/2-c by linarith) (-(a*log a)),\n    eventually_gt_atTop 0] with n hu hd hn\n  apply lt_of_lt_of_le _ hu\n  rw [exp_lt_exp, mul_comm c, mul_assoc]\n  apply mul_lt_mul_of_pos_left _ (by positivity)\n  linarith"
+}

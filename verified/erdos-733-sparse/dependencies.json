@@ -1,0 +1,173 @@
+{
+  "solution_sha256": "28d96661680abd2250fe57184e62d91b91e55e09d10c638a9e73e5d4299d733d",
+  "status": "matched",
+  "targets": [
+    "zero-family",
+    "full-family",
+    "compare-counts",
+    "bad-set",
+    "not-cheap",
+    "charge",
+    "scaled-rich",
+    "finite-bound",
+    "uniform-upper",
+    "sparse-limit",
+    "fixed-limit",
+    "sqrt-limit",
+    "criterion",
+    "concentration",
+    "alternative-iff"
+  ],
+  "declarations": 53,
+  "edges": 62,
+  "reachable": 53,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "rich-lines": [],
+    "bucket-card": [],
+    "profile-support": [],
+    "bucket-product": [],
+    "nat-card-capped-dyadic-multisets-le": [],
+    "encode-capped-dyadic-multiset-injective": [],
+    "finite-both": [],
+    "core-inj": [],
+    "part-log-limit": [],
+    "part-one-le": [],
+    "sandwich": [],
+    "evaluate": [],
+    "value": [],
+    "cover": [],
+    "zero-family": [
+      "cover"
+    ],
+    "full-family": [
+      "cover"
+    ],
+    "compare-counts": [
+      "cover",
+      "finite-both",
+      "sandwich"
+    ],
+    "cut-count": [],
+    "not-cheap": [
+      "cut-count"
+    ],
+    "regular-sum": [],
+    "divide-room": [],
+    "charge": [
+      "divide-room",
+      "regular-sum"
+    ],
+    "save-partition": [],
+    "scale-le": [],
+    "cap-alternative": [],
+    "scaled-rich": [
+      "rich-lines",
+      "scale-le"
+    ],
+    "expensive-cap": [
+      "bucket-card",
+      "cap-alternative",
+      "not-cheap",
+      "scaled-rich"
+    ],
+    "save-bins": [
+      "expensive-cap",
+      "profile-support"
+    ],
+    "cut-core": [],
+    "package": [
+      "charge",
+      "cut-core",
+      "save-bins",
+      "save-partition"
+    ],
+    "card-codes": [
+      "core-inj",
+      "cover",
+      "encode-capped-dyadic-multiset-injective",
+      "package"
+    ],
+    "bin-size": [
+      "bucket-product",
+      "nat-card-capped-dyadic-multisets-le"
+    ],
+    "finite-bound": [
+      "bin-size",
+      "card-codes"
+    ],
+    "room-upper": [],
+    "money-bound": [
+      "part-one-le",
+      "room-upper"
+    ],
+    "edge-tendsto": [
+      "evaluate"
+    ],
+    "money-eventually": [
+      "money-bound",
+      "part-log-limit"
+    ],
+    "rate-bound": [
+      "compare-counts",
+      "finite-bound",
+      "part-one-le"
+    ],
+    "small-error": [],
+    "uniform-upper": [
+      "edge-tendsto",
+      "money-eventually",
+      "rate-bound",
+      "small-error"
+    ],
+    "sparse-limit": [
+      "compare-counts",
+      "sandwich",
+      "uniform-upper",
+      "value"
+    ],
+    "fixed-limit": [
+      "sparse-limit"
+    ],
+    "criterion": [
+      "cover",
+      "sparse-limit"
+    ],
+    "floor-upper": [
+      "uniform-upper"
+    ],
+    "proportion": [
+      "compare-counts"
+    ],
+    "concentration": [
+      "floor-upper",
+      "proportion"
+    ],
+    "often-large": [
+      "sandwich",
+      "value"
+    ],
+    "dichotomy": [
+      "concentration",
+      "often-large"
+    ],
+    "bad-set": [],
+    "sqrt-fraction": [],
+    "sqrt-limit": [
+      "sparse-limit",
+      "sqrt-fraction"
+    ],
+    "uniform-lower": [
+      "compare-counts",
+      "sandwich",
+      "value"
+    ],
+    "alternative-iff": [
+      "dichotomy",
+      "uniform-lower"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "endpoints-mk": "by\n  exact Classical.choose_spec (Sym2.mk_surjective e.val)",
+  "endpoints-inj": "by\n  intro e f h\n  apply Subtype.ext\n  rw [← endpoints_mk e,← endpoints_mk f,h]",
+  "graph-insert": "by\n  apply SimpleGraph.edgeSet_injective\n  rw [joined,SimpleGraph.edgeSet_sup,SimpleGraph.edgeSet_edge,endpoints_mk,\n    Erdos746.edgeSet_graphOfEdges,Erdos746.edgeSet_graphOfEdges,Finset.map_insert,Finset.coe_insert]\n  have hh : e.val ∉ Sym2.diagSet := SimpleGraph.not_isDiag_of_mem_edgeFinset e.property\n  change insert e.val _ = _\n  ext x\n  simp only [Set.mem_insert_iff,Set.mem_union,Set.mem_diff,Set.mem_singleton_iff]\n  by_cases h : x = e.val\n  · simp [h,hh]\n  simp [h]",
+  "mass-sum": "by\n  let f := fun p : Fin n × Fin n ↦ (rootComponentOrder G p.1:ℝ)*rootComponentOrder G p.2\n  have he : ∑ e ∈ E, incidentMass G e = ∑ p ∈ E.image endpoints, f p :=\n    (Finset.sum_image (s := E) (f := f) endpoints_inj.injOn).symm\n  rw [he]\n  refine le_trans (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)\n    (fun x _ _ ↦ by dsimp [f]; positivity)) ?_\n  rw [Fintype.sum_prod_type,pow_two,total,Finset.sum_mul_sum]"
+}

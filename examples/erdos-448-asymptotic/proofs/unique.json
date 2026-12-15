@@ -1,0 +1,4 @@
+{
+  "unique-distribution": "by\n  obtain ⟨μ,hμ,_,_,_,h,_⟩ := probability_limit\n  refine ⟨μ,⟨hμ,h⟩,?_⟩\n  rintro ν ⟨hν,h'⟩\n  exact ν.eq_of_cdf μ ((identify ν h').trans (identify μ h).symm)",
+  "all-law-bounds": "by\n  rw [identify μ h]\n  exact ⟨sharp_law,fun _ hz ↦ law_strict hz,law_exponent⟩"
+}

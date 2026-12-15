@@ -1,0 +1,3 @@
+{
+  "swallow": "by\n  exact ((Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).const_mul_atTop hr).eventually\n    (eventually_gt_atTop B)"
+}

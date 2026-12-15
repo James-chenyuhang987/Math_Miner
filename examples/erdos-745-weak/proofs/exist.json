@@ -1,0 +1,4 @@
+{
+  "exists-limit": "by\n  obtain ⟨ν,φ,hφ,ht⟩ := ref_subsequence hp A hA s μ h\n  have hu : Tendsto μ atTop (𝓝 ν) := by\n    apply prefix_converse hp A hA s μ h ν\n    intro k\n    obtain ⟨β,hβ⟩ := hl k\n    have he : first k ν = β := tendsto_nhds_unique (prefix_limit ht k) (hβ.comp hφ.tendsto_atTop)\n    rw [he]; exact hβ\n  exact ⟨ν,hu,fun _ hρ ↦ tendsto_nhds_unique hρ hu⟩",
+  "existence-iff": "by\n  constructor\n  · rintro ⟨ν,ht,_⟩\n    exact ⟨(ref_subseq_iff hp A hA s hs μ h).mp ⟨ν,id,strictMono_id,ht⟩,\n      fun k ↦ ⟨_,prefix_limit ht k⟩⟩\n  exact fun h' ↦ exists_limit h'.1 A hA s μ h h'.2"
+}

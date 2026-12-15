@@ -1,0 +1,716 @@
+[
+  {
+    "id": 1,
+    "block": "connected",
+    "worker": "worker-1",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264406.821121,
+    "started_at": 1797264406.82187,
+    "finished_at": 1797264410.210912,
+    "check_seconds": 3.388747541932389,
+    "declarations": [
+      "mem-cluster",
+      "cluster-size",
+      "equal-size",
+      "closed-reach",
+      "connected-edge"
+    ],
+    "paper_nodes": [
+      "mem-cluster",
+      "closed-reach"
+    ]
+  },
+  {
+    "id": 2,
+    "block": "encoding",
+    "worker": "worker-2",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264406.821782,
+    "started_at": 1797264406.8243341,
+    "finished_at": 1797264411.077085,
+    "check_seconds": 4.2524608339881524,
+    "declarations": [
+      "entry-le",
+      "score-nonneg",
+      "signal-cont",
+      "signal-injective"
+    ],
+    "paper_nodes": [
+      "entry-le",
+      "signal-injective"
+    ]
+  },
+  {
+    "id": 3,
+    "block": "coordinates",
+    "worker": "worker-3",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264410.211797,
+    "started_at": 1797264410.21244,
+    "finished_at": 1797264413.457731,
+    "check_seconds": 3.245004083029926,
+    "declarations": [
+      "endpoints-mk",
+      "endpoints-inj",
+      "graph-insert",
+      "mass-sum"
+    ],
+    "paper_nodes": [
+      "endpoints-mk",
+      "mass-sum"
+    ]
+  },
+  {
+    "id": 4,
+    "block": "pair-count",
+    "worker": "worker-4",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264411.078002,
+    "started_at": 1797264411.07875,
+    "finished_at": 1797264414.149835,
+    "check_seconds": 3.0708180419169366,
+    "declarations": [
+      "in-pool",
+      "after-sum",
+      "before-sum",
+      "mean-diff"
+    ],
+    "paper_nodes": [
+      "in-pool",
+      "before-sum"
+    ]
+  },
+  {
+    "id": 5,
+    "block": "capacity-bound",
+    "worker": "worker-5",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264413.458539,
+    "started_at": 1797264413.4593,
+    "finished_at": 1797264416.59566,
+    "check_seconds": 3.1360787090379745,
+    "declarations": [
+      "remaining-edges",
+      "scale-cube"
+    ],
+    "paper_nodes": [
+      "remaining-edges"
+    ]
+  },
+  {
+    "id": 6,
+    "block": "noise",
+    "worker": "worker-6",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264414.1507158,
+    "started_at": 1797264414.152232,
+    "finished_at": 1797264417.3870132,
+    "check_seconds": 3.234505374915898,
+    "declarations": [
+      "absolute-deviation",
+      "deviation-root",
+      "expectation-abs",
+      "distance-mean"
+    ],
+    "paper_nodes": [
+      "absolute-deviation",
+      "expectation-abs"
+    ]
+  },
+  {
+    "id": 7,
+    "block": "window",
+    "worker": "worker-7",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264416.596538,
+    "started_at": 1797264416.597137,
+    "finished_at": 1797264419.311938,
+    "check_seconds": 2.714497625012882,
+    "declarations": [
+      "root-error",
+      "room-eventual",
+      "unit-eventual"
+    ],
+    "paper_nodes": [
+      "root-error"
+    ]
+  },
+  {
+    "id": 8,
+    "block": "merge",
+    "worker": "worker-8",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264417.387923,
+    "started_at": 1797264417.388646,
+    "finished_at": 1797264419.955656,
+    "check_seconds": 2.566720000002533,
+    "declarations": [
+      "merged",
+      "outside-unchanged"
+    ],
+    "paper_nodes": [
+      "merged",
+      "outside-unchanged"
+    ]
+  },
+  {
+    "id": 9,
+    "block": "fiber",
+    "worker": "worker-9",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264419.956668,
+    "started_at": 1797264419.957559,
+    "finished_at": 1797264422.626545,
+    "check_seconds": 2.6686740829609334,
+    "declarations": [
+      "graph-fiber",
+      "layer-mean"
+    ],
+    "paper_nodes": [
+      "graph-fiber"
+    ]
+  },
+  {
+    "id": 10,
+    "block": "observe",
+    "worker": "worker-10",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264419.31289,
+    "started_at": 1797264419.3135328,
+    "finished_at": 1797264422.862189,
+    "check_seconds": 3.5483354999450967,
+    "declarations": [
+      "observe-cont",
+      "observe-unique",
+      "match-by-tests"
+    ],
+    "paper_nodes": [
+      "observe-cont",
+      "match-by-tests"
+    ]
+  },
+  {
+    "id": 11,
+    "block": "inside",
+    "worker": "worker-11",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264422.8632169,
+    "started_at": 1797264422.8640609,
+    "finished_at": 1797264425.832911,
+    "check_seconds": 2.968255790998228,
+    "declarations": [
+      "root-pos",
+      "inside-size",
+      "same-order",
+      "disjoint-clusters"
+    ],
+    "paper_nodes": [
+      "root-pos",
+      "same-order"
+    ]
+  },
+  {
+    "id": 12,
+    "block": "parameters",
+    "worker": "worker-12",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264422.627501,
+    "started_at": 1797264422.628235,
+    "finished_at": 1797264426.0308878,
+    "check_seconds": 3.4020444590132684,
+    "declarations": [
+      "windows",
+      "parameter-match"
+    ],
+    "paper_nodes": [
+      "windows",
+      "parameter-match"
+    ]
+  },
+  {
+    "id": 13,
+    "block": "integrals",
+    "worker": "worker-13",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264426.032885,
+    "started_at": 1797264426.033927,
+    "finished_at": 1797264430.2899761,
+    "check_seconds": 4.2557422909885645,
+    "declarations": [
+      "fixed-integral",
+      "random-integral"
+    ],
+    "paper_nodes": [
+      "fixed-integral"
+    ]
+  },
+  {
+    "id": 14,
+    "block": "test",
+    "worker": "worker-14",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264425.8345091,
+    "started_at": 1797264425.836137,
+    "finished_at": 1797264430.828013,
+    "check_seconds": 4.991606208030134,
+    "declarations": [
+      "test-limit",
+      "same-limits"
+    ],
+    "paper_nodes": [
+      "test-limit"
+    ]
+  },
+  {
+    "id": 15,
+    "block": "condition",
+    "worker": "worker-15",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264430.290912,
+    "started_at": 1797264430.291712,
+    "finished_at": 1797264435.2292008,
+    "check_seconds": 4.937123000039719,
+    "declarations": [
+      "expectation-layer"
+    ],
+    "paper_nodes": [
+      "expectation-layer"
+    ]
+  },
+  {
+    "id": 16,
+    "block": "roots",
+    "worker": "worker-16",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264430.828921,
+    "started_at": 1797264430.829612,
+    "finished_at": 1797264435.758581,
+    "check_seconds": 4.928602874977514,
+    "declarations": [
+      "root-sum",
+      "join-sum",
+      "total-join"
+    ],
+    "paper_nodes": [
+      "root-sum",
+      "total-join"
+    ]
+  },
+  {
+    "id": 17,
+    "block": "squares",
+    "worker": "worker-17",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264435.759721,
+    "started_at": 1797264435.760739,
+    "finished_at": 1797264438.78204,
+    "check_seconds": 3.0209906669333577,
+    "declarations": [
+      "sum-roots",
+      "total-square"
+    ],
+    "paper_nodes": [
+      "sum-roots"
+    ]
+  },
+  {
+    "id": 18,
+    "block": "counts",
+    "worker": "worker-18",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264438.782911,
+    "started_at": 1797264438.787827,
+    "finished_at": 1797264442.160017,
+    "check_seconds": 3.37186533305794,
+    "declarations": [
+      "count-roots",
+      "count-join",
+      "rank-same"
+    ],
+    "paper_nodes": [
+      "count-roots",
+      "count-join"
+    ]
+  },
+  {
+    "id": 19,
+    "block": "sorted",
+    "worker": "worker-19",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264438.7836502,
+    "started_at": 1797264438.78562,
+    "finished_at": 1797264442.211545,
+    "check_seconds": 3.42554029088933,
+    "declarations": [
+      "padded-sum",
+      "list-bound",
+      "ranks-square"
+    ],
+    "paper_nodes": [
+      "padded-sum"
+    ]
+  },
+  {
+    "id": 20,
+    "block": "normalized",
+    "worker": "worker-20",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264442.2138271,
+    "started_at": 1797264442.215637,
+    "finished_at": 1797264445.3363369,
+    "check_seconds": 3.1204132499406114,
+    "declarations": [
+      "norm-total",
+      "zero-rank",
+      "actual-coordinate"
+    ],
+    "paper_nodes": [
+      "norm-total",
+      "zero-rank"
+    ]
+  },
+  {
+    "id": 21,
+    "block": "crossing",
+    "worker": "worker-21",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264442.161227,
+    "started_at": 1797264442.163429,
+    "finished_at": 1797264445.420139,
+    "check_seconds": 3.2565120419021696,
+    "declarations": [
+      "flag-gap",
+      "growing",
+      "shrinking"
+    ],
+    "paper_nodes": [
+      "flag-gap",
+      "growing"
+    ]
+  },
+  {
+    "id": 22,
+    "block": "movement",
+    "worker": "worker-22",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264445.421078,
+    "started_at": 1797264445.4220018,
+    "finished_at": 1797264448.448004,
+    "check_seconds": 3.0257252090377733,
+    "declarations": [
+      "square-gain",
+      "rank-squared"
+    ],
+    "paper_nodes": [
+      "square-gain",
+      "rank-squared"
+    ]
+  },
+  {
+    "id": 23,
+    "block": "energy",
+    "worker": "worker-23",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264448.449054,
+    "started_at": 1797264448.451046,
+    "finished_at": 1797264451.369232,
+    "check_seconds": 2.9178930000634864,
+    "declarations": [
+      "total-nonneg",
+      "energy-ge",
+      "graph-signal",
+      "energy-step"
+    ],
+    "paper_nodes": [
+      "total-nonneg",
+      "energy-step"
+    ]
+  },
+  {
+    "id": 24,
+    "block": "response",
+    "worker": "worker-24",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264451.370434,
+    "started_at": 1797264451.3721972,
+    "finished_at": 1797264454.376829,
+    "check_seconds": 3.004355459008366,
+    "declarations": [
+      "compress-delta",
+      "signal-step"
+    ],
+    "paper_nodes": [
+      "compress-delta",
+      "signal-step"
+    ]
+  },
+  {
+    "id": 25,
+    "block": "drift",
+    "worker": "worker-25",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264454.377687,
+    "started_at": 1797264454.378722,
+    "finished_at": 1797264457.7725708,
+    "check_seconds": 3.393524458981119,
+    "declarations": [
+      "sample-dist",
+      "drift"
+    ],
+    "paper_nodes": [
+      "sample-dist"
+    ]
+  },
+  {
+    "id": 26,
+    "block": "adjacent",
+    "worker": "worker-26",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264457.7736058,
+    "started_at": 1797264457.774667,
+    "finished_at": 1797264461.6369028,
+    "check_seconds": 3.861899125040509,
+    "declarations": [
+      "pool-pos",
+      "from-drift",
+      "expectation-step"
+    ],
+    "paper_nodes": [
+      "pool-pos",
+      "expectation-step"
+    ]
+  },
+  {
+    "id": 27,
+    "block": "layers",
+    "worker": "worker-27",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264461.638008,
+    "started_at": 1797264461.639515,
+    "finished_at": 1797264465.726448,
+    "check_seconds": 4.086576916044578,
+    "declarations": [
+      "telescope",
+      "layer-change",
+      "layer-limit"
+    ],
+    "paper_nodes": [
+      "telescope",
+      "layer-limit"
+    ]
+  },
+  {
+    "id": 28,
+    "block": "large",
+    "worker": "worker-28",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264465.727854,
+    "started_at": 1797264465.729121,
+    "finished_at": 1797264469.84011,
+    "check_seconds": 4.1106710829772055,
+    "declarations": [
+      "mean-bound",
+      "large-gap",
+      "any-layer"
+    ],
+    "paper_nodes": [
+      "mean-bound"
+    ]
+  },
+  {
+    "id": 29,
+    "block": "estimate",
+    "worker": "worker-29",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264469.841249,
+    "started_at": 1797264469.8425431,
+    "finished_at": 1797264474.909962,
+    "check_seconds": 5.067118000006303,
+    "declarations": [
+      "graph-expectation",
+      "integral-bound"
+    ],
+    "paper_nodes": [
+      "graph-expectation",
+      "integral-bound"
+    ]
+  },
+  {
+    "id": 30,
+    "block": "limit",
+    "worker": "worker-30",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264474.911063,
+    "started_at": 1797264474.912996,
+    "finished_at": 1797264480.299142,
+    "check_seconds": 5.385825415956788,
+    "declarations": [
+      "integral-limit"
+    ],
+    "paper_nodes": [
+      "integral-limit"
+    ]
+  },
+  {
+    "id": 31,
+    "block": "partners",
+    "worker": "worker-31",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264480.300747,
+    "started_at": 1797264480.30263,
+    "finished_at": 1797264486.078152,
+    "check_seconds": 5.775187958031893,
+    "declarations": [
+      "compare-models",
+      "eligible-models",
+      "hilbert-pair"
+    ],
+    "paper_nodes": [
+      "compare-models",
+      "hilbert-pair"
+    ]
+  },
+  {
+    "id": 32,
+    "block": "identify",
+    "worker": "worker-32",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264486.079376,
+    "started_at": 1797264486.0808582,
+    "finished_at": 1797264491.315896,
+    "check_seconds": 5.234773583011702,
+    "declarations": [
+      "joint-limits",
+      "joint-subsequence"
+    ],
+    "paper_nodes": [
+      "joint-limits",
+      "joint-subsequence"
+    ]
+  },
+  {
+    "id": 33,
+    "block": "metric",
+    "worker": "worker-33",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264491.316823,
+    "started_at": 1797264491.3179488,
+    "finished_at": 1797264496.603874,
+    "check_seconds": 5.2856147499987856,
+    "declarations": [
+      "metric-limit",
+      "all-integrals"
+    ],
+    "paper_nodes": [
+      "metric-limit",
+      "all-integrals"
+    ]
+  },
+  {
+    "id": 34,
+    "block": "equiv",
+    "worker": "worker-34",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264496.607272,
+    "started_at": 1797264496.611666,
+    "finished_at": 1797264502.706895,
+    "check_seconds": 6.09486124990508,
+    "declarations": [
+      "subsequence-equivalence"
+    ],
+    "paper_nodes": [
+      "subsequence-equivalence"
+    ]
+  },
+  {
+    "id": 35,
+    "block": "actual",
+    "worker": "worker-35",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264496.607918,
+    "started_at": 1797264496.608942,
+    "finished_at": 1797264502.719672,
+    "check_seconds": 6.110467999940738,
+    "declarations": [
+      "eventual-pair",
+      "metric-actual"
+    ],
+    "paper_nodes": [
+      "eventual-pair",
+      "metric-actual"
+    ]
+  },
+  {
+    "id": 36,
+    "block": "center",
+    "worker": "worker-36",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264502.7209191,
+    "started_at": 1797264502.722302,
+    "finished_at": 1797264508.434879,
+    "check_seconds": 5.71225941600278,
+    "declarations": [
+      "half-parameter",
+      "critical-distance"
+    ],
+    "paper_nodes": [
+      "half-parameter",
+      "critical-distance"
+    ]
+  },
+  {
+    "id": 37,
+    "block": "common",
+    "worker": "worker-37",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797264502.708128,
+    "started_at": 1797264502.709426,
+    "finished_at": 1797264508.913802,
+    "check_seconds": 6.204188375035301,
+    "declarations": [
+      "canonical-window",
+      "universal-pair"
+    ],
+    "paper_nodes": [
+      "canonical-window",
+      "universal-pair"
+    ]
+  }
+]

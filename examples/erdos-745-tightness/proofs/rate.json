@@ -1,0 +1,3 @@
+{
+  "endpoint-order": "by\n  obtain ⟨c,C,hc,hcC,h⟩ := joint_good p A hA ε he\n  have hu := hc.trans hcC\n  have hpos : 0 < p.toReal := by linarith\n  have hlt := Real.rpow_lt_rpow hc.le hcC hpos\n  refine ⟨c ^ p.toReal / 5,C ^ p.toReal,by positivity,by linarith [show 0 < c ^ p.toReal by positivity],?_⟩\n  filter_upwards [h,eventually_ge_atTop 4] with n hn hn4\n  intro μ hm\n  refine transfer_good hn hm ?_ ?_\n  · have hf : Continuous (fun x : Seq p ↦ ‖x‖ ^ (3/2:ℝ)) := by fun_prop (disch := norm_num)\n    exact ((isClosed_le continuous_const hf).inter (isClosed_le hf continuous_const)).measurableSet\n  intro G hg\n  refine ⟨?_,?_⟩\n  · rw [← hp]\n    exact endpoint_lower hp hn4 G hc hg.2\n  rw [← hp]\n  exact endpoint_upper hp G hu hg.1"
+}

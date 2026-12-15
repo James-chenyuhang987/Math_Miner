@@ -1,0 +1,4 @@
+{
+  "boost": "by\n  exact inject_grid (fun _ h => use_subset_lists n h.1) (fun _ h => h.2) hr ht he hb",
+  "transfer": "by\n  refine boost (k:=r.sqrt+1) ?_ ht he ?_\n  · rw [sq]\n    exact (Nat.lt_succ_sqrt r).le\n  · omega"
+}

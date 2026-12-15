@@ -1,0 +1,76 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Rank745.threshold",
+    "Rank745.antitone_rank",
+    "Rank745.count_budget",
+    "Rank745.fixed_ranks",
+    "Rank745.independent_ranks",
+    "Rank745.fixed_profile",
+    "Rank745.fixed_simultaneous",
+    "Rank745.independent_simultaneous",
+    "Rank745.independent_profile",
+    "Rank745.joint_distribution",
+    "Rank745.pair_sequence"
+  ],
+  "solution_sha256": "5845a0ffdfdb0e2d8a1a4ac796a5a4689eaac22445a333500fde0efa925a57c9",
+  "challenge_sha256": "950884e5b33f5171b33683b7220b4f4f04e5748ec8318a7144217526faf40e58",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "b3ae7df23e4e0b8445cd45a1b842df9125ee92394ac4cb2fce2f57b7a796fab6",
+  "target_contracts": {
+    "threshold": {
+      "spec": "RanksTarget.threshold",
+      "scope": "exact"
+    },
+    "antitone-rank": {
+      "spec": "RanksTarget.antitoneRank",
+      "scope": "exact"
+    },
+    "count-budget": {
+      "spec": "RanksTarget.countBudget",
+      "scope": "exact"
+    },
+    "fixed-ranks": {
+      "spec": "RanksTarget.fixedEach",
+      "scope": "exact"
+    },
+    "independent-ranks": {
+      "spec": "RanksTarget.independentEach",
+      "scope": "exact"
+    },
+    "fixed-profile": {
+      "spec": "RanksTarget.fixedProfile",
+      "scope": "exact"
+    },
+    "fixed-simultaneous": {
+      "spec": "RanksTarget.fixedJoint",
+      "scope": "exact"
+    },
+    "independent-simultaneous": {
+      "spec": "RanksTarget.independentJoint",
+      "scope": "exact"
+    },
+    "independent-profile": {
+      "spec": "RanksTarget.independentProfile",
+      "scope": "exact"
+    },
+    "joint-distribution": {
+      "spec": "RanksTarget.sameLaw",
+      "scope": "exact"
+    },
+    "pair-sequence": {
+      "spec": "RanksTarget.pairSequence",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "188d5bea1a813b9b73361e81c9ef8120f71e28aa3da1afa1bae1e83f1fb70b98",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "module_lock_sha256": "c88c0f5987c50da350f6e765fbec37dcd459051a749e26d2f7b0e3d905a039e8"
+}

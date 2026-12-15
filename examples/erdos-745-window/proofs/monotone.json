@@ -1,0 +1,5 @@
+{
+  "u-increasing": "by\n  rw [uniform_fixed, uniform_fixed]\n  exact ref_graphPropertyProbability_mono P hp hmk hk",
+  "increasing-lower": "by\n  have h := on_bound lam n (Finset.range (m+1)) P (u_nonneg n m P) fun j hj ↦\n    u_increasing P hp (Nat.le_of_lt_succ (Finset.mem_range.mp hj)) hm\n  simpa only [Finset.mem_range, Nat.lt_succ_iff, not_le] using h",
+  "increasing-upper": "by\n  have h := on_bound lam n (Finset.Icc m (n.choose 2)) (fun G ↦ ¬ P G)\n    (u_nonneg n m (fun G ↦ ¬ P G)) (by\n      intro j hj\n      obtain ⟨h1,h2⟩ := Finset.mem_Icc.mp hj\n      rw [u_not hm, u_not h2]\n      exact sub_le_sub_left (u_increasing P hp h1 h2) 1)\n  rw [probability_not, u_not hm] at h\n  simp only [Finset.mem_Icc, capacity, and_true, not_le] at h\n  linarith"
+}

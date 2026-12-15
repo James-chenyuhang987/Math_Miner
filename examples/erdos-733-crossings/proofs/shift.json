@@ -1,0 +1,5 @@
+{
+  "range-zero": "by\n  induction k with\n  | zero => rfl\n  | succ k ih =>\n    rw [Multiset.range_succ, ih, Multiset.cons_swap]\n    congr 1\n    rw [← ih, Multiset.range_succ, Multiset.map_cons]",
+  "big-step": "by\n  simp only [big, columns, liftAll, range_zero k, Multiset.map_cons, Multiset.map_map]\n  congr 1\n  apply Multiset.map_congr rfl\n  intro a _\n  simp only [Function.comp_apply, strip_height]\n  rfl",
+  "small-step": "by\n  induction B using Multiset.induction_on with\n  | empty => simp [small, liftAll, stripOne]\n  | @cons k B ih =>\n    cases k with\n    | zero =>\n      rw [small, Multiset.map_cons, zero_add, ← small, ih, Multiset.count_cons_self,\n        Multiset.replicate_succ, Multiset.cons_add]\n      simp [stripOne]\n    | succ k =>\n      rw [small, Multiset.map_cons, ← small, ih, Multiset.count_cons_of_ne (by omega : 0 ≠ k+1)]\n      simp [liftAll, small, stripOne, Nat.succ_add]"
+}

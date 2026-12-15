@@ -1,0 +1,3 @@
+{
+  "descend": "by\n  induction hn : (legal U H).card using Nat.strong_induction_on generalizing H with\n  | h n ih =>\n    by_cases hw : mass p (topEdges H) ≤ p * (out U H).card\n    · exact terminal hp.le h hw\n    obtain ⟨t,L,hq⟩ := choose_query hr hp h hw\n    apply decode_step hr hp h hl hq.1\n    · have hy := yes_fresh hr hp hq.1\n      apply ih _ ((fewer h hy).trans_eq hn) (clean_next h hy) (yes_light hr hp hl hq)\n      rfl\n    · have hy := no_fresh hr hp hq.1\n      apply ih _ ((fewer h hy).trans_eq hn) (clean_next h hy) (no_light hr hp hb hl hq)\n      rfl"
+}

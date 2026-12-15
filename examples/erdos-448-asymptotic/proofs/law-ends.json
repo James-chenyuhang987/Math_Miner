@@ -1,0 +1,4 @@
+{
+  "law-zero": "by\n  have h : law 0 = cdf 0 := cdf_mono.continuousWithinAt_Ioi_iff_rightLim_eq.mp\n    cdf_cont_zero.continuousWithinAt\n  refine ⟨h.trans cdf_zero, law.mono.continuousAt_iff_leftLim_eq_rightLim.mpr ?_⟩\n  rw [law.rightLim_eq,h]\n  exact (leftLim_rightLim (cdf_mono.tendsto_leftLim 0)).trans\n    (cdf_mono.continuousWithinAt_Iio_iff_leftLim_eq.mp cdf_cont_zero.continuousWithinAt)",
+  "law-ends": "by\n  constructor\n  · refine tendsto_const_nhds.congr' ((eventually_lt_atBot 0).mono fun x hx ↦ ?_)\n    exact le_antisymm ((cdf_neg hx).symm.le.trans (cdf_mono.le_rightLim le_rfl))\n      ((law.mono hx.le).trans law_zero.1.le)\n  · refine tendsto_const_nhds.congr' ((eventually_ge_atTop 1).mono fun x hx ↦ ?_)\n    refine le_antisymm ((cdf_one hx).symm.le.trans (cdf_mono.le_rightLim le_rfl)) ?_\n    exact (cdf_mono.rightLim_le (lt_add_one x)).trans (cdf_one (hx.trans (lt_add_one x).le)).le"
+}

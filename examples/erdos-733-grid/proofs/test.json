@@ -1,0 +1,3 @@
+{
+  "mass-upper": "by\n  obtain ⟨P,E,rfl,heP,hec,hc,L,_,rfl⟩ := hx\n  let A := L.filter (fun l => t < lineCount P l)\n  have ha : ∀ l ∈ A, 3 ≤ lineCount P l := by\n    intro l hl\n    have hm : t < lineCount P l := (Finset.mem_filter.mp hl).2\n    omega\n  have h := restricted_incidence heP (hec.trans he) hc ha\n  apply Nat.le_of_add_le_add_right (b:=t*A.card)\n  exact (positive_terms P L t).trans_le h"
+}

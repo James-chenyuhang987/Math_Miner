@@ -1,0 +1,3 @@
+{
+  "one-le": "by\n  obtain ⟨X, hx, _⟩ := full_profile (M := 0) (by simp) (n := n) (by simp)\n  exact Set.ncard_pos (finite_both n).1 |>.mpr ⟨X, hx⟩"
+}

@@ -1,0 +1,3 @@
+{
+  "probability-limit": "by\n  refine ⟨law.measure,law.isProbabilityMeasure law_ends.1 law_ends.2,?_⟩\n  rw [ProbabilityTheory.cdf_measure_stieltjesFunction law law_ends.1 law_ends.2]\n  refine ⟨?_,law_zero.2, fun x hx ↦ (cdf_positive hx).trans_le (cdf_mono.le_rightLim le_rfl),\n    fun _ hz ↦ law_density hz, law_exponent⟩\n  have h : law 1 = 1 := le_antisymm\n    ((cdf_mono.rightLim_le (by norm_num : (1:ℝ) < 2)).trans (cdf_one (by norm_num)).le)\n    ((cdf_one le_rfl).symm.le.trans (cdf_mono.le_rightLim le_rfl))\n  rw [law.measure_Ioc,law_zero.1,h,sub_zero,ENNReal.ofReal_one]"
+}

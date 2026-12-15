@@ -1,0 +1,75 @@
+{
+  "solution_sha256": "07377668513ed7650526b17a47883e2eee2082de5117d2230805d98a213e3767",
+  "status": "matched",
+  "targets": [
+    "mean-equal",
+    "mean-le",
+    "pair-mean",
+    "increment",
+    "count",
+    "exp-count",
+    "degree-bound"
+  ],
+  "declarations": 18,
+  "edges": 23,
+  "reachable": 18,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "fibres": [],
+    "sum-miss": [],
+    "mean-equal": [
+      "fibres",
+      "sum-miss"
+    ],
+    "mean-le": [
+      "fibres",
+      "sum-miss"
+    ],
+    "pair-value": [],
+    "pair-mean": [
+      "mean-le",
+      "pair-value"
+    ],
+    "miss-bounds": [],
+    "weight-bounds": [
+      "miss-bounds"
+    ],
+    "weight-mono": [
+      "miss-bounds"
+    ],
+    "weight-far": [],
+    "weight-split": [],
+    "union-loss": [
+      "miss-bounds",
+      "weight-bounds"
+    ],
+    "neighbor-sum": [
+      "pair-mean"
+    ],
+    "increment": [
+      "mean-equal",
+      "neighbor-sum",
+      "union-loss",
+      "weight-bounds",
+      "weight-far",
+      "weight-mono",
+      "weight-split"
+    ],
+    "total": [
+      "increment"
+    ],
+    "count": [
+      "total",
+      "weight-bounds"
+    ],
+    "exp-count": [
+      "count"
+    ],
+    "degree-bound": [
+      "exp-count"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "expensive-cap": "by\n  rw [← lineSizeSequence_toMultiset, use_bucket_card]\n  apply cap_alternative\n  apply scaled_rich hs\n  intro l hl\n  obtain ⟨hm,hi⟩ := Finset.mem_filter.mp hl\n  obtain ⟨h1,h2⟩ := not_cheap he (hb l hm)\n  exact ⟨h1,hi.1.trans h2⟩",
+  "save-bins": "by\n  have hX : LineCompatible P.card (lineSizeSequence P B) :=\n    ⟨P,rfl,B,fun l hl => le_trans (by decide : 2 ≤ 3) (ha l hl),rfl⟩\n  have h := use_profile_support hX\n  rw [lineSizeSequence_toMultiset] at h\n  exact ⟨⟨_,h,fun i => expensive_cap he hs hb i⟩, rfl⟩"
+}

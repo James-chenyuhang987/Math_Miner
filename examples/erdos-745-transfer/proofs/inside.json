@@ -1,0 +1,6 @@
+{
+  "root-pos": "by\n  rw [← cluster_size]\n  exact Finset.card_pos.mpr ⟨x,mem_cluster.mpr (SimpleGraph.Reachable.refl _)⟩",
+  "inside-size": "by\n  rw [← merged] at hx ⊢\n  rw [cluster_size]\n  exact equal_size (mem_cluster.mp hx)",
+  "same-order": "by\n  by_cases hx : x ∈ cluster G u ∪ cluster G v\n  · have he : cluster G u = cluster G v := by\n      rw [cluster,cluster,SimpleGraph.ConnectedComponent.sound h]\n    rw [inside_size G u v x hx, ← he,Finset.union_idempotent,cluster_size]\n    rw [← he,Finset.union_idempotent] at hx\n    exact (equal_size (mem_cluster.mp hx)).symm\n  exact outside_unchanged G u v x hx",
+  "disjoint-clusters": "by\n  refine Finset.disjoint_left.mpr (fun x hu hv ↦ h ?_)\n  exact (mem_cluster.mp hu).trans (mem_cluster.mp hv).symm"
+}

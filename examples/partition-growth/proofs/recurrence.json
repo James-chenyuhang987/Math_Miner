@@ -1,0 +1,4 @@
+{
+  "nat-recurrence": "by\n  rw [Finset.sum_comm]\n  simp_rw [← frequency]\n  rw [Finset.sum_comm]\n  have e (q : n.Partition) : ∑ j ∈ Finset.range (n+1), j * q.parts.count j = n :=\n    (add_up q.parts (fun _ hj => Nat.Partition.le_of_mem_parts hj)).trans q.parts_sum\n  simp_rw [e]\n  simp [mul_comm]",
+  "recurrence": "by\n  unfold p\n  exact_mod_cast nat_recurrence n"
+}

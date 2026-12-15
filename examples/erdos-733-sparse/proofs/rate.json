@@ -1,0 +1,3 @@
+{
+  "rate-bound": "by\n  have hpos : 1 ≤ (countLists n e : ℝ) := by exact_mod_cast (compare_counts n e).2.1\n  have hp : 0 < PartitionGrowth.p (room n d) := lt_of_lt_of_le zero_lt_one (use_part_one_le _)\n  have h := Real.log_le_log (by linarith : 0 < (countLists n e : ℝ)) (finite_bound hd)\n  rw [Real.log_mul hp.ne' (Real.exp_ne_zero _), Real.log_exp] at h\n  rw [Real.sqrt_div (by positivity), ← mul_div_assoc, ← add_div]\n  exact div_le_div_of_nonneg_right h (Real.sqrt_nonneg _)"
+}

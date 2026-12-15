@@ -1,0 +1,4 @@
+{
+  "yes-light": "by\n  have hu := h.1.2.1\n  have hv := h.1.2.2.1\n  exact light_move hp hl h (yes_fresh hr hp h.1) (by omega) (tail_layer hr hp h)",
+  "no-light": "by\n  exact light_move hp hl h (no_fresh hr hp h.1) h.1.2.2.1 (reject_layer hr hp hb L)"
+}

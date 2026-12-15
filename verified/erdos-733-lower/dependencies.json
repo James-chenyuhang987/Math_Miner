@@ -1,0 +1,126 @@
+{
+  "solution_sha256": "7114bee7a25543aa076830ff988bb40193c943b16d923c0cc434b74ba0b82537",
+  "status": "matched",
+  "targets": [
+    "finite-both",
+    "full-profile",
+    "rectangle",
+    "square",
+    "partition-bound",
+    "one-le",
+    "log-bound",
+    "exp-lower",
+    "two-sided",
+    "original-estimate",
+    "envelope"
+  ],
+  "declarations": 34,
+  "edges": 44,
+  "reachable": 34,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "all-rich-lines": [],
+    "erdos-733": [],
+    "row-line": [],
+    "row-height": [],
+    "row-infinite": [],
+    "fresh-line": [
+      "row-height",
+      "row-infinite",
+      "row-line"
+    ],
+    "meet-finite": [],
+    "avoid": [
+      "all-rich-lines",
+      "meet-finite"
+    ],
+    "count-insert": [],
+    "grow": [
+      "avoid",
+      "count-insert"
+    ],
+    "extend": [
+      "fresh-line",
+      "grow"
+    ],
+    "empty-profile": [
+      "extend"
+    ],
+    "realize": [
+      "empty-profile",
+      "extend"
+    ],
+    "subset-all": [],
+    "finite-both": [
+      "erdos-733",
+      "subset-all"
+    ],
+    "recover": [],
+    "full-profile": [
+      "all-rich-lines",
+      "realize",
+      "recover"
+    ],
+    "count-codes": [
+      "finite-both",
+      "full-profile"
+    ],
+    "two-codes": [
+      "count-codes"
+    ],
+    "rectangle": [
+      "two-codes"
+    ],
+    "square": [
+      "rectangle"
+    ],
+    "four-pow": [
+      "square"
+    ],
+    "split-parts": [],
+    "sum-parts": [
+      "split-parts"
+    ],
+    "partition-bound": [
+      "count-codes",
+      "split-parts",
+      "sum-parts"
+    ],
+    "one-le": [
+      "finite-both",
+      "full-profile"
+    ],
+    "radius": [],
+    "log-bound": [
+      "four-pow",
+      "one-le",
+      "radius"
+    ],
+    "log-error": [],
+    "rate-lower": [
+      "log-bound",
+      "log-error"
+    ],
+    "exp-lower": [
+      "one-le",
+      "rate-lower"
+    ],
+    "two-sided": [
+      "erdos-733",
+      "exp-lower",
+      "finite-both"
+    ],
+    "original-estimate": [
+      "two-sided"
+    ],
+    "envelope": [
+      "erdos-733",
+      "finite-both",
+      "one-le",
+      "rate-lower"
+    ]
+  }
+}

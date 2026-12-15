@@ -1,0 +1,4 @@
+{
+  "moving-window": "by\n  filter_upwards [hx.abs.eventually (gt_mem_nhds (show |t| < |t|+1 by linarith)),\n    (use_rs_tendsto.comp hs).eventually_ge_atTop (|t|+1)] with i hi hr\n  exact ⟨le_of_lt hi,(le_of_lt hi).trans hr⟩",
+  "round-limit": "by\n  have he : Tendsto (fun i ↦ layerParam (s i) (count (s i) (x i)) - x i) atTop (𝓝 0) := by\n    refine squeeze_zero_norm' ?_\n      ((tendsto_const_nhds (x := (2:ℝ))).div_atTop (criticalScale_tendsto.comp hs))\n    filter_upwards [moving_window hs hx,hs.eventually_ge_atTop 1] with i hi hn\n    rw [Real.norm_eq_abs]\n    exact round_error hn hi.2\n  have h := he.add hx\n  rw [zero_add] at h\n  exact h.congr' (Eventually.of_forall fun i ↦ sub_add_cancel _ _)"
+}

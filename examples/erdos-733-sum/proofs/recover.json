@@ -1,0 +1,4 @@
+{
+  "unique": "by\n  exact use_core_inj (n+m) hz.1 hz'.1 (hz.2.trans hz'.2.symm)",
+  "cancel": "by\n  exact use_core_inj n hx hx' (add_right_cancel (hz.2.symm.trans hz'.2))"
+}

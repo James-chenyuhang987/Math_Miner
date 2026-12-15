@@ -1,0 +1,4 @@
+{
+  "square": "by\n  simpa only [Nat.centralBinom, two_mul] using rectangle n r r hs",
+  "four-pow": "by\n  apply lt_of_lt_of_le (Nat.four_pow_lt_mul_centralBinom r hr)\n  have h := Nat.mul_le_mul_left r (square n r hs)\n  rwa [← Nat.mul_assoc, mul_comm r 2] at h"
+}

@@ -1,0 +1,4 @@
+{
+  "core-sum": "by\n  change ((X : Multiset ℕ).map (·-t)).sum = _\n  rw [← use_split_core hx,Multiset.map_add,Multiset.sum_add,Multiset.map_replicate,\n    Multiset.sum_replicate,smul_eq_mul,Nat.sub_eq_zero_of_le ht,mul_zero,add_zero]",
+  "mass-add": "by\n  rw [core_sum hx ht,core_sum hy ht,core_sum hz.1 ht,hz.2,Multiset.map_add,Multiset.sum_add]"
+}

@@ -1,0 +1,3 @@
+{
+  "stable": "by\n  obtain ⟨hc,e⟩ := uniform_start hr h\n  have hl : light r p H := by\n    intro j hj M _ _\n    have t : layer H j M = ∅ := by\n      apply eq_empty_iff_forall_notMem.mpr\n      intro E he\n      obtain ⟨he,he',_⟩ := mem_filter.mp he\n      exact hj.ne (he'.symm.trans (h E he).2)\n    rw [t]\n    have := const_pos hr\n    simp only [mass,sum_empty]\n    positivity\n  obtain ⟨d,hd⟩ := descend hr hp hb hc hl\n  refine ⟨d,?_⟩\n  intro I hi hf\n  obtain ⟨S,hS,hb,hc⟩ := hd I hi hf\n  exact ⟨S,hS,by simpa [e,mass] using hb,hc⟩"
+}

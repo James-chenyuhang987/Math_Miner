@@ -1,0 +1,3 @@
+{
+  "encoded-realization": "by\n  obtain ⟨P, hP, ho, hc, h⟩ := build q.parts (0 : Point)\n  rw [q.parts_sum] at hP\n  let hf : {l : Line | 2 ≤ lineCount P l}.Finite := (use_all_rich_lines P 2 le_rfl).1\n  have e : ∀ j : Line, j ∈ hf.toFinset ↔ 2 ≤ lineCount P j := fun j => hf.mem_toFinset\n  exact ⟨_, ⟨P, hP, ⟨0, ho, hc⟩, hf.toFinset, e, rfl⟩, use_recover h e⟩"
+}

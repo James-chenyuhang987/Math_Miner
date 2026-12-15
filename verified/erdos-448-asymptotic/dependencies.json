@@ -1,0 +1,247 @@
+{
+  "solution_sha256": "771fe3babf7bf9e394dd2700bface77e51cb5a1e2c0d158e8529c113d20f0f70",
+  "status": "matched",
+  "targets": [
+    "lower-power",
+    "erdos-tenenbaum",
+    "strict-lower-exponent",
+    "weak-upper-exponent",
+    "cdf-exponent",
+    "interval-exponent",
+    "hall-tenenbaum-distribution",
+    "exceptional-countable",
+    "probability-limit",
+    "law-bracket",
+    "common-density",
+    "unique-distribution",
+    "all-law-bounds"
+  ],
+  "declarations": 60,
+  "edges": 116,
+  "reachable": 60,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "strict-uniform": [],
+    "low-uniform": [],
+    "event-eq": [],
+    "grid-lower": [],
+    "smooth-level-density": [],
+    "splitaverage-mixing": [],
+    "all-collision-count": [],
+    "level-density": [],
+    "freq-bounds": [],
+    "lower-order": [
+      "freq-bounds"
+    ],
+    "density-order": [
+      "freq-bounds"
+    ],
+    "strict-mono": [
+      "lower-order"
+    ],
+    "grid-continuation": [],
+    "lower-power": [
+      "grid-continuation",
+      "grid-lower",
+      "strict-mono"
+    ],
+    "lower-positive": [
+      "lower-power",
+      "strict-mono"
+    ],
+    "den-pos": [],
+    "strict-weak": [
+      "den-pos"
+    ],
+    "weak-low": [
+      "den-pos"
+    ],
+    "density-sandwich": [
+      "density-order",
+      "freq-bounds",
+      "lower-order",
+      "strict-weak"
+    ],
+    "zero-error": [],
+    "weak-uniform": [
+      "freq-bounds",
+      "low-uniform",
+      "weak-low",
+      "zero-error"
+    ],
+    "exponent-lower": [],
+    "exponent-upper": [
+      "lower-power"
+    ],
+    "exponent": [
+      "exponent-lower",
+      "exponent-upper",
+      "lower-positive",
+      "weak-uniform"
+    ],
+    "erdos-tenenbaum": [
+      "density-sandwich",
+      "exponent"
+    ],
+    "strict-lower-exponent": [
+      "density-sandwich",
+      "exponent"
+    ],
+    "weak-upper-exponent": [
+      "density-sandwich",
+      "exponent"
+    ],
+    "cdf-exponent": [
+      "density-sandwich",
+      "exponent"
+    ],
+    "interval-exponent": [
+      "erdos-tenenbaum",
+      "event-eq"
+    ],
+    "shift-count-le": [
+      "zero-error"
+    ],
+    "collision-freq": [
+      "all-collision-count",
+      "shift-count-le"
+    ],
+    "two-stage": [],
+    "ratio-approximable": [
+      "collision-freq",
+      "smooth-level-density",
+      "splitaverage-mixing",
+      "two-stage"
+    ],
+    "ratio-range": [],
+    "cdf-mono": [],
+    "cdf-neg": [
+      "ratio-range"
+    ],
+    "cdf-one": [
+      "ratio-range"
+    ],
+    "cdf-at": [
+      "level-density",
+      "ratio-approximable"
+    ],
+    "hall-tenenbaum-distribution": [
+      "cdf-at",
+      "cdf-mono",
+      "cdf-neg",
+      "cdf-one"
+    ],
+    "exceptional-countable": [
+      "cdf-at",
+      "cdf-mono"
+    ],
+    "cdf-positive": [
+      "density-sandwich",
+      "lower-positive"
+    ],
+    "cdf-zero": [
+      "cdf-mono",
+      "cdf-neg",
+      "density-sandwich",
+      "weak-uniform"
+    ],
+    "cdf-cont-zero": [
+      "cdf-mono",
+      "cdf-neg",
+      "cdf-zero",
+      "density-sandwich",
+      "weak-uniform"
+    ],
+    "weak-law": [
+      "cdf-at",
+      "cdf-mono",
+      "freq-bounds"
+    ],
+    "law-at-cont": [
+      "cdf-mono"
+    ],
+    "law-density": [
+      "cdf-at",
+      "law-at-cont"
+    ],
+    "law-zero": [
+      "cdf-cont-zero",
+      "cdf-mono",
+      "cdf-zero"
+    ],
+    "law-ends": [
+      "cdf-mono",
+      "cdf-neg",
+      "cdf-one",
+      "law-zero"
+    ],
+    "law-upper": [
+      "cdf-mono",
+      "density-sandwich",
+      "weak-uniform"
+    ],
+    "law-exponent": [
+      "cdf-mono",
+      "cdf-positive",
+      "density-sandwich",
+      "exponent-lower",
+      "exponent-upper",
+      "law-upper",
+      "weak-law"
+    ],
+    "probability-limit": [
+      "cdf-mono",
+      "cdf-one",
+      "cdf-positive",
+      "law-density",
+      "law-ends",
+      "law-exponent",
+      "law-zero"
+    ],
+    "shift-lower": [
+      "den-pos",
+      "freq-bounds",
+      "zero-error"
+    ],
+    "law-bracket": [
+      "cdf-mono",
+      "density-sandwich",
+      "shift-lower",
+      "weak-law"
+    ],
+    "law-strict": [
+      "freq-bounds",
+      "law-bracket"
+    ],
+    "common-density": [
+      "law-density",
+      "law-strict"
+    ],
+    "sharp-law": [
+      "cdf-mono",
+      "cdf-positive",
+      "density-sandwich",
+      "freq-bounds",
+      "shift-lower",
+      "strict-uniform"
+    ],
+    "order-dense": [],
+    "identify": [
+      "law-density",
+      "order-dense"
+    ],
+    "unique-distribution": [
+      "identify",
+      "probability-limit"
+    ],
+    "all-law-bounds": [
+      "identify",
+      "law-exponent",
+      "law-strict",
+      "sharp-law"
+    ]
+  }
+}

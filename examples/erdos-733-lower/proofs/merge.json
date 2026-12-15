@@ -1,0 +1,4 @@
+{
+  "two-sided": "by\n  obtain ⟨C, hC, hu⟩ := use_erdos_733\n  refine ⟨C+1, by positivity, fun c hc => ?_⟩\n  filter_upwards [exp_lower hc, eventually_gt_atTop 0] with n he hn\n  obtain ⟨hf, hg, hsub⟩ := finite_both n\n  exact ⟨hf, hg, he, hsub, lt_of_le_of_lt (hu n).2 (Real.exp_lt_exp.mpr\n    (mul_lt_mul_of_pos_right (by linarith) (by positivity)))⟩",
+  "original-estimate": "by\n  obtain ⟨C, hC, h⟩ := two_sided\n  have hp : 0 < Real.sqrt 2 * Real.log 4 :=\n    mul_pos (by positivity) (Real.log_pos (by norm_num))\n  refine ⟨_, C, half_pos hp, hC, ?_⟩\n  filter_upwards [h _ (half_lt_self hp)] with n hn\n  obtain ⟨hf, _, hl, hs, hu⟩ := hn\n  exact ⟨hf, hl, lt_of_le_of_lt (by exact_mod_cast hs) hu⟩"
+}

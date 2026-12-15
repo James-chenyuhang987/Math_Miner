@@ -1,0 +1,4 @@
+{
+  "cutoff-bounds": "by\n  unfold cutoff\n  exact ⟨by omega, by rw [sq]; exact (Nat.lt_succ_sqrt _).le.trans (by gcongr <;> omega)⟩",
+  "cutoff-rate": "by\n  have h1 : Tendsto (fun n : ℕ => Real.sqrt (e n) / Real.sqrt n) atTop (𝓝 0) := by\n    have hx := he.sqrt\n    rw [Real.sqrt_zero] at hx\n    exact hx.congr (fun n => Real.sqrt_div (by positivity) _)\n  have h2 : Tendsto (fun n : ℕ => (2:ℝ) / Real.sqrt n) atTop (𝓝 0) :=\n    tendsto_const_nhds.div_atTop (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop)\n  have hs := h1.add h2\n  rw [zero_add] at hs\n  refine squeeze_zero (fun n => by positivity) (fun n => ?_) hs\n  rw [← add_div,cutoff,Nat.cast_add,Nat.cast_ofNat]\n  apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)\n  apply add_le_add_left\n  apply (Real.le_sqrt (by positivity) (by positivity)).mpr\n  rw [sq]\n  exact_mod_cast Nat.sqrt_le _"
+}

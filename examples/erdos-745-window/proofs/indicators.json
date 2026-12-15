@@ -1,0 +1,6 @@
+{
+  "all-present": "by\n  simpa using ref_probability_edge_cylinder lam n S ∅ (Finset.disjoint_empty_right _)",
+  "one-edge": "by\n  simpa only [Finset.singleton_subset_iff, Finset.card_singleton, pow_one] using all_present lam n {e}",
+  "two-edges": "by\n  simpa only [Finset.insert_subset_iff, Finset.singleton_subset_iff, Finset.card_pair h] using\n    all_present lam n {e, f}",
+  "edge-filter": "by\n  ext e\n  simp"
+}

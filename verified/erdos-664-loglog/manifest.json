@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "inputs": {
+    "CheckedHC.lean": "f934652e422921d64cfcf8b934bdd5a8961990870168b79db434badd6d098ad4",
+    "CheckedHits.lean": "b3f6ffc170800e0daba9e2c9cd679d5a488fd9223cd6445da381802825f1813c",
+    "CheckedLines.lean": "35ed879bf26ffdfbd798be90e0ef0862c277a84971b31e70692759555f7cf1a9",
+    "CheckedPG.lean": "90b537fd53cda4a632201e445fcf60e1fee64d0162403dc998d26af84cad97ea",
+    "LICENSE.upstream": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NieSupport.lean": "2351d18fcaeca36a3ae75c4a79d20ce0dd148db9dc995927879eebf5b7a16bed",
+    "case.json": "0626748b9b9380d10852494920d1399877192c676925ad6873d9d59cde3e369d",
+    "derivation.md": "56f487ab253c9c44b03daa072f79165700bfb2a8aff6ab708dc3e24f04efb0cb",
+    "foundation.lean": "648183844f2ff4f17f92301191cbb86b0a062e950ee90024a45da05ffb278b38",
+    "references.md": "0c84144dcb13cbddfb61e2cf53ce6edc2f295453b5185e0d7bea3182d01a2efe",
+    "sources.lock.json": "3232c0ff31230c97cf620cbd783f03a58f6ad3f752098445c73750f392b6e3d0",
+    "statement-check.lean": "63aedebad5f672e78de803a0a135d196591baade0a5bc8c8be6c4b40d408768c",
+    "target-spec.lean": "c2a1bd8317ea27a9ee1d060f3396da768e9c4ea141e5b6fcfe9069a44b22b5b5"
+  },
+  "artifacts": {
+    "Solution.lean": "5ae76f0fe8651051ce9df24d48f9a930b736d80c71769fe16abea6aa0b0e72f3",
+    "receipt.json": "6ec3483f33bf16ed129bf72e2b12e3b30757340059b586c741fdf4ac5b0ea41c",
+    "history.json": "108b901e8aaad1d71746a90319ee5f26bd367fc5f881d39976491dabd035e7c8",
+    "consistency.log": "13f85a93195f6186252269d3dce42e7a8a6378e074e9a05de666ce04fa40e84c",
+    "dependencies.json": "c86c9b8f01ea3cd862f6eae65a480bd2d7c8c893ca7cc88e46e52736ff502301",
+    "axioms.log": "9fee84353dc2cd03bc86ff510cd27014ddeb57bb16c382daf5baba9fe1646385",
+    "leanchecker-modules.log": "2c8198e7d7979685a02d3b1a712673e446b255524249607c2081cf264a26433e"
+  },
+  "leanchecker": [
+    "Solution",
+    "TargetSpec",
+    "Reuse",
+    "Foundation",
+    "CheckedHC",
+    "CheckedPG",
+    "CheckedHits",
+    "CheckedLines",
+    "NieSupport"
+  ]
+}

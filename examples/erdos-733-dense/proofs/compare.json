@@ -1,0 +1,4 @@
+{
+  "twice-small": "by\n  have hz : Tendsto (fun n : ℕ => Real.log 2 / Real.sqrt n) atTop (𝓝 0) :=\n    tendsto_const_nhds.div_atTop (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop)\n  have h := (hz.add hu).eventually_lt hv (by simpa)\n  filter_upwards [h,eventually_gt_atTop 0] with n hn ht\n  rw [← add_div,← Real.log_mul (by norm_num) (h1 n).ne',\n    div_lt_div_iff_of_pos_right (by positivity : 0 < Real.sqrt (n:ℝ))] at hn\n  have h' := (Real.log_lt_log_iff (mul_pos (by norm_num) (h1 n)) (h2 n)).mp hn\n  exact_mod_cast h'",
+  "half": "by\n  obtain ⟨j,hj,hgap⟩ := pick_size hd\n  have hb := use_g_scale (seed_large hd) (seed_fraction hd)\n  have h := twice_small hgap (cost_limit hd hj he) hb\n    (fun n => (cost_log _ _ _ _).1)\n    (fun n => by exact_mod_cast (use_sandwich (seed n d)).2.1)\n  filter_upwards [h,combined hd hj he] with n hu hv\n  omega"
+}

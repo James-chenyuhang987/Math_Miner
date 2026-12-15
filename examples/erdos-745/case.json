@@ -1,0 +1,923 @@
+{
+  "version": 1,
+  "title": "Erdős #745 · 第二大连通分量的临界阶与非临界对数常数",
+  "sources": [
+    {
+      "id": "derivation",
+      "path": "derivation.md",
+      "url": "https://github.com/plby/lean-proofs/tree/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos745",
+      "locator": "独立边模型，树分量和路径两条估计"
+    },
+    {
+      "id": "references",
+      "path": "references.md",
+      "url": "https://www.erdosproblems.com/745"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          3,
+          3
+        ]
+      },
+      "statement": "L₂ 是按降序保留重数的第二个分量大小。",
+      "argument": "定义临界与一般独立边图及其事件概率。",
+      "statement_dependencies": [],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "mean",
+      "kind": "reference",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          4,
+          4
+        ]
+      },
+      "statement": "窗口的树分量均值至少为 g/c。",
+      "argument": "沿用临界窗口内 Cayley 计数和阶乘估计。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "moment",
+      "kind": "reference",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "L₂ 不足 m 的概率由窗口均值的二阶矩比控制。",
+      "argument": "联合计数两个不交的树顶点集，再利用阶乘矩。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "mean-tail",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          6,
+          6
+        ]
+      },
+      "statement": "若 Kz < 1，L₂ 小于 m 的概率至多为 Kz。",
+      "argument": "用均值下界逼出 μ > 4，代入二阶矩并比较分母。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "mean",
+        "moment"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "finite-low",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "对任意实数 x ≥ 0，P(L₂ ≤ x) ≤ K(x+2)/s。",
+      "argument": "取 m = ⌊x⌋+2。大误差分支只用总概率界。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "mean-tail"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "small",
+      "kind": "theorem",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          8,
+          8
+        ]
+      },
+      "statement": "任意最终非负且为 o(s) 的阈值，其下尾概率趋零。",
+      "argument": "对有限界取极限。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "finite-low"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "log",
+      "kind": "theorem",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          8,
+          8
+        ]
+      },
+      "statement": "任意固定 A，P(L₂ ≤ A log n) 趋零。",
+      "argument": "利用 log n = o(s)，对系数取绝对值。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "small"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "path",
+      "kind": "reference",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "任意整数 k > 0 和路径高度 h 给出双参数上尾界。",
+      "argument": "对大分量中的顶点总数应用 Markov 界。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "balance",
+      "kind": "reference",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "在 s√s = n 的尺度上，双参数界至多为 D/C。",
+      "argument": "用 h ≤ √s ≤ h+1 与 Cs ≤ k 控制两个分式。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "finite-high",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "P(L₂ ≥ Cs) ≤ D/C，C ≥ 1。",
+      "argument": "整数阈值向上取整，路径高度向下取整。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "path",
+        "balance"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "large",
+      "kind": "theorem",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "任意 b/s 趋向正无穷时，P(L₂ ≥ b) 趋零。",
+      "argument": "令 C 随 n 变化，最终 C ≥ 1。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "finite-high"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "reverse",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "小概率事件的补集包含于另一事件时得到后者的下界。",
+      "argument": "用概率补集公式与单调性。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "both",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "有限区间下界同时控制严格两侧。",
+      "argument": "补集与交集下界相加。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "reverse",
+        "finite-low",
+        "finite-high"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "effective",
+      "kind": "theorem",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "给定 ε，显式 c、C 和阈值条件保证开区间概率至少 1−ε。",
+      "argument": "将误差分成三份，依次控制取整项、下尾和上尾。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "both"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "critical",
+      "kind": "theorem",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "Erdős #745 的临界主命题。",
+      "argument": "选取自然数起点，将开区间嵌入闭区间。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "effective"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tree-log",
+      "kind": "reference",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "非临界的整数对数阈值下尾趋零。",
+      "argument": "用单一大小的树分量期望增长和配对修正项趋零。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "log-low",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "低于 a 的正比例对数下界以高概率成立。",
+      "argument": "对整数阈值取补集并还原实数阈值。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "tree-log"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sub",
+      "kind": "reference",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "次临界下第二个线性分量消失。",
+      "argument": "按长度求和控制可达顶点的期望。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "super",
+      "kind": "reference",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "超临界下第二个线性分量消失。",
+      "argument": "先用较小参数生成图，再估计补边留下大割的概率。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "middle",
+      "kind": "reference",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "宏观唯一性加中等分量界推出对数上界。",
+      "argument": "对中等分量的大小求几何尾和。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "log-high",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "λ ≠ 1 时高于 a 的对数上界以高概率成立。",
+      "argument": "按 λ 和 1 的相对大小选取宏观唯一性证明。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "sub",
+        "super",
+        "middle"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "kss",
+      "kind": "theorem",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "超临界的对数上界。",
+      "argument": "把衰减率倒数写成题面的除法。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "log-high"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "whp",
+      "kind": "lemma",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "两个高概率事件最终蕴含的事件也有高概率。",
+      "argument": "交集下界与总质量上界夹逼。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "away",
+      "kind": "theorem",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "非临界 L₂/log n 依概率收敛至 a。",
+      "argument": "把上下阈值同时控制在距离 a 严格小于 ε 的邻域中。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "whp",
+        "log-low",
+        "log-high"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "below",
+      "kind": "theorem",
+      "source": {
+        "id": "derivation",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "A < a 时对数上界事件的概率趋零。",
+      "argument": "取邻域半径 a−A，比较补事件。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "away"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "small",
+    "log",
+    "large",
+    "effective",
+    "critical",
+    "kss",
+    "away",
+    "below"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "foundation": "foundation.lean",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "module_lock": "sources.lock.json",
+    "context": "open Erdos745 Miner745 Filter\nopen scoped Topology BigOperators Classical",
+    "module_license": "LICENSE.formal-conjectures",
+    "declarations": [
+      {
+        "id": "critical-window-mean-scaled",
+        "node": "mean",
+        "name": "Miner745.ref_critical_window_mean_scaled",
+        "coverage": "reuse",
+        "signature": "{n m : ℕ} {c : ℝ} (hn : 64 ≤ n) (hm : 2 ≤ m)\n    (hc : 0 < c) (hc1 : c ≤ 1) (hmc : (m : ℝ) ≤ c * criticalScale n) :\n    Real.exp (-19) / (4 * Real.sqrt 2 * c) ≤\n      ∑ k ∈ Finset.Icc m (2 * m), treeMean 1 n k",
+        "reuse_from": "Erdos745.critical_window_mean_scaled",
+        "term": "Erdos745.critical_window_mean_scaled hn hm hc hc1 hmc",
+        "references": [
+          "CriticalLower.lean"
+        ]
+      },
+      {
+        "id": "critical-second-largest-lt-le",
+        "node": "moment",
+        "name": "Miner745.ref_critical_secondLargest_lt_le",
+        "coverage": "reuse",
+        "signature": "{n k : ℕ} (hn : 2 ≤ n) (hk : 0 < k)\n    (I : Finset ℕ) (hI : ∀ j ∈ I, k ≤ j) (hm : 1 < ∑ j ∈ I, treeMean 1 n j) :\n    probability 1 n (fun G ↦ secondLargestComponentOrder G < k) ≤\n      (∑ j ∈ I, treeMean 1 n j) / ((∑ j ∈ I, treeMean 1 n j) - 1) ^ 2",
+        "reuse_from": "Erdos745.critical_secondLargest_lt_le",
+        "term": "Erdos745.critical_secondLargest_lt_le hn hk I hI hm",
+        "references": [
+          "TreeMoments.lean"
+        ]
+      },
+      {
+        "id": "second-moment-ratio-le",
+        "node": "moment",
+        "name": "Miner745.ref_second_moment_ratio_le",
+        "coverage": "reuse",
+        "signature": "{m : ℝ} (hm : 2 ≤ m) : m / (m - 1) ^ 2 ≤ 4 / m",
+        "reuse_from": "Erdos745.second_moment_ratio_le",
+        "term": "Erdos745.second_moment_ratio_le hm",
+        "references": [
+          "TreeMoments.lean"
+        ]
+      },
+      {
+        "id": "critical-second-largest-tail",
+        "node": "path",
+        "name": "Miner745.ref_critical_secondLargest_tail",
+        "coverage": "reuse",
+        "signature": "{n : ℕ} (hn : 2 ≤ n) {k : ℕ} (hk : 0 < k)\n    (h : ℕ) :\n    probability 1 n (fun G ↦ k ≤ secondLargestComponentOrder G) ≤\n      (n : ℝ) / k * ((1 / pathHeightDecay) / ((h : ℝ) + 1) + (h : ℝ) / k)",
+        "reuse_from": "Erdos745.critical_secondLargest_tail",
+        "term": "Erdos745.critical_secondLargest_tail hn hk h",
+        "references": [
+          "ComponentUpper.lean"
+        ]
+      },
+      {
+        "id": "critical-tail-scale-bound",
+        "node": "balance",
+        "name": "Miner745.ref_critical_tail_scale_bound",
+        "coverage": "reuse",
+        "signature": "{n k h : ℕ} (hn : 0 < n) {C : ℝ} (hC : 1 ≤ C)\n    (hk : C * criticalScale n ≤ (k : ℝ))\n    (hh : (h : ℝ) ≤ Real.sqrt (criticalScale n))\n    (hh1 : Real.sqrt (criticalScale n) ≤ (h : ℝ) + 1) :\n    (n : ℝ) / k * ((1 / pathHeightDecay) / ((h : ℝ) + 1) + (h : ℝ) / k) ≤\n      (1 / pathHeightDecay + 1) / C",
+        "reuse_from": "Erdos745.critical_tail_scale_bound",
+        "term": "Erdos745.critical_tail_scale_bound hn hC hk hh hh1",
+        "references": [
+          "CriticalUpper.lean"
+        ]
+      },
+      {
+        "id": "tendsto-second-largest-lt-logarithmic-order",
+        "node": "tree-log",
+        "name": "Miner745.ref_tendsto_secondLargest_lt_logarithmicOrder",
+        "coverage": "reuse",
+        "signature": "{lam B : ℝ}\n    (hlam : 0 < lam) (hne : lam ≠ 1) (hB : 0 < B) (hBa : B < logarithmicConstant lam) :\n    Tendsto (fun n : ℕ ↦ probability lam n\n      (fun G ↦ secondLargestComponentOrder G < logarithmicOrder B n)) atTop (𝓝 0)",
+        "reuse_from": "Erdos745.tendsto_secondLargest_lt_logarithmicOrder",
+        "term": "Erdos745.tendsto_secondLargest_lt_logarithmicOrder hlam hne hB hBa",
+        "references": [
+          "LogarithmicLower.lean"
+        ]
+      },
+      {
+        "id": "subcritical-macroscopic-uniqueness",
+        "node": "sub",
+        "name": "Miner745.ref_subcritical_macroscopic_uniqueness",
+        "coverage": "reuse",
+        "signature": "{lam : ℝ}\n    (hlam : 0 ≤ lam) (hlam1 : lam < 1) : MacroscopicUniqueness lam",
+        "reuse_from": "Erdos745.subcritical_macroscopic_uniqueness",
+        "term": "Erdos745.subcritical_macroscopic_uniqueness hlam hlam1",
+        "references": [
+          "SubcriticalUpper.lean"
+        ]
+      },
+      {
+        "id": "supercritical-macroscopic-uniqueness",
+        "node": "super",
+        "name": "Miner745.ref_supercritical_macroscopic_uniqueness",
+        "coverage": "reuse",
+        "signature": "{lam : ℝ} (hlam : 1 < lam) :\n    MacroscopicUniqueness lam",
+        "reuse_from": "Erdos745.supercritical_macroscopic_uniqueness",
+        "term": "Erdos745.supercritical_macroscopic_uniqueness hlam",
+        "references": [
+          "MacroscopicUniqueness.lean"
+        ]
+      },
+      {
+        "id": "logarithmic-upper-of-macroscopic-uniqueness-of-ne-one",
+        "node": "middle",
+        "name": "Miner745.ref_logarithmic_upper_of_macroscopic_uniqueness_of_ne_one",
+        "coverage": "reuse",
+        "signature": "{lam : ℝ}\n    (hlam : 0 < lam) (hne : lam ≠ 1)\n    (hmacro : MacroscopicUniqueness lam) {A : ℝ} (hA : logarithmicConstant lam < A) :\n    WithHighProbabilityAt lam (fun n G ↦ secondOrder n G ≤ A * Real.log (n : ℝ))",
+        "reuse_from": "Erdos745.logarithmic_upper_of_macroscopic_uniqueness_of_ne_one",
+        "term": "Erdos745.logarithmic_upper_of_macroscopic_uniqueness_of_ne_one hlam hne hmacro hA",
+        "references": [
+          "SupercriticalAssembly.lean"
+        ]
+      },
+      {
+        "id": "low-k-ge-one",
+        "node": "mean-tail",
+        "name": "Miner745.lowK_ge_one",
+        "coverage": "new",
+        "signature": ": 1 ≤ lowK"
+      },
+      {
+        "id": "mean-to-tail",
+        "node": "mean-tail",
+        "name": "Miner745.mean_to_tail",
+        "coverage": "new",
+        "signature": "{n m : ℕ} (hn : 64 ≤ n) (hm : 2 ≤ m)\n    {z : ℝ} (hz : 0 < z) (hsmall : lowK * z < 1)\n    (hmz : (m : ℝ) ≤ z * criticalScale n) :\n    probability 1 n (fun G ↦ secondLargestComponentOrder G < m) ≤ lowK * z",
+        "requires": [
+          "low-k-ge-one"
+        ]
+      },
+      {
+        "id": "finite-lower-tail",
+        "node": "finite-low",
+        "name": "Miner745.finite_lower_tail",
+        "coverage": "new",
+        "signature": "{n : ℕ} (hn : 64 ≤ n) {x : ℝ} (hx : 0 ≤ x) :\n    criticalProbability n (fun G ↦ secondOrder n G ≤ x) ≤ lowK * ((x + 2) / criticalScale n)"
+      },
+      {
+        "id": "small-threshold",
+        "node": "small",
+        "name": "Miner745.small_threshold",
+        "coverage": "new",
+        "signature": "{b : ℕ → ℝ}\n    (hb : ∀ᶠ n in atTop, 0 ≤ b n)\n    (h : Tendsto (fun n ↦ b n / criticalScale n) atTop (𝓝 0)) :\n    Tendsto (fun n ↦ criticalProbability n (fun G ↦ secondOrder n G ≤ b n)) atTop (𝓝 0)"
+      },
+      {
+        "id": "no-log-bound",
+        "node": "log",
+        "name": "Miner745.no_log_bound",
+        "coverage": "new",
+        "signature": "(A : ℝ) :\n    Tendsto (fun n ↦ criticalProbability n (fun G ↦ secondOrder n G ≤ A * Real.log n))\n      atTop (𝓝 0)"
+      },
+      {
+        "id": "finite-upper-tail",
+        "node": "finite-high",
+        "name": "Miner745.finite_upper_tail",
+        "coverage": "bridge",
+        "signature": "{n : ℕ} (hn : 2 ≤ n) {C : ℝ} (hC : 1 ≤ C) :\n    criticalProbability n (fun G ↦ C * criticalScale n ≤ secondOrder n G) ≤ highK / C",
+        "references": [
+          "plby/Erdos745.CriticalUpper 的路径高度选择"
+        ]
+      },
+      {
+        "id": "large-threshold",
+        "node": "large",
+        "name": "Miner745.large_threshold",
+        "coverage": "new",
+        "signature": "{b : ℕ → ℝ}\n    (h : Tendsto (fun n ↦ b n / criticalScale n) atTop atTop) :\n    Tendsto (fun n ↦ criticalProbability n (fun G ↦ b n ≤ secondOrder n G)) atTop (𝓝 0)"
+      },
+      {
+        "id": "reverse-tail",
+        "node": "reverse",
+        "name": "Miner745.reverse_tail",
+        "coverage": "new",
+        "signature": "{n : ℕ} {P Q : SimpleGraph (Fin n) → Prop} {a : ℝ}\n    (h : criticalProbability n P ≤ a) (incl : ∀ G, ¬ P G → Q G) :\n    1 - a ≤ criticalProbability n Q"
+      },
+      {
+        "id": "finite-interval",
+        "node": "both",
+        "name": "Miner745.finite_interval",
+        "coverage": "new",
+        "signature": "{n : ℕ} (hn : 64 ≤ n) {a C : ℝ}\n    (ha : 0 ≤ a) (hC : 1 ≤ C) :\n    1 - (lowK * ((a + 2) / criticalScale n) + highK / C) ≤\n      criticalProbability n (fun G ↦ a < secondOrder n G ∧ secondOrder n G < C * criticalScale n)"
+      },
+      {
+        "id": "effective-interval",
+        "node": "effective",
+        "name": "Miner745.effective_interval",
+        "coverage": "new",
+        "signature": "{ε : ℝ} (hε : 0 < ε) (n : ℕ)\n    (hn : 64 ≤ n) (hcut : 6 * lowK / ε ≤ criticalScale n) :\n    1 - ε ≤ criticalProbability n (fun G ↦\n      min 1 (ε / (3 * lowK)) * criticalScale n < secondOrder n G ∧\n      secondOrder n G < max 2 (3 * highK / ε) * criticalScale n)"
+      },
+      {
+        "id": "erdos-745",
+        "node": "critical",
+        "name": "Miner745.erdos_745",
+        "coverage": "bridge",
+        "signature": ":\n    ∀ ε : ℝ, 0 < ε → ∃ c C : ℝ, 0 < c ∧ c < C ∧\n      ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n        1 - ε ≤ criticalProbability n (fun G ↦\n          c * (n : ℝ) ^ (2 / 3 : ℝ) ≤ (secondLargestComponentOrder G : ℝ) ∧\n          (secondLargestComponentOrder G : ℝ) ≤ C * (n : ℝ) ^ (2 / 3 : ℝ))",
+        "references": [
+          "Formal Conjectures #745"
+        ]
+      },
+      {
+        "id": "away-lower",
+        "node": "log-low",
+        "name": "Miner745.away_lower",
+        "coverage": "bridge",
+        "signature": "{lam B : ℝ} (hp : 0 < lam) (hne : lam ≠ 1)\n    (hb : 0 < B) (hb' : B < logarithmicConstant lam) :\n    WithHighProbabilityAt lam (fun n G ↦ B * Real.log n ≤ secondOrder n G)",
+        "references": [
+          "plby/Erdos745.LogarithmicLower"
+        ]
+      },
+      {
+        "id": "away-upper",
+        "node": "log-high",
+        "name": "Miner745.away_upper",
+        "coverage": "bridge",
+        "signature": "{lam A : ℝ} (hp : 0 < lam) (hne : lam ≠ 1)\n    (ha : logarithmicConstant lam < A) :\n    WithHighProbabilityAt lam (fun n G ↦ secondOrder n G ≤ A * Real.log n)",
+        "references": [
+          "plby/Erdos745.SupercriticalAssembly"
+        ]
+      },
+      {
+        "id": "supercritical",
+        "node": "kss",
+        "name": "Miner745.supercritical",
+        "coverage": "bridge",
+        "signature": "(lam : ℝ) (hlam : 1 < lam) (A : ℝ)\n    (hA : 1 / (lam - 1 - Real.log lam) < A) :\n    Tendsto (fun n : ℕ ↦ probability lam n (fun G ↦\n      (secondLargestComponentOrder G : ℝ) ≤ A * Real.log n)) atTop (𝓝 1)",
+        "references": [
+          "Formal Conjectures 超临界变体"
+        ]
+      },
+      {
+        "id": "whp-from-two",
+        "node": "whp",
+        "name": "Miner745.whp_from_two",
+        "coverage": "new",
+        "signature": "{lam : ℝ}\n    (P Q R : (n : ℕ) → SimpleGraph (Fin n) → Prop)\n    (hP : WithHighProbabilityAt lam P) (hQ : WithHighProbabilityAt lam Q)\n    (h : ∀ᶠ n in atTop, ∀ G, P n G → Q n G → R n G) :\n    WithHighProbabilityAt lam R"
+      },
+      {
+        "id": "noncritical",
+        "node": "away",
+        "name": "Miner745.noncritical",
+        "coverage": "bridge",
+        "signature": "(lam : ℝ) (hlam : 0 < lam) (hne : lam ≠ 1) :\n    ∀ ε : ℝ, 0 < ε → Tendsto (fun n : ℕ ↦ probability lam n (fun G ↦\n      |(secondLargestComponentOrder G : ℝ) / Real.log n -\n        1 / (lam - 1 - Real.log lam)| < ε)) atTop (𝓝 1)",
+        "references": [
+          "plby/Erdos745.Noncritical 的双侧逼近思路"
+        ]
+      },
+      {
+        "id": "below-constant",
+        "node": "below",
+        "name": "Miner745.below_constant",
+        "coverage": "new",
+        "signature": "(lam A : ℝ) (hp : 0 < lam) (hne : lam ≠ 1)\n    (hA : A < 1 / (lam - 1 - Real.log lam)) :\n    Tendsto (fun n ↦ probability lam n (fun G ↦ secondOrder n G ≤ A * Real.log n))\n      atTop (𝓝 0)"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "second-moment",
+        "declarations": [
+          "low-k-ge-one",
+          "mean-to-tail"
+        ],
+        "estimated_lines": 19
+      },
+      {
+        "id": "lower",
+        "declarations": [
+          "finite-lower-tail"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "small",
+        "declarations": [
+          "small-threshold"
+        ],
+        "estimated_lines": 7
+      },
+      {
+        "id": "log",
+        "declarations": [
+          "no-log-bound"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "upper",
+        "declarations": [
+          "finite-upper-tail"
+        ],
+        "estimated_lines": 13
+      },
+      {
+        "id": "large",
+        "declarations": [
+          "large-threshold"
+        ],
+        "estimated_lines": 6
+      },
+      {
+        "id": "joint",
+        "declarations": [
+          "reverse-tail",
+          "finite-interval"
+        ],
+        "estimated_lines": 10
+      },
+      {
+        "id": "cutoff",
+        "declarations": [
+          "effective-interval"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "critical",
+        "declarations": [
+          "erdos-745"
+        ],
+        "estimated_lines": 13
+      },
+      {
+        "id": "away-low",
+        "declarations": [
+          "away-lower"
+        ],
+        "estimated_lines": 12
+      },
+      {
+        "id": "away-high",
+        "declarations": [
+          "away-upper"
+        ],
+        "estimated_lines": 5
+      },
+      {
+        "id": "supercritical",
+        "declarations": [
+          "supercritical"
+        ],
+        "estimated_lines": 3
+      },
+      {
+        "id": "intersection",
+        "declarations": [
+          "whp-from-two"
+        ],
+        "estimated_lines": 9
+      },
+      {
+        "id": "asymptotic",
+        "declarations": [
+          "noncritical"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "below",
+        "declarations": [
+          "below-constant"
+        ],
+        "estimated_lines": 14
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "erdos-745": {
+          "spec": "Erdos745Target.critical",
+          "scope": "exact"
+        },
+        "supercritical": {
+          "spec": "Erdos745Target.supercritical",
+          "scope": "exact"
+        },
+        "noncritical": {
+          "spec": "Erdos745Target.noncritical",
+          "scope": "exact"
+        },
+        "effective-interval": {
+          "spec": "Erdos745Target.effective",
+          "scope": "exact"
+        },
+        "small-threshold": {
+          "spec": "Erdos745Target.smaller",
+          "scope": "exact"
+        },
+        "large-threshold": {
+          "spec": "Erdos745Target.larger",
+          "scope": "exact"
+        },
+        "no-log-bound": {
+          "spec": "Erdos745Target.noLog",
+          "scope": "exact"
+        },
+        "below-constant": {
+          "spec": "Erdos745Target.subthreshold",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

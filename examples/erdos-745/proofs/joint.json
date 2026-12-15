@@ -1,0 +1,4 @@
+{
+  "reverse-tail": "by\n  have hm := criticalProbability_mono (P := fun G ↦ ¬ P G) incl\n  rw [← probability_one, probability_not, probability_one] at hm\n  exact (sub_le_sub_left h 1).trans hm",
+  "finite-interval": "by\n  have hlo := reverse_tail (finite_lower_tail hn ha) (fun _ h ↦ lt_of_not_ge h)\n  have hup := reverse_tail (finite_upper_tail (by omega : 2 ≤ n) hC) (fun _ h ↦ lt_of_not_ge h)\n  refine le_trans ?_ (criticalProbability_inter_ge n\n    (fun G ↦ a < secondOrder n G) (fun G ↦ secondOrder n G < C * criticalScale n))\n  linarith"
+}

@@ -1,0 +1,3 @@
+{
+  "scale": "by\n  have h1 : h^t * s ≤ (s:ℝ)^t * h := by\n    obtain ⟨a,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : t ≠ 0)\n    calc\n      _ = h^a * (s:ℝ) * h := by rw [pow_succ]; ring\n      _ ≤ (s:ℝ)^a * s * h := by gcongr\n      _ = _ := by rw [pow_succ]\n  have hp : 0 ≤ p := by\n    have hz' : 0 < z := by linarith\n    have hc : 0 ≤ p * h * z := e.symm ▸ Nat.cast_nonneg r\n    exact nonneg_of_mul_nonneg_left (nonneg_of_mul_nonneg_left hc hz') hh\n  calc\n    _ = p^t * (h^t * s) * z^t := by rw [← e]; ring\n    _ ≤ p^t * ((s:ℝ)^t * h) * z^r := by gcongr\n    _ = _ := by ring"
+}

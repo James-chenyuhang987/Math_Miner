@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "repo": "lefttosolve2/open-math-agents",
+  "revision": "3ae7e2ced86e739308a9d8497953ed343852d842",
+  "prefix": "",
+  "modules": [
+    {
+      "name": "DensityGrid",
+      "upstream_sha256": "6e9c23805356b5e9e19a2baba5c88ccaf9bd9cfa3d8ac01afa572871b4a72a94",
+      "sha256": "004489d3901c20492eb2132ac9679eaf14ea7973c675740f74335b41c515f595",
+      "replace": [
+        [
+          "import OMAReductions.R_Erdos448_erdos_448_variants_erdos_tenenbaum_R1\n",
+          "import Common448\n"
+        ],
+        [
+          "theorem le_upperDensity_of_subset {S T : Set ℕ} {d : ℝ} (hS : S.HasDensity d) (hST : S ⊆ T) :\n    d ≤ T.upperDensity := by\n  rw [← hS.limsup_eq]\n  refine Filter.limsup_le_limsup (.of_forall fun n => ?_)\n    (isCoboundedUnder_le_of_le atTop (x := (0 : ℝ)) fun n => by positivity)\n    (isBoundedUnder_of_eventually_le (.of_forall fun n => Set.partialDensity_le_one T Set.univ n))\n",
+          "theorem le_lowerDensity_of_subset {S T : Set ℕ} {d : ℝ} (hS : S.HasDensity d) (hST : S ⊆ T) :\n    d ≤ T.lowerDensity := by\n  rw [← hS.liminf_eq]\n  refine Filter.liminf_le_liminf (.of_forall fun n => ?_)\n    (isBoundedUnder_of_eventually_ge (.of_forall fun n => by positivity : ∀ᶠ n in atTop, (0:ℝ) ≤ S.partialDensity Set.univ n))\n    (isBoundedUnder_of_eventually_le (.of_forall fun n => Set.partialDensity_le_one T Set.univ n)).isCoboundedUnder_ge\n"
+        ],
+        [
+          "  | empty => simp\n",
+          "  | empty => simp [Set.HasDensity, Set.partialDensity]\n"
+        ],
+        [
+          "    (M.totient : ℝ) / M * (∑ a ∈ A, (a : ℝ)⁻¹) ≤ (smallRatio ε).upperDensity := by\n",
+          "    (M.totient : ℝ) / M * (∑ a ∈ A, (a : ℝ)⁻¹) ≤ (smallRatio ε).lowerDensity := by\n"
+        ],
+        [
+          "  apply le_upperDensity_of_subset (hasDensity_biUnion A (exactFactor M) _\n",
+          "  apply le_lowerDensity_of_subset (hasDensity_biUnion A (exactFactor M) _\n"
+        ],
+        [
+          "    (M.totient : ℝ) / M * symWeight Q k (fun p => (p : ℝ)⁻¹) ≤ (smallRatio ε).upperDensity := by\n",
+          "    (M.totient : ℝ) / M * symWeight Q k (fun p => (p : ℝ)⁻¹) ≤ (smallRatio ε).lowerDensity := by\n"
+        ],
+        [
+          "      c / exp (k/2) * ((α*k)^k / (k.factorial : ℝ)) ≤ (smallRatio ε).upperDensity := by\n",
+          "      c / exp (k/2) * ((α*k)^k / (k.factorial : ℝ)) ≤ (smallRatio ε).lowerDensity := by\n"
+        ],
+        [
+          "  have hsqrt : sqrt (2*k : ℝ) ≤ 2*k := Real.sqrt_le_self_iff.mpr (Or.inr (by linarith))\n",
+          "  have hsqrt : sqrt (2*k : ℝ) ≤ 2*k := Real.sqrt_le_iff.mpr ⟨by positivity, by nlinarith⟩\n"
+        ],
+        [
+          "    ∀ᶠ k : ℕ in atTop, exp (-u * k) ≤ (smallRatio (exp (-s*k))).upperDensity := by\n",
+          "    ∀ᶠ k : ℕ in atTop, exp (-u * k) ≤ (smallRatio (exp (-s*k))).lowerDensity := by\n"
+        ]
+      ],
+      "keep_lines": [
+        [
+          1,
+          1004
+        ]
+      ],
+      "path": "proofs/Erdos448.erdos_448.variants.erdos_tenenbaum.R1.H1.lean"
+    },
+    {
+      "name": "DensityMixing",
+      "upstream_sha256": "bba183826f12c850686e23a7f44e607623ffdbfacab2d16dcf5a0ad3c88592c2",
+      "sha256": "8aabf7d719d99e6558af2e2ad55cd1e0638d5b17135a7a42e0e681250487bb3d",
+      "replace": [
+        [
+          "import FormalConjectures.ErdosProblems.«448»\n",
+          "import Common448\n"
+        ],
+        [
+          "    (fun _ => by split <;> linarith) (fun _ => by split <;> linarith)\n",
+          "    (fun p => by dsimp; split <;> linarith) (fun p => by dsimp; split <;> linarith)\n"
+        ],
+        [
+          "    rw [n.factorization_def (Nat.mem_primesLE.mp hp).2]\n    exact lt_of_le_of_lt (Nat.padicValNat_le_self n) (by have := (info hn).2.1; omega)\n",
+          "    exact lt_trans (Nat.factorization_lt p (by have := (info hn).1; omega))\n      (by have := (info hn).2.1; omega)\n"
+        ],
+        [
+          "        exact_mod_cast (Nat.prod_primeFactors_pow_factorization hn0).symm\n",
+          "        have hprod := Nat.prod_factorization_pow_eq_self hn0\n        rw [Finsupp.prod, Nat.support_factorization] at hprod\n        exact_mod_cast hprod\n"
+        ],
+        [
+          "  rw [heq, roughPart]\n",
+          "  rw [heq, roughPart]\n  have hprod := Nat.prod_factorization_pow_eq_self hn\n  rw [Finsupp.prod, Nat.support_factorization] at hprod\n"
+        ],
+        [
+          "    (fun p => p^n.factorization p)).trans (Nat.prod_primeFactors_pow_factorization hn).symm\n",
+          "    (fun p => p^n.factorization p)).trans hprod\n"
+        ],
+        [
+          "    simp only [Set.indicator_apply,Set.mem_ofPred_eq,← sum_filter,hf,sum_const,card_range,nsmul_eq_mul,mul_one]\n",
+          "    simp only [Set.indicator_apply,Set.mem_setOf_eq,← sum_filter,hf,sum_const,card_range,nsmul_eq_mul,mul_one]\n"
+        ],
+        [
+          "    let : NullSingletonClass (volume : Measure Phase) := ⟨fun x => by\n",
+          "    let : NoAtoms (volume : Measure Phase) := ⟨fun x => by\n"
+        ]
+      ],
+      "keep_lines": [
+        [
+          1,
+          100
+        ],
+        [
+          118,
+          119
+        ],
+        [
+          127,
+          201
+        ],
+        [
+          215,
+          842
+        ],
+        [
+          852,
+          1296
+        ],
+        [
+          1317,
+          3798
+        ],
+        [
+          3846,
+          3846
+        ]
+      ],
+      "origin": {
+        "repo": "aliuyar1234/lean4-landmark-formalizations",
+        "revision": "e1fdc947f5aa0f3aea539778080faa282140fdbd",
+        "path": "15-hall-tenenbaum-erdos-448/lean/Erdos448.erdos_448.variants.hall_tenenbaum_distribution.lean"
+      }
+    }
+  ]
+}

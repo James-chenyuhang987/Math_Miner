@@ -1,0 +1,136 @@
+{
+  "solution_sha256": "404a9bd0148d1e16a9730719516e46f47877ff8dbd4f5d20087061a43f357ee0",
+  "status": "matched",
+  "targets": [
+    "transverse",
+    "insert-line",
+    "build-lines",
+    "realize-pair",
+    "sandwich",
+    "pair-count",
+    "incidence",
+    "incidence-core",
+    "list-partition",
+    "upper",
+    "triangle",
+    "strict-pencil"
+  ],
+  "declarations": 42,
+  "edges": 51,
+  "reachable": 42,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "all-rich-lines": [],
+    "meet-finite": [],
+    "recover": [],
+    "finite-both": [],
+    "core-inj": [],
+    "add-ray": [],
+    "core-bound": [],
+    "subset-full": [],
+    "pencil-count": [],
+    "separating": [],
+    "graph-fiber": [],
+    "hits": [],
+    "transverse": [
+      "all-rich-lines",
+      "graph-fiber",
+      "hits",
+      "meet-finite",
+      "separating"
+    ],
+    "preserve": [],
+    "pick-crossings": [],
+    "meet-one": [],
+    "disjoint-counts": [],
+    "insert-line": [
+      "add-ray",
+      "disjoint-counts",
+      "meet-one",
+      "pick-crossings",
+      "preserve",
+      "transverse"
+    ],
+    "strip-height": [],
+    "strip-sum": [],
+    "range-zero": [],
+    "big-step": [
+      "range-zero",
+      "strip-height"
+    ],
+    "small-step": [],
+    "strip-card": [],
+    "isolated": [
+      "insert-line"
+    ],
+    "pad": [
+      "insert-line"
+    ],
+    "empty": [],
+    "zero-strip": [],
+    "strip-bound": [],
+    "step-bill": [
+      "strip-card",
+      "strip-sum"
+    ],
+    "build-lines": [
+      "big-step",
+      "empty",
+      "insert-line",
+      "isolated",
+      "small-step",
+      "step-bill",
+      "strip-bound",
+      "strip-card",
+      "strip-height",
+      "zero-strip"
+    ],
+    "list-of-simple": [
+      "all-rich-lines",
+      "pad",
+      "recover"
+    ],
+    "realize-pair": [
+      "build-lines",
+      "list-of-simple"
+    ],
+    "subset-lists": [],
+    "sandwich": [
+      "empty",
+      "finite-both",
+      "list-of-simple",
+      "subset-lists"
+    ],
+    "incidence": [],
+    "incidence-core": [
+      "incidence"
+    ],
+    "list-partition": [
+      "incidence-core"
+    ],
+    "upper": [
+      "core-inj",
+      "list-partition",
+      "sandwich",
+      "subset-lists"
+    ],
+    "pair-count": [
+      "realize-pair",
+      "sandwich"
+    ],
+    "triangle": [
+      "core-bound",
+      "realize-pair"
+    ],
+    "strict-pencil": [
+      "finite-both",
+      "pencil-count",
+      "subset-full",
+      "subset-lists",
+      "triangle"
+    ]
+  }
+}

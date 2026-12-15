@@ -1,0 +1,105 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Join733.shift_count",
+    "Join733.translate_apart",
+    "Join733.adjoin",
+    "Join733.unique",
+    "Join733.cancel",
+    "Join733.ordinary_count",
+    "Join733.complete",
+    "Join733.mass_add",
+    "Join733.inject_grid",
+    "Join733.transfer",
+    "Join733.every_list",
+    "Join733.quarter",
+    "Join733.quarter_eventually",
+    "Join733.div_scale",
+    "Join733.g_scale",
+    "Join733.quarter_rate",
+    "Join733.abundant"
+  ],
+  "solution_sha256": "6890b52929504f6fa0884c708afa06d69d89c54dcab3f9802a824c0239b33a2a",
+  "challenge_sha256": "bc5b3063902740f26de5b47b5f24ae6dcf5760d516a1bd8cab8cdfa633cadbba",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "e83ac976c4bb56c7806b239d4d57b5d4caa8ff45797046fefcaa364728325898",
+  "target_contracts": {
+    "shift-count": {
+      "spec": "JoinTarget.shift",
+      "scope": "exact"
+    },
+    "translate-apart": {
+      "spec": "JoinTarget.apart",
+      "scope": "exact"
+    },
+    "adjoin": {
+      "spec": "JoinTarget.add",
+      "scope": "exact"
+    },
+    "unique": {
+      "spec": "JoinTarget.unique",
+      "scope": "exact"
+    },
+    "cancel": {
+      "spec": "JoinTarget.cancel",
+      "scope": "exact"
+    },
+    "ordinary-count": {
+      "spec": "JoinTarget.pairs",
+      "scope": "exact"
+    },
+    "complete": {
+      "spec": "JoinTarget.complete",
+      "scope": "exact"
+    },
+    "mass-add": {
+      "spec": "JoinTarget.mass",
+      "scope": "exact"
+    },
+    "inject-grid": {
+      "spec": "JoinTarget.grid",
+      "scope": "exact"
+    },
+    "transfer": {
+      "spec": "JoinTarget.transfer",
+      "scope": "exact"
+    },
+    "every-list": {
+      "spec": "JoinTarget.unrestricted",
+      "scope": "exact"
+    },
+    "quarter": {
+      "spec": "JoinTarget.finite",
+      "scope": "exact"
+    },
+    "quarter-eventually": {
+      "spec": "JoinTarget.uniform",
+      "scope": "exact"
+    },
+    "div-scale": {
+      "spec": "JoinTarget.floorScale",
+      "scope": "exact"
+    },
+    "g-scale": {
+      "spec": "JoinTarget.scale",
+      "scope": "exact"
+    },
+    "quarter-rate": {
+      "spec": "JoinTarget.quarterRate",
+      "scope": "exact"
+    },
+    "abundant": {
+      "spec": "JoinTarget.abundant",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "d18b839750e5c30fc268dce8ff10e79cc6d58e78e12a2b9de86ae8d00143c790",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

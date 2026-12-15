@@ -1,0 +1,95 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Dense733.recover_all",
+    "Dense733.light_upper",
+    "Dense733.finite_sum",
+    "Dense733.cutoff_rate",
+    "Dense733.room_left",
+    "Dense733.cost_limit",
+    "Dense733.gap",
+    "Dense733.half",
+    "Dense733.abundance",
+    "Dense733.same_rate",
+    "Dense733.limit_transfer",
+    "Dense733.share_log",
+    "Dense733.share_lower",
+    "Dense733.uniform_abundance",
+    "Dense733.uniform_share"
+  ],
+  "solution_sha256": "6e06996ce2fafbed848e8b9f2dbce212437e4e53abea1c72234fc069f5849bd5",
+  "challenge_sha256": "301cd4d8d0f2b1c1b75f04b2a6a7329d5b810b38af4c238e5602b4b0dc649dd1",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "66a24a1ce76697171286a4e7bb891401628085aefede8fd9f513141501f2b918",
+  "target_contracts": {
+    "recover-all": {
+      "spec": "DenseTarget.recovery",
+      "scope": "exact"
+    },
+    "light-upper": {
+      "spec": "DenseTarget.lightCount",
+      "scope": "exact"
+    },
+    "finite-sum": {
+      "spec": "DenseTarget.combine",
+      "scope": "exact"
+    },
+    "cutoff-rate": {
+      "spec": "DenseTarget.cutoff",
+      "scope": "exact"
+    },
+    "room-left": {
+      "spec": "DenseTarget.room",
+      "scope": "exact"
+    },
+    "cost-limit": {
+      "spec": "DenseTarget.cost",
+      "scope": "exact"
+    },
+    "gap": {
+      "spec": "DenseTarget.gap",
+      "scope": "exact"
+    },
+    "half": {
+      "spec": "DenseTarget.half",
+      "scope": "exact"
+    },
+    "abundance": {
+      "spec": "DenseTarget.abundance",
+      "scope": "exact"
+    },
+    "same-rate": {
+      "spec": "DenseTarget.difference",
+      "scope": "exact"
+    },
+    "limit-transfer": {
+      "spec": "DenseTarget.limit",
+      "scope": "exact"
+    },
+    "share-log": {
+      "spec": "DenseTarget.logShare",
+      "scope": "exact"
+    },
+    "share-lower": {
+      "spec": "DenseTarget.lower",
+      "scope": "exact"
+    },
+    "uniform-abundance": {
+      "spec": "DenseTarget.uniform",
+      "scope": "exact"
+    },
+    "uniform-share": {
+      "spec": "DenseTarget.uniformShare",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "10b25e8b7b93e56340a1b71b2fb115d13ab40b83ec0e9ddab4d188175a62357a",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

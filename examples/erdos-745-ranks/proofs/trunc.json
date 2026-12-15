@@ -1,0 +1,7 @@
+{
+  "volume-down": "by\n  apply Nat.cast_le.mpr\n  apply Finset.card_le_card\n  intro v hv\n  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hk.trans (Finset.mem_filter.mp hv).2⟩",
+  "chunk-small": "by\n  have he : volume n b G = 0 := by\n    unfold volume largeComponentVertexCount\n    have h : (Finset.univ.filter fun v ↦ b ≤ rootComponentOrder G v) = ∅ :=\n      Finset.eq_empty_of_forall_notMem fun v hv ↦ hn ⟨v,(Finset.mem_filter.mp hv).2⟩\n    simp [h]\n  exact (add_zero _).symm.trans (by rw [← he]; exact chunk_parts hk G)",
+  "mean-rank": "by\n  refine (volume_mean hn hr hA ht).trans_eq ?_\n  rw [mul_assoc, mass_eq hr, mul_assoc]",
+  "scale-antitone": "by\n  apply div_le_div_of_nonneg_left (criticalScale_nonneg _) (criticalScale_pos hi)\n  exact Real.rpow_le_rpow (Nat.cast_nonneg _) (Nat.cast_le.mpr hir) (by norm_num)",
+  "scale-first": "by\n  simp [rankScale,rootScale,criticalScale]"
+}

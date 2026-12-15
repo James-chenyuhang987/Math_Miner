@@ -1,0 +1,382 @@
+[
+  {
+    "id": 1,
+    "block": "split",
+    "worker": "worker-1",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278763.2003572,
+    "started_at": 1797278763.2025752,
+    "finished_at": 1797278767.354038,
+    "check_seconds": 4.151201542001218,
+    "declarations": [
+      "cut-count",
+      "not-cheap"
+    ],
+    "paper_nodes": [
+      "cut-count",
+      "not-cheap"
+    ]
+  },
+  {
+    "id": 2,
+    "block": "scale",
+    "worker": "worker-2",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278763.19974,
+    "started_at": 1797278763.200397,
+    "finished_at": 1797278767.4894788,
+    "check_seconds": 4.288845457951538,
+    "declarations": [
+      "scale-le",
+      "cap-alternative"
+    ],
+    "paper_nodes": [
+      "scale-le",
+      "cap-alternative"
+    ]
+  },
+  {
+    "id": 3,
+    "block": "charge",
+    "worker": "worker-3",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278767.354979,
+    "started_at": 1797278767.355484,
+    "finished_at": 1797278771.144641,
+    "check_seconds": 3.7889009159989655,
+    "declarations": [
+      "regular-sum",
+      "divide-room",
+      "charge"
+    ],
+    "paper_nodes": [
+      "regular-sum",
+      "divide-room",
+      "charge"
+    ]
+  },
+  {
+    "id": 4,
+    "block": "rich",
+    "worker": "worker-4",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278767.490413,
+    "started_at": 1797278767.490947,
+    "finished_at": 1797278771.2885828,
+    "check_seconds": 3.79738904198166,
+    "declarations": [
+      "scaled-rich"
+    ],
+    "paper_nodes": [
+      "scaled-rich"
+    ]
+  },
+  {
+    "id": 5,
+    "block": "part",
+    "worker": "worker-5",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278771.1455739,
+    "started_at": 1797278771.146053,
+    "finished_at": 1797278774.924572,
+    "check_seconds": 3.7782529999967664,
+    "declarations": [
+      "save-partition"
+    ],
+    "paper_nodes": [
+      "save-partition"
+    ]
+  },
+  {
+    "id": 6,
+    "block": "buckets",
+    "worker": "worker-6",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278771.2895539,
+    "started_at": 1797278771.290097,
+    "finished_at": 1797278775.106139,
+    "check_seconds": 3.815807415987365,
+    "declarations": [
+      "expensive-cap",
+      "save-bins"
+    ],
+    "paper_nodes": [
+      "expensive-cap",
+      "save-bins"
+    ]
+  },
+  {
+    "id": 7,
+    "block": "family",
+    "worker": "worker-7",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278774.925586,
+    "started_at": 1797278774.926095,
+    "finished_at": 1797278778.622656,
+    "check_seconds": 3.696303499978967,
+    "declarations": [
+      "cover",
+      "zero-family",
+      "full-family",
+      "compare-counts"
+    ],
+    "paper_nodes": [
+      "cover",
+      "zero-family",
+      "full-family",
+      "compare-counts"
+    ]
+  },
+  {
+    "id": 8,
+    "block": "bin-size",
+    "worker": "worker-8",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278775.107063,
+    "started_at": 1797278775.107497,
+    "finished_at": 1797278778.6986182,
+    "check_seconds": 3.590881082927808,
+    "declarations": [
+      "bin-size"
+    ],
+    "paper_nodes": [
+      "bin-size"
+    ]
+  },
+  {
+    "id": 9,
+    "block": "scale-room",
+    "worker": "worker-9",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278778.699616,
+    "started_at": 1797278778.700086,
+    "finished_at": 1797278782.6435041,
+    "check_seconds": 3.9431627920130268,
+    "declarations": [
+      "room-upper",
+      "money-bound"
+    ],
+    "paper_nodes": [
+      "room-upper",
+      "money-bound"
+    ]
+  },
+  {
+    "id": 10,
+    "block": "encode",
+    "worker": "worker-10",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278778.6236212,
+    "started_at": 1797278778.624164,
+    "finished_at": 1797278782.8612921,
+    "check_seconds": 4.236898332950659,
+    "declarations": [
+      "cut-core",
+      "package"
+    ],
+    "paper_nodes": [
+      "cut-core",
+      "package"
+    ]
+  },
+  {
+    "id": 11,
+    "block": "limit-room",
+    "worker": "worker-11",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278782.644562,
+    "started_at": 1797278782.6451359,
+    "finished_at": 1797278786.379644,
+    "check_seconds": 3.734216166078113,
+    "declarations": [
+      "edge-tendsto",
+      "money-eventually"
+    ],
+    "paper_nodes": [
+      "edge-tendsto",
+      "money-eventually"
+    ]
+  },
+  {
+    "id": 12,
+    "block": "product",
+    "worker": "worker-12",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278782.862231,
+    "started_at": 1797278782.862776,
+    "finished_at": 1797278786.733087,
+    "check_seconds": 3.87010875006672,
+    "declarations": [
+      "card-codes",
+      "finite-bound"
+    ],
+    "paper_nodes": [
+      "card-codes",
+      "finite-bound"
+    ]
+  },
+  {
+    "id": 13,
+    "block": "meaning",
+    "worker": "worker-13",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278786.3809018,
+    "started_at": 1797278786.3817248,
+    "finished_at": 1797278790.0440571,
+    "check_seconds": 3.6620915409876034,
+    "declarations": [
+      "bad-set"
+    ],
+    "paper_nodes": [
+      "bad-set"
+    ]
+  },
+  {
+    "id": 14,
+    "block": "rate",
+    "worker": "worker-14",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278786.7340648,
+    "started_at": 1797278786.734793,
+    "finished_at": 1797278790.574006,
+    "check_seconds": 3.8390209999633953,
+    "declarations": [
+      "rate-bound"
+    ],
+    "paper_nodes": [
+      "rate-bound"
+    ]
+  },
+  {
+    "id": 15,
+    "block": "uniform",
+    "worker": "worker-15",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278790.5749388,
+    "started_at": 1797278790.575642,
+    "finished_at": 1797278794.112847,
+    "check_seconds": 3.5369539581006393,
+    "declarations": [
+      "small-error",
+      "uniform-upper"
+    ],
+    "paper_nodes": [
+      "small-error",
+      "uniform-upper"
+    ]
+  },
+  {
+    "id": 16,
+    "block": "limit",
+    "worker": "worker-16",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278794.1142669,
+    "started_at": 1797278794.116344,
+    "finished_at": 1797278798.648694,
+    "check_seconds": 4.532089291955344,
+    "declarations": [
+      "sparse-limit",
+      "fixed-limit",
+      "criterion"
+    ],
+    "paper_nodes": [
+      "sparse-limit",
+      "fixed-limit",
+      "criterion"
+    ]
+  },
+  {
+    "id": 17,
+    "block": "ratio",
+    "worker": "worker-17",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278794.113792,
+    "started_at": 1797278794.119114,
+    "finished_at": 1797278798.713305,
+    "check_seconds": 4.593918250058778,
+    "declarations": [
+      "floor-upper",
+      "proportion",
+      "concentration"
+    ],
+    "paper_nodes": [
+      "floor-upper",
+      "proportion",
+      "concentration"
+    ]
+  },
+  {
+    "id": 18,
+    "block": "alternative",
+    "worker": "worker-18",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278798.714771,
+    "started_at": 1797278798.7155452,
+    "finished_at": 1797278803.1072168,
+    "check_seconds": 4.3914059170056134,
+    "declarations": [
+      "often-large",
+      "dichotomy"
+    ],
+    "paper_nodes": [
+      "often-large",
+      "dichotomy"
+    ]
+  },
+  {
+    "id": 19,
+    "block": "root",
+    "worker": "worker-19",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278798.6496818,
+    "started_at": 1797278798.650317,
+    "finished_at": 1797278803.128077,
+    "check_seconds": 4.477561875013635,
+    "declarations": [
+      "sqrt-fraction",
+      "sqrt-limit"
+    ],
+    "paper_nodes": [
+      "sqrt-fraction",
+      "sqrt-limit"
+    ]
+  },
+  {
+    "id": 20,
+    "block": "converse",
+    "worker": "worker-20",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797278803.108263,
+    "started_at": 1797278803.108875,
+    "finished_at": 1797278806.70414,
+    "check_seconds": 3.595066584064625,
+    "declarations": [
+      "uniform-lower",
+      "alternative-iff"
+    ],
+    "paper_nodes": [
+      "uniform-lower",
+      "alternative-iff"
+    ]
+  }
+]

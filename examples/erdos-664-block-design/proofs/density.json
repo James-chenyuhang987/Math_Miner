@@ -1,0 +1,4 @@
+{
+  "dense-line": "by\n  unfold large at h\n  rw [inter_comm]\n  have he := card_inter_add_card_sdiff S R\n  cases k with\n  | zero => omega\n  | succ k => simp only [Nat.add_sub_cancel]; nlinarith",
+  "dense-total": "by\n  have hn : (Finset.univ : Finset (PG q)).Nonempty := ⟨.apex,mem_univ _⟩\n  apply Nat.lt_of_mul_lt_mul_right (a:=q+1)\n  calc\n    _ = ∑ _l : PG q, (k-1)*(q+1) := by simp [planeN,use_card_PG]; ring\n    _ < ∑ l : PG q, k * (R ∩ linePts l).card :=\n      sum_lt_sum_of_nonempty hn fun l _ => by simpa only [use_linePts_card] using dense_line hk (h l)\n    _ = _ := by rw [← Finset.mul_sum, use_sum_linePts_inter_card, mul_assoc]"
+}

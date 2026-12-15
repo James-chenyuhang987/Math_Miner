@@ -2,6 +2,8 @@
 
 设 $F(n)$ 为可由 $n$ 点两两平衡设计实现的非增块大小列表数。每块至少两点，每对不同点恰被一个块覆盖，每种列表计一次。案例沿用 Ding 的 `Set.ncard` 表示，验证原题的计数下界与 Alon 给出的同阶上界。对所有 $n\ge2$ 有 $F(n)\le\exp(21\sqrt n\log n)$，并存在绝对常数 $c>0$，使充分大的 $n$ 有 $F(n)\ge\exp(c\sqrt n\log n)$。原题另有刻画块相容性的提问，Formal Conjectures 将两部分分别列为 `parts.i` 和 `parts.ii`。 [Erdős #732](https://www.erdosproblems.com/732) · [Formal Conjectures 题面](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/732.lean)
 
+[后续案例](../erdos-732-sharp/README.md)复用本案例的射影平面下界与扩点单调性，确定了 $\log F(n)/(\sqrt n\log n)$ 的极限为 $1/2$。
+
 ## 原始论文与数学拆分
 
 Noga Alon 的 [原稿](https://web.math.princeton.edu/~nalon/PDFS/remark191.pdf) 在 PDF 第 1 页提出 Problem 1.2，在第 3 页给出 Theorem 2.3。出版版本为 *Problems and Results in Extremal Combinatorics–V*，第 4 节的 Problem 4.2 和 Theorem 4.5。原稿证明首句写阶 $q+1$，而同页给定点数 $q^2+q+1$、线大小 $q+1$。出版版本写阶 $q$，本案例采用出版版本的阶数。 [作者版章节](https://web.math.princeton.edu/~nalon/PDFS/sum280.pdf) · [出版信息](https://doi.org/10.1007/978-3-032-18810-6_2)

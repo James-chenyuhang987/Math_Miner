@@ -1,0 +1,6 @@
+{
+  "freq-bounds": "by\n  constructor\n  · refine isBoundedUnder_of_eventually_ge (a := (0:ℝ)) ?_\n    exact Eventually.of_forall fun n ↦ div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)\n  · exact isBoundedUnder_of_eventually_le (Eventually.of_forall fun n ↦ Set.partialDensity_le_one S univ n)",
+  "lower-order": "by\n  exact liminf_le_liminf (Eventually.of_forall (freq_mono h)) (freq_bounds S).1\n    (freq_bounds T).2.isCoboundedUnder_ge",
+  "density-order": "by\n  exact liminf_le_limsup (freq_bounds S).2 (freq_bounds S).1",
+  "strict-mono": "by\n  intro a b h\n  exact lower_order (S := smallRatio a) (T := smallRatio b)\n    (fun n hn ↦ lt_of_lt_of_le hn (mul_le_mul_of_nonneg_right h (Nat.cast_nonneg _)))"
+}

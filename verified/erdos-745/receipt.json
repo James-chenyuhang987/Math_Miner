@@ -1,0 +1,61 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Miner745.small_threshold",
+    "Miner745.no_log_bound",
+    "Miner745.large_threshold",
+    "Miner745.effective_interval",
+    "Miner745.erdos_745",
+    "Miner745.supercritical",
+    "Miner745.noncritical",
+    "Miner745.below_constant"
+  ],
+  "solution_sha256": "92e18cf4a276980e9933f9ae9dc7dcd99414f70b7be966e1d83a59886d7f3e80",
+  "challenge_sha256": "8e0dc80089508b5330d072951dc44273cbfe74b6037df5eeae3238134d6d9664",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "7164cf02e42e311796f02615a6284e600b4b3e17d0c7260ee0b3abc883b9db3c",
+  "target_contracts": {
+    "erdos-745": {
+      "spec": "Erdos745Target.critical",
+      "scope": "exact"
+    },
+    "supercritical": {
+      "spec": "Erdos745Target.supercritical",
+      "scope": "exact"
+    },
+    "noncritical": {
+      "spec": "Erdos745Target.noncritical",
+      "scope": "exact"
+    },
+    "effective-interval": {
+      "spec": "Erdos745Target.effective",
+      "scope": "exact"
+    },
+    "small-threshold": {
+      "spec": "Erdos745Target.smaller",
+      "scope": "exact"
+    },
+    "large-threshold": {
+      "spec": "Erdos745Target.larger",
+      "scope": "exact"
+    },
+    "no-log-bound": {
+      "spec": "Erdos745Target.noLog",
+      "scope": "exact"
+    },
+    "below-constant": {
+      "spec": "Erdos745Target.subthreshold",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "e99466935442dd16545f823318f9d0efc4cb24e5f434558eb8002b1b9993ccb9",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "module_lock_sha256": "37db24a0ef2113d2f4c10724bf89eb0803cd3285a2d3045d2fe2b7d5c63b79ce"
+}

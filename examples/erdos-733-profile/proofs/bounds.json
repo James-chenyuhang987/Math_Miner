@@ -1,0 +1,4 @@
+{
+  "log-mono": "by\n  intro n m h\n  have h₁ : 1 ≤ f n := use_one_le n\n  exact Real.log_le_log (by positivity) (by exact_mod_cast increasing h)",
+  "bound": "by\n  obtain ⟨C, hC, hu⟩ := use_erdos_733\n  refine ⟨C, hC, fun n => ?_⟩\n  have hf := use_one_le n\n  refine ⟨div_nonneg (Real.log_nonneg (by exact_mod_cast hf)) (Real.sqrt_nonneg _), ?_⟩\n  rcases n.eq_zero_or_pos with rfl|hn\n  · simpa [rate] using hC.le\n  rw [rate, div_le_iff₀ (by positivity), Real.log_le_iff_le_exp (by positivity)]\n  exact le_trans (by exact_mod_cast (use_finite_both n).2.2) (hu n).2"
+}

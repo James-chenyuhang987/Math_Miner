@@ -1,0 +1,5 @@
+{
+  "mem-group": "by\n  rw [groupOf, Set.mem_toFinset, SimpleGraph.ConnectedComponent.mem_supp_iff, eq_comm,\n    SimpleGraph.ConnectedComponent.eq]",
+  "group-size": "by\n  rw [groupOf, ← Set.ncard_eq_toFinset_card']\n  rfl",
+  "group-inherit": "by\n  intro v hv\n  rw [mem_group, SimpleGraph.reachable_iff_reflTransGen] at hv\n  rw [mem_group]\n  induction hv with\n  | refl => exact SimpleGraph.Reachable.refl _\n  | @tail u v path he ih =>\n    exact ih.trans (h u v ((mem_group G r u).mpr\n      ((SimpleGraph.reachable_iff_reflTransGen _ _).mpr path)) he).reachable"
+}

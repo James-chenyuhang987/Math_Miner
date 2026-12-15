@@ -1,0 +1,121 @@
+{
+  "solution_sha256": "a81ab947aea732ec96404bc44e64aa982b1030b0e7cf7b551b3f067cfd7a0392",
+  "status": "matched",
+  "targets": [
+    "same-sequence-law",
+    "law-ext",
+    "weak-iff-prefix",
+    "existence-iff",
+    "paired-projection",
+    "transfer",
+    "transfer-iff",
+    "shared-subsequence",
+    "critical-all",
+    "power-limit"
+  ],
+  "declarations": 32,
+  "edges": 45,
+  "reachable": 32,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "path-apply": [],
+    "measurable-path": [],
+    "law-prob": [],
+    "layer-apply": [],
+    "coord-continuous": [],
+    "separable": [],
+    "subsequence": [],
+    "limit-index": [],
+    "subseq-iff": [],
+    "project-cont": [
+      "coord-continuous"
+    ],
+    "prefix-cont": [
+      "project-cont"
+    ],
+    "project-measure": [],
+    "subproject": [
+      "coord-continuous",
+      "project-measure"
+    ],
+    "extend-prefix": [
+      "subproject"
+    ],
+    "sequence-map": [
+      "coord-continuous"
+    ],
+    "projective": [
+      "project-measure",
+      "sequence-map"
+    ],
+    "same-sequence-law": [
+      "extend-prefix",
+      "projective"
+    ],
+    "law-ext": [
+      "same-sequence-law",
+      "separable",
+      "sequence-map"
+    ],
+    "prefix-limit": [
+      "prefix-cont"
+    ],
+    "prefix-converse": [
+      "law-ext",
+      "prefix-limit",
+      "subsequence"
+    ],
+    "weak-iff-prefix": [
+      "prefix-converse",
+      "prefix-limit"
+    ],
+    "exists-limit": [
+      "prefix-converse",
+      "prefix-limit",
+      "subsequence"
+    ],
+    "existence-iff": [
+      "exists-limit",
+      "prefix-limit",
+      "subseq-iff"
+    ],
+    "paired-eligible": [],
+    "paired-symm": [],
+    "paired-projection": [
+      "coord-continuous",
+      "layer-apply",
+      "measurable-path",
+      "path-apply",
+      "project-measure"
+    ],
+    "transfer": [
+      "exists-limit",
+      "paired-eligible",
+      "paired-projection",
+      "prefix-limit",
+      "same-sequence-law"
+    ],
+    "transfer-iff": [
+      "paired-symm",
+      "transfer"
+    ],
+    "shared-subsequence": [
+      "limit-index",
+      "subsequence",
+      "transfer"
+    ],
+    "critical-all": [
+      "law-prob",
+      "sequence-map",
+      "shared-subsequence"
+    ],
+    "power-cont": [],
+    "power-limit": [
+      "exists-limit",
+      "power-cont"
+    ]
+  }
+}

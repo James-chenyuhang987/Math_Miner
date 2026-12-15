@@ -1,0 +1,5 @@
+{
+  "grid-iff-prefix": "by\n  constructor\n  · rintro ⟨ν,hν⟩ q k\n    exact ⟨_,use_prefix_limit (hν q) k⟩\n  intro h\n  have he (q : ℚ) : ∃ ρ, Tendsto (fun i ↦ independent 2 (φ i) (q:ℝ)) atTop (𝓝 ρ) := by\n    have hw : ∀ᶠ i in atTop, eligible 2 |(q:ℝ)| (φ i) (independent 2 (φ i) (q:ℝ)) :=\n      Eventually.of_forall fun _ ↦ Or.inl ⟨_,inside_independent _ _,rfl⟩\n    exact (use_exists_limit (by norm_num) _ (abs_nonneg _) φ _ hw (h q)).exists\n  choose ν hν using he\n  exact ⟨ν,hν⟩",
+  "criterion": "by\n  rw [← grid_iff_prefix]\n  constructor\n  · rintro ⟨ν,hν,_⟩\n    exact ⟨fun q ↦ ν q,fun q ↦ line_independent hφ hν tendsto_id tendsto_const_nhds⟩\n  rintro ⟨ν,hν⟩\n  obtain ⟨ρ,hρ⟩ := extend_grid hφ hν\n  exact upgrade hφ hρ",
+  "full-criterion": "by\n  exact criterion tendsto_id"
+}

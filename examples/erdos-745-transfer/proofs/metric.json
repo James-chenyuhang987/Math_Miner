@@ -1,0 +1,4 @@
+{
+  "metric-limit": "by\n  have hf : p ≠ ⊤ := by intro he; rw [he,ENNReal.toReal_top] at hp; linarith\n  haveI := ref_separable hf\n  refine tendsto_of_subseq_tendsto ?_\n  intro φ hφ\n  obtain ⟨ψ,_,ρ,hρ,hσ⟩ := joint_subsequence hp hA hw h hφ\n  have hc := (LevyProkhorov.probabilityMeasureHomeomorph (Ω := Seq p)).continuous.tendsto ρ\n  have ht := (hc.comp hρ).dist (hc.comp hσ)\n  rw [dist_self] at ht\n  exact ⟨ψ,ht⟩",
+  "all-integrals": "by\n  refine tendsto_of_subseq_tendsto ?_\n  intro φ hφ\n  obtain ⟨ψ,_,ρ,hρ,hσ⟩ := joint_subsequence hp hA hw h hφ\n  have ht := (ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mp hρ f).sub\n    (ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mp hσ f)\n  rw [sub_self] at ht\n  exact ⟨ψ,ht⟩"
+}

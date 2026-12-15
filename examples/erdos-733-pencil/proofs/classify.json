@@ -1,0 +1,4 @@
+{
+  "characterize": "by\n  refine ⟨core_bound, fun h => ?_⟩\n  obtain ⟨q, hq⟩ := decode (fun _ h => (Multiset.mem_filter.mp h).2) h\n  obtain ⟨Y, hy, he⟩ := encoded_realization q\n  have e := use_core_inj (n+1) (subset_full _ hy) hx (he.trans hq)\n  exact e ▸ hy",
+  "image-core": "by\n  ext M\n  constructor\n  · rintro ⟨X,hx,rfl⟩\n    exact decode (fun _ h => (Multiset.mem_filter.mp h).2) (core_bound hx)\n  · rintro ⟨q,rfl⟩\n    exact encoded_realization q"
+}

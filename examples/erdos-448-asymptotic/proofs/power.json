@@ -1,0 +1,4 @@
+{
+  "lower-power": "by\n  have hp0 := zero_lt_one.trans hp\n  have hr : rate / p < rate := (div_lt_iff₀ hp0).mpr (lt_mul_of_one_lt_right rate_pos hp)\n  obtain ⟨s,hlo,hhi⟩ := exists_between hr\n  obtain ⟨u,hu,hgap⟩ := exists_between ((div_lt_iff₀ hp0).mp hlo)\n  exact grid_continuation ((div_pos rate_pos hp0).trans hlo)\n    (rate_pos.trans hu) hgap strict_mono (ref_grid_lower hhi hu)",
+  "lower-positive": "by\n  have hev := lower_power (by norm_num : (1:ℝ) < 2)\n  have hor : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t ∧ t < x ∧ t^(2:ℝ) ≤ strictLower t := by\n    filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hx), hev]\n      with t ht htx hlo\n    exact ⟨ht,htx,hlo⟩\n  obtain ⟨t,ht,htx,hlo⟩ := hor.exists\n  exact (Real.rpow_pos_of_pos ht (2:ℝ)).trans_le (hlo.trans (strict_mono htx.le))"
+}

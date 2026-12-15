@@ -1,0 +1,3 @@
+{
+  "compact-both": "by\n  obtain ⟨C,hC,hu⟩ := bound_independent p A hA he\n  obtain ⟨D,hD,hv⟩ := bound_fixed p A hA he\n  refine ⟨box p C ∪ box p D, (box_compact hp hC.le).union (box_compact hp hD.le),?_,?_⟩\n  · exact fun n l hl ↦ (hu n l hl).trans (probability_mono fun _ hg ↦ Or.inl hg)\n  exact fun n m hc hm ↦ (hv n m hc hm).trans (ref_u_mono fun _ hg ↦ Or.inr hg)"
+}

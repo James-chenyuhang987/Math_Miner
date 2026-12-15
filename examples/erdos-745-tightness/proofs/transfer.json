@@ -1,0 +1,3 @@
+{
+  "transfer-good": "by\n  rcases hm with ⟨lam,hl,heu⟩|⟨m,hcap,hw,heu⟩\n  · rw [heu,law_real _ _ _ hf]\n    exact (h.1 lam hl).trans (probability_mono hh)\n  rw [heu,layer_real _ _ _ hf]\n  exact (h.2 m hcap hw).trans (ref_u_mono hh)"
+}

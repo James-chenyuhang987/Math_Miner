@@ -1,0 +1,4 @@
+{
+  "start": "by\n  constructor\n  · exact le_trans (show 256 ≤ 2^(8*s) from\n      (show 256 ≤ 2^8 by decide).trans (Nat.pow_le_pow_right (by decide) (by omega))) he\n  exact (Nat.lt_two_pow_self (n:=s)).le.trans ((Nat.pow_le_pow_right (by decide) (by omega)).trans he)",
+  "order-large": "by\n  have b : k^8 ≤ q :=\n    le_trans (Nat.pow_le_pow_right (by omega) (by omega : 8 ≤ 24*k)) hq\n  have c : k ≤ q := le_trans (by simpa using\n    (Nat.pow_le_pow_right (n:=k) (by omega) (by decide : 1 ≤ 8))) b\n  exact ⟨b,c,by omega⟩"
+}

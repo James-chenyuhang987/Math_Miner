@@ -1,0 +1,676 @@
+{
+  "version": 1,
+  "title": "有限点线系统的容器收缩与计数",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://arxiv.org/abs/2609.07736v1"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://arxiv.org/abs/2408.06617v2"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "把同一条线上所有 r 元子集看作超边。",
+      "argument": "参数为 1≤r，0<q，8r²≤z，2rz^r≤q。记 N 为本轮点数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "nonnegative",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "权重之和非负。",
+      "argument": "引用 HC.mass_nn。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "monotonicity",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "边族在包含关系下的权重单调。",
+      "argument": "引用 HC.mass_mono。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "usable",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "所有独立集均被带有轻覆盖的容器族包含。",
+      "argument": "引用 HC.containers。覆盖边至少有两个点，覆盖权重至多为 p|C|。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ratio",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "当 t≤r≤s 时，C(s−t,r−t)s^t≤C(s,r)r^t。",
+      "argument": "对 t 归纳，使用相邻组合数恒等式及 (r−t)s≤(s−t)r。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "supersets",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "固定 t 个点后，包含它们的 r 元子集至多有 C(s−t,r−t) 个。",
+      "argument": "把固定的点全部删去，得到一个单射。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fraction",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "每个 t 元覆盖边在线上所有 r 元子集中所占比例至多为 (r/s)^t。",
+      "argument": "在实数上交叉相乘表示。",
+      "proof_dependencies": [
+        "ratio",
+        "supersets"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "scale",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "若 p·h·z=r 且 s≥h>0，1≤t≤r，则 r^t·s≤s^t p^t h z^r。",
+      "argument": "先比较 h 和 s 的 t−1 次幂，再用 z≥1。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cost-edge",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "单边所覆盖的子集数乘 s 至多为 C(s,r)p^t h z^r。",
+      "argument": "合并上面的两个不等式，约去正因子。",
+      "proof_dependencies": [
+        "fraction",
+        "scale"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cost-line",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "若 s≥h 且 s≥r，所有 r 元子集都有覆盖，则 s≤w(G)h z^r。",
+      "argument": "对边求和，允许重叠计数，再除以正的 C(s,r)。",
+      "proof_dependencies": [
+        "cost-edge"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "thin-free",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "每线至多 r−1 个点的集合是独立集。",
+      "argument": "否则存在共线的 r 个点。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "local-cover",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "statement": "容器 C 与一条线的交集 B 上，各 r 元子集均由落在 B 内的覆盖边覆盖。",
+      "argument": "先应用全图的覆盖性质，再限制到该条线。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "charge-once",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "statement": "每条覆盖边在所有线上至多计算一次。",
+      "argument": "两条不同直线至多相交一点，覆盖边至少含两个点。",
+      "proof_dependencies": [
+        "monotonicity"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "total-charge",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "所有线与 C 的关联数至多为 |J|h+p|C|h z^r。",
+      "argument": "不足 h 的交集直接计 h，其余使用单线覆盖成本，再求和。",
+      "proof_dependencies": [
+        "charge-once",
+        "cost-line",
+        "local-cover",
+        "nonnegative"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "halve",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "取 h=N/(8q)，则 2|C|≤N。",
+      "argument": "第一项至多 qN/4，第二项至多 q|C|/2，而总关联至少 q|C|。",
+      "proof_dependencies": [
+        "total-charge"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tuning",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "当 N>8rq 时可取 p=r/(hz)，满足容器定理的取值范围。",
+      "argument": "此时 8r²pN=64r³q/z，与当前点数无关。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "one-step",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "所有独立集可用至多 (N+1)^w 个大小至多 N/2 的子集覆盖。",
+      "argument": "取 w=⌊64r³q/z⌋，代入容器族推论。",
+      "proof_dependencies": [
+        "halve",
+        "thin-free",
+        "tuning",
+        "usable"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cascade",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "若 N≤8rq·2^t，则至多 (N+1)^(wt) 个大小至多 8rq 的子集足够。",
+      "argument": "对 t 归纳，已经足够小的子集不再切分。",
+      "proof_dependencies": [
+        "one-step"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "ratio",
+    "cost-line",
+    "charge-once",
+    "one-step",
+    "cascade"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Finset HC\nopen scoped Classical\nopen LineBox",
+    "declarations": [
+      {
+        "id": "nonnegative",
+        "name": "LineBox.nonnegative",
+        "signature": "{α : Type} {p : ℝ} (hp : 0 ≤ p) (H : Fam α) : 0 ≤ mass p H",
+        "coverage": "reuse",
+        "reuse_from": "HC.mass_nn",
+        "term": "HC.mass_nn hp H",
+        "references": [
+          "verified/hypergraph-containers/Solution.lean#HC.mass_nn"
+        ],
+        "node": "nonnegative"
+      },
+      {
+        "id": "monotonicity",
+        "name": "LineBox.monotonicity",
+        "signature": "{α : Type} {p : ℝ} (hp : 0 ≤ p) {H G : Fam α} (h : H ⊆ G) :\n    mass p H ≤ mass p G",
+        "coverage": "reuse",
+        "reuse_from": "HC.mass_mono",
+        "term": "HC.mass_mono hp h",
+        "references": [
+          "verified/hypergraph-containers/Solution.lean#HC.mass_mono"
+        ],
+        "node": "monotonicity"
+      },
+      {
+        "id": "usable",
+        "name": "LineBox.usable",
+        "signature": "{α : Type} [DecidableEq α] {U : Finset α} {r : ℕ}\n    {H : Fam α} {p : ℝ} (hr : 1 ≤ r) (hp : 0 < p) (hb : p ≤ 1 / (8 * (r:ℝ)^2))\n    (h : ∀ E ∈ H, E ⊆ U ∧ E.card = r) :\n    ∃ A : Fam α, A.card ≤ (U.card+1)^⌊8 * (r:ℝ)^2 * p * U.card⌋₊ ∧\n      (∀ C ∈ A, certified U r p H C) ∧\n      ∀ I ⊆ U, free H I → ∃ C ∈ A, I ⊆ C",
+        "coverage": "reuse",
+        "reuse_from": "HC.containers",
+        "term": "HC.containers hr hp hb h",
+        "references": [
+          "verified/hypergraph-containers/Solution.lean#HC.containers"
+        ],
+        "node": "usable"
+      },
+      {
+        "id": "ratio",
+        "name": "LineBox.ratio",
+        "signature": "{s r t : ℕ} (hr : r ≤ s) (ht : t ≤ r) :\n    (s-t).choose (r-t) * s^t ≤ s.choose r * r^t",
+        "coverage": "bridge",
+        "node": "ratio",
+        "references": [
+          "Nat.add_one_mul_choose_eq"
+        ]
+      },
+      {
+        "id": "supersets",
+        "name": "LineBox.supersets",
+        "signature": "{α : Type} [DecidableEq α] {B E : Finset α} {r : ℕ}\n    (he : E ⊆ B) :\n    ((powersetCard r B).filter fun X => E ⊆ X).card ≤\n      (B.card - E.card).choose (r - E.card)",
+        "coverage": "bridge",
+        "node": "supersets",
+        "references": [
+          "Finset.card_powersetCard"
+        ]
+      },
+      {
+        "id": "fraction",
+        "name": "LineBox.fraction",
+        "signature": "{α : Type} [DecidableEq α] {B E : Finset α} {r : ℕ}\n    (he : E ⊆ B) (ht : E.card ≤ r) (hr : r ≤ B.card) :\n    (((powersetCard r B).filter fun X => E ⊆ X).card:ℝ) * (B.card:ℝ)^E.card ≤\n      (B.card.choose r:ℝ) * (r:ℝ)^E.card",
+        "coverage": "new",
+        "node": "fraction",
+        "requires": [
+          "ratio",
+          "supersets"
+        ]
+      },
+      {
+        "id": "scale",
+        "name": "LineBox.scale",
+        "signature": "{s r t : ℕ} {h z p : ℝ} (hh : 0 < h) (hz : 1 ≤ z)\n    (hs : h ≤ s) (ht : 1 ≤ t) (hu : t ≤ r) (e : p * h * z = r) :\n    (r:ℝ)^t * s ≤ (s:ℝ)^t * (p^t * h * z^r)",
+        "coverage": "new",
+        "node": "scale"
+      },
+      {
+        "id": "cost-edge",
+        "name": "LineBox.cost_edge",
+        "signature": "{α : Type} [DecidableEq α] {B E : Finset α} {r : ℕ}\n    {h z p : ℝ} (hh : 0 < h) (hz : 1 ≤ z) (hs : h ≤ B.card)\n    (e : p * h * z = r) (hr : r ≤ B.card)\n    (he : E ⊆ B) (ht : 1 ≤ E.card) (hu : E.card ≤ r) :\n    (((powersetCard r B).filter fun X => E ⊆ X).card:ℝ) * B.card ≤\n      B.card.choose r * (p^E.card * h * z^r)",
+        "coverage": "new",
+        "node": "cost-edge",
+        "requires": [
+          "fraction",
+          "scale"
+        ]
+      },
+      {
+        "id": "cost-line",
+        "name": "LineBox.cost_line",
+        "signature": "{α : Type} [DecidableEq α] {B : Finset α} {r : ℕ} {A : Fam α}\n    {h z p : ℝ} (hh : 0 < h) (hz : 1 ≤ z) (hs : h ≤ B.card)\n    (e : p * h * z = r) (hr : r ≤ B.card)\n    (he : ∀ E ∈ A, E ⊆ B ∧ 1 ≤ E.card ∧ E.card ≤ r)\n    (hcov : ∀ X ∈ powersetCard r B, ∃ E ∈ A, E ⊆ X) :\n    (B.card:ℝ) ≤ mass p A * h * z^r",
+        "coverage": "new",
+        "node": "cost-line",
+        "requires": [
+          "cost-edge"
+        ]
+      },
+      {
+        "id": "thin-free",
+        "name": "LineBox.thin_free",
+        "signature": "{α ι : Type} [DecidableEq α] {r : ℕ} {U I : Finset α}\n    {J : Finset ι} {L : ι → Finset α} (h : thin r I J L) : free (edges r U J L) I",
+        "coverage": "new",
+        "node": "thin-free"
+      },
+      {
+        "id": "local-cover",
+        "name": "LineBox.local_cover",
+        "signature": "{α ι : Type} [DecidableEq α] {r : ℕ} {U C : Finset α}\n    {J : Finset ι} {L : ι → Finset α} {G : Fam α} (hc : C ⊆ U)\n    (hcov : ∀ E ∈ edges r U J L, E ⊆ C → ∃ B ∈ G, B ⊆ E)\n    {j : ι} (hj : j ∈ J) {X : Finset α} (hx : X ∈ powersetCard r (C ∩ L j)) :\n    ∃ B ∈ localEdges G (C ∩ L j), B ⊆ X",
+        "coverage": "new",
+        "node": "local-cover"
+      },
+      {
+        "id": "charge-once",
+        "name": "LineBox.charge_once",
+        "signature": "{α ι : Type} [DecidableEq α] {J : Finset ι}\n    {L : ι → Finset α} {G : Fam α} {p : ℝ} (hp : 0 ≤ p) (C : Finset α)\n    (hl : linear J L) (hg : ∀ E ∈ G, 2 ≤ E.card) :\n    (∑ j ∈ J, mass p (localEdges G (C ∩ L j))) ≤ mass p G",
+        "coverage": "new",
+        "node": "charge-once",
+        "requires": [
+          "monotonicity"
+        ]
+      },
+      {
+        "id": "total-charge",
+        "name": "LineBox.total_charge",
+        "signature": "{α ι : Type} [DecidableEq α] {r : ℕ} {U C : Finset α}\n    {J : Finset ι} {L : ι → Finset α} {h z p : ℝ}\n    (hp : 0 < p) (hr : 1 ≤ r) (hh : (r:ℝ) ≤ h) (hz : 1 ≤ z) (e : p * h * z = r)\n    (hl : linear J L) (hc : certified U r p (edges r U J L) C) :\n    (∑ j ∈ J, ((C ∩ L j).card : ℝ)) ≤ J.card * h + (p * C.card) * h * z^r",
+        "coverage": "new",
+        "node": "total-charge",
+        "requires": [
+          "charge-once",
+          "cost-line",
+          "local-cover",
+          "nonnegative"
+        ]
+      },
+      {
+        "id": "halve",
+        "name": "LineBox.halve",
+        "signature": "{α ι : Type} [DecidableEq α] {q r : ℕ} {U C : Finset α}\n    {J : Finset ι} {L : ι → Finset α} {h z p : ℝ}\n    (hp : 0 < p) (hr : 1 ≤ r) (hh : (r:ℝ) ≤ h) (hz : 1 ≤ z) (e : p * h * z = r)\n    (hq : 0 < q) (hzq : 2 * (r:ℝ) * z^r ≤ q)\n    (hu : 8 * (q:ℝ) * h = U.card) (hj : J.card ≤ 2 * q^2)\n    (hl : linear J L) (hd : dense q U J L)\n    (hc : certified U r p (edges r U J L) C) : 2 * C.card ≤ U.card",
+        "coverage": "new",
+        "node": "halve",
+        "requires": [
+          "total-charge"
+        ]
+      },
+      {
+        "id": "tuning",
+        "name": "LineBox.tuning",
+        "signature": "{q r N : ℕ} {z : ℝ} (hq : 0 < q) (hr : 1 ≤ r)\n    (hz : 8 * (r:ℝ)^2 ≤ z) (hn : 8 * r * q < N) :\n    ∃ h p : ℝ, (r:ℝ) ≤ h ∧ 8 * (q:ℝ) * h = N ∧\n      0 < p ∧ p ≤ 1 / (8 * (r:ℝ)^2) ∧ p*h*z = r ∧\n      8 * (r:ℝ)^2 * p * N = 64 * (r:ℝ)^3 * q / z",
+        "coverage": "new",
+        "node": "tuning"
+      },
+      {
+        "id": "one-step",
+        "name": "LineBox.one_step",
+        "signature": "{α ι : Type} [DecidableEq α] {q r : ℕ} {U : Finset α}\n    {J : Finset ι} {L : ι → Finset α} {z : ℝ}\n    (hr : 1 ≤ r) (hz : 8 * (r:ℝ)^2 ≤ z) (hq : 0 < q) (hzq : 2 * (r:ℝ) * z^r ≤ q)\n    (hu : 8 * r * q < U.card) (hj : J.card ≤ 2 * q^2)\n    (hl : linear J L) (hd : dense q U J L) :\n    ∃ A : Fam α, A.card ≤ (U.card + 1)^width q r z ∧\n      (∀ C ∈ A, C ⊆ U ∧ 2 * C.card ≤ U.card) ∧\n      ∀ I ⊆ U, thin r I J L → ∃ C ∈ A, I ⊆ C",
+        "coverage": "new",
+        "node": "one-step",
+        "requires": [
+          "halve",
+          "thin-free",
+          "tuning",
+          "usable"
+        ]
+      },
+      {
+        "id": "cascade",
+        "name": "LineBox.cascade",
+        "signature": "{α ι : Type} [DecidableEq α] {q r t : ℕ} {U : Finset α}\n    {J : Finset ι} {L : ι → Finset α} {z : ℝ}\n    (hr : 1 ≤ r) (hz : 8 * (r:ℝ)^2 ≤ z) (hq : 0 < q) (hzq : 2 * (r:ℝ) * z^r ≤ q)\n    (hu : U.card ≤ 8 * r * q * 2^t) (hj : J.card ≤ 2 * q^2)\n    (hl : linear J L) (hd : dense q U J L) :\n    ∃ A : Fam α, A.card ≤ (U.card + 1)^(width q r z * t) ∧\n      (∀ C ∈ A, C ⊆ U ∧ C.card ≤ 8 * r * q) ∧\n      ∀ I ⊆ U, thin r I J L → ∃ C ∈ A, I ⊆ C",
+        "coverage": "new",
+        "node": "cascade",
+        "requires": [
+          "one-step"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "ratio",
+        "declarations": [
+          "ratio"
+        ],
+        "estimated_lines": 27
+      },
+      {
+        "id": "supersets",
+        "declarations": [
+          "supersets",
+          "fraction"
+        ],
+        "estimated_lines": 21
+      },
+      {
+        "id": "scale",
+        "declarations": [
+          "scale"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "cost",
+        "declarations": [
+          "cost-edge",
+          "cost-line"
+        ],
+        "estimated_lines": 42
+      },
+      {
+        "id": "model-edge",
+        "declarations": [
+          "thin-free",
+          "local-cover"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "linear",
+        "declarations": [
+          "charge-once"
+        ],
+        "estimated_lines": 21
+      },
+      {
+        "id": "charge",
+        "declarations": [
+          "total-charge"
+        ],
+        "estimated_lines": 25
+      },
+      {
+        "id": "shrink",
+        "declarations": [
+          "halve"
+        ],
+        "estimated_lines": 27
+      },
+      {
+        "id": "choose",
+        "declarations": [
+          "tuning"
+        ],
+        "estimated_lines": 22
+      },
+      {
+        "id": "one-step",
+        "declarations": [
+          "one-step"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "repeat",
+        "declarations": [
+          "cascade"
+        ],
+        "estimated_lines": 45
+      }
+    ],
+    "verified_modules": {
+      "CheckedHC": {
+        "case": "hypergraph-containers",
+        "declarations": [
+          "mass-nn",
+          "mass-mono",
+          "containers"
+        ],
+        "solution_sha256": "c76b3750ff1ddc8de4ae4c0ebe1629d15988a95beb677b73ea03090cd6fb47ba",
+        "sha256": "f934652e422921d64cfcf8b934bdd5a8961990870168b79db434badd6d098ad4"
+      }
+    },
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "ratio": {
+          "spec": "LineTarget.binom",
+          "scope": "exact"
+        },
+        "cost-line": {
+          "spec": "LineTarget.cost",
+          "scope": "exact"
+        },
+        "charge-once": {
+          "spec": "LineTarget.unique",
+          "scope": "exact"
+        },
+        "one-step": {
+          "spec": "LineTarget.oneStep",
+          "scope": "exact"
+        },
+        "cascade": {
+          "spec": "LineTarget.allSteps",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

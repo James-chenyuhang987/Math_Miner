@@ -1,0 +1,5 @@
+{
+  "window-close": "by\n  rw [he,edgeParam,abs_mul,abs_of_pos (use_rs_pos hn)] at hx\n  exact (le_div_iff₀ (use_rs_pos hn)).mpr hx",
+  "window-count": "by\n  rw [he,layerParam,abs_div,abs_of_pos (criticalScale_pos hn),div_le_iff₀ (criticalScale_pos hn)] at hx\n  unfold band\n  rw [abs_le]\n  constructor <;> linarith [(abs_le.mp hx).1,(abs_le.mp hx).2,abs_nonneg (2*(m:ℝ)-n)]",
+  "eligible-at": "by\n  rcases h with ⟨l,hl,hμ⟩|⟨m,hc,hm,hμ⟩\n  · exact Or.inl ⟨l,window_close hn hx hl,hμ⟩\n  exact Or.inr ⟨m,hc,window_count hn hx hm,hμ⟩"
+}

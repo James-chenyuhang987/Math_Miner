@@ -1,0 +1,3 @@
+{
+  "finite-upper-tail": "by\n  let x := C * criticalScale n\n  let y := Real.sqrt (criticalScale n)\n  have hn' : 0 < n := by omega\n  have hx : 0 < x := mul_pos (zero_lt_one.trans_le hC) (criticalScale_pos hn')\n  have hk : 0 < ⌈x⌉₊ := Nat.ceil_pos.mpr hx\n  rw [← probability_one]\n  have tail := ref_critical_secondLargest_tail hn hk ⌊y⌋₊\n  refine le_trans (probability_mono ?_) (tail.trans ?_)\n  · intro G h\n    exact Nat.ceil_le.mpr h\n  · exact ref_critical_tail_scale_bound hn' hC (Nat.le_ceil x)\n      (Nat.floor_le (Real.sqrt_nonneg _)) (Nat.lt_floor_add_one y).le"
+}

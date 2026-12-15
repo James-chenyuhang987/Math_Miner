@@ -1,0 +1,5 @@
+{
+  "zero-strip": "by\n  have h : M = Multiset.replicate (M.count 0) 0 := by\n    rw [← Multiset.filter_eq']\n    exact (Multiset.filter_eq_self.mpr fun j hj => Nat.eq_zero_of_le_zero (hm j hj)).symm\n  rw [h]\n  simp",
+  "strip-bound": "by\n  intro j hj\n  obtain ⟨i, hi, rfl⟩ := Multiset.mem_map.mp hj\n  rw [Nat.pred_eq_sub_one]\n  have := hm i (Multiset.mem_filter.mp hi).1\n  omega",
+  "step-bill": "by\n  unfold bill\n  rw [Nat.choose_succ_succ, Nat.choose_one_right, (strip_card B).2, mul_add v]\n  rw [show Nat.succ 1 = 2 by rfl]\n  have := strip_sum A\n  omega"
+}

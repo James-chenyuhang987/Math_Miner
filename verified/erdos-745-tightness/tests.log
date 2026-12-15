@@ -1,0 +1,39 @@
+test_all_shipped_archives_reproduce_their_lean_terms (test_archive.ArchiveTests.test_all_shipped_archives_reproduce_their_lean_terms) ... ok
+test_offline_receipt_and_tampering (test_archive.ArchiveTests.test_offline_receipt_and_tampering) ... ok
+test_cycles_shadowing_and_versions (test_import_trace.ImportTraceTests.test_cycles_shadowing_and_versions) ... ok
+test_derived_module_is_sliced_frozen_and_rechecked (test_import_trace.ImportTraceTests.test_derived_module_is_sliced_frozen_and_rechecked) ... ok
+test_separate_source_repository_and_path (test_import_trace.ImportTraceTests.test_separate_source_repository_and_path) ... ok
+test_trace_finds_undeclared_intra_block_use_and_unused_reuse (test_import_trace.ImportTraceTests.test_trace_finds_undeclared_intra_block_use_and_unused_reuse) ... ok
+test_artifacts_inputs_and_missing_manifest (test_release.ReleaseTests.test_artifacts_inputs_and_missing_manifest) ... ok
+test_checked_export_rejects_overwrite_and_hides_private_text (test_release.ReleaseTests.test_checked_export_rejects_overwrite_and_hides_private_text) ... ok
+test_concurrent_edit_and_replay_failure_leave_no_partial_export (test_release.ReleaseTests.test_concurrent_edit_and_replay_failure_leave_no_partial_export) ... ok
+test_incomplete_leanchecker_and_parallel_verification (test_release.ReleaseTests.test_incomplete_leanchecker_and_parallel_verification) ... ok
+test_ledger_requires_one_success_per_block_and_ordered_prerequisites (test_release.ReleaseTests.test_ledger_requires_one_success_per_block_and_ordered_prerequisites) ... ok
+test_wrong_case_terms_and_receipt (test_release.ReleaseTests.test_wrong_case_terms_and_receipt) ... ok
+test_fails_closed_for_ambiguous_edits_invalid_names_and_duplicate_paths (test_replay_sources.LockedSourcesTests.test_fails_closed_for_ambiguous_edits_invalid_names_and_duplicate_paths) ... ok
+test_https_fetch_is_pinned_and_a_failed_batch_can_resume (test_replay_sources.LockedSourcesTests.test_https_fetch_is_pinned_and_a_failed_batch_can_resume) ... ok
+test_offline_fetch_is_frozen_and_can_be_repaired (test_replay_sources.LockedSourcesTests.test_offline_fetch_is_frozen_and_can_be_repaired) ... ok
+test_wrong_hash_never_publishes_a_module (test_replay_sources.LockedSourcesTests.test_wrong_hash_never_publishes_a_module) ... ok
+test_claim_is_private_and_bad_json_records_one_failure (test_replay_sources.ReplayTests.test_claim_is_private_and_bad_json_records_one_failure) ... ok
+test_failure_releases_only_automatic_claims_and_resumes (test_replay_sources.ReplayTests.test_failure_releases_only_automatic_claims_and_resumes) ... ok
+test_parallel_replay_validates_ready_work_exactly_once (test_replay_sources.ReplayTests.test_parallel_replay_validates_ready_work_exactly_once) ... ok
+test_bad_hash_is_a_cache_miss_and_incompatible_inputs_are_rejected (test_seed.BuildReuseTests.test_bad_hash_is_a_cache_miss_and_incompatible_inputs_are_rejected) ... ok
+test_build_index_is_part_of_the_frozen_snapshot (test_seed.BuildReuseTests.test_build_index_is_part_of_the_frozen_snapshot) ... ok
+test_same_inputs_copy_support_only_and_chain_across_runs (test_seed.BuildReuseTests.test_same_inputs_copy_support_only_and_chain_across_runs) ... ok
+test_transitive_import_invalidation_and_fresh_solution (test_seed.BuildReuseTests.test_transitive_import_invalidation_and_fresh_solution) ... ok
+test_conditional_split_then_carry_and_replay (test_split.SplitTests.test_conditional_split_then_carry_and_replay) ... ok
+test_invalid_composition_never_publishes_a_run (test_split.SplitTests.test_invalid_composition_never_publishes_a_run) ... ok
+test_parent_sink_and_ancestor_restrictions (test_split.SplitTests.test_parent_sink_and_ancestor_restrictions) ... ok
+test_cycles_and_gap_propagation (test_workflow.PlanTests.test_cycles_and_gap_propagation) ... ok
+test_paper_and_block_dependencies_are_distinct (test_workflow.PlanTests.test_paper_and_block_dependencies_are_distinct) ... ok
+test_paper_draft_keeps_source_lines_without_a_lean_plan (test_workflow.PlanTests.test_paper_draft_keeps_source_lines_without_a_lean_plan) ... ok
+test_concurrent_claims_placeholders_and_final_verification (test_workflow.WorkflowTests.test_concurrent_claims_placeholders_and_final_verification) ... ok
+test_rechecking_an_upstream_block_includes_its_own_prerequisites (test_workflow.WorkflowTests.test_rechecking_an_upstream_block_includes_its_own_prerequisites) ... ok
+test_revision_carries_only_unchanged_proofs_through_lean (test_workflow.WorkflowTests.test_revision_carries_only_unchanged_proofs_through_lean) ... ok
+test_shared_lean_module_is_frozen_with_the_case (test_workflow.WorkflowTests.test_shared_lean_module_is_frozen_with_the_case) ... ok
+test_target_contract_rejects_a_weaker_signature_before_queue_creation (test_workflow.WorkflowTests.test_target_contract_rejects_a_weaker_signature_before_queue_creation) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 122.520s
+
+OK

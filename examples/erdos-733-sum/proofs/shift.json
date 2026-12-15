@@ -1,0 +1,6 @@
+{
+  "shift-mem": "by\n  rw [shifted,AffineSubspace.mem_map]\n  change (∃ y ∈ l.val, v+y = v+x) ↔ _\n  simp",
+  "undo": "by\n  simpa using shift_mem v (-v+x) l",
+  "inverse": "by\n  apply Subtype.ext\n  ext x\n  rw [undo,neg_neg,shift_mem]",
+  "shift-inj": "by\n  exact Function.LeftInverse.injective (inverse v)"
+}

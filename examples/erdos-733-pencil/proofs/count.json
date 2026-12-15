@@ -1,0 +1,4 @@
+{
+  "pencil-count": "by\n  refine ⟨(use_finite_both _).1.subset (subset_full _), ?_⟩\n  have h : Set.InjOn core (pencils (n+1)) := (use_core_inj _).mono (subset_full _)\n  rw [← h.ncard_image, image_core, Set.ncard_range_of_injective (encode_inj n),\n    Nat.card_eq_fintype_card]",
+  "full-lower": "by\n  rw [← (pencil_count n).2]\n  exact Set.ncard_le_ncard (subset_full _) (use_finite_both _).1"
+}

@@ -1,0 +1,3 @@
+{
+  "sample-interval": "by\n  constructor\n  · rintro ⟨φ, hφ, h⟩\n    obtain ⟨C, _, hC⟩ := bound\n    have hx : MapClusterPt x atTop rate :=\n      MapClusterPt.of_comp (hs.comp hφ).tendsto_atTop h.mapClusterPt\n    exact ⟨hx.liminf_le (isBoundedUnder_of_eventually_ge\n      (Eventually.of_forall fun i => (hC i).1)), hx.le_limsup\n      (isBoundedUnder_of_eventually_le (Eventually.of_forall fun i => (hC i).2))⟩\n  · intro hx\n    have hc : MapClusterPt x atTop (rate ∘ s) := by\n      apply crossings _ (fun _ he => recurrent hs hg hx he)\n      intro ε he\n      filter_upwards [drop_bound hs.tendsto_atTop hg he] with i hi\n      exact hi _ _ le_rfl (hs.monotone (Nat.le_succ i)) le_rfl\n    exact hc.tendsto_subseq"
+}

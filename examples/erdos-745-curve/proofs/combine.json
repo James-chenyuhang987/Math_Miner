@@ -1,0 +1,5 @@
+{
+  "upgrade": "by\n  refine ⟨ν,hν,?_⟩\n  intro p inst hp\n  obtain ⟨ρ,hρ,he⟩ := line_transfer hφ hν hp\n  have hf : p ≠ ⊤ := by intro h; rw [h,ENNReal.toReal_top] at hp; linarith\n  exact ⟨ρ,hρ,line_continuous hf hφ hρ,he,compact_both_models hf hφ hρ⟩",
+  "extract-lines": "by\n  obtain ⟨ψ,hψ,ν,hν⟩ := rational_subsequence s\n  have hφ := hs.comp hψ.tendsto_atTop\n  obtain ⟨ρ,hρ⟩ := extend_grid hφ hν\n  exact ⟨ψ,hψ,upgrade hφ hρ⟩",
+  "universal-lines": "by\n  exact extract_lines tendsto_id"
+}

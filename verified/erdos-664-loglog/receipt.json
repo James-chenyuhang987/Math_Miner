@@ -1,0 +1,96 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Log664.log_count",
+    "Log664.errors",
+    "Log664.straight",
+    "Log664.small_family",
+    "Log664.light_many",
+    "Log664.tag_neighbors",
+    "Log664.hit_small",
+    "Log664.family_error",
+    "Log664.select",
+    "Log664.build",
+    "Log664.log_interval",
+    "Log664.witness",
+    "Log664.near_full",
+    "Log664.fixed",
+    "Log664.nie"
+  ],
+  "solution_sha256": "5ae76f0fe8651051ce9df24d48f9a930b736d80c71769fe16abea6aa0b0e72f3",
+  "challenge_sha256": "990a4959672ab7e8e8c85b1126e2fc55f7f5f3a31638e2f0ca339f1984f62e34",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "c2a1bd8317ea27a9ee1d060f3396da768e9c4ea141e5b6fcfe9069a44b22b5b5",
+  "target_contracts": {
+    "log-count": {
+      "spec": "NieTarget.quantity",
+      "scope": "exact"
+    },
+    "errors": {
+      "spec": "NieTarget.combined",
+      "scope": "exact"
+    },
+    "straight": {
+      "spec": "NieTarget.linear",
+      "scope": "exact"
+    },
+    "small-family": {
+      "spec": "NieTarget.contained",
+      "scope": "exact"
+    },
+    "light-many": {
+      "spec": "NieTarget.many",
+      "scope": "exact"
+    },
+    "tag-neighbors": {
+      "spec": "NieTarget.degree",
+      "scope": "exact"
+    },
+    "hit-small": {
+      "spec": "NieTarget.one",
+      "scope": "exact"
+    },
+    "family-error": {
+      "spec": "NieTarget.all",
+      "scope": "exact"
+    },
+    "select": {
+      "spec": "NieTarget.choice",
+      "scope": "exact"
+    },
+    "build": {
+      "spec": "NieTarget.plane",
+      "scope": "exact"
+    },
+    "log-interval": {
+      "spec": "NieTarget.size",
+      "scope": "exact"
+    },
+    "witness": {
+      "spec": "NieTarget.finite",
+      "scope": "exact"
+    },
+    "near-full": {
+      "spec": "NieTarget.strong",
+      "scope": "exact"
+    },
+    "fixed": {
+      "spec": "NieTarget.arbitrary",
+      "scope": "exact"
+    },
+    "nie": {
+      "spec": "NieTarget.theorem12",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "63aedebad5f672e78de803a0a135d196591baade0a5bc8c8be6c4b40d408768c",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "module_lock_sha256": "3232c0ff31230c97cf620cbd783f03a58f6ad3f752098445c73750f392b6e3d0"
+}

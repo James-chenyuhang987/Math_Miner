@@ -1,0 +1,230 @@
+{
+  "solution_sha256": "9e8f0034775131cc4b29f8a8060e03bda338d97374bf2770dc906758d249facb",
+  "status": "matched",
+  "targets": [
+    "split-square",
+    "cost-square",
+    "columns-inj",
+    "tag-mass",
+    "recover-tags",
+    "dominance",
+    "double-family",
+    "finite-bound",
+    "log-cost",
+    "lower-eventually",
+    "improved",
+    "full-growth",
+    "full-not-pencil",
+    "ratio-gap",
+    "ratio-not-zero",
+    "value",
+    "value-bound",
+    "gap-positive"
+  ],
+  "declarations": 69,
+  "edges": 92,
+  "reachable": 69,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "strip-height": [],
+    "strip-sum": [],
+    "range-zero": [],
+    "strip-card": [],
+    "zero-strip": [],
+    "strip-bound": [],
+    "pair-count": [],
+    "sandwich": [],
+    "upper": [],
+    "part-log-limit": [],
+    "part-one-le": [],
+    "bound": [],
+    "bracket": [],
+    "log-ratio-eq": [],
+    "pencil-limit": [],
+    "height-le": [],
+    "jump": [],
+    "square-side": [
+      "height-le",
+      "jump"
+    ],
+    "split-square": [
+      "square-side"
+    ],
+    "cost-square": [],
+    "height-anti": [],
+    "columns-step": [
+      "range-zero",
+      "strip-height"
+    ],
+    "columns-sum": [
+      "columns-step",
+      "strip-bound",
+      "strip-sum",
+      "zero-strip"
+    ],
+    "head-max": [
+      "height-anti"
+    ],
+    "column-recovery": [
+      "columns-step",
+      "head-max",
+      "strip-bound",
+      "strip-card"
+    ],
+    "columns-inj": [
+      "column-recovery",
+      "strip-card"
+    ],
+    "card-weight": [],
+    "arm-bounds": [
+      "card-weight",
+      "cost-square"
+    ],
+    "tag-mass": [
+      "arm-bounds",
+      "columns-sum",
+      "cost-square",
+      "height-le"
+    ],
+    "split-tags": [],
+    "recover-tags": [
+      "arm-bounds",
+      "columns-inj",
+      "split-tags"
+    ],
+    "side-le": [],
+    "unmod": [],
+    "key-count": [],
+    "aligned": [
+      "height-le",
+      "side-le",
+      "unmod"
+    ],
+    "high-inj": [
+      "aligned"
+    ],
+    "shift-height": [],
+    "dominance": [
+      "aligned",
+      "height-anti",
+      "shift-height",
+      "side-le"
+    ],
+    "high-bound": [
+      "card-weight"
+    ],
+    "main-cost": [],
+    "afford": [
+      "high-bound",
+      "main-cost",
+      "side-le"
+    ],
+    "shift-back": [],
+    "discern": [
+      "shift-back"
+    ],
+    "high-big": [
+      "column-recovery"
+    ],
+    "pair-inj": [
+      "discern",
+      "high-big",
+      "high-inj"
+    ],
+    "double-family": [
+      "afford",
+      "dominance",
+      "pair-count",
+      "pair-inj"
+    ],
+    "large-fiber": [],
+    "fiber-design": [
+      "aligned",
+      "key-count",
+      "large-fiber",
+      "recover-tags",
+      "split-square",
+      "tag-mass"
+    ],
+    "finite-bound": [
+      "double-family",
+      "fiber-design"
+    ],
+    "log-cost": [],
+    "budget-scale": [],
+    "growth-scale": [
+      "part-log-limit"
+    ],
+    "lower-scale": [
+      "budget-scale",
+      "growth-scale",
+      "log-cost"
+    ],
+    "log-estimate": [
+      "finite-bound",
+      "part-one-le",
+      "sandwich"
+    ],
+    "allowance-strict": [],
+    "lower-eventually": [
+      "allowance-strict",
+      "bracket",
+      "log-estimate",
+      "lower-scale"
+    ],
+    "upper-scale": [
+      "part-log-limit"
+    ],
+    "exact-limit": [
+      "lower-eventually",
+      "sandwich",
+      "upper",
+      "upper-scale"
+    ],
+    "improved": [],
+    "rate-compare": [
+      "sandwich"
+    ],
+    "full-bound": [
+      "bound",
+      "exact-limit",
+      "rate-compare"
+    ],
+    "full-growth": [
+      "lower-eventually",
+      "rate-compare",
+      "sandwich"
+    ],
+    "full-not-pencil": [
+      "full-bound",
+      "improved"
+    ],
+    "ratio-gap": [
+      "bound",
+      "exact-limit",
+      "log-ratio-eq",
+      "pencil-limit",
+      "rate-compare"
+    ],
+    "ratio-not-zero": [
+      "improved",
+      "ratio-gap"
+    ],
+    "evaluate": [],
+    "value": [
+      "evaluate",
+      "exact-limit"
+    ],
+    "value-bound": [
+      "evaluate",
+      "full-bound"
+    ],
+    "gap-positive": [
+      "evaluate",
+      "ratio-gap"
+    ]
+  }
+}

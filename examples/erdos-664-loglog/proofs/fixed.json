@@ -1,0 +1,3 @@
+{
+  "fixed": "by\n  obtain ⟨n,m,A,hn,hm,h2,h0,hb,_,ha,ht⟩ := near_full hc N\n  exact ⟨n,m,A,hn,hm,h2,h0,hb,fun i =>\n    lt_of_le_of_lt (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)) (ha i),ht⟩"
+}

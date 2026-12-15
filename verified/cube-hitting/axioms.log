@@ -1,0 +1,7 @@
+'CubeHit.mean_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeHit.mean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeHit.pair_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeHit.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeHit.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeHit.exp_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeHit.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

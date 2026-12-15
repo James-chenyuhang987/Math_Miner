@@ -1,0 +1,96 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Sequence745.path_apply",
+    "Sequence745.compact_domination",
+    "Sequence745.compact_both",
+    "Sequence745.tight_two",
+    "Sequence745.law_compact",
+    "Sequence745.layers_compact",
+    "Sequence745.escape_independent",
+    "Sequence745.escape_fixed",
+    "Sequence745.tight_iff",
+    "Sequence745.layers_iff",
+    "Sequence745.endpoint_order",
+    "Sequence745.limit_envelope",
+    "Sequence745.limit_index",
+    "Sequence745.subseq_iff",
+    "Sequence745.critical_two"
+  ],
+  "solution_sha256": "3ba45e870a0f19b2bae2e546a564a4c159d3c7176ba878378250812404361f95",
+  "challenge_sha256": "2daffd0534db1bf5aba7aa8f23c96e1723c5873fc8728f3e81e65f554f21b3a3",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "43ee11b304400fbb495f8eeea00ad8af2067e28f60c37f149e35ef25c98d11c6",
+  "target_contracts": {
+    "path-apply": {
+      "spec": "TightTarget.coordinate",
+      "scope": "exact"
+    },
+    "compact-domination": {
+      "spec": "TightTarget.compactDomination",
+      "scope": "exact"
+    },
+    "compact-both": {
+      "spec": "TightTarget.commonCompact",
+      "scope": "exact"
+    },
+    "law-compact": {
+      "spec": "TightTarget.independentClosure",
+      "scope": "exact"
+    },
+    "layers-compact": {
+      "spec": "TightTarget.fixedClosure",
+      "scope": "exact"
+    },
+    "tight-two": {
+      "spec": "TightTarget.tightHilbert",
+      "scope": "exact"
+    },
+    "tight-iff": {
+      "spec": "TightTarget.independentIff",
+      "scope": "exact"
+    },
+    "layers-iff": {
+      "spec": "TightTarget.fixedIff",
+      "scope": "exact"
+    },
+    "escape-fixed": {
+      "spec": "TightTarget.escapeFixed",
+      "scope": "exact"
+    },
+    "escape-independent": {
+      "spec": "TightTarget.escapeIndependent",
+      "scope": "exact"
+    },
+    "endpoint-order": {
+      "spec": "TightTarget.borderlineGrowth",
+      "scope": "exact"
+    },
+    "subseq-iff": {
+      "spec": "TightTarget.subsequenceCriterion",
+      "scope": "exact"
+    },
+    "limit-envelope": {
+      "spec": "TightTarget.limitProfile",
+      "scope": "exact"
+    },
+    "limit-index": {
+      "spec": "TightTarget.limitIndex",
+      "scope": "exact"
+    },
+    "critical-two": {
+      "spec": "TightTarget.criticalHilbert",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "bbff6de8ec64eb27cab31c005d8f50ab7b7723795fe7456ba30685a2ac3301ae",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "module_lock_sha256": "c88c0f5987c50da350f6e765fbec37dcd459051a749e26d2f7b0e3d905a039e8"
+}

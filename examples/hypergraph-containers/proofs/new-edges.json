@@ -1,0 +1,4 @@
+{
+  "yes-fresh": "by\n  have a1 := h.2.1\n  have a2 := h.2.2.1\n  refine ⟨(heavy_edge hr hp h).image _,by omega,?_⟩\n  intro B hb\n  obtain ⟨E,he,rfl⟩ := mem_image.mp hb\n  obtain ⟨he,ht,hle⟩ := mem_filter.mp he\n  have e : (E \\ L).card = t - L.card := by rw [card_sdiff_of_subset hle,ht]\n  refine ⟨e,E,he,sdiff_subset,?_⟩\n  intro hbad\n  have := card_le_card hbad\n  omega",
+  "no-fresh": "by\n  obtain ⟨E,he⟩ := heavy_edge hr hp h\n  obtain ⟨he,ht,hle⟩ := mem_filter.mp he\n  refine ⟨singleton_nonempty L,h.2.1,?_⟩\n  intro B hb\n  rw [mem_singleton.mp hb]\n  exact ⟨rfl,E,he,hle,fun h' => not_le.mpr h.2.2.1 (ht ▸ card_le_card h')⟩"
+}

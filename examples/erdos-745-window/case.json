@@ -1,0 +1,2394 @@
+{
+  "version": 1,
+  "title": "Erdős #745 · 两种随机图模型的统一临界窗",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "locator": "本地推导，逐节点记录用到的已知结论。",
+      "url": "https://github.com/plby/lean-proofs/tree/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems"
+    },
+    {
+      "id": "sources",
+      "path": "references.md",
+      "url": "https://www.erdosproblems.com/745"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "独立边与固定边数模型共用同一组有限标号简单图。",
+      "argument": "事件可任意指定，空样本空间的概率约定为零。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "edge-cylinder",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          6,
+          6
+        ]
+      },
+      "statement": "给定必须出现与必须缺失的不交边集，概率为相应的幂乘积。",
+      "argument": "使用独立边的有限和公式。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lym",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "递增图事件在 Uₘ 下的概率随可行的 m 单调。",
+      "argument": "局部 LYM 双计数比较相邻的边数层。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "height",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          8,
+          8
+        ]
+      },
+      "statement": "临界路径高度的递推上界至多为 1/(d(h+1))。",
+      "argument": "用临界递推式的二次衰减，d = exp(−2)/4。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "short",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "短路径终点计数期望不超过 λ 的有限几何和。",
+      "argument": "逐个长度枚举不重复顶点的路径。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "balance",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "在 k ≥ Cs 与路径长约 t 时，两参数上界至多为 (1/d+1)/C。",
+      "argument": "使用 s√s = n。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "critical-mean",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "大小在 [k,2k] 的树分量数有显式均值下界。",
+      "argument": "使用临界 Cayley 树计数与组合系数下界，保留分母中的 k√k。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "critical-pair",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "选择不交点集的比例可抵消临界缺边的相关性因子。",
+      "argument": "由不放回抽样的组合比值估计得到。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "coordinates",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "无序边集合和简单图逐层双射。",
+      "argument": "先保留任意事件，再取恒真事件，得到层大小为二项式系数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "atoms",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "同一边数层中的每张图具有相同权重。",
+      "argument": "在层内将常量权重提出有限和。",
+      "proof_dependencies": [
+        "coordinates"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "binomial",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "X 的精确分布是二项分布。",
+      "argument": "对任意层的事件取恒真。",
+      "proof_dependencies": [
+        "atoms"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "split",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "Pλ(X=m 且 E) = Pλ(X=m) Uₘ(E)。",
+      "argument": "单独验证不可行的空层，不约掉零分母。",
+      "proof_dependencies": [
+        "binomial"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "conditional",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "若 Pλ(X=m)>0，则条件概率恰为 Uₘ。",
+      "argument": "在正概率条件下消去公共因子。",
+      "proof_dependencies": [
+        "split"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "restricted",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "对任意有限层集合 I 可以求加权混合。",
+      "argument": "按总边数分区再代入乘法公式。",
+      "proof_dependencies": [
+        "split"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mixture",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "任意事件的独立边概率是全体可行层概率的加权和。",
+      "argument": "X 永不超过总边数。",
+      "proof_dependencies": [
+        "restricted",
+        "coordinates"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "indicators",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "任取单边和两条不同边的出现概率分别为 p 与 p²。",
+      "argument": "把边的出现记作指示函数，过滤整个边集。",
+      "proof_dependencies": [
+        "edge-cylinder"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "moments",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "均值为 Np，方差为 Np(1−p)，其中 N = C(n,2)。",
+      "argument": "展开 X(X−1)，对有序互异边对求和。",
+      "proof_dependencies": [
+        "indicators",
+        "coordinates"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "concentration",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "Pλ(|X−μ| ≥ w) ≤ μ(1−p)/w²。",
+      "argument": "对平方偏差施加 Markov 界。",
+      "proof_dependencies": [
+        "moments"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "critical-moment",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "临界点边数均值为 (n−1)/2，n>0。",
+      "argument": "由二项式系数恒等式化简。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "critical-variance",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "临界点边数方差的表达式至多 n/2。",
+      "argument": "控制补概率因子。",
+      "proof_dependencies": [
+        "critical-moment"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sum-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "若窗口内每层事件概率至多 d，整体概率至多 d 加窗口外质量。",
+      "argument": "层概率的加权和用总概率控制，不要求单调。",
+      "proof_dependencies": [
+        "restricted"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "outside",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "窗口外恰为离均值至少 w 的事件。",
+      "argument": "全体图的边数都在合法范围。",
+      "proof_dependencies": [
+        "coordinates"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "transport",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "statement": "任意坏事件从固定边数模型向独立模型传递。",
+      "argument": "将窗口外的概率换成方差与半径平方的比值。",
+      "proof_dependencies": [
+        "sum-bound",
+        "outside",
+        "concentration"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rare",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "statement": "固定层事件概率达到 δ 的层，其总质量至多为 Pλ(E)/δ。",
+      "argument": "对阈值以上的层求和。",
+      "proof_dependencies": [
+        "restricted",
+        "sum-bound"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "existence",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "当 I 的总概率超过 Pλ(E)/δ 时，必有某层事件概率小于 δ。",
+      "argument": "对全部层都坏的假设应用质量界。",
+      "proof_dependencies": [
+        "rare"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "finite-events",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "有限均匀概率的非负、单调、补事件和交集下界。",
+      "argument": "分母为正时应用有限集容斥。",
+      "proof_dependencies": [
+        "coordinates"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "monotone",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "递增事件可按层排序。",
+      "argument": "把边集层概率拉回标号简单图。",
+      "proof_dependencies": [
+        "lym",
+        "coordinates"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "comparison",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "指定 m 下的递增事件可从独立边模型两侧夹住。",
+      "argument": "分别控制 X>m 的例外与 X<m 的例外，对上界使用补事件。",
+      "proof_dependencies": [
+        "finite-events",
+        "sum-bound",
+        "monotone",
+        "coordinates"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "scale",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "t = n^(1/3)，t² = s，t³ = n 且 t 趋向正无穷。",
+      "argument": "利用临界尺度恒等式和平方根的极限。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "near-tail",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "在 0 ≤ λ ≤ 2 时，X 偏离均值至少 s 的概率至多 1/t。",
+      "argument": "用均值至多 n 与 n/s²=1/t。",
+      "proof_dependencies": [
+        "scale",
+        "concentration"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "drift",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "令 B = 4(A+2)，在 |m−n/2| ≤ As 时，上下两种参数 1±B/t 的均值分别在 m 两侧至少 s 远。",
+      "argument": "展开 (n−1)λ/2 并用 st=n。",
+      "proof_dependencies": [
+        "near-tail"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sandwich",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "对递增事件，Uₘ 在两种偏移参数的概率之间，误差至多 1/t。",
+      "argument": "将边数集中代入分层比较。",
+      "proof_dependencies": [
+        "comparison",
+        "drift"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "branch",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          37,
+          37
+        ]
+      },
+      "statement": "若 z ≤ ax，a ≥ 1，则 1−(1−z)^n ≤ a(1−(1−x)^n)。",
+      "argument": "归纳比较递推，并用 Harris 不等式控制所有相邻分支失败的概率。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "shift-path",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          38,
+          38
+        ]
+      },
+      "statement": "超临界偏移下，长度 h 路径存在概率至多 λ^h 倍临界递推值。",
+      "argument": "在每次递推中传递乘法因子，h ≤ t 时该因子至多 exp B。",
+      "proof_dependencies": [
+        "branch",
+        "scale"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "root",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          39,
+          39
+        ]
+      },
+      "statement": "根所在分量很大时，存在长路径或许多短路径终点。",
+      "argument": "把两种事件分别用路径高度界和期望控制。",
+      "proof_dependencies": [
+        "shift-path",
+        "height",
+        "short",
+        "drift"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "big",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          40,
+          40
+        ]
+      },
+      "statement": "出现大小至少 Cs 的分量，概率至多 exp(B)(1/d+1)/C。",
+      "argument": "对所有根求和，以至少 k 个大分量顶点作 Markov 下界。",
+      "proof_dependencies": [
+        "root",
+        "balance"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "density-ratio",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "在 λ=1−x 下比较同样大小的树分量均值。",
+      "argument": "分别给出存在边与缺边的指数下界，保留一阶抵消。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "exponent",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "当 x=B/t 且 j ≤ 2s，偏移后均值至少是原均值的 exp(−4B²−8B) 倍。",
+      "argument": "展开树分量必须缺失的边数，抵消线性项，利用 s² = tn。",
+      "proof_dependencies": [
+        "density-ratio",
+        "drift"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pairs",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "λ ≤ 1 时相关性不会比临界点大。",
+      "argument": "在给定树顶点集的条件下，只数不交的第二个集合，放大缺边概率分母。",
+      "proof_dependencies": [
+        "critical-pair"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "factorial",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "窗口树分量数 Y 满足 E[Y(Y−1)] ≤ E[Y]²。",
+      "argument": "对每一行按第二棵树的大小分组，再对第一棵树求和。",
+      "proof_dependencies": [
+        "pairs"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "second-moment",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "若阶乘矩满足上述不等式，Y 落在均值的一半以下的概率至多 4/E[Y]。",
+      "argument": "方差至多均值，对平方偏差施加 Markov 界。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "volume-mono",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "记 Vₖ 为所在分量大小至少 k 的顶点数，它和最大分量阈值事件随加边递增。",
+      "argument": "可达关系随边集扩大，故根的分量支持集也扩大。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "volume",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          47,
+          47
+        ]
+      },
+      "statement": "Vₖ 至少为 k 乘以大小在 [k,2k] 的树分量个数。",
+      "argument": "取不同大分量的顶点集不交并，按分量累加顶点数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pigeonhole",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          48,
+          48
+        ]
+      },
+      "statement": "若 Vₖ > y 且任一分量都小于 ⌈y⌉，则 k ≤ L₂ ≤ y。",
+      "argument": "取一个大分量和一个在它外面的大分量顶点。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "gain",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "当 k ≤ a²s 时，kE[Y] 至少为 g(B)s/a，g(B)>0。",
+      "argument": "保留临界均值中的 √k，以 √k ≤ at 和 t³=n 换元。",
+      "proof_dependencies": [
+        "exponent",
+        "critical-mean"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "likely",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          50,
+          50
+        ]
+      },
+      "statement": "若 kE[Y] ≥ (2C+4/δ)s，则 P(Vₖ>Cs) ≥ 1−δ。",
+      "argument": "把坏事件包含在 Y 不超过均值一半的事件中。",
+      "proof_dependencies": [
+        "volume",
+        "factorial",
+        "second-moment",
+        "drift"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "many",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "statement": "在固定边数层中，Vₖ>Cs 的概率至少 1−δ−1/t。",
+      "argument": "传递下侧偏移模型里的递增事件。",
+      "proof_dependencies": [
+        "likely",
+        "gain",
+        "sandwich",
+        "volume-mono"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bounded",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          52,
+          52
+        ]
+      },
+      "statement": "固定边数下没有大小达到 ⌈Cs⌉ 的分量，概率至少 1−δ−1/t。",
+      "argument": "传递上侧偏移模型并取补事件。",
+      "proof_dependencies": [
+        "big",
+        "sandwich",
+        "volume-mono",
+        "finite-events"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "window-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          53,
+          53
+        ]
+      },
+      "statement": "固定窗内的 L₂ 双侧估计有显式失败率 2δ+2/t。",
+      "argument": "取 k=⌊a²s⌋，用两个事件的交集和取整下界。",
+      "proof_dependencies": [
+        "many",
+        "bounded",
+        "pigeonhole",
+        "finite-events"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fixed-window",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          54,
+          54
+        ]
+      },
+      "statement": "对给定 A 和 ε，同一组 c、C、N 同时适用于 |m−n/2| ≤ As 的全部可行 m。",
+      "argument": "令 δ=ε/4，先取大 C，再取小 a，最后统一选择 N。",
+      "proof_dependencies": [
+        "window-bound"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "encode",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          55,
+          55
+        ]
+      },
+      "statement": "规范有序端点对与无序边一一对应，各层简单图的边数不变。",
+      "argument": "对端点的两种次序分类，再把等价映到有限集合。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "reach",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          56,
+          56
+        ]
+      },
+      "statement": "端点邻接与解码图邻接相同，反身传递闭包恰给出连通分量。",
+      "argument": "比较无序边的两种表示后使用 Mathlib 可达性定理。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rank",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          57,
+          57
+        ]
+      },
+      "statement": "按阈值统计分量再取上确界给出的第二名与降序列表一致。",
+      "argument": "分量与不同支持集双射，两方向分别利用阈值刻画和分量大小上界。",
+      "proof_dependencies": [
+        "reach"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "count",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          58,
+          58
+        ]
+      },
+      "statement": "第二名满足任意事件的图数在两个模型下相等。",
+      "argument": "限制解码双射到指定层与事件。",
+      "proof_dependencies": [
+        "encode",
+        "rank"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "distribution",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          59,
+          59
+        ]
+      },
+      "statement": "两个固定边数模型的第二大分量同分布。",
+      "argument": "分别对事件和全空间转移计数。",
+      "proof_dependencies": [
+        "count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sequence",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          60,
+          60
+        ]
+      },
+      "statement": "若 (2M−n)/s 收敛到有限实数，端点对模型的第二大分量也有 s 的概率阶。",
+      "argument": "收敛序列最终有界，选取固定窗宽再传递同分布结论。",
+      "proof_dependencies": [
+        "fixed-window",
+        "distribution"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "center",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          61,
+          61
+        ]
+      },
+      "statement": "若 |λ−1| ≤ A/t，边数在均值两侧 s 内就落入宽度 A+2 的固定窗。",
+      "argument": "展开均值并比较绝对偏差。",
+      "proof_dependencies": [
+        "near-tail"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "independent-window",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          62,
+          62
+        ]
+      },
+      "statement": "对 |λ−1| ≤ A/t 的所有独立边模型，一组常数同时控制 L₂。",
+      "argument": "在好层上对坏事件用 ε/2，剩余层用 1/t。",
+      "proof_dependencies": [
+        "center",
+        "fixed-window",
+        "sum-bound",
+        "near-tail",
+        "outside",
+        "finite-events"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "binomial",
+    "conditional",
+    "mixture",
+    "concentration",
+    "critical-variance",
+    "transport",
+    "existence",
+    "fixed-window",
+    "distribution",
+    "sequence",
+    "independent-window"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "module_lock": "sources.lock.json",
+    "foundation": "foundation.lean",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "context": "open Erdos745 Fixed745 Filter\nopen scoped Topology BigOperators Classical",
+    "declarations": [
+      {
+        "id": "probability-edge-cylinder",
+        "name": "Fixed745.ref_probability_edge_cylinder",
+        "node": "edge-cylinder",
+        "signature": "(lam : ℝ) (n : ℕ)\n    (S T : Finset (Edge n)) (hST : Disjoint S T) :\n    probability lam n (fun G ↦ S ⊆ edgeCoordinates G ∧\n      Disjoint T (edgeCoordinates G)) =\n        (edgeProbability lam n : ℝ) ^ S.card *\n          (1 - (edgeProbability lam n : ℝ)) ^ T.card",
+        "coverage": "reuse",
+        "reuse_from": "Erdos745.probability_edge_cylinder",
+        "term": "Erdos745.probability_edge_cylinder lam n S T hST",
+        "references": [
+          "Erdos745/EdgeLaw.lean"
+        ]
+      },
+      {
+        "id": "graph-property-probability-mono",
+        "name": "Fixed745.ref_graphPropertyProbability_mono",
+        "node": "lym",
+        "signature": "{n m k : ℕ}\n    (Q : SimpleGraph (Fin n) → Prop)\n    (hQ : ∀ ⦃G H : SimpleGraph (Fin n)⦄, G ≤ H → Q G → Q H)\n    (hmk : m ≤ k) (hk : k ≤ Erdos746.edgeCount n) :\n    Erdos746.graphPropertyProbability n m Q ≤ Erdos746.graphPropertyProbability n k Q",
+        "coverage": "reuse",
+        "reuse_from": "Erdos746.graphPropertyProbability_mono",
+        "term": "Erdos746.graphPropertyProbability_mono Q hQ hmk hk",
+        "references": [
+          "Erdos746/Monotonicity.lean"
+        ]
+      },
+      {
+        "id": "path-height-bound-le",
+        "name": "Fixed745.ref_pathHeightBound_le",
+        "node": "height",
+        "signature": "{n : ℕ} (hn : 2 ≤ n) (h : ℕ) :\n    pathHeightBound n h ≤ (1 / pathHeightDecay) / ((h : ℝ) + 1)",
+        "coverage": "reuse",
+        "reuse_from": "Erdos745.pathHeightBound_le",
+        "term": "Erdos745.pathHeightBound_le hn h",
+        "references": [
+          "Erdos745/PathHeightBound.lean"
+        ]
+      },
+      {
+        "id": "expectation-short-path-count-le-geometric",
+        "name": "Fixed745.ref_expectation_shortPathCount_le_geometric",
+        "node": "short",
+        "signature": "{n : ℕ} (hn : 0 < n)\n    {lam : ℝ} (hlam : 0 ≤ lam) (hln : lam ≤ n) (h : ℕ)\n    (S : Finset (Fin n)) (r : Fin n) :\n    expectation lam n (fun G ↦ (shortPathCount G S r h : ℝ)) ≤\n      ∑ j ∈ Finset.range h, lam ^ j",
+        "coverage": "reuse",
+        "reuse_from": "Erdos745.expectation_shortPathCount_le_geometric",
+        "term": "Erdos745.expectation_shortPathCount_le_geometric hn hlam hln h S r",
+        "references": [
+          "Erdos745/SubcriticalUpper.lean"
+        ]
+      },
+      {
+        "id": "critical-tail-scale-bound",
+        "name": "Fixed745.ref_critical_tail_scale_bound",
+        "node": "balance",
+        "signature": "{n k h : ℕ} (hn : 0 < n) {C : ℝ} (hC : 1 ≤ C)\n    (hk : C * criticalScale n ≤ (k : ℝ))\n    (hh : (h : ℝ) ≤ Real.sqrt (criticalScale n))\n    (hh1 : Real.sqrt (criticalScale n) ≤ (h : ℝ) + 1) :\n    (n : ℝ) / k * ((1 / pathHeightDecay) / ((h : ℝ) + 1) + (h : ℝ) / k) ≤\n      (1 / pathHeightDecay + 1) / C",
+        "coverage": "reuse",
+        "reuse_from": "Erdos745.critical_tail_scale_bound",
+        "term": "Erdos745.critical_tail_scale_bound hn hC hk hh hh1",
+        "references": [
+          "Erdos745/CriticalUpper.lean"
+        ]
+      },
+      {
+        "id": "critical-window-mean-bound",
+        "name": "Fixed745.ref_critical_window_mean_bound",
+        "node": "critical-mean",
+        "signature": "{n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)\n    (hmn : 4 * m ≤ n) (hscale : (2 * (m : ℝ)) ^ 3 ≤ 8 * (n : ℝ) ^ 2) :\n    Real.exp (-19) * (n : ℝ) / (4 * Real.sqrt 2 * (m : ℝ) * Real.sqrt m) ≤\n      ∑ k ∈ Finset.Icc m (2 * m), treeMean 1 n k",
+        "coverage": "reuse",
+        "reuse_from": "Erdos745.critical_window_mean_bound",
+        "term": "Erdos745.critical_window_mean_bound hn hm hmn hscale",
+        "references": [
+          "Erdos745/CriticalLower.lean"
+        ]
+      },
+      {
+        "id": "critical-choose-pair-div-le",
+        "name": "Fixed745.ref_critical_choose_pair_div_le",
+        "node": "critical-pair",
+        "signature": "{n k l : ℕ} (hn : 2 ≤ n) (hk : k ≤ n) :\n    ((n - k).choose l : ℝ) / (1 - (edgeProbability 1 n : ℝ)) ^ (k * l) ≤ n.choose l",
+        "coverage": "reuse",
+        "reuse_from": "Erdos745.critical_choose_pair_div_le",
+        "term": "Erdos745.critical_choose_pair_div_le hn hk",
+        "references": [
+          "Erdos745/TreeMoments.lean"
+        ]
+      },
+      {
+        "id": "size-coordinates",
+        "node": "coordinates",
+        "name": "Fixed745.size_coordinates",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) :\n    size G = (edgeCoordinates G).card",
+        "coverage": "bridge",
+        "references": [
+          "Erdos746.FixedEdgeGraph"
+        ]
+      },
+      {
+        "id": "capacity",
+        "node": "coordinates",
+        "name": "Fixed745.capacity",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n)) : size G ≤ n.choose 2",
+        "coverage": "bridge",
+        "references": [
+          "Erdos746.FixedEdgeGraph"
+        ],
+        "requires": [
+          "size-coordinates"
+        ]
+      },
+      {
+        "id": "card-fiber",
+        "node": "coordinates",
+        "name": "Fixed745.card_fiber",
+        "signature": "(n m : ℕ) (P : SimpleGraph (Fin n) → Prop) :\n    ((graphs n m).filter P).card =\n      (Finset.univ.filter fun A : Erdos746.FixedEdgeGraph n m ↦\n        P (Erdos746.FixedEdgeGraph.graph A)).card",
+        "coverage": "bridge",
+        "references": [
+          "Erdos746.FixedEdgeGraph"
+        ],
+        "requires": [
+          "size-coordinates",
+          "capacity"
+        ]
+      },
+      {
+        "id": "card-graphs",
+        "node": "coordinates",
+        "name": "Fixed745.card_graphs",
+        "signature": "(n m : ℕ) : (graphs n m).card = (n.choose 2).choose m",
+        "coverage": "bridge",
+        "references": [
+          "Erdos746.FixedEdgeGraph"
+        ],
+        "requires": [
+          "size-coordinates",
+          "capacity",
+          "card-fiber"
+        ]
+      },
+      {
+        "id": "uniform-fixed",
+        "node": "coordinates",
+        "name": "Fixed745.uniform_fixed",
+        "signature": "(n m : ℕ) (P : SimpleGraph (Fin n) → Prop) :\n    uniform n m P = Erdos746.uniformProbability (fun A : Erdos746.FixedEdgeGraph n m ↦\n      P (Erdos746.FixedEdgeGraph.graph A))",
+        "coverage": "bridge",
+        "references": [
+          "Erdos746.FixedEdgeGraph"
+        ],
+        "requires": [
+          "size-coordinates",
+          "capacity",
+          "card-fiber",
+          "card-graphs"
+        ]
+      },
+      {
+        "id": "atom",
+        "node": "atoms",
+        "name": "Fixed745.atom",
+        "signature": "(lam : ℝ) (n : ℕ) (G : SimpleGraph (Fin n)) :\n    atomWeight lam n G = mass lam n (size G)",
+        "coverage": "bridge",
+        "references": [
+          "Erdos745.atomWeight_graphOfEdges"
+        ]
+      },
+      {
+        "id": "fiber-mass",
+        "node": "atoms",
+        "name": "Fixed745.fiber_mass",
+        "signature": "(lam : ℝ) (n m : ℕ) (P : SimpleGraph (Fin n) → Prop) :\n    probability lam n (fun G ↦ size G = m ∧ P G) =\n      ((graphs n m).filter P).card * mass lam n m",
+        "coverage": "bridge",
+        "references": [
+          "Erdos745.atomWeight_graphOfEdges"
+        ],
+        "requires": [
+          "atom"
+        ]
+      },
+      {
+        "id": "binomial",
+        "node": "binomial",
+        "name": "Fixed745.binomial",
+        "signature": "(lam : ℝ) (n m : ℕ) :\n    bin lam n m = ((n.choose 2).choose m : ℕ) * mass lam n m",
+        "coverage": "new"
+      },
+      {
+        "id": "split",
+        "node": "split",
+        "name": "Fixed745.split",
+        "signature": "(lam : ℝ) (n m : ℕ) (P : SimpleGraph (Fin n) → Prop) :\n    probability lam n (fun G ↦ size G = m ∧ P G) = bin lam n m * uniform n m P",
+        "coverage": "new"
+      },
+      {
+        "id": "conditional",
+        "node": "conditional",
+        "name": "Fixed745.conditional",
+        "signature": "(lam : ℝ) (n m : ℕ) (P : SimpleGraph (Fin n) → Prop)\n    (h : 0 < bin lam n m) :\n    probability lam n (fun G ↦ size G = m ∧ P G) / bin lam n m = uniform n m P",
+        "coverage": "new"
+      },
+      {
+        "id": "mixture-on",
+        "node": "restricted",
+        "name": "Fixed745.mixture_on",
+        "signature": "(lam : ℝ) (n : ℕ) (I : Finset ℕ)\n    (P : SimpleGraph (Fin n) → Prop) :\n    probability lam n (fun G ↦ size G ∈ I ∧ P G) =\n      ∑ m ∈ I, bin lam n m * uniform n m P",
+        "coverage": "new"
+      },
+      {
+        "id": "mixture",
+        "node": "mixture",
+        "name": "Fixed745.mixture",
+        "signature": "(lam : ℝ) (n : ℕ) (P : SimpleGraph (Fin n) → Prop) :\n    probability lam n P = ∑ m ∈ Finset.range (n.choose 2 + 1), bin lam n m * uniform n m P",
+        "coverage": "new"
+      },
+      {
+        "id": "all-present",
+        "node": "indicators",
+        "name": "Fixed745.all_present",
+        "signature": "(lam : ℝ) (n : ℕ) (S : Finset (Edge n)) :\n    probability lam n (fun G ↦ S ⊆ edgeCoordinates G) = (edgeProbability lam n : ℝ) ^ S.card",
+        "coverage": "new"
+      },
+      {
+        "id": "one-edge",
+        "node": "indicators",
+        "name": "Fixed745.one_edge",
+        "signature": "(lam : ℝ) (n : ℕ) (e : Edge n) :\n    probability lam n (fun G ↦ e ∈ edgeCoordinates G) = (edgeProbability lam n : ℝ)",
+        "coverage": "new",
+        "requires": [
+          "all-present"
+        ]
+      },
+      {
+        "id": "two-edges",
+        "node": "indicators",
+        "name": "Fixed745.two_edges",
+        "signature": "(lam : ℝ) (n : ℕ) {e f : Edge n} (h : e ≠ f) :\n    probability lam n (fun G ↦ e ∈ edgeCoordinates G ∧ f ∈ edgeCoordinates G) =\n      (edgeProbability lam n : ℝ) ^ 2",
+        "coverage": "new",
+        "requires": [
+          "all-present",
+          "one-edge"
+        ]
+      },
+      {
+        "id": "edge-filter",
+        "node": "indicators",
+        "name": "Fixed745.edge_filter",
+        "signature": "{n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidablePred fun e ↦ e ∈ edgeCoordinates G] :\n    (Finset.univ.filter fun e ↦ e ∈ edgeCoordinates G) = edgeCoordinates G",
+        "coverage": "new",
+        "requires": [
+          "all-present",
+          "one-edge",
+          "two-edges"
+        ]
+      },
+      {
+        "id": "mean",
+        "node": "moments",
+        "name": "Fixed745.mean",
+        "signature": "(lam : ℝ) (n : ℕ) :\n    expectation lam n (fun G ↦ (size G : ℝ)) = avg lam n",
+        "coverage": "new"
+      },
+      {
+        "id": "factorial",
+        "node": "moments",
+        "name": "Fixed745.factorial",
+        "signature": "(lam : ℝ) (n : ℕ) :\n    expectation lam n (fun G ↦ (size G : ℝ) * ((size G : ℝ) - 1)) =\n      ((n.choose 2 : ℝ) * (n.choose 2 : ℝ) - (n.choose 2 : ℝ)) *\n      (edgeProbability lam n : ℝ) ^ 2",
+        "coverage": "new",
+        "requires": [
+          "mean"
+        ]
+      },
+      {
+        "id": "var-edges",
+        "node": "moments",
+        "name": "Fixed745.var_edges",
+        "signature": "(lam : ℝ) (n : ℕ) :\n    variance lam n (fun G ↦ (size G : ℝ)) = avg lam n * (1 - (edgeProbability lam n : ℝ))",
+        "coverage": "new",
+        "requires": [
+          "mean",
+          "factorial"
+        ]
+      },
+      {
+        "id": "chebyshev",
+        "node": "concentration",
+        "name": "Fixed745.chebyshev",
+        "signature": "(lam : ℝ) (n : ℕ) {w : ℝ} (hw : 0 < w) :\n    probability lam n (fun G ↦ w ≤ |(size G : ℝ) - avg lam n|) ≤\n      avg lam n * (1 - (edgeProbability lam n : ℝ)) / w ^ 2",
+        "coverage": "new"
+      },
+      {
+        "id": "mean-one",
+        "node": "critical-moment",
+        "name": "Fixed745.mean_one",
+        "signature": "{n : ℕ} (hn : 0 < n) : avg 1 n = ((n : ℝ) - 1) / 2",
+        "coverage": "new"
+      },
+      {
+        "id": "critical-variance-bound",
+        "node": "critical-variance",
+        "name": "Fixed745.critical_variance_bound",
+        "signature": "{n : ℕ} (hn : 0 < n) :\n    avg 1 n * (1 - (edgeProbability 1 n : ℝ)) ≤ (n:ℝ) / 2",
+        "coverage": "new"
+      },
+      {
+        "id": "total-on",
+        "node": "sum-bound",
+        "name": "Fixed745.total_on",
+        "signature": "(lam : ℝ) (n : ℕ) (I : Finset ℕ) :\n    probability lam n (fun G ↦ size G ∈ I) = ∑ m ∈ I, bin lam n m",
+        "coverage": "new"
+      },
+      {
+        "id": "on-bound",
+        "node": "sum-bound",
+        "name": "Fixed745.on_bound",
+        "signature": "(lam : ℝ) (n : ℕ) (I : Finset ℕ)\n    (P : SimpleGraph (Fin n) → Prop) {d : ℝ} (hd : 0 ≤ d)\n    (h : ∀ m ∈ I, uniform n m P ≤ d) :\n    probability lam n P ≤ d + probability lam n (fun G ↦ size G ∉ I)",
+        "coverage": "new",
+        "requires": [
+          "total-on"
+        ]
+      },
+      {
+        "id": "outside-eq",
+        "node": "outside",
+        "name": "Fixed745.outside_eq",
+        "signature": "(lam : ℝ) (n : ℕ) (w : ℝ) :\n    (fun G : SimpleGraph (Fin n) ↦ size G ∉ window lam n w) =\n      fun G ↦ w ≤ |(size G : ℝ) - avg lam n|",
+        "coverage": "new"
+      },
+      {
+        "id": "transfer",
+        "node": "transport",
+        "name": "Fixed745.transfer",
+        "signature": "(lam : ℝ) (n : ℕ) {w d : ℝ} (hw : 0 < w) (hd : 0 ≤ d)\n    (P : SimpleGraph (Fin n) → Prop)\n    (h : ∀ m ∈ window lam n w, uniform n m P ≤ d) :\n    probability lam n P ≤ d + avg lam n * (1 - (edgeProbability lam n : ℝ)) / w ^ 2",
+        "coverage": "new"
+      },
+      {
+        "id": "rare-slices",
+        "node": "rare",
+        "name": "Fixed745.rare_slices",
+        "signature": "(lam : ℝ) (n : ℕ) (I : Finset ℕ)\n    (P : SimpleGraph (Fin n) → Prop) {δ : ℝ} (hδ : 0 < δ) :\n    probability lam n (fun G ↦ size G ∈ I ∧ δ ≤ uniform n (size G) P) ≤\n      probability lam n P / δ",
+        "coverage": "new"
+      },
+      {
+        "id": "good-slice",
+        "node": "existence",
+        "name": "Fixed745.good_slice",
+        "signature": "(lam : ℝ) (n : ℕ) (I : Finset ℕ)\n    (P : SimpleGraph (Fin n) → Prop) {δ : ℝ} (hδ : 0 < δ)\n    (h : probability lam n P / δ < probability lam n (fun G ↦ size G ∈ I)) :\n    ∃ m ∈ I, uniform n m P < δ",
+        "coverage": "new"
+      },
+      {
+        "id": "u-nonneg",
+        "node": "finite-events",
+        "name": "Fixed745.u_nonneg",
+        "signature": "(n m : ℕ) (P : SimpleGraph (Fin n) → Prop) : 0 ≤ uniform n m P",
+        "coverage": "new"
+      },
+      {
+        "id": "u-mono",
+        "node": "finite-events",
+        "name": "Fixed745.u_mono",
+        "signature": "{n m : ℕ} {P Q : SimpleGraph (Fin n) → Prop} (h : ∀ G, P G → Q G) :\n    uniform n m P ≤ uniform n m Q",
+        "coverage": "new",
+        "requires": [
+          "u-nonneg"
+        ]
+      },
+      {
+        "id": "u-not",
+        "node": "finite-events",
+        "name": "Fixed745.u_not",
+        "signature": "{n m : ℕ} (hm : m ≤ n.choose 2) (P : SimpleGraph (Fin n) → Prop) :\n    uniform n m (fun G ↦ ¬ P G) = 1 - uniform n m P",
+        "coverage": "new",
+        "requires": [
+          "u-nonneg",
+          "u-mono"
+        ]
+      },
+      {
+        "id": "u-inter",
+        "node": "finite-events",
+        "name": "Fixed745.u_inter",
+        "signature": "{n m : ℕ} (hm : m ≤ n.choose 2)\n    (P Q : SimpleGraph (Fin n) → Prop) :\n    uniform n m P + uniform n m Q - 1 ≤ uniform n m (fun G ↦ P G ∧ Q G)",
+        "coverage": "new",
+        "requires": [
+          "u-nonneg",
+          "u-mono",
+          "u-not"
+        ]
+      },
+      {
+        "id": "u-increasing",
+        "node": "monotone",
+        "name": "Fixed745.u_increasing",
+        "signature": "{n m k : ℕ} (P : SimpleGraph (Fin n) → Prop)\n    (hp : ∀ ⦃G H⦄, G ≤ H → P G → P H) (hmk : m ≤ k) (hk : k ≤ n.choose 2) :\n    uniform n m P ≤ uniform n k P",
+        "coverage": "bridge",
+        "references": [
+          "Erdos746.Monotonicity"
+        ]
+      },
+      {
+        "id": "increasing-lower",
+        "node": "comparison",
+        "name": "Fixed745.increasing_lower",
+        "signature": "(lam : ℝ) {n m : ℕ} (hm : m ≤ n.choose 2)\n    (P : SimpleGraph (Fin n) → Prop) (hp : ∀ ⦃G H⦄, G ≤ H → P G → P H) :\n    probability lam n P ≤ uniform n m P + probability lam n (fun G ↦ m < size G)",
+        "coverage": "new"
+      },
+      {
+        "id": "increasing-upper",
+        "node": "comparison",
+        "name": "Fixed745.increasing_upper",
+        "signature": "(lam : ℝ) {n m : ℕ} (hm : m ≤ n.choose 2)\n    (P : SimpleGraph (Fin n) → Prop) (hp : ∀ ⦃G H⦄, G ≤ H → P G → P H) :\n    uniform n m P ≤ probability lam n P + probability lam n (fun G ↦ size G < m)",
+        "coverage": "new",
+        "requires": [
+          "increasing-lower"
+        ]
+      },
+      {
+        "id": "rs-pos",
+        "node": "scale",
+        "name": "Fixed745.rs_pos",
+        "signature": "{n : ℕ} (hn : 0 < n) : 0 < rootScale n",
+        "coverage": "new"
+      },
+      {
+        "id": "rs-sq",
+        "node": "scale",
+        "name": "Fixed745.rs_sq",
+        "signature": "(n : ℕ) : (rootScale n) ^ 2 = criticalScale n",
+        "coverage": "new",
+        "requires": [
+          "rs-pos"
+        ]
+      },
+      {
+        "id": "rs-cube",
+        "node": "scale",
+        "name": "Fixed745.rs_cube",
+        "signature": "(n : ℕ) : (rootScale n) ^ 3 = n",
+        "coverage": "new",
+        "requires": [
+          "rs-pos",
+          "rs-sq"
+        ]
+      },
+      {
+        "id": "rs-tendsto",
+        "node": "scale",
+        "name": "Fixed745.rs_tendsto",
+        "signature": ": Tendsto rootScale atTop atTop",
+        "coverage": "new",
+        "requires": [
+          "rs-pos",
+          "rs-sq",
+          "rs-cube"
+        ]
+      },
+      {
+        "id": "near-avg",
+        "node": "near-tail",
+        "name": "Fixed745.near_avg",
+        "signature": "{n : ℕ} (hn : 2 ≤ n) {lam : ℝ} (h0 : 0 ≤ lam) (h2 : lam ≤ 2) :\n    avg lam n = ((n:ℝ) - 1) * lam / 2",
+        "coverage": "new"
+      },
+      {
+        "id": "near-concentration",
+        "node": "near-tail",
+        "name": "Fixed745.near_concentration",
+        "signature": "{n : ℕ} (hn : 2 ≤ n)\n    {lam : ℝ} (h0 : 0 ≤ lam) (h2 : lam ≤ 2) :\n    probability lam n (fun G ↦ criticalScale n ≤ |(size G : ℝ) - avg lam n|) ≤ 1 / rootScale n",
+        "coverage": "new",
+        "requires": [
+          "near-avg"
+        ]
+      },
+      {
+        "id": "shifts",
+        "node": "drift",
+        "name": "Fixed745.shifts",
+        "signature": "{B : ℝ} {n : ℕ} (hB : 0 ≤ B) (hn : 0 < n)\n    (ht : 2 * B ≤ rootScale n) :\n    0 ≤ B / rootScale n ∧ B / rootScale n ≤ 1/2 ∧\n    0 ≤ shifted (-B) n ∧ shifted (-B) n ≤ 1 ∧ 1 ≤ shifted B n ∧ shifted B n ≤ 2",
+        "coverage": "new"
+      },
+      {
+        "id": "gap",
+        "node": "drift",
+        "name": "Fixed745.gap",
+        "signature": "{A : ℝ} {n m : ℕ} (ha : 0 ≤ A) (hn : 2 ≤ n)\n    (ht : 2 * width A ≤ rootScale n) (hm : band A n m) :\n    avg (shifted (-(width A)) n) n + criticalScale n ≤ (m:ℝ) ∧\n    (m:ℝ) + criticalScale n ≤ avg (shifted (width A) n) n",
+        "coverage": "new",
+        "requires": [
+          "shifts"
+        ]
+      },
+      {
+        "id": "sandwich",
+        "node": "sandwich",
+        "name": "Fixed745.sandwich",
+        "signature": "{A : ℝ} {n m : ℕ} (ha : 0 ≤ A) (hn : 2 ≤ n)\n    (ht : 2 * width A ≤ rootScale n) (hm : band A n m) (hcap : m ≤ n.choose 2)\n    (P : SimpleGraph (Fin n) → Prop) (hp : ∀ ⦃G H⦄, G ≤ H → P G → P H) :\n    probability (shifted (-(width A)) n) n P - 1 / rootScale n ≤ uniform n m P ∧\n      uniform n m P ≤ probability (shifted (width A) n) n P + 1 / rootScale n",
+        "coverage": "new"
+      },
+      {
+        "id": "branch-scale",
+        "node": "branch",
+        "name": "Fixed745.branch_scale",
+        "signature": "(n : ℕ) {x z a : ℝ} (hx : 0 ≤ x) (hx' : x ≤ 1)\n    (hz : 0 ≤ z) (hz' : z ≤ 1) (ha : 1 ≤ a) (hle : z ≤ a*x) :\n    1 - (1-z)^n ≤ a * (1 - (1-x)^n)",
+        "coverage": "bridge",
+        "references": [
+          "Erdos745.PathProbability 的分支事件"
+        ]
+      },
+      {
+        "id": "branch-step",
+        "node": "branch",
+        "name": "Fixed745.branch_step",
+        "signature": "{n : ℕ} {lam : ℝ} {h : ℕ} (S : Finset (Fin n)) (r : Fin n)\n    {z : ℝ} (hz : 0 ≤ z) (hz' : z ≤ 1)\n    (hb : ∀ u ∈ S.erase r, probability lam n\n      (fun G ↦ G.Adj r u ∧ VertexPathFrom G (S.erase r) u h) ≤ z) :\n    probability lam n (fun G ↦ VertexPathFrom G S r (h+1)) ≤ 1 - (1-z)^n",
+        "coverage": "bridge",
+        "references": [
+          "Erdos745.PathProbability 的分支事件"
+        ],
+        "requires": [
+          "branch-scale"
+        ]
+      },
+      {
+        "id": "path-shift",
+        "node": "shift-path",
+        "name": "Fixed745.path_shift",
+        "signature": "{n : ℕ} (hn : 2 ≤ n) {lam : ℝ}\n    (hl : 1 ≤ lam) (hu : lam ≤ n) (h : ℕ) (S : Finset (Fin n)) (r : Fin n) :\n    probability lam n (fun G ↦ VertexPathFrom G S r h) ≤ lam^h * pathHeightBound n h",
+        "coverage": "new"
+      },
+      {
+        "id": "shift-power",
+        "node": "shift-path",
+        "name": "Fixed745.shift_power",
+        "signature": "{n j : ℕ} (hn : 0 < n) {B : ℝ} (hB : 0 ≤ B)\n    (hj : (j:ℝ) ≤ rootScale n) : shifted B n ^ j ≤ Real.exp B",
+        "coverage": "new",
+        "requires": [
+          "path-shift"
+        ]
+      },
+      {
+        "id": "shift-root",
+        "node": "root",
+        "name": "Fixed745.shift_root",
+        "signature": "{n k h : ℕ} (hn : 2 ≤ n) (hk : 0 < k)\n    {B : ℝ} (hB : 0 ≤ B) (ht : 2*B ≤ rootScale n)\n    (hh : (h:ℝ) ≤ rootScale n) (r : Fin n) :\n    probability (shifted B n) n (fun G ↦ k ≤ rootComponentOrder G r) ≤\n      Real.exp B * ((1/pathHeightDecay) / ((h:ℝ)+1) + (h:ℝ)/k)",
+        "coverage": "bridge",
+        "references": [
+          "Erdos745.ComponentUpper 的根分量分解"
+        ]
+      },
+      {
+        "id": "volume-expectation",
+        "node": "big",
+        "name": "Fixed745.volume_expectation",
+        "signature": "(lam : ℝ) (n k : ℕ) :\n    expectation lam n (volume n k) =\n      ∑ r : Fin n, probability lam n (fun G ↦ k ≤ rootComponentOrder G r)",
+        "coverage": "new"
+      },
+      {
+        "id": "shift-big",
+        "node": "big",
+        "name": "Fixed745.shift_big",
+        "signature": "{n k : ℕ} (hn : 2 ≤ n) {B C : ℝ} (hB : 0 ≤ B)\n    (ht : 2 * B ≤ rootScale n) (hC : 1 ≤ C) (hk : C * criticalScale n ≤ k) :\n    probability (shifted B n) n (big n k) ≤ Real.exp B * ((1/pathHeightDecay + 1) / C)",
+        "coverage": "new",
+        "requires": [
+          "volume-expectation"
+        ]
+      },
+      {
+        "id": "absence-change",
+        "node": "density-ratio",
+        "name": "Fixed745.absence_change",
+        "signature": "{n d : ℕ} (hn : 2 ≤ n) {x : ℝ} (hx : 0 ≤ x) (hx1 : x ≤ 1/2) :\n    Real.exp (d * (x / n)) * (1 - (edgeProbability 1 n : ℝ)) ^ d ≤\n      (1 - (edgeProbability (1-x) n : ℝ)) ^ d",
+        "coverage": "new"
+      },
+      {
+        "id": "presence-change",
+        "node": "density-ratio",
+        "name": "Fixed745.presence_change",
+        "signature": "{n k : ℕ} (hn : 2 ≤ n) {x : ℝ} (hx : 0 ≤ x) (hx1 : x ≤ 1/2) :\n    Real.exp (k * (-x - 2*x^2)) * (edgeProbability 1 n : ℝ) ^ (k-1) ≤\n      (edgeProbability (1-x) n : ℝ) ^ (k-1)",
+        "coverage": "new",
+        "requires": [
+          "absence-change"
+        ]
+      },
+      {
+        "id": "mean-compare",
+        "node": "density-ratio",
+        "name": "Fixed745.mean_compare",
+        "signature": "{n k : ℕ} (hn : 2 ≤ n) {x : ℝ} (hx : 0 ≤ x) (hx1 : x ≤ 1/2) :\n    Real.exp (k * (-x - 2*x^2) +\n      ((n.choose 2 - (n-k).choose 2 - (k-1) : ℕ) : ℝ) * (x / n)) * treeMean 1 n k ≤\n      treeMean (1-x) n k",
+        "coverage": "new",
+        "requires": [
+          "absence-change",
+          "presence-change"
+        ]
+      },
+      {
+        "id": "exponent-bound",
+        "node": "exponent",
+        "name": "Fixed745.exponent_bound",
+        "signature": "{n k : ℕ} (hn : 2 ≤ n) (hk : 2 ≤ k) (hkn : k ≤ n)\n    {B : ℝ} (hB : 0 ≤ B) (hks : (k:ℝ) ≤ 2 * criticalScale n) :\n    -(4*B^2 + 8*B) ≤ k * (-(B / rootScale n) - 2*(B / rootScale n)^2) +\n      ((n.choose 2 - (n-k).choose 2 - (k-1) : ℕ) : ℝ) * ((B / rootScale n) / n)",
+        "coverage": "new"
+      },
+      {
+        "id": "shift-tree",
+        "node": "exponent",
+        "name": "Fixed745.shift_tree",
+        "signature": "{n k : ℕ} (hn : 2 ≤ n) (hk : 2 ≤ k) (hkn : k ≤ n)\n    {B : ℝ} (hB : 0 ≤ B) (ht : 2*B ≤ rootScale n) (hks : (k:ℝ) ≤ 2 * criticalScale n) :\n    Real.exp (-(4*B^2 + 8*B)) * treeMean 1 n k ≤ treeMean (shifted (-B) n) n k",
+        "coverage": "new",
+        "requires": [
+          "exponent-bound"
+        ]
+      },
+      {
+        "id": "pair-weight",
+        "node": "pairs",
+        "name": "Fixed745.pair_weight",
+        "signature": "{n k l : ℕ} (hn : 2 ≤ n) (hk : k ≤ n)\n    {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam ≤ 1) :\n    0 < 1 - (edgeProbability lam n : ℝ) ∧\n    ((n-k).choose l : ℝ) / (1 - (edgeProbability lam n : ℝ)) ^ (k*l) ≤ n.choose l",
+        "coverage": "bridge",
+        "references": [
+          "Erdos745.TreeMoments 的互异树配对"
+        ]
+      },
+      {
+        "id": "pair-row",
+        "node": "pairs",
+        "name": "Fixed745.pair_row",
+        "signature": "{n : ℕ} (hn : 2 ≤ n) {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam ≤ 1)\n    {S : Finset (Fin n)} (hS : S.Nonempty) (l : ℕ) :\n    (∑ U ∈ Finset.univ.powersetCard l, if S ≠ U then\n      probability lam n (fun G ↦ IsTreeComponentSet G S ∧ IsTreeComponentSet G U) else 0) ≤\n      probability lam n (fun G ↦ IsTreeComponentSet G S) * treeMean lam n l",
+        "coverage": "bridge",
+        "references": [
+          "Erdos745.TreeMoments 的互异树配对"
+        ],
+        "requires": [
+          "pair-weight"
+        ]
+      },
+      {
+        "id": "tree-factorial",
+        "node": "factorial",
+        "name": "Fixed745.tree_factorial",
+        "signature": "{n : ℕ} (hn : 2 ≤ n) {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam ≤ 1)\n    (I : Finset ℕ) (hI : ∀ j ∈ I, 0 < j) :\n    expectation lam n (fun G ↦ (treeComponentCount G I : ℝ) * ((treeComponentCount G I : ℝ)-1)) ≤\n      (∑ j ∈ I, treeMean lam n j)^2",
+        "coverage": "bridge",
+        "references": [
+          "Erdos745.critical_treeCount_factorial_le 的次临界推广"
+        ]
+      },
+      {
+        "id": "half-mean",
+        "node": "second-moment",
+        "name": "Fixed745.half_mean",
+        "signature": "{n : ℕ} {lam : ℝ} (X : SimpleGraph (Fin n) → ℝ)\n    (h : expectation lam n (fun G ↦ X G * (X G - 1)) ≤ expectation lam n X ^ 2)\n    (hp : 0 < expectation lam n X) :\n    probability lam n (fun G ↦ X G ≤ expectation lam n X / 2) ≤ 4 / expectation lam n X",
+        "coverage": "new"
+      },
+      {
+        "id": "root-mono",
+        "node": "volume-mono",
+        "name": "Fixed745.root_mono",
+        "signature": "{n : ℕ} {G H : SimpleGraph (Fin n)} (h : G ≤ H) (v : Fin n) :\n    rootComponentOrder G v ≤ rootComponentOrder H v",
+        "coverage": "new"
+      },
+      {
+        "id": "big-mono",
+        "node": "volume-mono",
+        "name": "Fixed745.big_mono",
+        "signature": "{n k : ℕ} ⦃G H : SimpleGraph (Fin n)⦄ (h : G ≤ H) :\n    big n k G → big n k H",
+        "coverage": "new",
+        "requires": [
+          "root-mono"
+        ]
+      },
+      {
+        "id": "volume-mono",
+        "node": "volume-mono",
+        "name": "Fixed745.volume_mono",
+        "signature": "{n k : ℕ} {G H : SimpleGraph (Fin n)} (h : G ≤ H) :\n    volume n k G ≤ volume n k H",
+        "coverage": "new",
+        "requires": [
+          "root-mono",
+          "big-mono"
+        ]
+      },
+      {
+        "id": "tree-volume",
+        "node": "volume",
+        "name": "Fixed745.tree_volume",
+        "signature": "{n k : ℕ} (G : SimpleGraph (Fin n)) :\n    (k:ℝ) * treeComponentCount G (Finset.Icc k (2*k)) ≤ volume n k G",
+        "coverage": "new"
+      },
+      {
+        "id": "two-from-volume",
+        "node": "pigeonhole",
+        "name": "Fixed745.two_from_volume",
+        "signature": "{n k : ℕ} (G : SimpleGraph (Fin n)) (hk : 0 < k)\n    {y : ℝ} (hy : 0 ≤ y) (hV : y < volume n k G)\n    (hmax : ¬ big n ⌈y⌉₊ G) :\n    k ≤ secondLargestComponentOrder G ∧ (secondLargestComponentOrder G : ℝ) ≤ y",
+        "coverage": "new"
+      },
+      {
+        "id": "gain-window",
+        "node": "gain",
+        "name": "Fixed745.gain_window",
+        "signature": "{n k : ℕ} (hn : 64 ≤ n) (hk : 2 ≤ k)\n    {B a : ℝ} (hB : 0 ≤ B) (ht : 2*B ≤ rootScale n)\n    (ha : 0 < a) (ha1 : a ≤ 1) (hks : (k:ℝ) ≤ a^2 * criticalScale n) :\n    (Real.exp (-(4*B^2 + 8*B)) * Real.exp (-19) / (4 * Real.sqrt 2)) / a * criticalScale n ≤\n      (k:ℝ) * ∑ j ∈ Finset.Icc k (2*k), treeMean (shifted (-B) n) n j",
+        "coverage": "new"
+      },
+      {
+        "id": "volume-likely",
+        "node": "likely",
+        "name": "Fixed745.volume_likely",
+        "signature": "{n k : ℕ} (hn : 64 ≤ n) (hk : 2 ≤ k)\n    {B C δ : ℝ} (hB : 0 ≤ B) (ht : 2*B ≤ rootScale n)\n    (hC : 1 ≤ C) (hd : 0 < δ) (hks : (k:ℝ) ≤ criticalScale n)\n    (hgain : (2*C + 4/δ) * criticalScale n ≤\n      (k:ℝ) * ∑ j ∈ Finset.Icc k (2*k), treeMean (shifted (-B) n) n j) :\n    1 - δ ≤ probability (shifted (-B) n) n (fun G ↦ C * criticalScale n < volume n k G)",
+        "coverage": "new"
+      },
+      {
+        "id": "enough-volume",
+        "node": "many",
+        "name": "Fixed745.enough_volume",
+        "signature": "{n m k : ℕ} (hn : 64 ≤ n) (hk : 2 ≤ k)\n    {A a C δ : ℝ} (hA : 0 ≤ A) (ht : 2*width A ≤ rootScale n)\n    (hm : band A n m) (hcap : m ≤ n.choose 2) (ha : 0 < a) (ha1 : a ≤ 1)\n    (hC : 1 ≤ C) (hd : 0 < δ) (hks : (k:ℝ) ≤ a^2 * criticalScale n)\n    (hsize : 2*C + 4/δ ≤\n      Real.exp (-(4*(width A)^2 + 8*width A)) * Real.exp (-19) / (4 * Real.sqrt 2) / a) :\n    1 - δ - 1 / rootScale n ≤ uniform n m (fun G ↦ C * criticalScale n < volume n k G)",
+        "coverage": "new"
+      },
+      {
+        "id": "no-giant",
+        "node": "bounded",
+        "name": "Fixed745.no_giant",
+        "signature": "{n m : ℕ} (hn : 64 ≤ n)\n    {A C δ : ℝ} (hA : 0 ≤ A) (ht : 2*width A ≤ rootScale n)\n    (hm : band A n m) (hcap : m ≤ n.choose 2)\n    (hC : 1 ≤ C) (hlarge : Real.exp (width A) * ((1/pathHeightDecay + 1) / C) ≤ δ) :\n    1 - δ - 1 / rootScale n ≤\n      uniform n m (fun G ↦ ¬ big n ⌈C * criticalScale n⌉₊ G)",
+        "coverage": "new"
+      },
+      {
+        "id": "window-bound",
+        "node": "window-bound",
+        "name": "Fixed745.window_bound",
+        "signature": "{n m : ℕ} (hn : 64 ≤ n)\n    {A a C δ : ℝ} (hA : 0 ≤ A) (ht : 2*width A ≤ rootScale n)\n    (hm : band A n m) (hcap : m ≤ n.choose 2) (ha : 0 < a) (ha1 : a ≤ 1)\n    (hC : 1 ≤ C) (hd : 0 < δ) (hstart : 2 ≤ a^2 * criticalScale n)\n    (hsize : 2*C + 4/δ ≤\n      Real.exp (-(4*(width A)^2 + 8*width A)) * Real.exp (-19) / (4 * Real.sqrt 2) / a)\n    (hlarge : Real.exp (width A) * ((1/pathHeightDecay + 1) / C) ≤ δ) :\n    1 - 2*δ - 2 / rootScale n ≤ uniform n m (fun G ↦\n      a^2 / 2 * criticalScale n ≤ secondOrder n G ∧ secondOrder n G ≤ C * criticalScale n)",
+        "coverage": "new"
+      },
+      {
+        "id": "uniform-window",
+        "node": "fixed-window",
+        "name": "Fixed745.uniform_window",
+        "signature": "(A : ℝ) (hA : 0 ≤ A) (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, m ≤ n.choose 2 →\n      |(m:ℝ) - n / 2| ≤ A * (n:ℝ)^(2/3:ℝ) →\n      1 - ε ≤ uniform n m (fun G ↦\n        c * (n:ℝ)^(2/3:ℝ) ≤ (secondLargestComponentOrder G : ℝ) ∧\n        (secondLargestComponentOrder G : ℝ) ≤ C * (n:ℝ)^(2/3:ℝ))",
+        "coverage": "new"
+      },
+      {
+        "id": "endpoint-surjective",
+        "node": "encode",
+        "name": "Fixed745.endpoint_surjective",
+        "signature": "(n : ℕ) : Function.Surjective (pairMap n)",
+        "coverage": "new"
+      },
+      {
+        "id": "decode-size",
+        "node": "encode",
+        "name": "Fixed745.decode_size",
+        "signature": "{n : ℕ} (A : PairGraph n) : size (decode A) = A.card",
+        "coverage": "new",
+        "requires": [
+          "endpoint-surjective"
+        ]
+      },
+      {
+        "id": "decode-bijective",
+        "node": "encode",
+        "name": "Fixed745.decode_bijective",
+        "signature": "(n : ℕ) : Function.Bijective (decode (n := n))",
+        "coverage": "new",
+        "requires": [
+          "endpoint-surjective",
+          "decode-size"
+        ]
+      },
+      {
+        "id": "linked-iff",
+        "node": "reach",
+        "name": "Fixed745.linked_iff",
+        "signature": "{n : ℕ} (A : PairGraph n) :\n    (decode A).Adj = linked A",
+        "coverage": "new"
+      },
+      {
+        "id": "support-eq",
+        "node": "reach",
+        "name": "Fixed745.support_eq",
+        "signature": "{n : ℕ} (A : PairGraph n) (v : Fin n) :\n    supportOf A v = ((decode A).connectedComponentMk v).supp.toFinset",
+        "coverage": "new",
+        "requires": [
+          "linked-iff"
+        ]
+      },
+      {
+        "id": "count-eq",
+        "node": "rank",
+        "name": "Fixed745.count_eq",
+        "signature": "{n : ℕ} (A : PairGraph n) (k : ℕ) :\n    atLeast A k = largeComponentCount (decode A) k",
+        "coverage": "new"
+      },
+      {
+        "id": "rank-two",
+        "node": "rank",
+        "name": "Fixed745.rank_two",
+        "signature": "{n : ℕ} (A : PairGraph n) :\n    pairRank A 2 = secondLargestComponentOrder (decode A)",
+        "coverage": "new",
+        "requires": [
+          "count-eq"
+        ]
+      },
+      {
+        "id": "pair-count",
+        "node": "count",
+        "name": "Fixed745.pair_count",
+        "signature": "(n m : ℕ) (P : ℕ → Prop) :\n    ((pairLayer n m).filter fun G ↦ P (pairRank G 2)).card =\n      ((graphs n m).filter fun G ↦ P (secondLargestComponentOrder G)).card",
+        "coverage": "new"
+      },
+      {
+        "id": "pair-probability",
+        "node": "distribution",
+        "name": "Fixed745.pair_probability",
+        "signature": "(n m : ℕ) (P : ℕ → Prop) :\n    pairProb n m (fun G ↦ P (pairRank G 2)) =\n      uniform n m (fun G ↦ P (secondLargestComponentOrder G))",
+        "coverage": "new"
+      },
+      {
+        "id": "pair-window",
+        "node": "sequence",
+        "name": "Fixed745.pair_window",
+        "signature": "(M : ℕ → ℕ) (lam : ℝ)\n    (hfeas : ∀ᶠ n in atTop, M n ≤ n.choose 2)\n    (hlim : Tendsto (fun n : ℕ ↦ (2 * (M n : ℝ) - n) / ((n:ℝ)^(2/3:ℝ))) atTop (𝓝 lam))\n    (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∀ᶠ n in atTop,\n      1 - ε ≤ pairProb n (M n) (fun G ↦\n        c * (n:ℝ)^(2/3:ℝ) ≤ (pairRank G 2 : ℝ) ∧ (pairRank G 2 : ℝ) ≤ C * (n:ℝ)^(2/3:ℝ))",
+        "coverage": "bridge",
+        "references": [
+          "SpringSense Challenge 的临界窗参数和第二名定义"
+        ]
+      },
+      {
+        "id": "near-band",
+        "node": "center",
+        "name": "Fixed745.near_band",
+        "signature": "{n m : ℕ} (hn : 2 ≤ n) {A lam : ℝ}\n    (hl : 0 ≤ lam) (hu : lam ≤ 2) (hs : 1 ≤ criticalScale n)\n    (hd : |lam - 1| ≤ A / rootScale n) (hm : m ∈ window lam n (criticalScale n)) :\n    band (A+2) n m",
+        "coverage": "new"
+      },
+      {
+        "id": "near-independent",
+        "node": "independent-window",
+        "name": "Fixed745.near_independent",
+        "signature": "(A : ℝ) (hA : 0 ≤ A) (ε : ℝ) (he : 0 < ε) :\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ lam : ℝ,\n      |lam - 1| ≤ A / Real.sqrt ((n:ℝ)^(2/3:ℝ)) →\n      1 - ε ≤ probability lam n (fun G ↦\n        c * (n:ℝ)^(2/3:ℝ) ≤ (secondLargestComponentOrder G : ℝ) ∧\n        (secondLargestComponentOrder G : ℝ) ≤ C * (n:ℝ)^(2/3:ℝ))",
+        "coverage": "new"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "coordinates",
+        "declarations": [
+          "size-coordinates",
+          "capacity",
+          "card-fiber",
+          "card-graphs",
+          "uniform-fixed"
+        ],
+        "estimated_lines": 27
+      },
+      {
+        "id": "atoms",
+        "declarations": [
+          "atom",
+          "fiber-mass",
+          "binomial"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "split",
+        "declarations": [
+          "split",
+          "conditional"
+        ],
+        "estimated_lines": 11
+      },
+      {
+        "id": "restricted",
+        "declarations": [
+          "mixture-on",
+          "mixture"
+        ],
+        "estimated_lines": 8
+      },
+      {
+        "id": "indicators",
+        "declarations": [
+          "all-present",
+          "one-edge",
+          "two-edges",
+          "edge-filter"
+        ],
+        "estimated_lines": 10
+      },
+      {
+        "id": "moments",
+        "declarations": [
+          "mean",
+          "factorial",
+          "var-edges",
+          "chebyshev"
+        ],
+        "estimated_lines": 33
+      },
+      {
+        "id": "critical-moment",
+        "declarations": [
+          "mean-one",
+          "critical-variance-bound"
+        ],
+        "estimated_lines": 14
+      },
+      {
+        "id": "sum-bound",
+        "declarations": [
+          "total-on",
+          "on-bound",
+          "outside-eq",
+          "transfer"
+        ],
+        "estimated_lines": 23
+      },
+      {
+        "id": "rare",
+        "declarations": [
+          "rare-slices",
+          "good-slice"
+        ],
+        "estimated_lines": 14
+      },
+      {
+        "id": "finite-events",
+        "declarations": [
+          "u-nonneg",
+          "u-mono",
+          "u-not",
+          "u-inter"
+        ],
+        "estimated_lines": 35
+      },
+      {
+        "id": "monotone",
+        "declarations": [
+          "u-increasing",
+          "increasing-lower",
+          "increasing-upper"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "scale",
+        "declarations": [
+          "rs-pos",
+          "rs-sq",
+          "rs-cube",
+          "rs-tendsto"
+        ],
+        "estimated_lines": 9
+      },
+      {
+        "id": "near-tail",
+        "declarations": [
+          "near-avg",
+          "near-concentration"
+        ],
+        "estimated_lines": 19
+      },
+      {
+        "id": "drift",
+        "declarations": [
+          "shifts",
+          "gap",
+          "sandwich"
+        ],
+        "estimated_lines": 47
+      },
+      {
+        "id": "branch",
+        "declarations": [
+          "branch-scale",
+          "branch-step"
+        ],
+        "estimated_lines": 33
+      },
+      {
+        "id": "shift-path",
+        "declarations": [
+          "path-shift",
+          "shift-power"
+        ],
+        "estimated_lines": 36
+      },
+      {
+        "id": "root",
+        "declarations": [
+          "shift-root"
+        ],
+        "estimated_lines": 31
+      },
+      {
+        "id": "big",
+        "declarations": [
+          "volume-expectation",
+          "shift-big"
+        ],
+        "estimated_lines": 30
+      },
+      {
+        "id": "density-ratio",
+        "declarations": [
+          "absence-change",
+          "presence-change",
+          "mean-compare"
+        ],
+        "estimated_lines": 36
+      },
+      {
+        "id": "exponent",
+        "declarations": [
+          "exponent-bound",
+          "shift-tree"
+        ],
+        "estimated_lines": 23
+      },
+      {
+        "id": "pairs",
+        "declarations": [
+          "pair-weight",
+          "pair-row"
+        ],
+        "estimated_lines": 30
+      },
+      {
+        "id": "factorial",
+        "declarations": [
+          "tree-factorial"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "second-moment",
+        "declarations": [
+          "half-mean"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "volume-mono",
+        "declarations": [
+          "root-mono",
+          "big-mono",
+          "volume-mono"
+        ],
+        "estimated_lines": 12
+      },
+      {
+        "id": "volume",
+        "declarations": [
+          "tree-volume"
+        ],
+        "estimated_lines": 29
+      },
+      {
+        "id": "pigeonhole",
+        "declarations": [
+          "two-from-volume"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "gain",
+        "declarations": [
+          "gain-window"
+        ],
+        "estimated_lines": 38
+      },
+      {
+        "id": "likely",
+        "declarations": [
+          "volume-likely"
+        ],
+        "estimated_lines": 31
+      },
+      {
+        "id": "many",
+        "declarations": [
+          "enough-volume"
+        ],
+        "estimated_lines": 8
+      },
+      {
+        "id": "bounded",
+        "declarations": [
+          "no-giant"
+        ],
+        "estimated_lines": 7
+      },
+      {
+        "id": "window-bound",
+        "declarations": [
+          "window-bound"
+        ],
+        "estimated_lines": 19
+      },
+      {
+        "id": "fixed-window",
+        "declarations": [
+          "uniform-window"
+        ],
+        "estimated_lines": 31
+      },
+      {
+        "id": "encode",
+        "declarations": [
+          "endpoint-surjective",
+          "decode-size",
+          "decode-bijective"
+        ],
+        "estimated_lines": 23
+      },
+      {
+        "id": "reach",
+        "declarations": [
+          "linked-iff",
+          "support-eq"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "rank",
+        "declarations": [
+          "count-eq",
+          "rank-two"
+        ],
+        "estimated_lines": 45
+      },
+      {
+        "id": "count",
+        "declarations": [
+          "pair-count",
+          "pair-probability"
+        ],
+        "estimated_lines": 22
+      },
+      {
+        "id": "sequence",
+        "declarations": [
+          "pair-window"
+        ],
+        "estimated_lines": 14
+      },
+      {
+        "id": "center",
+        "declarations": [
+          "near-band",
+          "near-independent"
+        ],
+        "estimated_lines": 42
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "binomial": {
+          "spec": "WindowTarget.edgeLaw",
+          "scope": "exact"
+        },
+        "conditional": {
+          "spec": "WindowTarget.conditional",
+          "scope": "exact"
+        },
+        "mixture": {
+          "spec": "WindowTarget.mixture",
+          "scope": "exact"
+        },
+        "chebyshev": {
+          "spec": "WindowTarget.concentration",
+          "scope": "exact"
+        },
+        "transfer": {
+          "spec": "WindowTarget.transport",
+          "scope": "exact"
+        },
+        "good-slice": {
+          "spec": "WindowTarget.goodSlice",
+          "scope": "exact"
+        },
+        "critical-variance-bound": {
+          "spec": "WindowTarget.criticalVariance",
+          "scope": "exact"
+        },
+        "uniform-window": {
+          "spec": "WindowTarget.fixedWindow",
+          "scope": "exact"
+        },
+        "near-independent": {
+          "spec": "WindowTarget.independentWindow",
+          "scope": "exact"
+        },
+        "pair-probability": {
+          "spec": "WindowTarget.sameDistribution",
+          "scope": "exact"
+        },
+        "pair-window": {
+          "spec": "WindowTarget.criticalSequence",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "title": "Erdős #745 · 从 Aldous 推论 2 到第二大分量的临界阶",
+  "sources": [
+    {
+      "id": "aldous",
+      "path": "aldous.md",
+      "locator": "Aldous, Ann. Probab. 25 (1997), 813–814, Corollary 2 and §2.3",
+      "url": "https://doi.org/10.1214/aop/1024404421"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "aldous",
+        "lines": [
+          3,
+          3
+        ]
+      },
+      "statement": "在临界窗按大小排序，保留并列和补零。",
+      "argument": "在独立边模型中取 t = 0。",
+      "statement_dependencies": [],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "excursions",
+      "kind": "reference",
+      "source": {
+        "id": "aldous",
+        "lines": [
+          4,
+          4
+        ]
+      },
+      "statement": "分量规模向量按 n^(−2/3) 缩放后有 ℓ² 分布极限。",
+      "argument": "引用推论 2 和极限序列坐标的正性与有限性。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "second",
+      "kind": "lemma",
+      "source": {
+        "id": "aldous",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "缩放的第二大分量依分布收敛到正且有限的随机变量。",
+      "argument": "投影连续，应用连续映射定理。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "excursions"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "critical",
+      "kind": "theorem",
+      "source": {
+        "id": "aldous",
+        "lines": [
+          6,
+          6
+        ]
+      },
+      "statement": "第二大分量的依概率阶是 n^(2/3)。",
+      "argument": "开区间的 Portmanteau 下界给出 ε 依赖的常数。",
+      "statement_dependencies": [
+        "model"
+      ],
+      "proof_dependencies": [
+        "second"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "critical"
+  ]
+}

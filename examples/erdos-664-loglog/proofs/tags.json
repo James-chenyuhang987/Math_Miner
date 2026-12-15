@@ -1,0 +1,4 @@
+{
+  "tag-size": "by\n  unfold tags\n  rw [card_product,card_univ,Fintype.card_fin]\n  exact Nat.mul_le_mul_right _ (mem_filter.mp hi).2",
+  "tag-pair": "by\n  have h : tags s C i ∩ tags s C j ⊆\n      (linePts i ∩ linePts j) ×ˢ (univ : Finset (Fin (2*s))) := by\n    intro x hx\n    obtain ⟨hi,hj⟩ := mem_inter.mp hx\n    exact mem_product.mpr ⟨mem_inter.mpr\n      ⟨(mem_inter.mp (mem_product.mp hi).1).2,(mem_inter.mp (mem_product.mp hj).1).2⟩,\n      mem_univ _⟩\n  refine (card_le_card h).trans ?_\n  rw [card_product,card_univ,Fintype.card_fin]\n  simpa using Nat.mul_le_mul_right (2*s) (straight i (mem_univ _) j (mem_univ _) hij)"
+}

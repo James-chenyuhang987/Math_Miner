@@ -1,0 +1,3 @@
+{
+  "mass-upper": "by\n  have hb := beta_pos\n  have h := Finset.sum_le_sum (s := Finset.Icc 1 n) fun k hk =>\n    row_upper hn (show 0 < k from (Finset.mem_Icc.mp hk).1)\n  rw [← Finset.mul_sum] at h\n  have he := sum_le_hasSum (Finset.Icc 1 n) (fun _ _ => by positivity) basel\n  have hh := mul_le_mul_of_nonneg_left he (show 0 ≤ (n : ℝ) / beta^2 by positivity)\n  rw [div_mul_cancel₀ _ (by positivity)] at hh\n  exact h.trans hh"
+}

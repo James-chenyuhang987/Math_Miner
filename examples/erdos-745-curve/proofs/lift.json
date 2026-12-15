@@ -1,0 +1,4 @@
+{
+  "coords-inj": "by\n  haveI := use_separable hp\n  have he : MeasurableEmbedding (fun x : Seq p ↦ fun i ↦ x i) :=\n    use_sequence_map.measurableEmbedding fun _ _ h ↦ Subtype.ext h\n  exact fun _ _ h ↦ ProbabilityMeasure.toMeasure_injective (he.map_injective h)",
+  "line-transfer": "by\n  have hex (t : ℝ) : ∃ a : Law p, coords (ρ t) = coords a := by\n    have hi : ∀ᶠ i in atTop, atParam p (φ (id i)) t (independent p (φ i) t) :=\n      (hφ.eventually_ge_atTop 1).mono fun _ hn ↦ index_param hn t\n    obtain ⟨a,_,he⟩ := lift_limit hφ hρ hp tendsto_id tendsto_const_nhds hi\n    exact ⟨a,he⟩\n  choose a ha using hex\n  refine ⟨a,?_,ha⟩\n  intro s hs x t hx μ hμ\n  obtain ⟨b,hb,he⟩ := lift_limit hφ hρ hp hs hx hμ\n  have hf : p ≠ ⊤ := by intro h; rw [h,ENNReal.toReal_top] at hp; linarith\n  have heq : b = a t := coords_inj hf (he.symm.trans (ha t))\n  exact heq ▸ hb"
+}

@@ -1,0 +1,4 @@
+{
+  "no-limit": "by\n  intro ht\n  obtain ⟨x,hx⟩ := (limit_index A hA s hs μ h ht).exists\n  exact hu.not_gt ((hx _ hp).mp (lp.hasSum_norm hp x).summable)",
+  "subseq-iff": "by\n  refine ⟨?_,fun hu ↦ subsequence hu A hA s μ h⟩\n  rintro ⟨ν,φ,hφ,ht⟩\n  by_contra! hu\n  have hpos : 0 < p.toReal := ENNReal.toReal_pos (one_pos.trans_le (Fact.out : 1 ≤ p)).ne' hp\n  have h' : ∀ᶠ n in atTop, eligible p A ((s ∘ φ) n) ((μ ∘ φ) n) := hφ.tendsto_atTop.eventually h\n  exact no_limit hpos hu A hA _ (hs.comp hφ.tendsto_atTop) _ h' ν ht"
+}

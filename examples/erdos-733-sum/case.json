@@ -1,0 +1,2010 @@
+{
+  "version": 1,
+  "title": "Erdős #733 · 平移拼接与需要大量例外点的列表数",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://www.renyi.hu/~p_erdos/1981-16.pdf#page=12"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://trotter.math.gatech.edu/papers/38.pdf#page=10"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "给两个配置中的一个做平移，使两者不相交，并且双方的任何确定线都不经过对方的点。",
+      "argument": "在这样的配置上，大直线的多重集相加。对整数 t≥2，用 M(X,t) 表示所有线长减 t 后的正部之和。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "all-rich-lines",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "所有 k 富点直线构成有限集且满足上述两段界，k≥2。",
+      "argument": "复用 erdos-733 中的 Miner733.all_rich_lines。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "finite-both",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "两种列表集合都有限，且 f(n)≤d(n)。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.finite_both。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "meet-finite",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "两条不同直线的交集至多一个点。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.meet_finite。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "recover",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "将完整列表中过滤出至少 3 的项，恰好恢复多重集。",
+      "argument": "复用 erdos-733-lower 中的 Lower733.recover。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "graph-fiber",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "任一水平集 y−ax=b 是一条无限直线。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.graph_fiber。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "separating",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "线性函数 y−ax 可在旧点上取互异值。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.separating。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subset-lists",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "该子族属于全部确定直线列表。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.subset_lists。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sandwich",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "每个 n 都有 1≤h(n)≤f(n)，且列表族有限。",
+      "argument": "复用 erdos-733-crossings 中的 Cross733.sandwich。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "core-inj",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "给定 n 后，完整列表可从 M 唯一恢复。",
+      "argument": "复用 erdos-733-profile 中的 Profile733.core_inj。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "split-core",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "每个完整列表的多重集是 M 加上全部 2。",
+      "argument": "复用 erdos-733-profile 中的 Profile733.split_core。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pair-total",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "完整列表满足 W(X)=n(n−1)。",
+      "argument": "复用 erdos-733-profile 中的 Profile733.pair_total。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "value",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "受限列表的归一化对数极限为 2π/√3。",
+      "argument": "复用 erdos-733-degree-two 中的 Square733.value。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "place",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "n≤k² 时，可在网格上选 n 个点。",
+      "argument": "复用 erdos-733-grid 中的 Grid733.place。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mass-upper",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "若 t≥2，e≤t²，且 X 有至多 e 个例外点的实现，则 M(X,t)≤2n。",
+      "argument": "复用 erdos-733-grid 中的 Grid733.mass_upper。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "grid-mass",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "若 t≥2，则网格子集的完整列表满足 4n≤M(X,t)+6kt。",
+      "argument": "复用 erdos-733-grid 中的 Grid733.grid_mass。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "threshold-bounds",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "当 n≥49，取 k=⌊√n⌋+1 和 T=⌊(⌊√n⌋−1)/3⌋，有 T≥2、3kT<n。",
+      "argument": "复用 erdos-733-grid 中的 Grid733.threshold_bounds。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "threshold-scale",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "T/√n→1/3。",
+      "argument": "复用 erdos-733-grid 中的 Grid733.threshold_scale。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "shift-mem",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "同时平移点和直线保持关联。",
+      "argument": "用仿射平移的像及加法消去。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "undo",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "平移后的直线包含某点当且仅当反向平移的点在原线上。",
+      "argument": "对点加负平移向量。",
+      "proof_dependencies": [
+        "shift-mem"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "inverse",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "先正向再反向平移恢复原直线。",
+      "argument": "用逐点归属判定仿射子空间相等。",
+      "proof_dependencies": [
+        "shift-mem",
+        "undo"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "shift-inj",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "固定向量的直线平移为单射。",
+      "argument": "反向平移为左逆。",
+      "proof_dependencies": [
+        "inverse"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "shift-count",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "同时平移点集和直线保持线上点数。",
+      "argument": "过滤平移后的像，利用点平移的单射性。",
+      "proof_dependencies": [
+        "shift-mem"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "unshift-count",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "只平移点集与反向平移被测直线所得计数相同。",
+      "argument": "对反向平移的直线用上一结果。",
+      "proof_dependencies": [
+        "inverse",
+        "shift-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "move",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "经过平移后大直线的大小多重集保持不变。",
+      "argument": "把原有直线族通过单射变换到新位置，并用逆向平移排除其他直线。",
+      "proof_dependencies": [
+        "inverse",
+        "shift-count",
+        "shift-inj",
+        "unshift-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "path-inj",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "平移向量 v(u)=(u,au) 关于参数为单射。",
+      "argument": "比较第一坐标。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "path-neg",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          37,
+          37
+        ]
+      },
+      "statement": "v(−u)=−v(u)。",
+      "argument": "比较两个实坐标。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fiber-small",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          38,
+          38
+        ]
+      },
+      "statement": "选择使 y−ax 在已有点集上为单射的 a。",
+      "argument": "任意给定点沿 v(u) 移动时只在有限多个参数碰到一条原有确定线，因轨迹与确定线不同。",
+      "proof_dependencies": [
+        "graph-fiber",
+        "meet-finite",
+        "path-inj"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "finite-forbidden",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          39,
+          39
+        ]
+      },
+      "statement": "全部会使第二组点碰到第一组已有确定线的参数构成有限集。",
+      "argument": "对有限多个点和有限多条线取并。",
+      "proof_dependencies": [
+        "all-rich-lines",
+        "fiber-small"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "free",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          40,
+          40
+        ]
+      },
+      "statement": "若参数不在禁用集合，则第二组平移后在第一组的确定线上有零个点。",
+      "argument": "直接用排除条件。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "translate-apart",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "任意两组有限点可通过平移一组使两组分离。",
+      "argument": "选一个同时区分两组点的斜率，排除正向、反向的坏参数，以及点重合的参数。",
+      "proof_dependencies": [
+        "finite-forbidden",
+        "free",
+        "path-inj",
+        "path-neg",
+        "separating",
+        "shift-count",
+        "unshift-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "union-count",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "对不交点集，任意直线上的点数相加。",
+      "argument": "过滤与不交并相容。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "combine",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "两个分离配置拼接后，大直线大小的多重集直接相加。",
+      "argument": "一条至少含三点的线必有两点来自同一组，不能再经过另一组的点。",
+      "proof_dependencies": [
+        "union-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "core-realized",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          47,
+          47
+        ]
+      },
+      "statement": "每个完整列表有一组点准确实现它的核心。",
+      "argument": "在所有确定线中筛出至少三点的线。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "adjoin",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          48,
+          48
+        ]
+      },
+      "statement": "对 n 点和 m 点的任意两个完整列表，存在 n+m 点的列表，其核心是给定核心之和。",
+      "argument": "先平移再拼接，最后取全部确定直线。",
+      "proof_dependencies": [
+        "all-rich-lines",
+        "combine",
+        "core-realized",
+        "move",
+        "recover",
+        "translate-apart"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "unique",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "指定两个输入列表和总点数时，拼接列表唯一。",
+      "argument": "由点对公式恢复长度为 2 的项。",
+      "proof_dependencies": [
+        "core-inj"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cancel",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          50,
+          50
+        ]
+      },
+      "statement": "固定第二个输入及两组点数，拼接列表可恢复第一个输入。",
+      "argument": "消去第二个核心后用第一组点数恢复。",
+      "proof_dependencies": [
+        "core-inj"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "weigh",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "statement": "有序异点对总数的增量为 2nm。",
+      "argument": "按第一组内部、第二组内部和跨组分类。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "twos",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          52,
+          52
+        ]
+      },
+      "statement": "有序点对总数等于核心中各项 x(x−1) 的和再加二点线数的两倍。",
+      "argument": "从点对恒等式拆出长度为 2 的项。",
+      "proof_dependencies": [
+        "pair-total",
+        "split-core"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ordinary-count",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          53,
+          53
+        ]
+      },
+      "statement": "拼接额外产生 nm 条二点线。",
+      "argument": "核心的点对贡献相加，比较三份计数。",
+      "proof_dependencies": [
+        "twos",
+        "weigh"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "complete",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          54,
+          54
+        ]
+      },
+      "statement": "完整输出的多重集为两个输入之和再加 nm 个 2。",
+      "argument": "分别比较两部分。",
+      "proof_dependencies": [
+        "ordinary-count",
+        "split-core"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "core-sum",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          55,
+          55
+        ]
+      },
+      "statement": "t≥2 时核心保留了截断和 M。",
+      "argument": "二点线贡献为零。",
+      "proof_dependencies": [
+        "split-core"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mass-add",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          56,
+          56
+        ]
+      },
+      "statement": "拼接的截断和等于两个输入的截断和之和。",
+      "argument": "对核心分配求和。",
+      "proof_dependencies": [
+        "core-sum"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "large-profile",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          60,
+          60
+        ]
+      },
+      "statement": "r≤k² 时存在 r 点列表，截断和至少为 4r−6kt。",
+      "argument": "取网格中的 r 个点。",
+      "proof_dependencies": [
+        "all-rich-lines",
+        "grid-mass",
+        "place"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "inject-grid",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          61,
+          61
+        ]
+      },
+      "statement": "若 n 点列表族每份截断和至少为 b，且 2(n+r)+6kt<b+4r，则其数目不超过 B(n+r,e)，其中 e≤t²。",
+      "argument": "与固定网格拼接，截断和会超过 2(n+r)，且可消去网格恢复输入。",
+      "proof_dependencies": [
+        "adjoin",
+        "cancel",
+        "finite-both",
+        "large-profile",
+        "mass-add",
+        "mass-upper"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "boost",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          62,
+          62
+        ]
+      },
+      "statement": "上一单射适用于没有例外点的列表中截断和至少 b 的子族。",
+      "argument": "直接限制定义域。",
+      "proof_dependencies": [
+        "inject-grid",
+        "subset-lists"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "transfer",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          63,
+          63
+        ]
+      },
+      "statement": "当 6t(⌊√r⌋+1)<r 时，将截断和至少 2n−r 的零例外列表注入 B(n+r,e)。",
+      "argument": "取 k=⌊√r⌋+1。",
+      "proof_dependencies": [
+        "boost"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "every-list",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          64,
+          64
+        ]
+      },
+      "statement": "若网格的截断和本身就超过 2(n+r)，则允许使用全部 n 点列表。",
+      "argument": "取 b=0。",
+      "proof_dependencies": [
+        "inject-grid"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "quarter",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          65,
+          65
+        ]
+      },
+      "statement": "当 6t(⌊√N⌋+1)<N 时，B(N,e)≥f(⌊N/4⌋)，其中 t≥2 且 e≤t²。",
+      "argument": "余下至少四分之三的点分给网格。",
+      "proof_dependencies": [
+        "every-list"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "quarter-eventually",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          66,
+          66
+        ]
+      },
+      "statement": "每个 c<1/36 对所有充分大的 N 与所有 e≤cN 都有上述下界。",
+      "argument": "把上一案例的网格阈值除二取整，证明平方与 N 的比值趋于 1/36。",
+      "proof_dependencies": [
+        "quarter",
+        "threshold-bounds",
+        "threshold-scale"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "div-scale",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          70,
+          70
+        ]
+      },
+      "statement": "固定正整数 d 时，⌊n/d⌋与 n 的比值趋于 1/d。",
+      "argument": "用上下相差 1/n 的夹逼。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "g-scale",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          71,
+          71
+        ]
+      },
+      "statement": "若 s(n)→∞ 且 s(n)/n→q，则零例外列表在 s(n) 的对数除以 √n 趋于 (2π/√3)√q。",
+      "argument": "复用精确增长常数，调整归一化。",
+      "proof_dependencies": [
+        "value"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "quarter-rate",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          72,
+          72
+        ]
+      },
+      "statement": "取 s(n)=⌊n/4⌋ 时，得到 π/√3。",
+      "argument": "用除法的比例极限。",
+      "proof_dependencies": [
+        "div-scale",
+        "g-scale"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "abundant",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          73,
+          73
+        ]
+      },
+      "statement": "对 c<1/36 和 a<π/√3，充分大时所有 e≤cn 均有 B(n,e)>exp(a√n)。",
+      "argument": "先把四分之一规模的全体列表注入，再取其中的零例外子族。",
+      "proof_dependencies": [
+        "quarter-eventually",
+        "quarter-rate",
+        "sandwich"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "shift-count",
+    "translate-apart",
+    "adjoin",
+    "unique",
+    "cancel",
+    "ordinary-count",
+    "complete",
+    "mass-add",
+    "inject-grid",
+    "transfer",
+    "every-list",
+    "quarter",
+    "quarter-eventually",
+    "div-scale",
+    "g-scale",
+    "quarter-rate",
+    "abundant"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "modules": [
+      "Miner733.Drawings",
+      "Miner733.Profiles",
+      "Miner733.Estimates"
+    ],
+    "module_license": "LICENSE.upstream",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Filter Set EuclideanGeometry Erdos733 Erdos211 Miner733 Lower733 Profile733 Pencil733 Cross733 Square733 Sparse733 Grid733 Join733\nopen scoped Topology Classical",
+    "verified_modules": {
+      "PriorUpper": {
+        "case": "erdos-733",
+        "declarations": [
+          "all-rich-lines",
+          "erdos-733"
+        ],
+        "solution_sha256": "c90d622092f4faece8936a341ee6c175e32f128ad363c7177bb54f96d187b414",
+        "sha256": "9004d39befaa886ace5363da6256b37b5eb5099ff3eb6fc7f5becaa3c1cde5ba"
+      },
+      "PriorLower": {
+        "case": "erdos-733-lower",
+        "declarations": [
+          "extend",
+          "recover",
+          "one-le",
+          "finite-both",
+          "envelope",
+          "rate-lower"
+        ],
+        "solution_sha256": "7114bee7a25543aa076830ff988bb40193c943b16d923c0cc434b74ba0b82537",
+        "sha256": "aadbf831aa5f3ecb5075cb2e575b4f1766ba47f2a112eeffa8e875242296c37a"
+      },
+      "PriorGrowth": {
+        "case": "partition-growth",
+        "declarations": [
+          "log-limit",
+          "one-le"
+        ],
+        "solution_sha256": "2c190f475de3e2af1a4e10a977578200f479be187dfb0a30cd980830108b4ae5",
+        "sha256": "eb3ce00f4f430aa52870e8fb47f772f874eb4f68ad04227d20ffec1c9421e461"
+      },
+      "PriorProfile": {
+        "case": "erdos-733-profile",
+        "declarations": [
+          "core-inj",
+          "limit-interval",
+          "bound"
+        ],
+        "solution_sha256": "1cf0f4643c46f870e1d8bcbfb8ec86350cadc8245b24fd20eecac52d4fec8ade",
+        "sha256": "624fb357c7b11a50116d82f22981b638df4c162b00354bc63cfa842fb99d5e46"
+      },
+      "PriorPencil": {
+        "case": "erdos-733-pencil",
+        "declarations": [
+          "pencil-limit",
+          "encode-inj",
+          "fresh-ray",
+          "add-ray",
+          "log-ratio-eq"
+        ],
+        "solution_sha256": "471ab3b98103c08b9474a35c1a0c3d3ac0fab07e905f8648b1ba85a278f06ef2",
+        "sha256": "e7c4577fa83e8e827d27e4e70c01c4e6f8886414c4f27d1a81f9867347999414"
+      },
+      "PriorCross": {
+        "case": "erdos-733-crossings",
+        "declarations": [
+          "pair-count",
+          "upper",
+          "sandwich",
+          "pad"
+        ],
+        "solution_sha256": "404a9bd0148d1e16a9730719516e46f47877ff8dbd4f5d20087061a43f357ee0",
+        "sha256": "5841b32c3093fce558b61df0fa29930b23918546eb39d355f2859faa1d535e1d"
+      },
+      "PriorSquare": {
+        "case": "erdos-733-degree-two",
+        "declarations": [
+          "value",
+          "value-bound"
+        ],
+        "solution_sha256": "9e8f0034775131cc4b29f8a8060e03bda338d97374bf2770dc906758d249facb",
+        "sha256": "437d06467e00a9b07f718ab059fcc9746626ebcbd3679f9291355e88a9927142"
+      },
+      "PriorSparse": {
+        "case": "erdos-733-sparse",
+        "declarations": [
+          "bad-set",
+          "compare-counts",
+          "sparse-limit"
+        ],
+        "solution_sha256": "28d96661680abd2250fe57184e62d91b91e55e09d10c638a9e73e5d4299d733d",
+        "sha256": "667125a79136711562dea3302e0846dcf4cc1907edc62953d024ba34c6d1d747"
+      },
+      "PriorGrid": {
+        "case": "erdos-733-grid",
+        "declarations": [
+          "grid-mass",
+          "mass-upper",
+          "place",
+          "difference-zero"
+        ],
+        "solution_sha256": "6f7bfc353a7be49c7eba3bc05138411da8a697c90cab5ac25106d60049f4a42a",
+        "sha256": "8a1257faa2b73f8320f0127e33853f6d9f32a6d374167702027a511bc65f8ab0"
+      }
+    },
+    "shared_modules": {
+      "Miner733.Drawings": "erdos-733",
+      "Miner733.Profiles": "erdos-733",
+      "Miner733.Estimates": "erdos-733"
+    },
+    "declarations": [
+      {
+        "id": "all-rich-lines",
+        "name": "Join733.use_all_rich_lines",
+        "signature": "(P : Finset Point) (k : ℕ) (hk : 2 ≤ k) :\n    let R := {l : Line | k ≤ lineCount P l}\n    R.Finite ∧ (k ^ 2 ≤ P.card → k ^ 3 * R.ncard ≤ 2304 * P.card ^ 2) ∧\n      (P.card ≤ k ^ 2 → k * R.ncard ≤ 2304 * P.card)",
+        "coverage": "reuse",
+        "reuse_from": "Miner733.all_rich_lines",
+        "term": "Miner733.all_rich_lines P k hk",
+        "references": [
+          "erdos-733/all-rich-lines"
+        ],
+        "node": "all-rich-lines"
+      },
+      {
+        "id": "finite-both",
+        "name": "Join733.use_finite_both",
+        "signature": "(n : ℕ) :\n    (allLinesSequences n).Finite ∧ (compatibleSequences n).Finite ∧\n      (allLinesSequences n).ncard ≤ (compatibleSequences n).ncard",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.finite_both",
+        "term": "Lower733.finite_both n",
+        "references": [
+          "erdos-733-lower/finite-both"
+        ],
+        "node": "finite-both"
+      },
+      {
+        "id": "meet-finite",
+        "name": "Join733.use_meet_finite",
+        "signature": "{l j : Line} (h : j ≠ l) :\n    ((l.val : Set Point) ∩ (j.val : Set Point)).Finite",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.meet_finite",
+        "term": "Lower733.meet_finite h",
+        "references": [
+          "erdos-733-lower/meet-finite"
+        ],
+        "node": "meet-finite"
+      },
+      {
+        "id": "recover",
+        "name": "Join733.use_recover",
+        "signature": "{P : Finset Point} {M : Multiset ℕ} (h : Realizes P M)\n    {L : Finset Line} (hL : ∀ l : Line, l ∈ L ↔ 2 ≤ lineCount P l) :\n    Multiset.filter (3 ≤ ·) (lineSizeSequence P L : Multiset ℕ) = M",
+        "coverage": "reuse",
+        "reuse_from": "Lower733.recover",
+        "term": "Lower733.recover h hL",
+        "references": [
+          "erdos-733-lower/recover"
+        ],
+        "node": "recover"
+      },
+      {
+        "id": "graph-fiber",
+        "name": "Join733.use_graph_fiber",
+        "signature": "(a b : ℝ) :\n    ∃ l : Line, (l.val : Set Point).Infinite ∧ ∀ x, x ∈ l.val ↔ slopeCoord a x = b",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.graph_fiber",
+        "term": "Cross733.graph_fiber a b",
+        "references": [
+          "erdos-733-crossings/graph-fiber"
+        ],
+        "node": "graph-fiber"
+      },
+      {
+        "id": "separating",
+        "name": "Join733.use_separating",
+        "signature": "(P : Finset Point) :\n    ∃ a : ℝ, Set.InjOn (slopeCoord a) P",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.separating",
+        "term": "Cross733.separating P",
+        "references": [
+          "erdos-733-crossings/separating"
+        ],
+        "node": "separating"
+      },
+      {
+        "id": "subset-lists",
+        "name": "Join733.use_subset_lists",
+        "signature": "(n : ℕ) : boundedLists n ⊆ allLinesSequences n",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.subset_lists",
+        "term": "Cross733.subset_lists n",
+        "references": [
+          "erdos-733-crossings/subset-lists"
+        ],
+        "node": "subset-lists"
+      },
+      {
+        "id": "sandwich",
+        "name": "Join733.use_sandwich",
+        "signature": "(n : ℕ) :\n    (boundedLists n).Finite ∧ 1 ≤ g n ∧ g n ≤ f n",
+        "coverage": "reuse",
+        "reuse_from": "Cross733.sandwich",
+        "term": "Cross733.sandwich n",
+        "references": [
+          "erdos-733-crossings/sandwich"
+        ],
+        "node": "sandwich"
+      },
+      {
+        "id": "core-inj",
+        "name": "Join733.use_core_inj",
+        "signature": "(n : ℕ) : Set.InjOn core (allLinesSequences n)",
+        "coverage": "reuse",
+        "reuse_from": "Profile733.core_inj",
+        "term": "Profile733.core_inj n",
+        "references": [
+          "erdos-733-profile/core-inj"
+        ],
+        "node": "core-inj"
+      },
+      {
+        "id": "split-core",
+        "name": "Join733.use_split_core",
+        "signature": "{n : ℕ} {X : List ℕ} (hX : X ∈ allLinesSequences n) :\n    core X + Multiset.replicate ((X : Multiset ℕ).count 2) 2 = (X : Multiset ℕ)",
+        "coverage": "reuse",
+        "reuse_from": "Profile733.split_core",
+        "term": "Profile733.split_core hX",
+        "references": [
+          "erdos-733-profile/split-core"
+        ],
+        "node": "split-core"
+      },
+      {
+        "id": "pair-total",
+        "name": "Join733.use_pair_total",
+        "signature": "{n : ℕ} {X : List ℕ} (hX : X ∈ allLinesSequences n) :\n    total (X : Multiset ℕ) = weight n",
+        "coverage": "reuse",
+        "reuse_from": "Profile733.pair_total",
+        "term": "Profile733.pair_total hX",
+        "references": [
+          "erdos-733-profile/pair-total"
+        ],
+        "node": "pair-total"
+      },
+      {
+        "id": "value",
+        "name": "Join733.use_value",
+        "signature": ":\n    Tendsto (fun n : ℕ => Real.log (boundedLists n).ncard / Real.sqrt n)\n      atTop (𝓝 (2 * Real.pi / Real.sqrt 3))",
+        "coverage": "reuse",
+        "reuse_from": "Square733.value",
+        "term": "Square733.value",
+        "references": [
+          "erdos-733-degree-two/value"
+        ],
+        "node": "value"
+      },
+      {
+        "id": "place",
+        "name": "Join733.use_place",
+        "signature": "{n k : ℕ} (h : n ≤ k^2) :\n    ∃ P : Finset Point, P ⊆ board k ∧ P.card = n",
+        "coverage": "reuse",
+        "reuse_from": "Grid733.place",
+        "term": "Grid733.place h",
+        "references": [
+          "erdos-733-grid/place"
+        ],
+        "node": "place"
+      },
+      {
+        "id": "mass-upper",
+        "name": "Join733.use_mass_upper",
+        "signature": "{X : List ℕ} {n e t : ℕ}\n    (ht : 2 ≤ t) (he : e ≤ t^2) (hx : X ∈ rare n e) :\n    mass X t ≤ 2*n",
+        "coverage": "reuse",
+        "reuse_from": "Grid733.mass_upper",
+        "term": "Grid733.mass_upper ht he hx",
+        "references": [
+          "erdos-733-grid/mass-upper"
+        ],
+        "node": "mass-upper"
+      },
+      {
+        "id": "grid-mass",
+        "name": "Join733.use_grid_mass",
+        "signature": "{P : Finset Point} {L : Finset Line} {k t : ℕ} (ht : 2 ≤ t)\n    (hp : P ⊆ board k) (hl : ∀ l : Line, l ∈ L ↔ 2 ≤ lineCount P l) :\n    4 * P.card ≤ mass (lineSizeSequence P L) t + t*(6*k)",
+        "coverage": "reuse",
+        "reuse_from": "Grid733.grid_mass",
+        "term": "Grid733.grid_mass ht hp hl",
+        "references": [
+          "erdos-733-grid/grid-mass"
+        ],
+        "node": "grid-mass"
+      },
+      {
+        "id": "threshold-bounds",
+        "name": "Join733.use_threshold_bounds",
+        "signature": "{n : ℕ} (hn : 49 ≤ n) :\n    2 ≤ threshold n ∧ 3*(n.sqrt+1)*threshold n < n",
+        "coverage": "reuse",
+        "reuse_from": "Grid733.threshold_bounds",
+        "term": "Grid733.threshold_bounds hn",
+        "references": [
+          "erdos-733-grid/threshold-bounds"
+        ],
+        "node": "threshold-bounds"
+      },
+      {
+        "id": "threshold-scale",
+        "name": "Join733.use_threshold_scale",
+        "signature": ":\n    Tendsto (fun n : ℕ => (threshold n : ℝ) / Real.sqrt n) atTop (𝓝 (1/3 : ℝ))",
+        "coverage": "reuse",
+        "reuse_from": "Grid733.threshold_scale",
+        "term": "Grid733.threshold_scale",
+        "references": [
+          "erdos-733-grid/threshold-scale"
+        ],
+        "node": "threshold-scale"
+      },
+      {
+        "id": "shift-mem",
+        "name": "Join733.shift_mem",
+        "signature": "(v x : Point) (l : Line) :\n    v + x ∈ (shifted v l).val ↔ x ∈ l.val",
+        "coverage": "bridge",
+        "node": "shift-mem",
+        "references": [
+          "AffineSubspace.mem_map"
+        ]
+      },
+      {
+        "id": "undo",
+        "name": "Join733.undo",
+        "signature": "(v x : Point) (l : Line) :\n    x ∈ (shifted v l).val ↔ -v + x ∈ l.val",
+        "coverage": "new",
+        "node": "undo",
+        "requires": [
+          "shift-mem"
+        ]
+      },
+      {
+        "id": "inverse",
+        "name": "Join733.inverse",
+        "signature": "(v : Point) (l : Line) : shifted (-v) (shifted v l) = l",
+        "coverage": "new",
+        "node": "inverse",
+        "requires": [
+          "shift-mem",
+          "undo"
+        ]
+      },
+      {
+        "id": "shift-inj",
+        "name": "Join733.shift_inj",
+        "signature": "(v : Point) : Function.Injective (shifted v)",
+        "coverage": "bridge",
+        "node": "shift-inj",
+        "references": [
+          "Function.LeftInverse.injective"
+        ],
+        "requires": [
+          "inverse"
+        ]
+      },
+      {
+        "id": "shift-count",
+        "name": "Join733.shift_count",
+        "signature": "(v : Point) (P : Finset Point) (l : Line) :\n    lineCount (shift v P) (shifted v l) = lineCount P l",
+        "coverage": "new",
+        "node": "shift-count",
+        "requires": [
+          "shift-mem"
+        ]
+      },
+      {
+        "id": "unshift-count",
+        "name": "Join733.unshift_count",
+        "signature": "(v : Point) (P : Finset Point) (l : Line) :\n    lineCount (shift v P) l = lineCount P (shifted (-v) l)",
+        "coverage": "new",
+        "node": "unshift-count",
+        "requires": [
+          "inverse",
+          "shift-count"
+        ]
+      },
+      {
+        "id": "move",
+        "name": "Join733.move",
+        "signature": "{P : Finset Point} {M : Multiset ℕ} (h : Realizes P M) (v : Point) :\n    Realizes (shift v P) M",
+        "coverage": "new",
+        "node": "move",
+        "requires": [
+          "inverse",
+          "shift-count",
+          "shift-inj",
+          "unshift-count"
+        ]
+      },
+      {
+        "id": "path-inj",
+        "name": "Join733.path_inj",
+        "signature": "(a : ℝ) : Function.Injective (path a)",
+        "coverage": "new",
+        "node": "path-inj"
+      },
+      {
+        "id": "path-neg",
+        "name": "Join733.path_neg",
+        "signature": "(a u : ℝ) : path a (-u) = -path a u",
+        "coverage": "new",
+        "node": "path-neg"
+      },
+      {
+        "id": "fiber-small",
+        "name": "Join733.fiber_small",
+        "signature": "{P : Finset Point} {a : ℝ} (ha : Set.InjOn (slopeCoord a) P)\n    (x : Point) (l : Line) (hl : 2 ≤ lineCount P l) :\n    {u : ℝ | path a u + x ∈ l.val}.Finite",
+        "coverage": "new",
+        "node": "fiber-small",
+        "requires": [
+          "graph-fiber",
+          "meet-finite",
+          "path-inj"
+        ]
+      },
+      {
+        "id": "finite-forbidden",
+        "name": "Join733.finite_forbidden",
+        "signature": "{P Q : Finset Point} {a : ℝ}\n    (ha : Set.InjOn (slopeCoord a) P) : (forbidden P Q a).Finite",
+        "coverage": "new",
+        "node": "finite-forbidden",
+        "requires": [
+          "all-rich-lines",
+          "fiber-small"
+        ]
+      },
+      {
+        "id": "free",
+        "name": "Join733.free",
+        "signature": "{P Q : Finset Point} {a t : ℝ} (h : t ∉ forbidden P Q a)\n    (j : Line) (hj : 2 ≤ lineCount P j) : lineCount (shift (path a t) Q) j = 0",
+        "coverage": "new",
+        "node": "free"
+      },
+      {
+        "id": "translate-apart",
+        "name": "Join733.translate_apart",
+        "signature": "(P Q : Finset Point) :\n    ∃ v : Point, separate P (shift v Q)",
+        "coverage": "new",
+        "node": "translate-apart",
+        "requires": [
+          "finite-forbidden",
+          "free",
+          "path-inj",
+          "path-neg",
+          "separating",
+          "shift-count",
+          "unshift-count"
+        ]
+      },
+      {
+        "id": "union-count",
+        "name": "Join733.union_count",
+        "signature": "{P Q : Finset Point} (h : Disjoint P Q) (l : Line) :\n    lineCount (P ∪ Q) l = lineCount P l + lineCount Q l",
+        "coverage": "bridge",
+        "node": "union-count",
+        "references": [
+          "Finset.card_union_of_disjoint"
+        ]
+      },
+      {
+        "id": "combine",
+        "name": "Join733.combine",
+        "signature": "{P Q : Finset Point} {A B : Multiset ℕ}\n    (h : separate P Q) (ha : Realizes P A) (hb : Realizes Q B) :\n    Realizes (P ∪ Q) (A+B)",
+        "coverage": "new",
+        "node": "combine",
+        "requires": [
+          "union-count"
+        ]
+      },
+      {
+        "id": "core-realized",
+        "name": "Join733.core_realized",
+        "signature": "{n : ℕ} {X : List ℕ} (hx : X ∈ allLinesSequences n) :\n    ∃ P : Finset Point, P.card = n ∧ Realizes P (core X)",
+        "coverage": "new",
+        "node": "core-realized"
+      },
+      {
+        "id": "adjoin",
+        "name": "Join733.adjoin",
+        "signature": "{n m : ℕ} {X Y : List ℕ}\n    (hx : X ∈ allLinesSequences n) (hy : Y ∈ allLinesSequences m) :\n    ∃ Z, augmented n m X Y Z",
+        "coverage": "new",
+        "node": "adjoin",
+        "requires": [
+          "all-rich-lines",
+          "combine",
+          "core-realized",
+          "move",
+          "recover",
+          "translate-apart"
+        ]
+      },
+      {
+        "id": "unique",
+        "name": "Join733.unique",
+        "signature": "{n m : ℕ} {X Y Z Z' : List ℕ}\n    (hz : augmented n m X Y Z) (hz' : augmented n m X Y Z') : Z = Z'",
+        "coverage": "new",
+        "node": "unique",
+        "requires": [
+          "core-inj"
+        ]
+      },
+      {
+        "id": "cancel",
+        "name": "Join733.cancel",
+        "signature": "{n m : ℕ} {X X' Y Z : List ℕ}\n    (hx : X ∈ allLinesSequences n) (hx' : X' ∈ allLinesSequences n)\n    (hz : augmented n m X Y Z) (hz' : augmented n m X' Y Z) : X = X'",
+        "coverage": "new",
+        "node": "cancel",
+        "requires": [
+          "core-inj"
+        ]
+      },
+      {
+        "id": "weigh",
+        "name": "Join733.weigh",
+        "signature": "(n m : ℕ) :\n    weight (n+m) = weight n + weight m + 2*(n*m)",
+        "coverage": "new",
+        "node": "weigh"
+      },
+      {
+        "id": "twos",
+        "name": "Join733.twos",
+        "signature": "{n : ℕ} {X : List ℕ} (hx : X ∈ allLinesSequences n) :\n    total (core X) + (X : Multiset ℕ).count 2 * 2 = weight n",
+        "coverage": "new",
+        "node": "twos",
+        "requires": [
+          "pair-total",
+          "split-core"
+        ]
+      },
+      {
+        "id": "ordinary-count",
+        "name": "Join733.ordinary_count",
+        "signature": "{n m : ℕ} {X Y Z : List ℕ}\n    (hx : X ∈ allLinesSequences n) (hy : Y ∈ allLinesSequences m) (hz : augmented n m X Y Z) :\n    (Z : Multiset ℕ).count 2 = (X : Multiset ℕ).count 2 + (Y : Multiset ℕ).count 2 + n*m",
+        "coverage": "new",
+        "node": "ordinary-count",
+        "requires": [
+          "twos",
+          "weigh"
+        ]
+      },
+      {
+        "id": "complete",
+        "name": "Join733.complete",
+        "signature": "{n m : ℕ} {X Y Z : List ℕ}\n    (hx : X ∈ allLinesSequences n) (hy : Y ∈ allLinesSequences m) (hz : augmented n m X Y Z) :\n    (Z : Multiset ℕ) = (X : Multiset ℕ) + (Y : Multiset ℕ) + Multiset.replicate (n*m) 2",
+        "coverage": "new",
+        "node": "complete",
+        "requires": [
+          "ordinary-count",
+          "split-core"
+        ]
+      },
+      {
+        "id": "core-sum",
+        "name": "Join733.core_sum",
+        "signature": "{n : ℕ} {X : List ℕ} (hx : X ∈ allLinesSequences n)\n    {t : ℕ} (ht : 2 ≤ t) :\n    mass X t = ((core X).map (·-t)).sum",
+        "coverage": "new",
+        "node": "core-sum",
+        "requires": [
+          "split-core"
+        ]
+      },
+      {
+        "id": "mass-add",
+        "name": "Join733.mass_add",
+        "signature": "{n m : ℕ} {X Y Z : List ℕ}\n    (hx : X ∈ allLinesSequences n) (hy : Y ∈ allLinesSequences m) (hz : augmented n m X Y Z)\n    {t : ℕ} (ht : 2 ≤ t) : mass Z t = mass X t + mass Y t",
+        "coverage": "new",
+        "node": "mass-add",
+        "requires": [
+          "core-sum"
+        ]
+      },
+      {
+        "id": "large-profile",
+        "name": "Join733.large_profile",
+        "signature": "{r k t : ℕ} (hr : r ≤ k^2) (ht : 2 ≤ t) :\n    ∃ Y ∈ allLinesSequences r, 4*r ≤ mass Y t + t*(6*k)",
+        "coverage": "new",
+        "node": "large-profile",
+        "requires": [
+          "all-rich-lines",
+          "grid-mass",
+          "place"
+        ]
+      },
+      {
+        "id": "inject-grid",
+        "name": "Join733.inject_grid",
+        "signature": "{n r k t b e : ℕ} {S : Set (List ℕ)}\n    (hs : S ⊆ allLinesSequences n) (hmin : ∀ X ∈ S, b ≤ mass X t)\n    (hr : r ≤ k^2) (ht : 2 ≤ t) (he : e ≤ t^2)\n    (hb : 2*(n+r) + t*(6*k) < b + 4*r) :\n    S.ncard ≤ (missed (n+r) e).ncard",
+        "coverage": "new",
+        "node": "inject-grid",
+        "requires": [
+          "adjoin",
+          "cancel",
+          "finite-both",
+          "large-profile",
+          "mass-add",
+          "mass-upper"
+        ]
+      },
+      {
+        "id": "boost",
+        "name": "Join733.boost",
+        "signature": "{n r k t b e : ℕ} (hr : r ≤ k^2) (ht : 2 ≤ t) (he : e ≤ t^2)\n    (hb : 2*(n+r) + t*(6*k) < b + 4*r) :\n    (saturated n t b).ncard ≤ (missed (n+r) e).ncard",
+        "coverage": "new",
+        "node": "boost",
+        "requires": [
+          "inject-grid",
+          "subset-lists"
+        ]
+      },
+      {
+        "id": "transfer",
+        "name": "Join733.transfer",
+        "signature": "{n r t e : ℕ} (ht : 2 ≤ t) (he : e ≤ t^2)\n    (hr : t*(6*(r.sqrt+1)) < r) :\n    (saturated n t (2*n-r)).ncard ≤ (missed (n+r) e).ncard",
+        "coverage": "new",
+        "node": "transfer",
+        "requires": [
+          "boost"
+        ]
+      },
+      {
+        "id": "every-list",
+        "name": "Join733.every_list",
+        "signature": "{n r t e : ℕ} (ht : 2 ≤ t) (he : e ≤ t^2)\n    (hr : 2*(n+r)+t*(6*(r.sqrt+1)) < 4*r) :\n    f n ≤ (missed (n+r) e).ncard",
+        "coverage": "new",
+        "node": "every-list",
+        "requires": [
+          "inject-grid"
+        ]
+      },
+      {
+        "id": "quarter",
+        "name": "Join733.quarter",
+        "signature": "{N t e : ℕ} (ht : 2 ≤ t) (he : e ≤ t^2)\n    (hs : t*(6*(N.sqrt+1)) < N) : f (N/4) ≤ (missed N e).ncard",
+        "coverage": "new",
+        "node": "quarter",
+        "requires": [
+          "every-list"
+        ]
+      },
+      {
+        "id": "quarter-eventually",
+        "name": "Join733.quarter_eventually",
+        "signature": "{c : ℝ} (hc : c < 1/36) :\n    ∀ᶠ N : ℕ in atTop, ∀ e : ℕ, (e : ℝ) ≤ c*N → f (N/4) ≤ (missed N e).ncard",
+        "coverage": "new",
+        "node": "quarter-eventually",
+        "requires": [
+          "quarter",
+          "threshold-bounds",
+          "threshold-scale"
+        ]
+      },
+      {
+        "id": "div-scale",
+        "name": "Join733.div_scale",
+        "signature": "(d : ℕ) (hd : 0 < d) :\n    Tendsto (fun n : ℕ => ((n/d : ℕ) : ℝ) / n) atTop (𝓝 (1/(d:ℝ)))",
+        "coverage": "new",
+        "node": "div-scale"
+      },
+      {
+        "id": "g-scale",
+        "name": "Join733.g_scale",
+        "signature": "{s : ℕ → ℕ} {q : ℝ} (hs : Tendsto s atTop atTop)\n    (hq : Tendsto (fun n : ℕ => (s n : ℝ)/n) atTop (𝓝 q)) :\n    Tendsto (fun n : ℕ => Real.log (g (s n)) / Real.sqrt n)\n      atTop (𝓝 (2*Real.pi/Real.sqrt 3 * Real.sqrt q))",
+        "coverage": "new",
+        "node": "g-scale",
+        "requires": [
+          "value"
+        ]
+      },
+      {
+        "id": "quarter-rate",
+        "name": "Join733.quarter_rate",
+        "signature": ":\n    Tendsto (fun n : ℕ => Real.log (g (n/4)) / Real.sqrt n)\n      atTop (𝓝 (Real.pi/Real.sqrt 3))",
+        "coverage": "new",
+        "node": "quarter-rate",
+        "requires": [
+          "div-scale",
+          "g-scale"
+        ]
+      },
+      {
+        "id": "abundant",
+        "name": "Join733.abundant",
+        "signature": "{a c : ℝ} (ha : a < Real.pi / Real.sqrt 3) (hc : c < 1/36) :\n    ∀ᶠ N : ℕ in atTop, ∀ e : ℕ, (e : ℝ) ≤ c*N →\n      Real.exp (a * Real.sqrt N) < ((missed N e).ncard : ℝ)",
+        "coverage": "new",
+        "node": "abundant",
+        "requires": [
+          "quarter-eventually",
+          "quarter-rate",
+          "sandwich"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "shift",
+        "declarations": [
+          "shift-mem",
+          "undo",
+          "inverse",
+          "shift-inj"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "counts",
+        "declarations": [
+          "shift-count",
+          "unshift-count",
+          "move"
+        ],
+        "estimated_lines": 35
+      },
+      {
+        "id": "avoid",
+        "declarations": [
+          "path-inj",
+          "path-neg",
+          "fiber-small",
+          "finite-forbidden"
+        ],
+        "estimated_lines": 37
+      },
+      {
+        "id": "apart",
+        "declarations": [
+          "free",
+          "translate-apart"
+        ],
+        "estimated_lines": 32
+      },
+      {
+        "id": "combine",
+        "declarations": [
+          "union-count",
+          "combine"
+        ],
+        "estimated_lines": 40
+      },
+      {
+        "id": "sum",
+        "declarations": [
+          "core-realized",
+          "adjoin"
+        ],
+        "estimated_lines": 23
+      },
+      {
+        "id": "recover",
+        "declarations": [
+          "unique",
+          "cancel"
+        ],
+        "estimated_lines": 9
+      },
+      {
+        "id": "pairs",
+        "declarations": [
+          "weigh",
+          "twos"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "ordinary",
+        "declarations": [
+          "ordinary-count",
+          "complete"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "mass",
+        "declarations": [
+          "core-sum",
+          "mass-add"
+        ],
+        "estimated_lines": 12
+      },
+      {
+        "id": "grid",
+        "declarations": [
+          "large-profile",
+          "inject-grid"
+        ],
+        "estimated_lines": 33
+      },
+      {
+        "id": "high",
+        "declarations": [
+          "boost",
+          "transfer"
+        ],
+        "estimated_lines": 13
+      },
+      {
+        "id": "all",
+        "declarations": [
+          "every-list",
+          "quarter"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "uniform",
+        "declarations": [
+          "quarter-eventually"
+        ],
+        "estimated_lines": 38
+      },
+      {
+        "id": "scale",
+        "declarations": [
+          "div-scale",
+          "g-scale"
+        ],
+        "estimated_lines": 32
+      },
+      {
+        "id": "rate",
+        "declarations": [
+          "quarter-rate",
+          "abundant"
+        ],
+        "estimated_lines": 28
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "shift-count": {
+          "spec": "JoinTarget.shift",
+          "scope": "exact"
+        },
+        "translate-apart": {
+          "spec": "JoinTarget.apart",
+          "scope": "exact"
+        },
+        "adjoin": {
+          "spec": "JoinTarget.add",
+          "scope": "exact"
+        },
+        "unique": {
+          "spec": "JoinTarget.unique",
+          "scope": "exact"
+        },
+        "cancel": {
+          "spec": "JoinTarget.cancel",
+          "scope": "exact"
+        },
+        "ordinary-count": {
+          "spec": "JoinTarget.pairs",
+          "scope": "exact"
+        },
+        "complete": {
+          "spec": "JoinTarget.complete",
+          "scope": "exact"
+        },
+        "mass-add": {
+          "spec": "JoinTarget.mass",
+          "scope": "exact"
+        },
+        "inject-grid": {
+          "spec": "JoinTarget.grid",
+          "scope": "exact"
+        },
+        "transfer": {
+          "spec": "JoinTarget.transfer",
+          "scope": "exact"
+        },
+        "every-list": {
+          "spec": "JoinTarget.unrestricted",
+          "scope": "exact"
+        },
+        "quarter": {
+          "spec": "JoinTarget.finite",
+          "scope": "exact"
+        },
+        "quarter-eventually": {
+          "spec": "JoinTarget.uniform",
+          "scope": "exact"
+        },
+        "div-scale": {
+          "spec": "JoinTarget.floorScale",
+          "scope": "exact"
+        },
+        "g-scale": {
+          "spec": "JoinTarget.scale",
+          "scope": "exact"
+        },
+        "quarter-rate": {
+          "spec": "JoinTarget.quarterRate",
+          "scope": "exact"
+        },
+        "abundant": {
+          "spec": "JoinTarget.abundant",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

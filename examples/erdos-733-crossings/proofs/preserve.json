@@ -1,0 +1,3 @@
+{
+  "preserve": "by\n  intro x R hR\n  by_cases hl : l ∈ R\n  · have hh (j : Line) (hj : j ∈ R.erase l) : 2 ≤ lineCount P j ∧ x ∈ j.val := by\n      obtain ⟨hn, hm⟩ := Finset.mem_erase.mp hj\n      exact ⟨le_trans (by decide : 2 ≤ 3) (hQ j hn (hR j hm).1), (hR j hm).2⟩\n    have h : (R.erase l).card ≤ 1 := Finset.card_le_one.mpr fun i hi j hj =>\n      hu x (hR l hl).2 i j (hh i hi).1 (hh j hj).1 (hh i hi).2 (hh j hj).2\n    rw [Finset.card_erase_of_mem hl] at h\n    omega\n  · exact hp x R fun j hj =>\n      ⟨hQ j (by rintro rfl; contradiction) (hR j hj).1, (hR j hj).2⟩"
+}

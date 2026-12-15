@@ -1,0 +1,4 @@
+{
+  "seed-fraction": "by\n  apply ((use_div_scale d (by omega)).const_sub 1).congr'\n  filter_upwards [eventually_gt_atTop 0] with n hn\n  rw [seed,Nat.cast_sub (Nat.div_le_self _ _),sub_div,div_self (by positivity)]",
+  "seed-large": "by\n  apply tendsto_atTop.2\n  intro b\n  filter_upwards [eventually_ge_atTop (2*b)] with n hn\n  have h : n/d ≤ n/2 := Nat.div_le_div_left hd (by decide)\n  unfold seed\n  omega"
+}

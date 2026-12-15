@@ -1,0 +1,4 @@
+{
+  "pair-count": "by\n  have hf (A : PairGraph n) : A ∈ pairLayer n m ↔ A.card = m := by\n    simp [pairLayer,Finset.subset_univ]\n  apply Finset.card_bij (fun A _ ↦ decode A)\n  · intro A h\n    obtain ⟨hA,hP⟩ := Finset.mem_filter.mp h\n    rw [rank_two] at hP\n    exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr\n      ⟨Finset.mem_univ _,(decode_size A).trans ((hf A).mp hA)⟩,hP⟩\n  · intro A _ B _ he\n    exact (decode_bijective n).1 he\n  · intro G hG\n    obtain ⟨A,rfl⟩ := (decode_bijective n).2 G\n    obtain ⟨ha,hp⟩ := Finset.mem_filter.mp hG\n    refine ⟨A,Finset.mem_filter.mpr ⟨(hf A).mpr ?_,?_⟩,rfl⟩\n    · exact (decode_size A).symm.trans (Finset.mem_filter.mp ha).2\n    · rw [rank_two]\n      exact hp",
+  "pair-probability": "by\n  have hcard : (pairLayer n m).card = (graphs n m).card := by\n    simpa only [Finset.filter_true] using pair_count n m (fun _ ↦ True)\n  rw [pairProb, uniform, hcard, pair_count n m P]"
+}

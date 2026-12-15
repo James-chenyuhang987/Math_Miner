@@ -1,0 +1,5 @@
+{
+  "floor-upper": "by\n  obtain ⟨δ,hδ,h⟩ := uniform_upper ha\n  refine ⟨δ/2,by positivity,?_⟩\n  filter_upwards [h,eventually_gt_atTop 0] with n hn ht\n  exact hn _ ((Nat.floor_le (by positivity)).trans_lt\n    (mul_lt_mul_of_pos_right (by linarith) (by positivity : (0:ℝ) < n)))",
+  "proportion": "by\n  have h1 : 1 ≤ (countLists n e : ℝ) := by exact_mod_cast (compare_counts n e).2.1\n  have h2 : (countLists n e : ℝ) ≤ f n := by exact_mod_cast (compare_counts n e).2.2.2\n  have h3 : 0 < (f n : ℝ) := by linarith\n  have h4 : 0 < (countLists n e : ℝ) := by linarith\n  have hs : 0 < Real.sqrt (n:ℝ) := by positivity\n  change b ≤ Real.log (f n) / Real.sqrt n at hb\n  rw [div_lt_iff₀ hs] at ha\n  rw [le_div_iff₀ hs] at hb\n  rw [← Real.log_lt_iff_lt_exp (div_pos h4 h3), Real.log_div h4.ne' h3.ne']\n  linarith",
+  "concentration": "by\n  obtain ⟨a,ha,hab⟩ := exists_between hb\n  obtain ⟨δ,hδ,h⟩ := floor_upper ha\n  refine ⟨δ,b-a,hδ,sub_pos.mpr hab,?_⟩\n  filter_upwards [h,eventually_gt_atTop 0] with n hn ht\n  exact proportion ht hn"
+}

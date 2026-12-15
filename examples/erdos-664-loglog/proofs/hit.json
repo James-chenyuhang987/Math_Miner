@@ -1,0 +1,3 @@
+{
+  "hit-small": "by\n  have hq' := (Log664.order_large hk hq).2.2\n  have rp : 0 < rate q k := by unfold rate; positivity\n  have h := estimate (U:=univ) (S:=tags s C) (I:=lightLines k C)\n    rp.le (fun _ _ => subset_univ _) (fun _ hi => tag_size s C hi)\n    (fun _ _ _ _ e => tag_pair s C e) (fun _ hi => tag_neighbors s C hi)\n    (rate_size hk he hq) (rate_degree hk he hq)\n  refine (Nat.cast_le.mpr (card_le_card (bad_sub (k:=k) s C))).trans (h.trans ?_)\n  apply mul_le_mul_of_nonneg_right _ (by positivity)\n  apply Real.exp_le_exp.mpr\n  have a : (q:ℝ)^2 ≤ 2 * ((lightLines k C).card:ℝ) := by exact_mod_cast light_many hk C hc\n  unfold penalty rate\n  field_simp\n  linarith"
+}

@@ -1,0 +1,1247 @@
+{
+  "version": 1,
+  "title": "Erdős #733 · 全直线计数的构造下界与双边估计",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://www.renyi.hu/~p_erdos/1981-16.pdf#page=12"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://trotter.math.gatech.edu/papers/38.pdf#page=10"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "将点集 P 中所有至少含三个点的直线上的点数记为多重集 M。",
+      "argument": "给定 M，当每项至少为 3、总和不超过 n 时，构造 P 使 M 恰为所需的多重集。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "all-rich-lines",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "所有 k 富点直线构成有限集且满足上述两段界，k≥2。",
+      "argument": "复用 erdos-733 中的 Miner733.all_rich_lines。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "erdos-733",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "存在 C>0，对所有自然数 n，线相容列表集合有限且总数 ≤ exp(C√n)。",
+      "argument": "复用 erdos-733 中的 Miner733.erdos_733。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "row-line",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "高度 t 的水平线是一维仿射子空间，每个点的第二坐标都是 t，且直线上有无穷多点。",
+      "argument": "用 (0,t) 与 (1,t) 确定该直线，代入仿射线参数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "fresh-line",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "有限点集之外存在整条不经过旧点的无限直线。",
+      "argument": "选择未出现在旧点纵坐标集中的高度。",
+      "proof_dependencies": [
+        "row-line"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "meet-finite",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "两条不同直线的交集至多一个点。",
+      "argument": "两个不同公共点会唯一确定两条直线，导致两线相等。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "avoid",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "任意给定无限直线上，总能选到一个新点，避开其他所有已由旧点确定的直线。",
+      "argument": "只有有限条旧直线要避开，每条至多排除一个点。",
+      "proof_dependencies": [
+        "all-rich-lines",
+        "meet-finite"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "count-insert",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "插入新点时，每条经过它的直线恰多一个点。",
+      "argument": "对点集的过滤和插入运算交换次序。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "grow",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "在指定直线上增添 k 个点，其他直线达到 3 点的情况及已达到 3 点的重数均不变。",
+      "argument": "重复避开旧点对确定的其他直线。每次只有原来至多含一个点的其他直线可能受影响。",
+      "proof_dependencies": [
+        "avoid",
+        "count-insert"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "extend",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "添加一个大小为 k 的组，仅在 k≥3 时向多重集插入一个 k。",
+      "argument": "选新高度，保持旧的富点直线集，必要时添一条新直线。",
+      "proof_dependencies": [
+        "fresh-line",
+        "grow"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "empty-profile",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "任意 n 都有不含三点共线的 n 点集。",
+      "argument": "从空集开始，每次单独加入一个点。",
+      "proof_dependencies": [
+        "extend"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "realize",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "任意各项至少 3、总和不超过 n 的多重集均可实现。",
+      "argument": "对多重集归纳。先为其余组和填充点留出 n−k 个位置，再加入大小为 k 的一组。",
+      "proof_dependencies": [
+        "empty-profile",
+        "extend"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "subset-all",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "全直线列表一定是可选线列表。",
+      "argument": "直接使用同一个见证集。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "finite-both",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "statement": "两种列表集合都有限，且 f(n)≤d(n)。",
+      "argument": "从旧上界导出有限性，再用子集关系。",
+      "proof_dependencies": [
+        "erdos-733",
+        "subset-all"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "recover",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "statement": "将完整列表中过滤出至少 3 的项，恰好恢复多重集。",
+      "argument": "先将排序列表转回多重集，再交换映射和过滤。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "full-profile",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "对给定的多重集，有一个恰好恢复它的全直线列表。",
+      "argument": "选定全部含至少两个点的直线，使用上述几何构造。",
+      "proof_dependencies": [
+        "all-rich-lines",
+        "realize",
+        "recover"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "count-codes",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "可由辅助标签和预算内多重集恢复的对象数至多是标签数乘 f(n)。",
+      "argument": "为每个对象选择一个恢复其多重集的全直线列表，连同标签给出单射。",
+      "proof_dependencies": [
+        "finite-both",
+        "full-profile"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "two-codes",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "若两种单射编码的费用和至多为 2n，则对象数至多为 2f(n)。",
+      "argument": "选择任一费用不超过 n 的编码，用一个二值标签记选择。",
+      "proof_dependencies": [
+        "count-codes"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rectangle",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "若 r(s+6)≤2n，则 C(s+r,r)≤2f(n)。",
+      "argument": "取从 0,…,s 中选 r 个元素的多重集。分别将 i 编为 i+3 与 s−i+3，两种费用之和恒定。",
+      "proof_dependencies": [
+        "two-codes"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "square",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "若 r(r+6)≤2n，则中心二项式系数 C(2r,r)≤2f(n)。",
+      "argument": "令 s=r。",
+      "proof_dependencies": [
+        "rectangle"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "four-pow",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          37,
+          37
+        ]
+      },
+      "statement": "在上式条件下，r≥4 时有 4^r<2rf(n)。",
+      "argument": "应用中心二项式系数的下界。",
+      "proof_dependencies": [
+        "square"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "split-parts",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          38,
+          38
+        ]
+      },
+      "statement": "将 n 的任一整数分拆按部件大小分为至少 3、恰为 2、恰为 1 的三部分。",
+      "argument": "逐个核对部件的重数，再取总和。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "partition-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          39,
+          39
+        ]
+      },
+      "statement": "分拆数 p(n)≤(⌊n/2⌋+1)f(n)。",
+      "argument": "删除 1 与 2 后的多重集能由全直线列表恢复。另记 2 的个数，由总和 n 恢复 1 的个数。",
+      "proof_dependencies": [
+        "count-codes",
+        "split-parts"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "one-le",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "对每个 n，f(n)≥1。",
+      "argument": "实现空的多重集。",
+      "proof_dependencies": [
+        "finite-both",
+        "full-profile"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "radius",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "对 n≥25 存在 r≥4 满足 r(r+6)≤2n、2r≤n 且 r+4>√(2n)。",
+      "argument": "取 r=⌊√(2n)⌋−3，展开 (r+3)²。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "log-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "对 n≥25，log f(n)>√2 log(4) √n − 4 log(4) − log n。",
+      "argument": "先比较 4^r 与 n f(n)，再取对数。",
+      "proof_dependencies": [
+        "four-pow",
+        "one-le",
+        "radius"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "log-error",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "误差项 (4 log(4)+log n)/√n 趋于 0。",
+      "argument": "对数比任何正幂增长都慢。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rate-lower",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          47,
+          47
+        ]
+      },
+      "statement": "对 c<√2 log(4)，充分大的 n 满足 a(n)>c。",
+      "argument": "用 c 与下界常数之间的正差控制误差。",
+      "proof_dependencies": [
+        "log-bound",
+        "log-error"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "exp-lower",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          48,
+          48
+        ]
+      },
+      "statement": "对 c<√2 log(4)，充分大的 n 满足 exp(c√n)<f(n)。",
+      "argument": "消去正分母并取指数。",
+      "proof_dependencies": [
+        "one-le",
+        "rate-lower"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "two-sided",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "两种列表计数有共同的严格双边指数估计。",
+      "argument": "上界常数增加 1 以得到严格不等式，下界通过 f(n)≤d(n) 传递。",
+      "proof_dependencies": [
+        "erdos-733",
+        "exp-lower",
+        "finite-both"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "original-estimate",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          50,
+          50
+        ]
+      },
+      "statement": "Erdős 原文公式 (2) 中全直线计数的严格双边估计成立。",
+      "argument": "取 c=√2 log(4)/2。",
+      "proof_dependencies": [
+        "two-sided"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "envelope",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "statement": "a(n) 的下极限至少为 √2 log(4)，上极限有限。",
+      "argument": "由上界保证双侧有界，再逐个使用小于下界常数的 c。没有断言上下极限相等。",
+      "proof_dependencies": [
+        "erdos-733",
+        "finite-both",
+        "one-le",
+        "rate-lower"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "finite-both",
+    "full-profile",
+    "rectangle",
+    "square",
+    "partition-bound",
+    "one-le",
+    "log-bound",
+    "exp-lower",
+    "two-sided",
+    "original-estimate",
+    "envelope"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "modules": [
+      "Miner733.Drawings",
+      "Miner733.Profiles",
+      "Miner733.Estimates"
+    ],
+    "module_license": "LICENSE.upstream",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Filter Set EuclideanGeometry Erdos733 Erdos211 Miner733 Lower733\nopen scoped Topology Classical",
+    "verified_modules": {
+      "PriorUpper": {
+        "case": "erdos-733",
+        "declarations": [
+          "all-rich-lines",
+          "erdos-733"
+        ],
+        "solution_sha256": "c90d622092f4faece8936a341ee6c175e32f128ad363c7177bb54f96d187b414",
+        "sha256": "9004d39befaa886ace5363da6256b37b5eb5099ff3eb6fc7f5becaa3c1cde5ba"
+      }
+    },
+    "shared_modules": {
+      "Miner733.Drawings": "erdos-733",
+      "Miner733.Profiles": "erdos-733",
+      "Miner733.Estimates": "erdos-733"
+    },
+    "declarations": [
+      {
+        "id": "all-rich-lines",
+        "name": "Lower733.use_all_rich_lines",
+        "signature": "(P : Finset Point) (k : ℕ) (hk : 2 ≤ k) :\n    let R := {l : Line | k ≤ lineCount P l}\n    R.Finite ∧ (k ^ 2 ≤ P.card → k ^ 3 * R.ncard ≤ 2304 * P.card ^ 2) ∧\n      (P.card ≤ k ^ 2 → k * R.ncard ≤ 2304 * P.card)",
+        "coverage": "reuse",
+        "reuse_from": "Miner733.all_rich_lines",
+        "term": "Miner733.all_rich_lines P k hk",
+        "references": [
+          "erdos-733/all-rich-lines"
+        ],
+        "node": "all-rich-lines"
+      },
+      {
+        "id": "erdos-733",
+        "name": "Lower733.use_erdos_733",
+        "signature": ":\n    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ,\n      (compatibleSequences n).Finite ∧\n        ((compatibleSequences n).ncard : ℝ) ≤ Real.exp (C * Real.sqrt n)",
+        "coverage": "reuse",
+        "reuse_from": "Miner733.erdos_733",
+        "term": "Miner733.erdos_733",
+        "references": [
+          "erdos-733/erdos-733"
+        ],
+        "node": "erdos-733"
+      },
+      {
+        "id": "row-line",
+        "name": "Lower733.row_line",
+        "signature": "(t : ℝ) : IsLine (row t)",
+        "coverage": "bridge",
+        "node": "row-line",
+        "references": [
+          "mem_affineSpan_pair_iff_exists_lineMap_eq"
+        ]
+      },
+      {
+        "id": "row-height",
+        "name": "Lower733.row_height",
+        "signature": "{t : ℝ} {p : Point} (hp : p ∈ row t) :\n    p 1 = t",
+        "coverage": "bridge",
+        "node": "row-line",
+        "references": [
+          "mem_affineSpan_pair_iff_exists_lineMap_eq"
+        ]
+      },
+      {
+        "id": "row-infinite",
+        "name": "Lower733.row_infinite",
+        "signature": "(t : ℝ) : (row t : Set Point).Infinite",
+        "coverage": "bridge",
+        "node": "row-line",
+        "references": [
+          "mem_affineSpan_pair_iff_exists_lineMap_eq"
+        ]
+      },
+      {
+        "id": "fresh-line",
+        "name": "Lower733.fresh_line",
+        "signature": "(P : Finset Point) :\n    ∃ l : Line, (l.val : Set Point).Infinite ∧ lineCount P l = 0",
+        "coverage": "new",
+        "node": "fresh-line",
+        "requires": [
+          "row-height",
+          "row-infinite",
+          "row-line"
+        ]
+      },
+      {
+        "id": "meet-finite",
+        "name": "Lower733.meet_finite",
+        "signature": "{l j : Line} (h : j ≠ l) :\n    ((l.val : Set Point) ∩ (j.val : Set Point)).Finite",
+        "coverage": "bridge",
+        "node": "meet-finite",
+        "references": [
+          "Erdos211.line_pair_eq"
+        ]
+      },
+      {
+        "id": "avoid",
+        "name": "Lower733.avoid",
+        "signature": "(P : Finset Point) (l : Line) (hl : (l.val : Set Point).Infinite) :\n    ∃ x : Point, x ∈ l.val ∧ x ∉ P ∧ ∀ j : Line, j ≠ l → 2 ≤ lineCount P j → x ∉ j.val",
+        "coverage": "new",
+        "node": "avoid",
+        "requires": [
+          "all-rich-lines",
+          "meet-finite"
+        ]
+      },
+      {
+        "id": "count-insert",
+        "name": "Lower733.count_insert",
+        "signature": "{P : Finset Point} {x : Point} (hx : x ∉ P) (l : Line) :\n    lineCount (insert x P) l = lineCount P l + if x ∈ l.val then 1 else 0",
+        "coverage": "bridge",
+        "node": "count-insert",
+        "references": [
+          "Finset.filter_insert"
+        ]
+      },
+      {
+        "id": "grow",
+        "name": "Lower733.grow",
+        "signature": "(P : Finset Point) (l : Line) (hl : (l.val : Set Point).Infinite)\n    (k : ℕ) :\n    ∃ Q : Finset Point, Q.card = P.card + k ∧ lineCount Q l = lineCount P l + k ∧\n      ∀ j : Line, j ≠ l → (3 ≤ lineCount Q j ↔ 3 ≤ lineCount P j) ∧\n        (3 ≤ lineCount P j → lineCount Q j = lineCount P j)",
+        "coverage": "new",
+        "node": "grow",
+        "requires": [
+          "avoid",
+          "count-insert"
+        ]
+      },
+      {
+        "id": "extend",
+        "name": "Lower733.extend",
+        "signature": "{P : Finset Point} {M : Multiset ℕ} (hp : Realizes P M) (k : ℕ) :\n    ∃ Q : Finset Point, Q.card = P.card + k ∧\n      Realizes Q (if 3 ≤ k then k ::ₘ M else M)",
+        "coverage": "new",
+        "node": "extend",
+        "requires": [
+          "fresh-line",
+          "grow"
+        ]
+      },
+      {
+        "id": "empty-profile",
+        "name": "Lower733.empty_profile",
+        "signature": "(n : ℕ) :\n    ∃ P : Finset Point, P.card = n ∧ Realizes P 0",
+        "coverage": "new",
+        "node": "empty-profile",
+        "requires": [
+          "extend"
+        ]
+      },
+      {
+        "id": "realize",
+        "name": "Lower733.realize",
+        "signature": "(M : Multiset ℕ) (n : ℕ) (hM : ∀ k ∈ M, 3 ≤ k) (hs : M.sum ≤ n) :\n    ∃ P : Finset Point, P.card = n ∧ Realizes P M",
+        "coverage": "new",
+        "node": "realize",
+        "requires": [
+          "empty-profile",
+          "extend"
+        ]
+      },
+      {
+        "id": "subset-all",
+        "name": "Lower733.subset_all",
+        "signature": "(n : ℕ) : allLinesSequences n ⊆ compatibleSequences n",
+        "coverage": "new",
+        "node": "subset-all"
+      },
+      {
+        "id": "finite-both",
+        "name": "Lower733.finite_both",
+        "signature": "(n : ℕ) :\n    (allLinesSequences n).Finite ∧ (compatibleSequences n).Finite ∧\n      (allLinesSequences n).ncard ≤ (compatibleSequences n).ncard",
+        "coverage": "new",
+        "node": "finite-both",
+        "requires": [
+          "erdos-733",
+          "subset-all"
+        ]
+      },
+      {
+        "id": "recover",
+        "name": "Lower733.recover",
+        "signature": "{P : Finset Point} {M : Multiset ℕ} (h : Realizes P M)\n    {L : Finset Line} (hL : ∀ l : Line, l ∈ L ↔ 2 ≤ lineCount P l) :\n    Multiset.filter (3 ≤ ·) (lineSizeSequence P L : Multiset ℕ) = M",
+        "coverage": "new",
+        "node": "recover"
+      },
+      {
+        "id": "full-profile",
+        "name": "Lower733.full_profile",
+        "signature": "{M : Multiset ℕ} {n : ℕ} (hM : ∀ k ∈ M, 3 ≤ k) (hs : M.sum ≤ n) :\n    ∃ X ∈ allLinesSequences n, Multiset.filter (3 ≤ ·) (X : Multiset ℕ) = M",
+        "coverage": "new",
+        "node": "full-profile",
+        "requires": [
+          "all-rich-lines",
+          "realize",
+          "recover"
+        ]
+      },
+      {
+        "id": "count-codes",
+        "name": "Lower733.count_codes",
+        "signature": "{A B : Type} [Fintype A] [Fintype B] {n : ℕ}\n    (key : A → B) (code : A → Multiset ℕ)\n    (lo : ∀ a k, k ∈ code a → 3 ≤ k) (hi : ∀ a, (code a).sum ≤ n)\n    (dec : ∀ a b, key a = key b → code a = code b → a = b) :\n    Fintype.card A ≤ Fintype.card B * (allLinesSequences n).ncard",
+        "coverage": "new",
+        "node": "count-codes",
+        "requires": [
+          "finite-both",
+          "full-profile"
+        ]
+      },
+      {
+        "id": "two-codes",
+        "name": "Lower733.two_codes",
+        "signature": "{A : Type} [Fintype A] {n : ℕ}\n    (u v : A → Multiset ℕ) (hu : Function.Injective u) (hv : Function.Injective v)\n    (lu : ∀ a k, k ∈ u a → 3 ≤ k) (lv : ∀ a k, k ∈ v a → 3 ≤ k)\n    (hs : ∀ a, (u a).sum + (v a).sum ≤ 2 * n) :\n    Fintype.card A ≤ 2 * (allLinesSequences n).ncard",
+        "coverage": "new",
+        "node": "two-codes",
+        "requires": [
+          "count-codes"
+        ]
+      },
+      {
+        "id": "rectangle",
+        "name": "Lower733.rectangle",
+        "signature": "(n r s : ℕ) (hs : r * (s + 6) ≤ 2 * n) :\n    (s + r).choose r ≤ 2 * (allLinesSequences n).ncard",
+        "coverage": "bridge",
+        "node": "rectangle",
+        "references": [
+          "Sym.card_sym_eq_choose"
+        ],
+        "requires": [
+          "two-codes"
+        ]
+      },
+      {
+        "id": "square",
+        "name": "Lower733.square",
+        "signature": "(n r : ℕ) (hs : r * (r + 6) ≤ 2 * n) :\n    r.centralBinom ≤ 2 * (allLinesSequences n).ncard",
+        "coverage": "new",
+        "node": "square",
+        "requires": [
+          "rectangle"
+        ]
+      },
+      {
+        "id": "four-pow",
+        "name": "Lower733.four_pow",
+        "signature": "(n r : ℕ) (hr : 4 ≤ r) (hs : r * (r + 6) ≤ 2 * n) :\n    4 ^ r < 2 * r * (allLinesSequences n).ncard",
+        "coverage": "bridge",
+        "node": "four-pow",
+        "references": [
+          "Nat.four_pow_lt_mul_centralBinom"
+        ],
+        "requires": [
+          "square"
+        ]
+      },
+      {
+        "id": "split-parts",
+        "name": "Lower733.split_parts",
+        "signature": "{n : ℕ} (p : n.Partition) :\n    p.parts.filter (3 ≤ ·) + Multiset.replicate (p.parts.count 2) 2 +\n      Multiset.replicate (p.parts.count 1) 1 = p.parts",
+        "coverage": "new",
+        "node": "split-parts"
+      },
+      {
+        "id": "sum-parts",
+        "name": "Lower733.sum_parts",
+        "signature": "{n : ℕ} (p : n.Partition) :\n    (p.parts.filter (3 ≤ ·)).sum + p.parts.count 2 * 2 + p.parts.count 1 = n",
+        "coverage": "new",
+        "node": "split-parts",
+        "requires": [
+          "split-parts"
+        ]
+      },
+      {
+        "id": "partition-bound",
+        "name": "Lower733.partition_bound",
+        "signature": "(n : ℕ) :\n    Fintype.card n.Partition ≤ (n / 2 + 1) * (allLinesSequences n).ncard",
+        "coverage": "new",
+        "node": "partition-bound",
+        "requires": [
+          "count-codes",
+          "split-parts",
+          "sum-parts"
+        ]
+      },
+      {
+        "id": "one-le",
+        "name": "Lower733.one_le",
+        "signature": "(n : ℕ) : 1 ≤ (allLinesSequences n).ncard",
+        "coverage": "new",
+        "node": "one-le",
+        "requires": [
+          "finite-both",
+          "full-profile"
+        ]
+      },
+      {
+        "id": "radius",
+        "name": "Lower733.radius",
+        "signature": "{n : ℕ} (hn : 25 ≤ n) :\n    ∃ r : ℕ, 4 ≤ r ∧ r * (r + 6) ≤ 2 * n ∧ 2 * r ≤ n ∧\n      Real.sqrt 2 * Real.sqrt n < r + 4",
+        "coverage": "new",
+        "node": "radius"
+      },
+      {
+        "id": "log-bound",
+        "name": "Lower733.log_bound",
+        "signature": "{n : ℕ} (hn : 25 ≤ n) :\n    Real.sqrt 2 * Real.log 4 * Real.sqrt n - (4 * Real.log 4 + Real.log n) <\n      Real.log (allLinesSequences n).ncard",
+        "coverage": "new",
+        "node": "log-bound",
+        "requires": [
+          "four-pow",
+          "one-le",
+          "radius"
+        ]
+      },
+      {
+        "id": "log-error",
+        "name": "Lower733.log_error",
+        "signature": ":\n    Tendsto (fun n : ℕ => (4 * Real.log 4 + Real.log n) / Real.sqrt n) atTop (𝓝 0)",
+        "coverage": "bridge",
+        "node": "log-error",
+        "references": [
+          "isLittleO_log_rpow_atTop"
+        ]
+      },
+      {
+        "id": "rate-lower",
+        "name": "Lower733.rate_lower",
+        "signature": "{c : ℝ} (hc : c < Real.sqrt 2 * Real.log 4) :\n    ∀ᶠ n in atTop, c < rate n",
+        "coverage": "new",
+        "node": "rate-lower",
+        "requires": [
+          "log-bound",
+          "log-error"
+        ]
+      },
+      {
+        "id": "exp-lower",
+        "name": "Lower733.exp_lower",
+        "signature": "{c : ℝ} (hc : c < Real.sqrt 2 * Real.log 4) :\n    ∀ᶠ n : ℕ in atTop, Real.exp (c * Real.sqrt n) < ((allLinesSequences n).ncard : ℝ)",
+        "coverage": "new",
+        "node": "exp-lower",
+        "requires": [
+          "one-le",
+          "rate-lower"
+        ]
+      },
+      {
+        "id": "two-sided",
+        "name": "Lower733.two_sided",
+        "signature": ":\n    ∃ C : ℝ, 0 < C ∧ ∀ c : ℝ, c < Real.sqrt 2 * Real.log 4 →\n      ∀ᶠ n : ℕ in atTop,\n        (allLinesSequences n).Finite ∧ (compatibleSequences n).Finite ∧\n        Real.exp (c * Real.sqrt n) < ((allLinesSequences n).ncard : ℝ) ∧\n        (allLinesSequences n).ncard ≤ (compatibleSequences n).ncard ∧\n        ((compatibleSequences n).ncard : ℝ) < Real.exp (C * Real.sqrt n)",
+        "coverage": "new",
+        "node": "two-sided",
+        "requires": [
+          "erdos-733",
+          "exp-lower",
+          "finite-both"
+        ]
+      },
+      {
+        "id": "original-estimate",
+        "name": "Lower733.original_estimate",
+        "signature": ":\n    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ᶠ n : ℕ in atTop, (allLinesSequences n).Finite ∧\n      Real.exp (c * Real.sqrt n) < ((allLinesSequences n).ncard : ℝ) ∧\n      ((allLinesSequences n).ncard : ℝ) < Real.exp (C * Real.sqrt n)",
+        "coverage": "new",
+        "node": "original-estimate",
+        "requires": [
+          "two-sided"
+        ]
+      },
+      {
+        "id": "envelope",
+        "name": "Lower733.envelope",
+        "signature": ":\n    ∃ C : ℝ, 0 < C ∧ Real.sqrt 2 * Real.log 4 ≤ liminf rate atTop ∧\n      liminf rate atTop ≤ limsup rate atTop ∧ limsup rate atTop ≤ C",
+        "coverage": "new",
+        "node": "envelope",
+        "requires": [
+          "erdos-733",
+          "finite-both",
+          "one-le",
+          "rate-lower"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "rows",
+        "declarations": [
+          "row-line",
+          "row-height",
+          "row-infinite",
+          "fresh-line"
+        ],
+        "estimated_lines": 35
+      },
+      {
+        "id": "avoid",
+        "declarations": [
+          "meet-finite",
+          "avoid"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "grow",
+        "declarations": [
+          "count-insert",
+          "grow"
+        ],
+        "estimated_lines": 30
+      },
+      {
+        "id": "blocks",
+        "declarations": [
+          "extend",
+          "empty-profile",
+          "realize"
+        ],
+        "estimated_lines": 54
+      },
+      {
+        "id": "finite",
+        "declarations": [
+          "subset-all",
+          "finite-both"
+        ],
+        "estimated_lines": 10
+      },
+      {
+        "id": "recover",
+        "declarations": [
+          "recover",
+          "full-profile"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "encode",
+        "declarations": [
+          "count-codes",
+          "two-codes"
+        ],
+        "estimated_lines": 39
+      },
+      {
+        "id": "rectangle",
+        "declarations": [
+          "rectangle"
+        ],
+        "estimated_lines": 31
+      },
+      {
+        "id": "square",
+        "declarations": [
+          "square",
+          "four-pow"
+        ],
+        "estimated_lines": 10
+      },
+      {
+        "id": "partition",
+        "declarations": [
+          "split-parts",
+          "sum-parts",
+          "partition-bound"
+        ],
+        "estimated_lines": 43
+      },
+      {
+        "id": "positive",
+        "declarations": [
+          "one-le"
+        ],
+        "estimated_lines": 4
+      },
+      {
+        "id": "radius",
+        "declarations": [
+          "radius"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "log",
+        "declarations": [
+          "log-bound"
+        ],
+        "estimated_lines": 11
+      },
+      {
+        "id": "error",
+        "declarations": [
+          "log-error"
+        ],
+        "estimated_lines": 10
+      },
+      {
+        "id": "lower",
+        "declarations": [
+          "rate-lower",
+          "exp-lower"
+        ],
+        "estimated_lines": 16
+      },
+      {
+        "id": "merge",
+        "declarations": [
+          "two-sided",
+          "original-estimate"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "envelope",
+        "declarations": [
+          "envelope"
+        ],
+        "estimated_lines": 18
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "full-profile": {
+          "spec": "FullTarget.realization",
+          "scope": "exact"
+        },
+        "finite-both": {
+          "spec": "FullTarget.finiteBoth",
+          "scope": "exact"
+        },
+        "partition-bound": {
+          "spec": "FullTarget.partitions",
+          "scope": "exact"
+        },
+        "rectangle": {
+          "spec": "FullTarget.rectangle",
+          "scope": "exact"
+        },
+        "square": {
+          "spec": "FullTarget.central",
+          "scope": "exact"
+        },
+        "one-le": {
+          "spec": "FullTarget.positive",
+          "scope": "exact"
+        },
+        "log-bound": {
+          "spec": "FullTarget.explicitLower",
+          "scope": "exact"
+        },
+        "exp-lower": {
+          "spec": "FullTarget.asymptoticLower",
+          "scope": "exact"
+        },
+        "two-sided": {
+          "spec": "FullTarget.bothVersions",
+          "scope": "exact"
+        },
+        "original-estimate": {
+          "spec": "FullTarget.formulaTwo",
+          "scope": "exact"
+        },
+        "envelope": {
+          "spec": "FullTarget.bounds",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

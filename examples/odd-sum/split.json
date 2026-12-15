@@ -1,0 +1,23 @@
+{
+  "parent": "square-expansion",
+  "helpers": [
+    {
+      "id": "expand-product",
+      "name": "MathMinerDemo.expand_product",
+      "signature": "(n : Nat) : (n + 1) * (n + 1) = n * (n + 1) + (n + 1)",
+      "requires": [],
+      "statement": "先按左因子的加法展开乘积。",
+      "argument": "应用 Nat.add_mul 与 Nat.one_mul。"
+    },
+    {
+      "id": "sum-products",
+      "name": "MathMinerDemo.sum_products",
+      "signature": "(n : Nat) : n * (n + 1) + (n + 1) = n * n + (2 * n + 1)",
+      "requires": ["mul-add"],
+      "statement": "把右侧化简为平方加一个奇数。",
+      "argument": "按右因子的加法展开，再合并两个 n。"
+    }
+  ],
+  "uses": ["expand-product", "sum-products"],
+  "proof": "(MathMinerDemo.expand_product n).trans (MathMinerDemo.sum_products n)"
+}

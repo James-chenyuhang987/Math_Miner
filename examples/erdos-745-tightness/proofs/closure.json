@@ -1,0 +1,4 @@
+{
+  "law-compact": "by\n  apply isCompact_closure_of_isTightMeasureSet\n  rw [isTightMeasureSet_iff_exists_isCompact_measure_compl_le]\n  intro ε he\n  obtain ⟨K,hK,h⟩ := isTightMeasureSet_iff_exists_isCompact_measure_compl_le.mp (tight hp A hA) ε he\n  refine ⟨K,hK,?_⟩\n  rintro _ ⟨μ,hμ,rfl⟩\n  exact h _ hμ",
+  "layers-compact": "by\n  apply isCompact_closure_of_isTightMeasureSet\n  rw [isTightMeasureSet_iff_exists_isCompact_measure_compl_le]\n  intro ε he\n  obtain ⟨K,hK,h⟩ := isTightMeasureSet_iff_exists_isCompact_measure_compl_le.mp\n    (layers_tight hp A hA) ε he\n  refine ⟨K,hK,?_⟩\n  rintro _ ⟨μ,hμ,rfl⟩\n  exact h _ hμ"
+}

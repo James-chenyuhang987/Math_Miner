@@ -1,0 +1,3 @@
+{
+  "floor-difference": "by\n  apply tendsto_order.2\n  constructor\n  · intro a ha\n    exact Eventually.of_forall (fun n => ha.trans_le (sub_nonneg.mpr (le_max_right _ _)))\n  · intro a ha\n    filter_upwards [eventual (show K-a < K from sub_lt_self _ ha) he] with n hn\n    rw [sub_lt_iff_lt_add,max_lt_iff]\n    constructor <;> linarith"
+}

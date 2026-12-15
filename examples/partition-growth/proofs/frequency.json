@@ -1,0 +1,5 @@
+{
+  "slice": "by\n  by_cases h : k*j ≤ n\n  · rw [if_pos h, ← Finset.card_filter, ← Fintype.card_subtype, deletion hj h]\n  · rw [if_neg h]\n    apply Finset.sum_eq_zero\n    intro q _\n    rw [if_neg]\n    intro hk\n    have := (count_cost q hk).2\n    omega",
+  "layers": "by\n  have h : (Finset.Icc 1 n).filter (fun k => k ≤ q.parts.count j) =\n      Finset.Icc 1 (q.parts.count j) := by\n    ext k\n    simp only [Finset.mem_filter, Finset.mem_Icc]\n    have := parts_bound (j := j) q\n    omega\n  rw [← Finset.card_filter, h, Nat.card_Icc]\n  omega",
+  "frequency": "by\n  rcases j.eq_zero_or_pos with rfl|hj\n  · simp\n  rw [← Finset.mul_sum, Finset.sum_congr rfl (fun q _ => (layers (j := j) q).symm),\n    Finset.sum_comm, Finset.mul_sum]\n  apply Finset.sum_congr rfl\n  intro k _\n  rw [slice hj]\n  split <;> simp"
+}

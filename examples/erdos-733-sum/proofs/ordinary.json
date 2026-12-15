@@ -1,0 +1,4 @@
+{
+  "ordinary-count": "by\n  have hh := twos hz.1\n  have ha : total (core Z) = total (core X) + total (core Y) := by\n    rw [hz.2,total,Multiset.map_add,Multiset.sum_add]\n    rfl\n  rw [ha,weigh,← twos hx,← twos hy] at hh\n  omega",
+  "complete": "by\n  calc\n    _ = _ := (use_split_core hz.1).symm\n    _ = _ := by\n      rw [hz.2,ordinary_count hx hy hz,Multiset.replicate_add,Multiset.replicate_add]\n      conv_rhs => rw [← use_split_core hx,← use_split_core hy]\n      ac_rfl"
+}

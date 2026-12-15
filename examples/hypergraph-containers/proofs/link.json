@@ -1,0 +1,4 @@
+{
+  "link-mass": "by\n  unfold mass tailSet\n  rw [sum_image, sum_mul]\n  · refine sum_congr rfl fun E he => ?_\n    rw [← pow_add,card_sdiff_add_card_eq_card (mem_filter.mp he).2.2]\n  · intro E he D hd e\n    exact (sdiff_union_of_subset (mem_filter.mp he).2.2).symm.trans\n      ((congrArg (fun A => A ∪ L) e).trans (sdiff_union_of_subset (mem_filter.mp hd).2.2))",
+  "yes-mass": "by\n  apply lt_of_mul_lt_mul_right _ (pow_nonneg hp.le L.card)\n  rw [link_mass]\n  exact h.2.2.2"
+}

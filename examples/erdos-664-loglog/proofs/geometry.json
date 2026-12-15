@@ -1,0 +1,4 @@
+{
+  "straight": "by\n  intro i _ j _ hij\n  apply card_le_one.mpr\n  intro x hx y hy\n  by_contra e\n  obtain ⟨hxi,hxj⟩ := mem_inter.mp hx\n  obtain ⟨hyi,hyj⟩ := mem_inter.mp hy\n  exact hij ((join_line e).unique\n    ⟨belongs.mp hxi,belongs.mp hyi⟩ ⟨belongs.mp hxj,belongs.mp hyj⟩)",
+  "through": "by\n  have e : ∀ l : PG q, (({x} : Finset (PG q)) ∩ linePts l).card =\n      if x ∈ linePts l then 1 else 0 := by\n    intro l\n    by_cases h : x ∈ linePts l\n    · simp [inter_eq_left.mpr (singleton_subset_iff.mpr h),h]\n    · have b : Disjoint ({x} : Finset (PG q)) (linePts l) :=\n        disjoint_left.mpr fun y hy => by rwa [mem_singleton.mp hy]\n      simp [disjoint_iff_inter_eq_empty.mp b,h]\n  have h := sum_lines ({x} : Finset (PG q))\n  simp_rw [e] at h\n  rw [card_filter]\n  simpa only [card_singleton,one_mul] using h"
+}

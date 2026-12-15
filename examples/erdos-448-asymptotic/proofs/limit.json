@@ -1,0 +1,3 @@
+{
+  "exponent": "by\n  have hf : ∀ x > 0, 0 < F x := fun x hx ↦ (lower_positive hx).trans_le (lo x)\n  refine tendsto_order.mpr ⟨fun _ ha ↦ exponent_lower hf ?_ ha, fun _ hb ↦ exponent_upper lo hb⟩\n  intro h hh\n  obtain ⟨C,hC,hu⟩ := weak_uniform h hh\n  exact ⟨C,hC,fun x hx hx1 ↦ (hi x).trans (hu x hx.le hx1.le)⟩"
+}

@@ -1,0 +1,3 @@
+{
+  "dimensions": "by\n  have m : planeN q < 2*n := by\n    apply Nat.lt_of_mul_lt_mul_left (a:=s)\n    nlinarith only [h,Nat.mul_le_mul_right (planeN q) (show s ≤ 2*(s-1) by omega)]\n  refine ⟨?_, m⟩\n  unfold planeN at m\n  nlinarith"
+}

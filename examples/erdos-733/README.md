@@ -12,6 +12,8 @@ $$
 
 [当前证明依赖图](PROOF_GRAPH.md) · [五节点原稿](draft/PROOF_GRAPH.md) · [原文摘记](source.txt) · [形式化推导](formalization.txt) · [独立验收命题](target-spec.lean)
 
+后续的[全直线计数案例](../erdos-733-lower/README.md)复用了这里的上界，给出原文公式 (2) 的构造下界、两种版本的双边估计以及归一化对数的上下极限界。
+
 ## 三处缺口如何补齐
 
 ### 1. 从平面几何得到两段富点界

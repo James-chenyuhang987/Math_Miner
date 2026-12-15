@@ -1,0 +1,4 @@
+{
+  "near-avg": "by\n  have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn\n  have hpos : (0 : ℝ) < n := by linarith\n  rw [avg, coe_edgeProbability h0 (by omega) (h2.trans hn'), Nat.cast_choose_two]\n  field_simp",
+  "near-concentration": "by\n  have ht := rs_pos (show 0 < n by omega)\n  have hs := criticalScale_pos (show 0 < n by omega)\n  have h1 : 0 ≤ avg lam n := mul_nonneg (Nat.cast_nonneg _) (edgeProbability lam n).2.1\n  have hle : avg lam n ≤ (n:ℝ) := by\n    rw [near_avg hn h0 h2]\n    have hnR : (2:ℝ) ≤ n := by exact_mod_cast hn\n    nlinarith\n  apply (chebyshev lam n hs).trans\n  apply (div_le_div_of_nonneg_right\n    ((mul_le_of_le_one_right h1 (sub_le_self _ (edgeProbability lam n).2.1)).trans hle)\n    (sq_nonneg (criticalScale n))).trans\n  rw [← rs_sq, ← rs_cube]\n  exact le_of_eq (by field_simp)"
+}

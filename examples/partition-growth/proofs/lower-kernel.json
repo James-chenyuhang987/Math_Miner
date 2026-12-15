@@ -1,0 +1,3 @@
+{
+  "geom-lower": "by\n  have h₁ : Real.exp (-x) < 1 := Real.exp_lt_one_iff.mpr (by linarith)\n  have h₂ : 1 - Real.exp (-x) ≤ x := by linarith [Real.add_one_le_exp (-x)]\n  exact div_le_div_of_nonneg_left (Real.exp_pos _).le (pow_pos (sub_pos.mpr h₁) _)\n    (pow_le_pow_left₀ (sub_pos.mpr h₁).le h₂ _)"
+}

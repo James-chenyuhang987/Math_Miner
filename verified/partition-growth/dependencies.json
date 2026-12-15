@@ -1,0 +1,165 @@
+{
+  "solution_sha256": "2c190f475de3e2af1a4e10a977578200f479be187dfb0a30cd980830108b4ae5",
+  "status": "matched",
+  "targets": [
+    "p-zero",
+    "one-le",
+    "deletion",
+    "nat-recurrence",
+    "geom-upper",
+    "strict-upper",
+    "mass-lower",
+    "strict-lower",
+    "log-limit",
+    "log-asymptotic"
+  ],
+  "declarations": 44,
+  "edges": 66,
+  "reachable": 44,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "p-zero": [],
+    "one-le": [],
+    "add-up": [],
+    "count-cost": [],
+    "parts-bound": [
+      "count-cost"
+    ],
+    "deletion": [
+      "count-cost"
+    ],
+    "slice": [
+      "count-cost",
+      "deletion"
+    ],
+    "layers": [
+      "parts-bound"
+    ],
+    "frequency": [
+      "layers",
+      "slice"
+    ],
+    "nat-recurrence": [
+      "add-up",
+      "frequency"
+    ],
+    "recurrence": [
+      "nat-recurrence"
+    ],
+    "beta-pos": [],
+    "beta-sq": [],
+    "constant-eq": [
+      "beta-pos",
+      "beta-sq"
+    ],
+    "basel": [
+      "beta-sq"
+    ],
+    "geometric": [],
+    "geom-upper": [],
+    "geom-lower": [],
+    "term-nonneg": [],
+    "term-has-sum": [],
+    "term-upper": [
+      "beta-pos"
+    ],
+    "row-upper": [
+      "beta-pos",
+      "geom-upper",
+      "geometric",
+      "term-has-sum",
+      "term-upper"
+    ],
+    "mass-upper": [
+      "basel",
+      "beta-pos",
+      "row-upper"
+    ],
+    "normalize": [
+      "recurrence"
+    ],
+    "weighted-mono": [
+      "term-nonneg"
+    ],
+    "subsolution": [
+      "normalize",
+      "weighted-mono"
+    ],
+    "p-upper": [
+      "mass-upper",
+      "normalize",
+      "p-zero",
+      "weighted-mono"
+    ],
+    "sqrt-gap": [],
+    "small-term": [
+      "sqrt-gap"
+    ],
+    "tail-term": [],
+    "discounted-row": [
+      "geometric",
+      "small-term",
+      "tail-term",
+      "term-has-sum",
+      "term-nonneg"
+    ],
+    "row-lower": [
+      "discounted-row",
+      "geom-lower",
+      "geom-upper"
+    ],
+    "cutoff": [
+      "basel"
+    ],
+    "limit-rows": [],
+    "mass-lower": [
+      "cutoff",
+      "limit-rows",
+      "row-lower",
+      "term-nonneg"
+    ],
+    "p-lower": [
+      "mass-lower",
+      "one-le",
+      "subsolution"
+    ],
+    "log-upper": [
+      "constant-eq",
+      "one-le",
+      "p-upper"
+    ],
+    "exponential-lower": [
+      "constant-eq",
+      "one-le",
+      "p-lower"
+    ],
+    "eventually-log": [
+      "exponential-lower"
+    ],
+    "log-limit": [
+      "eventually-log",
+      "log-upper"
+    ],
+    "log-asymptotic": [
+      "log-limit"
+    ],
+    "mass-strict": [
+      "basel",
+      "beta-pos",
+      "row-upper"
+    ],
+    "strict-upper": [
+      "constant-eq",
+      "mass-strict",
+      "normalize",
+      "p-upper",
+      "weighted-mono"
+    ],
+    "strict-lower": [
+      "exponential-lower"
+    ]
+  }
+}

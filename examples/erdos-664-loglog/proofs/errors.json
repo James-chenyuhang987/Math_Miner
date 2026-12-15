@@ -1,0 +1,4 @@
+{
+  "enough": "by\n  have a : (k:ℝ)^8 ≤ q := by exact_mod_cast (Log664.order_large hk hq).1\n  have b : 1 ≤ (q:ℝ)/(k:ℝ)^8 := (one_le_div (by positivity)).mpr a\n  have h : (8:ℝ) ≤ (k:ℝ)^4 := by\n    have h1 : (2:ℝ) ≤ k := by exact_mod_cast (show 2 ≤ k by omega)\n    exact (by norm_num : (8:ℝ) ≤ 2^4).trans (by gcongr)\n  calc\n    _ ≤ (q:ℝ) / (k:ℝ)^8 * 2 := by linarith\n    _ ≤ (q:ℝ) / (k:ℝ)^8 * ((k:ℝ)^4 / 4) := by\n      exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)\n    _ = _ := by unfold penalty; field_simp",
+  "errors": "by\n  have h := log_count hk hub\n  have b := enough hk hq\n  have hp : 0 < (num q k:ℝ) := by unfold num; positivity\n  have h2 : 2 < exp 1 := by linarith [Real.exp_one_gt_d9]\n  calc\n    _ = 2 * exp (log (num q k:ℝ) - penalty q k) := by rw [sub_eq_add_neg,exp_add,exp_log hp,mul_assoc]\n    _ ≤ 2 * exp (-1) := by gcongr; linarith\n    _ < 1 := by rw [exp_neg,← div_eq_mul_inv]; exact (div_lt_one (by positivity)).mpr h2"
+}

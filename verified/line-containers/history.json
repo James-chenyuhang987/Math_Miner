@@ -1,0 +1,195 @@
+[
+  {
+    "id": 1,
+    "block": "scale",
+    "worker": "worker-1",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797286587.530876,
+    "started_at": 1797286587.533061,
+    "finished_at": 1797286592.3876202,
+    "check_seconds": 4.854273916920647,
+    "declarations": [
+      "scale"
+    ],
+    "paper_nodes": [
+      "scale"
+    ]
+  },
+  {
+    "id": 2,
+    "block": "ratio",
+    "worker": "worker-2",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797286587.530281,
+    "started_at": 1797286587.5309281,
+    "finished_at": 1797286592.630604,
+    "check_seconds": 5.099387124995701,
+    "declarations": [
+      "ratio"
+    ],
+    "paper_nodes": [
+      "ratio"
+    ]
+  },
+  {
+    "id": 3,
+    "block": "model-edge",
+    "worker": "worker-3",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797286592.388352,
+    "started_at": 1797286592.388936,
+    "finished_at": 1797286596.2531562,
+    "check_seconds": 3.863936624955386,
+    "declarations": [
+      "thin-free",
+      "local-cover"
+    ],
+    "paper_nodes": [
+      "thin-free",
+      "local-cover"
+    ]
+  },
+  {
+    "id": 4,
+    "block": "supersets",
+    "worker": "worker-4",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797286592.631377,
+    "started_at": 1797286592.6319969,
+    "finished_at": 1797286596.864534,
+    "check_seconds": 4.232287416933104,
+    "declarations": [
+      "supersets",
+      "fraction"
+    ],
+    "paper_nodes": [
+      "supersets",
+      "fraction"
+    ]
+  },
+  {
+    "id": 5,
+    "block": "linear",
+    "worker": "worker-5",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797286596.253886,
+    "started_at": 1797286596.2544482,
+    "finished_at": 1797286600.058094,
+    "check_seconds": 3.8033869999926537,
+    "declarations": [
+      "charge-once"
+    ],
+    "paper_nodes": [
+      "charge-once"
+    ]
+  },
+  {
+    "id": 6,
+    "block": "cost",
+    "worker": "worker-6",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797286596.8653,
+    "started_at": 1797286596.866001,
+    "finished_at": 1797286601.274705,
+    "check_seconds": 4.4084096669685096,
+    "declarations": [
+      "cost-edge",
+      "cost-line"
+    ],
+    "paper_nodes": [
+      "cost-edge",
+      "cost-line"
+    ]
+  },
+  {
+    "id": 7,
+    "block": "choose",
+    "worker": "worker-7",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797286600.0588212,
+    "started_at": 1797286600.059455,
+    "finished_at": 1797286604.036792,
+    "check_seconds": 3.977076166891493,
+    "declarations": [
+      "tuning"
+    ],
+    "paper_nodes": [
+      "tuning"
+    ]
+  },
+  {
+    "id": 8,
+    "block": "charge",
+    "worker": "worker-8",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797286601.2755468,
+    "started_at": 1797286601.276299,
+    "finished_at": 1797286605.4307232,
+    "check_seconds": 4.154233125038445,
+    "declarations": [
+      "total-charge"
+    ],
+    "paper_nodes": [
+      "total-charge"
+    ]
+  },
+  {
+    "id": 9,
+    "block": "shrink",
+    "worker": "worker-9",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797286605.4316669,
+    "started_at": 1797286605.433635,
+    "finished_at": 1797286609.2564921,
+    "check_seconds": 3.8226044590119272,
+    "declarations": [
+      "halve"
+    ],
+    "paper_nodes": [
+      "halve"
+    ]
+  },
+  {
+    "id": 10,
+    "block": "one-step",
+    "worker": "worker-10",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797286609.257463,
+    "started_at": 1797286609.259433,
+    "finished_at": 1797286613.1223779,
+    "check_seconds": 3.8626882910029963,
+    "declarations": [
+      "one-step"
+    ],
+    "paper_nodes": [
+      "one-step"
+    ]
+  },
+  {
+    "id": 11,
+    "block": "repeat",
+    "worker": "worker-11",
+    "phase": "lean",
+    "outcome": "passed",
+    "claimed_at": 1797286613.123271,
+    "started_at": 1797286613.125441,
+    "finished_at": 1797286617.02419,
+    "check_seconds": 3.8984949580626562,
+    "declarations": [
+      "cascade"
+    ],
+    "paper_nodes": [
+      "cascade"
+    ]
+  }
+]

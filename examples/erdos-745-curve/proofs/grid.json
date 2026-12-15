@@ -1,0 +1,5 @@
+{
+  "inside-independent": "by\n  change |1+t/rootScale n - 1| ≤ |t|/rootScale n\n  rw [add_sub_cancel_left,abs_div,abs_of_nonneg (show 0 ≤ rootScale n by unfold rootScale; positivity)]",
+  "index-param": "by\n  exact Or.inl ⟨1+t/rootScale n,by rw [edgeParam,add_sub_cancel_left,div_mul_cancel₀ _ (use_rs_pos hn).ne'],rfl⟩",
+  "rational-subsequence": "by\n  let C := fun q : ℚ ↦ closure {μ : Law 2 | (μ : Measure (Seq 2)) ∈ family 2 |(q:ℝ)|}\n  let Y := fun i : ℕ ↦ fun q : ℚ ↦ independent 2 (s i) (q:ℝ)\n  haveI := use_separable (p := 2) (by norm_num)\n  have hc : IsCompact (univ.pi C) :=\n    isCompact_univ_pi fun q ↦ use_law_compact (by norm_num) _ (abs_nonneg (q:ℝ))\n  have h (i : ℕ) : Y i ∈ univ.pi C := by\n    intro q _\n    exact subset_closure (show (Y i q : Measure (Seq 2)) ∈ family 2 |(q:ℝ)| from\n      ⟨s i,_,inside_independent (s i) q,rfl⟩)\n  obtain ⟨ν,_,ψ,hψ,ht⟩ := hc.tendsto_subseq h\n  exact ⟨ψ,hψ,ν,tendsto_pi_nhds.mp ht⟩"
+}

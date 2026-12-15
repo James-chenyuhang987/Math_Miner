@@ -1,0 +1,5 @@
+{
+  "no-old": "by\n  obtain ⟨E,he,hbe⟩ := (hf.2.2 B hb).2\n  intro D hd hdb\n  have e := h.2 D hd E he (hdb.trans hbe.1)\n  subst D\n  exact hbe.2 hdb",
+  "move-refines": "by\n  intro E hE\n  by_cases h : free F E\n  · exact ⟨E,mem_union_left _ (mem_filter.mpr ⟨hE,h⟩),Subset.rfl⟩\n  unfold free at h\n  push Not at h\n  obtain ⟨B,hb,hbe⟩ := h\n  exact ⟨B,mem_union_right _ hb,hbe⟩",
+  "move-free": "by\n  intro E hE\n  rcases mem_union.mp hE with h|h\n  · exact hH E (mem_filter.mp h).1\n  exact hF E h"
+}

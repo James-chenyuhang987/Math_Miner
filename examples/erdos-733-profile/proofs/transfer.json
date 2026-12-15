@@ -1,0 +1,3 @@
+{
+  "transfer-limit": "by\n  refine ⟨fun h => h.comp hs.tendsto_atTop, fun h => Metric.tendsto_nhds.mpr ?_⟩\n  intro ε he\n  obtain ⟨N, hN⟩ := eventually_atTop.1\n    ((drop_bound hs.tendsto_atTop hg (half_pos he)).and\n      (Metric.tendsto_nhds.mp h (ε/2) (half_pos he)))\n  filter_upwards [eventually_ge_atTop (s N)] with n hn\n  obtain ⟨i, hi, hl, hu⟩ := bracket hs hn\n  obtain ⟨hd, h₁⟩ := hN i hi\n  have h₂ := (hN (i+1) (by omega)).2\n  have h₃ := hd (s i) n le_rfl hl hu.le\n  have h₄ := hd n (s (i+1)) hl hu.le le_rfl\n  simp only [Function.comp_apply, Real.dist_eq, abs_lt] at h₁ h₂ ⊢\n  constructor <;> linarith"
+}

@@ -1,0 +1,723 @@
+{
+  "version": 1,
+  "title": "有限布尔立方的击中集上界",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://yufeizhao.com/pm/8.pdf"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://arxiv.org/abs/2609.07736v1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "给定 p≥0，若 X 不交 Sᵢ，令 bᵢ(X)=p·2^|Sᵢ|，否则令其为零。",
+      "argument": "假设每个 bᵢ≤1，定义 W 为所有 1−bᵢ 的乘积。命中所有集合的样本一定满足 W=1。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "fibres",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "每个 X 都唯一拆为 F 内和 F 外两部分。",
+      "argument": "用差集及交集给出双射，分离两次求和。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sum-miss",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "Σ b_F f 等于 p·2^|F| 乘以 f 在 F 外样本上的总和。",
+      "argument": "漏选 F 等价于 X⊆U∖F。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mean-equal",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "若 f 忽略 F 内所有位，则 Σ b_F f=p Σ f。",
+      "argument": "分解样本后对 2^|F| 个补法求和。",
+      "proof_dependencies": [
+        "fibres",
+        "sum-miss"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mean-le",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "若 f 单调递增，则 Σ b_F f≤p Σ f。",
+      "argument": "把 F 内各位全置零使每一项只减不增。",
+      "proof_dependencies": [
+        "fibres",
+        "sum-miss"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pair-value",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "b_F b_G 可写为对应 F∪G 的单一漏采权，参数为 p²·2^|F∩G|。",
+      "argument": "用并集基数加交集基数等于两个集合基数之和。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "pair-mean",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "若 f 单调，双项和至多为 p²·2^|F∩G| Σ f。",
+      "argument": "把并集当作单个集合应用上一节的不等式。",
+      "proof_dependencies": [
+        "mean-le",
+        "pair-value"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "miss-bounds",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "单个漏选权落在闭区间 [0,1]。",
+      "argument": "按是否相交分两种情况。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "weight-bounds",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "乘积 W 落在闭区间 [0,1]。",
+      "argument": "各因子同样落在该区间。",
+      "proof_dependencies": [
+        "miss-bounds"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "weight-mono",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "W 随样本扩大单调不减。",
+      "argument": "每个权 bᵢ 随样本扩大单调不增。",
+      "proof_dependencies": [
+        "miss-bounds"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "weight-far",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "若 F 不交每个 Sⱼ，W 忽略 F 内全部位。",
+      "argument": "逐因子比较。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "weight-split",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "将旧乘积分成与 Sᵢ 不交的部分 A 和相交的部分 B。",
+      "argument": "两种下标恰好分割整个旧集合。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "union-loss",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "有 1−B≤Σ bⱼ，和只取相交的下标。",
+      "argument": "逐项加入因子，旧乘积至多为 1。",
+      "proof_dependencies": [
+        "miss-bounds",
+        "weight-bounds"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "neighbor-sum",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "设 f 单调且非负。若 Sᵢ 的邻居满足 Σⱼ p·2^|Sᵢ∩Sⱼ|≤1/2，则 Σ bᵢ f (Σⱼ bⱼ)≤(p/2) Σ f。",
+      "argument": "交换两次求和后应用双项估计。",
+      "proof_dependencies": [
+        "pair-mean"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "increment",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "statement": "在上述局部条件下，加入 i 使总和至少减少 (p/2) Σ W。",
+      "argument": "用 Σ bᵢ A=p Σ A，扣除邻居造成的损失至多 (p/2) Σ A，再用 W≤A。",
+      "proof_dependencies": [
+        "mean-equal",
+        "neighbor-sum",
+        "union-loss",
+        "weight-bounds",
+        "weight-far",
+        "weight-mono",
+        "weight-split"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "total",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "总和 Σ W 至多为 (1−p/2)^|I|·2^|U|。",
+      "argument": "除去一项后，其余项的局部条件仍成立，按下标集归纳。",
+      "proof_dependencies": [
+        "increment"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "count",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "同时击中全部 Sᵢ 的样本数至多为相同上界。",
+      "argument": "每个击中样本贡献 1，其余样本贡献非负。",
+      "proof_dependencies": [
+        "total",
+        "weight-bounds"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "exp-count",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "击中比例至多为 exp(−p|I|/2)。",
+      "argument": "由 1−x≤exp(−x) 放大底数，单独处理空指标集。",
+      "proof_dependencies": [
+        "count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "degree-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "若每个集合至多 t 个点，任意不同下标的交集至多 d 个点，每项至多 D 个邻居，且 p·2^t≤1 与 Dp·2^d≤1/2，则指数界适用。",
+      "argument": "对每个邻居的贡献作统一上界。",
+      "proof_dependencies": [
+        "exp-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "mean-equal",
+    "mean-le",
+    "pair-mean",
+    "increment",
+    "count",
+    "exp-count",
+    "degree-bound"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Finset Real\nopen scoped Classical\nopen CubeHit",
+    "declarations": [
+      {
+        "id": "fibres",
+        "name": "CubeHit.fibres",
+        "signature": "{α : Type} [DecidableEq α] {U F : Finset α} (h : F ⊆ U)\n    (f : Finset α → ℝ) :\n    ∑ X ∈ U.powerset, f X =\n      ∑ Y ∈ (U \\ F).powerset, ∑ Z ∈ F.powerset, f (Y ∪ Z)",
+        "coverage": "bridge",
+        "node": "fibres",
+        "references": [
+          "Finset.sum_bij'"
+        ]
+      },
+      {
+        "id": "sum-miss",
+        "name": "CubeHit.sum_miss",
+        "signature": "{α : Type} [DecidableEq α] (p : ℝ) (U F : Finset α)\n    (f : Finset α → ℝ) :\n    ∑ X ∈ U.powerset, miss p F X * f X =\n      p * (2:ℝ) ^ F.card * ∑ Y ∈ (U \\ F).powerset, f Y",
+        "coverage": "new",
+        "node": "sum-miss"
+      },
+      {
+        "id": "mean-equal",
+        "name": "CubeHit.mean_equal",
+        "signature": "{α : Type} [DecidableEq α] (p : ℝ) {U F : Finset α}\n    (h : F ⊆ U) (f : Finset α → ℝ)\n    (hf : ∀ Y Z, Z ⊆ F → f (Y ∪ Z) = f Y) :\n    ∑ X ∈ U.powerset, miss p F X * f X = p * ∑ X ∈ U.powerset, f X",
+        "coverage": "new",
+        "node": "mean-equal",
+        "requires": [
+          "fibres",
+          "sum-miss"
+        ]
+      },
+      {
+        "id": "mean-le",
+        "name": "CubeHit.mean_le",
+        "signature": "{α : Type} [DecidableEq α] {p : ℝ} (hp : 0 ≤ p)\n    {U F : Finset α} (h : F ⊆ U) {f : Finset α → ℝ} (hf : Monotone f) :\n    ∑ X ∈ U.powerset, miss p F X * f X ≤ p * ∑ X ∈ U.powerset, f X",
+        "coverage": "new",
+        "node": "mean-le",
+        "requires": [
+          "fibres",
+          "sum-miss"
+        ]
+      },
+      {
+        "id": "pair-value",
+        "name": "CubeHit.pair_value",
+        "signature": "{α : Type} [DecidableEq α] (p : ℝ) (F G X : Finset α) :\n    miss p F X * miss p G X =\n      miss (p * (p * 2 ^ (F ∩ G).card)) (F ∪ G) X",
+        "coverage": "bridge",
+        "node": "pair-value",
+        "references": [
+          "Finset.card_union_add_card_inter"
+        ]
+      },
+      {
+        "id": "pair-mean",
+        "name": "CubeHit.pair_mean",
+        "signature": "{α : Type} [DecidableEq α] {p : ℝ} (hp : 0 ≤ p)\n    {U F G : Finset α} (hF : F ⊆ U) (hG : G ⊆ U)\n    {f : Finset α → ℝ} (hf : Monotone f) :\n    ∑ X ∈ U.powerset, miss p F X * miss p G X * f X ≤\n      p * (p * 2 ^ (F ∩ G).card) * ∑ X ∈ U.powerset, f X",
+        "coverage": "new",
+        "node": "pair-mean",
+        "requires": [
+          "mean-le",
+          "pair-value"
+        ]
+      },
+      {
+        "id": "miss-bounds",
+        "name": "CubeHit.miss_bounds",
+        "signature": "{α : Type} {p : ℝ} (hp : 0 ≤ p) {F : Finset α}\n    (h : p * 2 ^ F.card ≤ 1) (X : Finset α) :\n    0 ≤ miss p F X ∧ miss p F X ≤ 1",
+        "coverage": "new",
+        "node": "miss-bounds"
+      },
+      {
+        "id": "weight-bounds",
+        "name": "CubeHit.weight_bounds",
+        "signature": "{α ι : Type} {p : ℝ} (hp : 0 ≤ p)\n    {S : ι → Finset α} {I : Finset ι} (h : ∀ i ∈ I, p * 2 ^ (S i).card ≤ 1)\n    (X : Finset α) : 0 ≤ weight p S I X ∧ weight p S I X ≤ 1",
+        "coverage": "new",
+        "node": "weight-bounds",
+        "requires": [
+          "miss-bounds"
+        ]
+      },
+      {
+        "id": "weight-mono",
+        "name": "CubeHit.weight_mono",
+        "signature": "{α ι : Type} {p : ℝ} (hp : 0 ≤ p)\n    {S : ι → Finset α} {I : Finset ι} (h : ∀ i ∈ I, p * 2 ^ (S i).card ≤ 1) :\n    Monotone (weight p S I)",
+        "coverage": "new",
+        "node": "weight-mono",
+        "requires": [
+          "miss-bounds"
+        ]
+      },
+      {
+        "id": "weight-far",
+        "name": "CubeHit.weight_far",
+        "signature": "{α ι : Type} [DecidableEq α] (p : ℝ)\n    (S : ι → Finset α) (I : Finset ι) (F : Finset α)\n    (h : ∀ j ∈ I, Disjoint F (S j)) (Y Z : Finset α) (hZ : Z ⊆ F) :\n    weight p S I (Y ∪ Z) = weight p S I Y",
+        "coverage": "new",
+        "node": "weight-far"
+      },
+      {
+        "id": "weight-split",
+        "name": "CubeHit.weight_split",
+        "signature": "{α ι : Type} [DecidableEq α] (p : ℝ) (S : ι → Finset α)\n    (I : Finset ι) (i : ι) (X : Finset α) :\n    weight p S I X = weight p S (I.filter fun j => Disjoint (S i) (S j)) X *\n      weight p S (near S I i) X",
+        "coverage": "bridge",
+        "node": "weight-split",
+        "references": [
+          "Finset.prod_filter_mul_prod_filter_not"
+        ]
+      },
+      {
+        "id": "union-loss",
+        "name": "CubeHit.union_loss",
+        "signature": "{α ι : Type} {p : ℝ} (hp : 0 ≤ p)\n    {S : ι → Finset α} {I : Finset ι} (h : ∀ i ∈ I, p * 2 ^ (S i).card ≤ 1)\n    (X : Finset α) : 1 - weight p S I X ≤ ∑ i ∈ I, miss p (S i) X",
+        "coverage": "new",
+        "node": "union-loss",
+        "requires": [
+          "miss-bounds",
+          "weight-bounds"
+        ]
+      },
+      {
+        "id": "neighbor-sum",
+        "name": "CubeHit.neighbor_sum",
+        "signature": "{α ι : Type} [DecidableEq α] {p : ℝ} (hp : 0 ≤ p)\n    {U F : Finset α} (hF : F ⊆ U) {S : ι → Finset α} {N : Finset ι}\n    (hU : ∀ j ∈ N, S j ⊆ U) {f : Finset α → ℝ} (hf : Monotone f)\n    (hn : ∀ X, 0 ≤ f X) (hN : ∑ j ∈ N, p * 2 ^ (F ∩ S j).card ≤ 1/2) :\n    ∑ X ∈ U.powerset, (miss p F X * f X) * (∑ j ∈ N, miss p (S j) X) ≤\n      p / 2 * ∑ X ∈ U.powerset, f X",
+        "coverage": "new",
+        "node": "neighbor-sum",
+        "requires": [
+          "pair-mean"
+        ]
+      },
+      {
+        "id": "increment",
+        "name": "CubeHit.increment",
+        "signature": "{α ι : Type} [DecidableEq α] {p : ℝ} (hp : 0 ≤ p)\n    {U : Finset α} {S : ι → Finset α} {I : Finset ι} (i : ι) (hi : S i ⊆ U)\n    (hU : ∀ j ∈ I, S j ⊆ U) (hs : ∀ j ∈ I, p * 2 ^ (S j).card ≤ 1)\n    (hN : ∑ j ∈ near S I i, p * 2 ^ (S i ∩ S j).card ≤ 1/2) :\n    p / 2 * (∑ X ∈ U.powerset, weight p S I X) ≤\n      ∑ X ∈ U.powerset, miss p (S i) X * weight p S I X",
+        "coverage": "new",
+        "node": "increment",
+        "requires": [
+          "mean-equal",
+          "neighbor-sum",
+          "union-loss",
+          "weight-bounds",
+          "weight-far",
+          "weight-mono",
+          "weight-split"
+        ]
+      },
+      {
+        "id": "total",
+        "name": "CubeHit.total",
+        "signature": "{α ι : Type} [DecidableEq α] [DecidableEq ι] {p : ℝ} (hp : 0 ≤ p)\n    {U : Finset α} {S : ι → Finset α} {I : Finset ι}\n    (hU : ∀ j ∈ I, S j ⊆ U) (hs : ∀ j ∈ I, p * 2 ^ (S j).card ≤ 1)\n    (hN : ∀ i ∈ I, ∑ j ∈ near S (I.erase i) i, p * 2 ^ (S i ∩ S j).card ≤ 1/2) :\n    ∑ X ∈ U.powerset, weight p S I X ≤ (1 - p / 2) ^ I.card * 2 ^ U.card",
+        "coverage": "new",
+        "node": "total",
+        "requires": [
+          "increment"
+        ]
+      },
+      {
+        "id": "count",
+        "name": "CubeHit.count",
+        "signature": "{α ι : Type} [DecidableEq α] [DecidableEq ι] {p : ℝ} (hp : 0 ≤ p)\n    {U : Finset α} {S : ι → Finset α} {I : Finset ι}\n    (hU : ∀ j ∈ I, S j ⊆ U) (hs : ∀ j ∈ I, p * 2 ^ (S j).card ≤ 1)\n    (hN : ∀ i ∈ I, ∑ j ∈ near S (I.erase i) i, p * 2 ^ (S i ∩ S j).card ≤ 1/2) :\n    ((hits U S I).card : ℝ) ≤ (1 - p / 2) ^ I.card * 2 ^ U.card",
+        "coverage": "new",
+        "node": "count",
+        "requires": [
+          "total",
+          "weight-bounds"
+        ]
+      },
+      {
+        "id": "exp-count",
+        "name": "CubeHit.exp_count",
+        "signature": "{α ι : Type} [DecidableEq α] [DecidableEq ι] {p : ℝ}\n    (hp : 0 ≤ p) {U : Finset α} {S : ι → Finset α} {I : Finset ι}\n    (hU : ∀ j ∈ I, S j ⊆ U) (hs : ∀ j ∈ I, p * 2 ^ (S j).card ≤ 1)\n    (hN : ∀ i ∈ I, ∑ j ∈ near S (I.erase i) i, p * 2 ^ (S i ∩ S j).card ≤ 1/2) :\n    ((hits U S I).card : ℝ) ≤ exp (-(I.card : ℝ) * p / 2) * 2 ^ U.card",
+        "coverage": "new",
+        "node": "exp-count",
+        "requires": [
+          "count"
+        ]
+      },
+      {
+        "id": "degree-bound",
+        "name": "CubeHit.degree_bound",
+        "signature": "{α ι : Type} [DecidableEq α] [DecidableEq ι] {p : ℝ}\n    (hp : 0 ≤ p) {U : Finset α} {S : ι → Finset α} {I : Finset ι}\n    {t d D : ℕ} (hU : ∀ j ∈ I, S j ⊆ U)\n    (ht : ∀ j ∈ I, (S j).card ≤ t)\n    (hd : ∀ i ∈ I, ∀ j ∈ I, i ≠ j → (S i ∩ S j).card ≤ d)\n    (hD : ∀ i ∈ I, (near S (I.erase i) i).card ≤ D)\n    (hs : p * 2 ^ t ≤ 1) (hb : D * (p * 2 ^ d) ≤ 1/2) :\n    ((hits U S I).card : ℝ) ≤ exp (-(I.card : ℝ) * p / 2) * 2 ^ U.card",
+        "coverage": "new",
+        "node": "degree-bound",
+        "requires": [
+          "exp-count"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "split",
+        "declarations": [
+          "fibres",
+          "sum-miss"
+        ],
+        "estimated_lines": 32
+      },
+      {
+        "id": "mean",
+        "declarations": [
+          "mean-equal",
+          "mean-le"
+        ],
+        "estimated_lines": 21
+      },
+      {
+        "id": "pair",
+        "declarations": [
+          "pair-value",
+          "pair-mean"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "bounds",
+        "declarations": [
+          "miss-bounds",
+          "weight-bounds",
+          "weight-mono"
+        ],
+        "estimated_lines": 27
+      },
+      {
+        "id": "split-weight",
+        "declarations": [
+          "weight-far",
+          "weight-split"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "loss",
+        "declarations": [
+          "union-loss"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "overlap",
+        "declarations": [
+          "neighbor-sum"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "step",
+        "declarations": [
+          "increment"
+        ],
+        "estimated_lines": 38
+      },
+      {
+        "id": "decay",
+        "declarations": [
+          "total"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "hits",
+        "declarations": [
+          "count"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "exp",
+        "declarations": [
+          "exp-count"
+        ],
+        "estimated_lines": 16
+      },
+      {
+        "id": "degree",
+        "declarations": [
+          "degree-bound"
+        ],
+        "estimated_lines": 22
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "mean-equal": {
+          "spec": "HitTarget.fixed",
+          "scope": "exact"
+        },
+        "mean-le": {
+          "spec": "HitTarget.monotone",
+          "scope": "exact"
+        },
+        "pair-mean": {
+          "spec": "HitTarget.second",
+          "scope": "exact"
+        },
+        "increment": {
+          "spec": "HitTarget.step",
+          "scope": "exact"
+        },
+        "count": {
+          "spec": "HitTarget.productBound",
+          "scope": "exact"
+        },
+        "exp-count": {
+          "spec": "HitTarget.exponential",
+          "scope": "exact"
+        },
+        "degree-bound": {
+          "spec": "HitTarget.boundedDegree",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

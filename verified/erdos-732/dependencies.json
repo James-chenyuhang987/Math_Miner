@@ -1,0 +1,66 @@
+{
+  "solution_sha256": "2c19aa9e0ef26a0f096b910c5f675578f29ae9a021625ce4ec952cd3848fbb59",
+  "status": "matched",
+  "targets": [
+    "exact-bound",
+    "erdos-732",
+    "upper-bound",
+    "two-sided"
+  ],
+  "declarations": 20,
+  "edges": 19,
+  "reachable": 20,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "plane-existence": [],
+    "completion": [],
+    "prefix-count": [],
+    "finite-profiles": [],
+    "monotonicity": [],
+    "bertrand": [],
+    "binomial-estimate": [],
+    "injection": [],
+    "exact-bound": [
+      "completion",
+      "finite-profiles",
+      "injection",
+      "plane-existence",
+      "prefix-count"
+    ],
+    "asymptotic-bridge": [
+      "bertrand",
+      "binomial-estimate"
+    ],
+    "erdos-732": [
+      "asymptotic-bridge",
+      "exact-bound",
+      "monotonicity"
+    ],
+    "profile-length": [],
+    "pair-overlap": [],
+    "union-estimate": [],
+    "large-index": [
+      "pair-overlap",
+      "union-estimate"
+    ],
+    "large-prefix": [
+      "large-index"
+    ],
+    "encoding-bound": [
+      "large-prefix",
+      "profile-length"
+    ],
+    "exponent-bound": [],
+    "upper-bound": [
+      "encoding-bound",
+      "exponent-bound"
+    ],
+    "two-sided": [
+      "erdos-732",
+      "upper-bound"
+    ]
+  }
+}

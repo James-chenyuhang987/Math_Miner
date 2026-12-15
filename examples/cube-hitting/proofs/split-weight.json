@@ -1,0 +1,4 @@
+{
+  "weight-far": "by\n  apply prod_congr rfl\n  intro j hj\n  simp [miss, disjoint_union_left, (h j hj).mono_left hZ]",
+  "weight-split": "by\n  exact (prod_filter_mul_prod_filter_not I (fun j => Disjoint (S i) (S j))\n    (fun j => 1 - miss p (S j) X)).symm"
+}

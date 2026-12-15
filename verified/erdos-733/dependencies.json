@@ -1,0 +1,77 @@
+{
+  "solution_sha256": "c90d622092f4faece8936a341ee6c175e32f128ad363c7177bb54f96d187b414",
+  "status": "matched",
+  "targets": [
+    "all-rich-lines",
+    "erdos-733",
+    "line-profile-upper"
+  ],
+  "declarations": 23,
+  "edges": 24,
+  "reachable": 23,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "planar-straight": [],
+    "rich-dichotomy": [
+      "planar-straight"
+    ],
+    "line-count-eq": [],
+    "rich-lines": [
+      "line-count-eq",
+      "rich-dichotomy"
+    ],
+    "all-rich-lines": [
+      "line-count-eq",
+      "rich-lines"
+    ],
+    "bucket-card": [],
+    "bucket-cap": [
+      "bucket-card",
+      "rich-lines"
+    ],
+    "encode-capped-dyadic-multiset-injective": [],
+    "nat-card-dyadic-code-coordinate": [],
+    "nat-card-capped-dyadic-multisets-le": [
+      "encode-capped-dyadic-multiset-injective",
+      "nat-card-dyadic-code-coordinate"
+    ],
+    "profile-support": [],
+    "profile-count": [
+      "encode-capped-dyadic-multiset-injective",
+      "nat-card-capped-dyadic-multisets-le",
+      "profile-support"
+    ],
+    "choose-dyadic-analytic-cap-le-exp": [],
+    "cast-prod-dyadic-analytic-cap-le-exp-sum": [
+      "choose-dyadic-analytic-cap-le-exp"
+    ],
+    "dyadic-analytic-exponent-le-low": [],
+    "dyadic-analytic-exponent-le-high": [],
+    "sum-low-sqrt-dyadic-scale": [],
+    "sum-high-inv-sqrt-dyadic-scale": [],
+    "sum-dyadic-analytic-exponent-le": [
+      "dyadic-analytic-exponent-le-high",
+      "dyadic-analytic-exponent-le-low",
+      "sum-high-inv-sqrt-dyadic-scale",
+      "sum-low-sqrt-dyadic-scale"
+    ],
+    "bucket-product": [
+      "cast-prod-dyadic-analytic-cap-le-exp-sum",
+      "sum-dyadic-analytic-exponent-le"
+    ],
+    "explicit-count": [
+      "bucket-cap",
+      "bucket-product",
+      "profile-count"
+    ],
+    "erdos-733": [
+      "explicit-count"
+    ],
+    "line-profile-upper": [
+      "erdos-733"
+    ]
+  }
+}

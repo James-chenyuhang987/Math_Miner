@@ -1,0 +1,3 @@
+{
+  "coefficients": "by\n  constructor\n  · have hv : ((s:ℝ) - 1) * m < s * (n:ℝ) := by\n      have hw : (((s-1:ℕ):ℝ)) * m < s * (n:ℝ) := by exact_mod_cast hm\n      rw [Nat.cast_sub (by omega : 1 ≤ s),Nat.cast_one] at hw\n      exact hw\n    field_simp\n    linarith\n  · apply sub_le_sub_left\n    rw [div_le_div_iff₀ (by positivity) h0, one_mul]\n    exact h"
+}

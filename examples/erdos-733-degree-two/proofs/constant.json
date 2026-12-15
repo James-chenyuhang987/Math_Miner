@@ -1,0 +1,5 @@
+{
+  "evaluate": "by\n  rw [constant, mul_assoc, ← Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2/3),\n    show (2:ℝ)/3*2=4/3 by norm_num, Real.sqrt_div (by norm_num)]\n  rw [show Real.sqrt 4 = 2 by norm_num]\n  ring",
+  "value": "by\n  rw [← evaluate]\n  exact exact_limit",
+  "value-bound": "by\n  rw [← evaluate]\n  exact full_bound"
+}

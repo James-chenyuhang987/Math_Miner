@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "inputs": {
+    "LICENSE.upstream": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NieSupport.lean": "2351d18fcaeca36a3ae75c4a79d20ce0dd148db9dc995927879eebf5b7a16bed",
+    "case.json": "abb9bd6c90f41685eb1c512e8d426b440161af0685288888ca70a768d5ba8551",
+    "derivation.md": "153f80a7bb2853dc84d390450da3345cab82719ad3517e7db241f401fff54d0f",
+    "foundation.lean": "af923370d2c42b7c2e94eef7970312c802a5e1b6dfd90ecf0d7a85c275d5589f",
+    "references.md": "f6fd210fb423ce0eb52c6fa0baca1b3b613b4bdcad560800e6eb7a2b98868ce6",
+    "sources.lock.json": "3232c0ff31230c97cf620cbd783f03a58f6ad3f752098445c73750f392b6e3d0",
+    "statement-check.lean": "ddcc3b3eb019578d6dcf80138a162bd7e4e1148e6670d999e33f1a4503d8ec8d",
+    "target-spec.lean": "d0dcb2f8f6c62fde0322490e6f72d631a9447aa5a812b68560c90bf87af516ae"
+  },
+  "artifacts": {
+    "Solution.lean": "af7d9ff3cacdb651d3d87f61e56f4d2f47e556d6c49bd2a4bf0f4c32e025641c",
+    "receipt.json": "0150beb21d3561dd1433f82b24f8933ba20bc953a17c2c71277d6ee73095ff50",
+    "history.json": "805c8959961c29bf82fd28b2d5f827a8a519bedca93f33ddab3c5060c8b10108",
+    "consistency.log": "9a91a7b10a246727d0d53e08b60aff41dff97ce0a0dbbc6de0d2228d3519dc42",
+    "dependencies.json": "fa6cf0542062a57622cd8476651f3bc03b116a7121c6781a5b25fc17bac99464",
+    "axioms.log": "08951a9dc0b1690c387f63ea6302856097db4571bfd48bda85f57d4780795a41",
+    "leanchecker-modules.log": "a33e94d000fe63b12d362cdaf443b847b175501e54ea6b217dee28d3517351c0"
+  },
+  "leanchecker": [
+    "Solution",
+    "TargetSpec",
+    "Reuse",
+    "Foundation",
+    "NieSupport"
+  ]
+}

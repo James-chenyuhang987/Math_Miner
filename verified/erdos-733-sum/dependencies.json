@@ -1,0 +1,176 @@
+{
+  "solution_sha256": "6890b52929504f6fa0884c708afa06d69d89c54dcab3f9802a824c0239b33a2a",
+  "status": "matched",
+  "targets": [
+    "shift-count",
+    "translate-apart",
+    "adjoin",
+    "unique",
+    "cancel",
+    "ordinary-count",
+    "complete",
+    "mass-add",
+    "inject-grid",
+    "transfer",
+    "every-list",
+    "quarter",
+    "quarter-eventually",
+    "div-scale",
+    "g-scale",
+    "quarter-rate",
+    "abundant"
+  ],
+  "declarations": 53,
+  "edges": 63,
+  "reachable": 53,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "all-rich-lines": [],
+    "finite-both": [],
+    "meet-finite": [],
+    "recover": [],
+    "graph-fiber": [],
+    "separating": [],
+    "subset-lists": [],
+    "sandwich": [],
+    "core-inj": [],
+    "split-core": [],
+    "pair-total": [],
+    "value": [],
+    "place": [],
+    "mass-upper": [],
+    "grid-mass": [],
+    "threshold-bounds": [],
+    "threshold-scale": [],
+    "shift-mem": [],
+    "undo": [
+      "shift-mem"
+    ],
+    "inverse": [
+      "shift-mem",
+      "undo"
+    ],
+    "shift-inj": [
+      "inverse"
+    ],
+    "shift-count": [
+      "shift-mem"
+    ],
+    "unshift-count": [
+      "inverse",
+      "shift-count"
+    ],
+    "move": [
+      "inverse",
+      "shift-count",
+      "shift-inj",
+      "unshift-count"
+    ],
+    "path-inj": [],
+    "path-neg": [],
+    "fiber-small": [
+      "graph-fiber",
+      "meet-finite",
+      "path-inj"
+    ],
+    "finite-forbidden": [
+      "all-rich-lines",
+      "fiber-small"
+    ],
+    "free": [],
+    "translate-apart": [
+      "finite-forbidden",
+      "free",
+      "path-inj",
+      "path-neg",
+      "separating",
+      "shift-count",
+      "unshift-count"
+    ],
+    "union-count": [],
+    "combine": [
+      "union-count"
+    ],
+    "core-realized": [],
+    "adjoin": [
+      "all-rich-lines",
+      "combine",
+      "core-realized",
+      "move",
+      "recover",
+      "translate-apart"
+    ],
+    "unique": [
+      "core-inj"
+    ],
+    "cancel": [
+      "core-inj"
+    ],
+    "weigh": [],
+    "twos": [
+      "pair-total",
+      "split-core"
+    ],
+    "ordinary-count": [
+      "twos",
+      "weigh"
+    ],
+    "complete": [
+      "ordinary-count",
+      "split-core"
+    ],
+    "core-sum": [
+      "split-core"
+    ],
+    "mass-add": [
+      "core-sum"
+    ],
+    "large-profile": [
+      "all-rich-lines",
+      "grid-mass",
+      "place"
+    ],
+    "inject-grid": [
+      "adjoin",
+      "cancel",
+      "finite-both",
+      "large-profile",
+      "mass-add",
+      "mass-upper"
+    ],
+    "boost": [
+      "inject-grid",
+      "subset-lists"
+    ],
+    "transfer": [
+      "boost"
+    ],
+    "every-list": [
+      "inject-grid"
+    ],
+    "quarter": [
+      "every-list"
+    ],
+    "quarter-eventually": [
+      "quarter",
+      "threshold-bounds",
+      "threshold-scale"
+    ],
+    "div-scale": [],
+    "g-scale": [
+      "value"
+    ],
+    "quarter-rate": [
+      "div-scale",
+      "g-scale"
+    ],
+    "abundant": [
+      "quarter-eventually",
+      "quarter-rate",
+      "sandwich"
+    ]
+  }
+}

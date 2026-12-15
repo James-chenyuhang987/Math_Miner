@@ -1,0 +1,3 @@
+{
+  "sharp-law": "by\n  obtain ⟨K,hK,hu⟩ := ref_strict_uniform\n  apply Asymptotics.IsBigO.of_bound K\n  filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0:ℝ) < 1/2)] with x hx\n  have hx0 : 0 < x := hx.1\n  have hx1 : x < 1/2 := hx.2\n  have hpos : 0 ≤ law x := (cdf_positive hx0).le.trans (cdf_mono.le_rightLim le_rfl)\n  rw [Real.norm_eq_abs,abs_of_nonneg hpos,Real.norm_eq_abs]\n  refine le_trans ?_ (mul_le_mul_of_nonneg_left (le_abs_self _) hK.le)\n  exact extend_cdf K (sharp_cdf K hu) x hx0 hx1"
+}

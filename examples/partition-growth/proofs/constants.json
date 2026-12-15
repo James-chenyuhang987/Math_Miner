@@ -1,0 +1,5 @@
+{
+  "beta-pos": "by\n  unfold beta\n  positivity",
+  "beta-sq": "by\n  rw [beta, div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6)]",
+  "constant-eq": "by\n  have h : (2 * beta)^2 = (Real.pi * Real.sqrt (2/3))^2 := by\n    rw [mul_pow, beta_sq, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2 / 3)]\n    ring\n  have := beta_pos\n  exact (sq_eq_sq₀ (by positivity) (by positivity)).mp h"
+}

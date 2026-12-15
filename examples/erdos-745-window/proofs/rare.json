@@ -1,0 +1,4 @@
+{
+  "rare-slices": "by\n  let J := I.filter fun m ↦ δ ≤ uniform n m P\n  have hf : (fun G : SimpleGraph (Fin n) ↦ size G ∈ I ∧ δ ≤ uniform n (size G) P) =\n      fun G ↦ size G ∈ J := by funext G; simp [J]\n  rw [hf, total_on, le_div_iff₀ hδ, Finset.sum_mul]\n  refine le_trans ?_ (show probability lam n (fun G ↦ size G ∈ J ∧ P G) ≤ probability lam n P\n    from probability_mono fun G h ↦ h.2)\n  rw [mixture_on]\n  exact Finset.sum_le_sum fun m hm ↦\n    mul_le_mul_of_nonneg_left (Finset.mem_filter.mp hm).2 (probability_nonneg _ _ _)",
+  "good-slice": "by\n  by_contra! bad\n  apply h.not_ge\n  exact (probability_mono fun G hg ↦ ⟨hg, bad _ hg⟩).trans (rare_slices lam n I P hδ)"
+}

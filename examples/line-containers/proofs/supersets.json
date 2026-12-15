@@ -1,0 +1,4 @@
+{
+  "supersets": "by\n  rw [← card_sdiff_of_subset he, ← card_powersetCard]\n  apply card_le_card_of_injOn (fun X => X \\ E)\n  · intro X hx\n    obtain ⟨hx,hE⟩ := mem_filter.mp hx\n    obtain ⟨hb,hr⟩ := mem_powersetCard.mp hx\n    exact mem_powersetCard.mpr ⟨sdiff_subset_sdiff hb Subset.rfl,\n      by rw [card_sdiff_of_subset hE,hr]⟩\n  · intro X hx Y hy e\n    exact (sdiff_union_of_subset (mem_filter.mp hx).2).symm.trans\n      ((congrArg (fun A => A ∪ E) e).trans (sdiff_union_of_subset (mem_filter.mp hy).2))",
+  "fraction": "by\n  exact_mod_cast (Nat.mul_le_mul_right (B.card^E.card) (supersets (r:=r) he)).trans (ratio hr ht)"
+}

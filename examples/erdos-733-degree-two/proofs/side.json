@@ -1,0 +1,5 @@
+{
+  "height-le": "by\n  exact Multiset.card_le_card (Multiset.filter_le _ _)",
+  "jump": "by\n  induction S using Multiset.induction_on with\n  | empty => simp [height]\n  | @cons j S ih =>\n    simp only [height,Multiset.filter_cons,Multiset.count_cons] at ih ⊢\n    split_ifs <;> simp only [Multiset.card_add, Multiset.card_singleton, Multiset.card_zero] <;> omega",
+  "square-side": "by\n  have h : ∃ k, height S k ≤ k := ⟨S.card, height_le S _⟩\n  let k := Nat.find h\n  refine ⟨k, Nat.find_spec h, ?_⟩\n  by_cases hk : k = 0\n  · omega\n  have hh : ¬height S (k-1) ≤ k-1 := Nat.find_min h (show k-1<k by omega)\n  rw [jump, show k-1+1=k by omega] at hh\n  omega"
+}

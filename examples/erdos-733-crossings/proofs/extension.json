@@ -1,0 +1,5 @@
+{
+  "isolated": "by\n  induction r with\n  | zero => exact ⟨P, by simp, hp, by simpa using hM⟩\n  | succ r ih =>\n    obtain ⟨S, hs, hu, hz⟩ := ih\n    obtain ⟨Q,hq,ht,hu⟩ := insert_line hu hz false (k := v) (by simp)\n    refine ⟨Q, by rw [hq,hs,mul_add,mul_one,add_assoc], ht, ?_⟩\n    simpa only [hv, if_true, Bool.false_eq_true, if_false, Multiset.singleton_add,\n      Multiset.replicate_succ, Multiset.cons_add] using hu",
+  "pad": "by\n  suffices h : ∀ k : ℕ, ∃ Q : Finset Point, Q.card = P.card + k ∧ simple Q ∧ Realizes Q M by\n    simpa [Nat.add_sub_of_le hn] using h (n-P.card)\n  intro k\n  induction k with\n  | zero => exact ⟨P,rfl,hp,hM⟩\n  | succ k ih =>\n    obtain ⟨S,hs,hu,hz⟩ := ih\n    obtain ⟨Q,hq,ht,hu⟩ := insert_line hu hz false (k := 1) (by simp)\n    exact ⟨Q, by rw [hq,hs,add_assoc], ht, by simpa using hu⟩",
+  "empty": "by\n  refine ⟨?_, ∅, fun j => by simp [lineCount], rfl⟩\n  intro x R hR\n  have he : R = ∅ := Finset.eq_empty_of_forall_notMem fun j hj => by\n    have h := (hR j hj).1\n    simp [lineCount] at h\n  simp [he]"
+}

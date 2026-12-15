@@ -1,0 +1,4 @@
+{
+  "ratio-gap": "by\n  have hh : Tendsto (fun n : ℕ => density n - Real.log (pencils n).ncard / Real.sqrt n)\n      atTop (𝓝 (constant * Real.sqrt 2 - constant)) := exact_limit.sub use_pencil_limit\n  let u := fun n : ℕ => Real.log ((f n : ℝ) / (pencils n).ncard) / Real.sqrt n\n  obtain ⟨C,_,hC⟩ := use_bound\n  have hu : ∀ᶠ n in atTop, u n ≤ C := by\n    filter_upwards [eventually_gt_atTop 0] with n hn\n    unfold u\n    rw [use_log_ratio_eq hn]\n    exact (sub_le_self _ (div_nonneg (Real.log_natCast_nonneg _) (Real.sqrt_nonneg _))).trans\n      (hC n).2\n  rw [← hh.liminf_eq]\n  apply liminf_le_liminf _ hh.isBoundedUnder_ge\n    (isBoundedUnder_of_eventually_le hu).isCoboundedUnder_ge\n  filter_upwards [eventually_gt_atTop 0] with n hn\n  unfold u\n  rw [use_log_ratio_eq hn]\n  exact sub_le_sub (rate_compare n) le_rfl",
+  "ratio-not-zero": "by\n  intro h\n  have h' := ratio_gap\n  rw [h.liminf_eq] at h'\n  exact improved.not_ge (sub_nonpos.mp h')"
+}

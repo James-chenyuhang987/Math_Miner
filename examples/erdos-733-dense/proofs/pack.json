@@ -1,0 +1,3 @@
+{
+  "pack": "by\n  let S := M + Multiset.replicate (b-M.sum) 1\n  have he : S.sum = b := by\n    dsimp only [S]\n    rw [Multiset.sum_add, Multiset.sum_replicate, smul_eq_mul, mul_one]\n    exact Nat.add_sub_of_le hb\n  have hp : ∀ j ∈ S, 0 < j := by\n    intro j hj\n    rcases Multiset.mem_add.mp hj with h|h\n    · exact lt_of_lt_of_le (by decide : 0 < 2) (hm j h)\n    · rw [(Multiset.mem_replicate.mp h).2]; decide\n  refine ⟨⟨S,fun {j} hj => hp j hj,he⟩,?_⟩\n  change S.filter (2 ≤ ·) = M\n  dsimp only [S]\n  rw [Multiset.filter_add, Multiset.filter_eq_self.mpr hm]\n  simp [Multiset.mem_replicate]"
+}

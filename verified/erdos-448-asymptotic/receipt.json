@@ -1,0 +1,86 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Tail448.lower_power",
+    "Tail448.erdos_tenenbaum",
+    "Tail448.strict_lower_exponent",
+    "Tail448.weak_upper_exponent",
+    "Tail448.cdf_exponent",
+    "Tail448.interval_exponent",
+    "Tail448.hall_tenenbaum_distribution",
+    "Tail448.exceptional_countable",
+    "Tail448.probability_limit",
+    "Tail448.law_bracket",
+    "Tail448.common_density",
+    "Tail448.unique_distribution",
+    "Tail448.all_law_bounds"
+  ],
+  "solution_sha256": "771fe3babf7bf9e394dd2700bface77e51cb5a1e2c0d158e8529c113d20f0f70",
+  "challenge_sha256": "b36b6fc8930b9c0a70289d627a551bd14529033cf9b6ca2026b219895280529c",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "85a064ea74b1694f52225bed7d7d522f03c262cc07d1c73c8782e41a34a888c5",
+  "target_contracts": {
+    "lower-power": {
+      "spec": "AsymptoticTarget.power",
+      "scope": "exact"
+    },
+    "erdos-tenenbaum": {
+      "spec": "AsymptoticTarget.erdosTenenbaum",
+      "scope": "exact"
+    },
+    "strict-lower-exponent": {
+      "spec": "AsymptoticTarget.strictLower",
+      "scope": "exact"
+    },
+    "weak-upper-exponent": {
+      "spec": "AsymptoticTarget.weakUpper",
+      "scope": "exact"
+    },
+    "cdf-exponent": {
+      "spec": "AsymptoticTarget.weakLower",
+      "scope": "exact"
+    },
+    "interval-exponent": {
+      "spec": "AsymptoticTarget.interval",
+      "scope": "exact"
+    },
+    "hall-tenenbaum-distribution": {
+      "spec": "AsymptoticTarget.distribution",
+      "scope": "exact"
+    },
+    "exceptional-countable": {
+      "spec": "AsymptoticTarget.exceptional",
+      "scope": "exact"
+    },
+    "probability-limit": {
+      "spec": "AsymptoticTarget.probability",
+      "scope": "exact"
+    },
+    "law-bracket": {
+      "spec": "AsymptoticTarget.bracket",
+      "scope": "exact"
+    },
+    "common-density": {
+      "spec": "AsymptoticTarget.common",
+      "scope": "exact"
+    },
+    "unique-distribution": {
+      "spec": "AsymptoticTarget.uniqueLaw",
+      "scope": "exact"
+    },
+    "all-law-bounds": {
+      "spec": "AsymptoticTarget.bounds",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "5c97b896e34967e6a7aa7f9cd8e524073a8d6fc513278434b23a66ef86c1a88c",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "module_lock_sha256": "dacb909c34faed3a1033427099d7ab883dd59711a2397ef7dc0554a4a14103d1"
+}

@@ -1,0 +1,4 @@
+{
+  "small-error": "by\n  have h : Tendsto (fun t : ℝ => D * Real.sqrt t) (𝓝 0) (𝓝 0) := by\n    simpa using (Real.continuous_sqrt.tendsto (0:ℝ)).const_mul D\n  obtain ⟨δ,hδ,he⟩ := Metric.eventually_nhds_iff.mp (h.eventually (gt_mem_nhds hx))\n  refine ⟨δ,hδ,fun t ht htδ => he (y := t) ?_⟩\n  rwa [Real.dist_eq,sub_zero,abs_of_nonneg ht]",
+  "uniform-upper": "by\n  obtain ⟨d,h1,hd⟩ := ((edge_tendsto.eventually (gt_mem_nhds ha)).and\n    (eventually_gt_atTop 0)).exists\n  obtain ⟨b,hb,hba⟩ := exists_between h1\n  obtain ⟨δ,hδ,hx⟩ := small_error (dyadicAnalyticConstant (factor d)) (sub_pos.mpr hba)\n  refine ⟨δ,hδ,?_⟩\n  filter_upwards [money_eventually hd hb,eventually_gt_atTop 0] with n hn ht\n  intro e he\n  have hv := hx ((e:ℝ)/n) (by positivity) ((div_lt_iff₀ (by positivity)).mpr he)\n  refine (rate_bound hd).trans_lt ?_\n  linarith"
+}

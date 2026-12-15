@@ -1,0 +1,3 @@
+{
+  "supercritical": "by\n  apply away_upper (zero_lt_one.trans hlam) (ne_of_gt hlam)\n  simpa only [logarithmicConstant, logarithmicDecay, one_div] using hA"
+}

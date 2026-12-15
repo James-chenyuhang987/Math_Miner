@@ -1,0 +1,100 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Profile733.pair_total",
+    "Profile733.reconstruct",
+    "Profile733.core_inj",
+    "Profile733.core_count",
+    "Profile733.nested",
+    "Profile733.increasing",
+    "Profile733.strict",
+    "Profile733.pad",
+    "Profile733.small",
+    "Profile733.drop_bound",
+    "Profile733.transfer_limit",
+    "Profile733.sample_interval",
+    "Profile733.power_limit",
+    "Profile733.power_interval",
+    "Profile733.limit_interval",
+    "Profile733.closed_interval"
+  ],
+  "solution_sha256": "1cf0f4643c46f870e1d8bcbfb8ec86350cadc8245b24fd20eecac52d4fec8ade",
+  "challenge_sha256": "c7151c03b3916a6a733babd4b742ec8ddc9d7776436ab05492b34b8641febac5",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "42c8bbda05b9c9da914ee9dea41008b95996a9f5aa0dd6942d12a4fc60a84d33",
+  "target_contracts": {
+    "pair-total": {
+      "spec": "ProfileTarget.pairs",
+      "scope": "exact"
+    },
+    "reconstruct": {
+      "spec": "ProfileTarget.reconstruct",
+      "scope": "exact"
+    },
+    "core-inj": {
+      "spec": "ProfileTarget.noLoss",
+      "scope": "exact"
+    },
+    "core-count": {
+      "spec": "ProfileTarget.count",
+      "scope": "exact"
+    },
+    "nested": {
+      "spec": "ProfileTarget.nested",
+      "scope": "exact"
+    },
+    "pad": {
+      "spec": "ProfileTarget.pad",
+      "scope": "exact"
+    },
+    "increasing": {
+      "spec": "ProfileTarget.increasing",
+      "scope": "exact"
+    },
+    "strict": {
+      "spec": "ProfileTarget.strict",
+      "scope": "exact"
+    },
+    "small": {
+      "spec": "ProfileTarget.small",
+      "scope": "exact"
+    },
+    "drop-bound": {
+      "spec": "ProfileTarget.gap",
+      "scope": "exact"
+    },
+    "transfer-limit": {
+      "spec": "ProfileTarget.sampling",
+      "scope": "exact"
+    },
+    "sample-interval": {
+      "spec": "ProfileTarget.sampleLimits",
+      "scope": "exact"
+    },
+    "power-limit": {
+      "spec": "ProfileTarget.powers",
+      "scope": "exact"
+    },
+    "power-interval": {
+      "spec": "ProfileTarget.powerLimits",
+      "scope": "exact"
+    },
+    "limit-interval": {
+      "spec": "ProfileTarget.allLimits",
+      "scope": "exact"
+    },
+    "closed-interval": {
+      "spec": "ProfileTarget.closedInterval",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "ff684666687bb04163f2cad4c4a60780014cb150852490c17bd875e6abeea6dc",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+}

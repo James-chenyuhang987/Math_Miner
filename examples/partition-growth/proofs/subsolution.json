@@ -1,0 +1,3 @@
+{
+  "subsolution": "by\n  rw [normalize]\n  simp only [mass, row, Finset.sum_mul]\n  exact weighted_mono c n (fun _ => A) (fun m => p m / Real.exp (c * Real.sqrt m)) h"
+}

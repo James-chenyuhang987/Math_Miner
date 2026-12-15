@@ -1,0 +1,6 @@
+{
+  "total-on": "by\n  simpa only [bin, and_true] using probability_sum_fibers lam n I size (fun _ ↦ True)",
+  "on-bound": "by\n  let E := fun G : SimpleGraph (Fin n) ↦ size G ∈ I\n  have h1 : probability lam n (fun G ↦ E G ∧ P G) ≤ d := by\n    rw [mixture_on]\n    calc\n      _ ≤ ∑ m ∈ I, bin lam n m * d := Finset.sum_le_sum fun m hm ↦\n        mul_le_mul_of_nonneg_left (h m hm) (probability_nonneg _ _ _)\n      _ = probability lam n E * d := by rw [← Finset.sum_mul, ← total_on]\n      _ ≤ d := mul_le_of_le_one_left hd (probability_le_one _ _ _)\n  have h2 := probability_inter_ge lam n E P\n  change probability lam n P ≤ d + probability lam n (fun G ↦ ¬ E G)\n  rw [probability_not]\n  linarith",
+  "outside-eq": "by\n  funext G\n  simp only [window, Finset.mem_filter, Finset.mem_range, Nat.lt_succ_iff,\n    capacity, true_and, not_lt]",
+  "transfer": "by\n  have ht := on_bound lam n (window lam n w) P hd h\n  rw [outside_eq] at ht\n  exact ht.trans (add_le_add_right (chebyshev lam n hw) _)"
+}

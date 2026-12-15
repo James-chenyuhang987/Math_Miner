@@ -1,0 +1,232 @@
+{
+  "solution_sha256": "4332f7aa8b57922f95325ecbc2b70e7042e00ee8cc8b090767193cf39c467870",
+  "status": "matched",
+  "targets": [
+    "rational-subsequence",
+    "round-error",
+    "round-exact",
+    "level-gap",
+    "limit-lipschitz",
+    "extend-grid",
+    "line-lipschitz",
+    "line-transfer",
+    "line-continuous",
+    "compact-both-models",
+    "extract-lines",
+    "universal-lines",
+    "criterion",
+    "full-criterion",
+    "compact-test",
+    "asymptotic-equicontinuity"
+  ],
+  "declarations": 64,
+  "edges": 99,
+  "reachable": 64,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "transfer": [],
+    "rs-pos": [],
+    "rs-sq": [],
+    "rs-cube": [],
+    "rs-tendsto": [],
+    "near-avg": [],
+    "law-prob": [],
+    "law-compact": [],
+    "layer-prob": [],
+    "separable": [],
+    "subsequence": [],
+    "sequence-map": [],
+    "prefix-limit": [],
+    "exists-limit": [],
+    "remaining-edges": [],
+    "layer-change": [],
+    "fixed-integral": [],
+    "integral-bound": [],
+    "root-error": [],
+    "match-by-tests": [],
+    "test-limit": [],
+    "inside-independent": [],
+    "index-param": [
+      "rs-pos"
+    ],
+    "rational-subsequence": [
+      "inside-independent",
+      "law-compact",
+      "separable"
+    ],
+    "window-close": [
+      "rs-pos"
+    ],
+    "window-count": [],
+    "eligible-at": [
+      "window-close",
+      "window-count"
+    ],
+    "scale-product": [
+      "rs-cube",
+      "rs-sq"
+    ],
+    "round-interval": [
+      "scale-product"
+    ],
+    "round-valid": [
+      "remaining-edges",
+      "round-interval"
+    ],
+    "round-error": [
+      "round-interval"
+    ],
+    "round-exact": [],
+    "moving-window": [
+      "rs-tendsto"
+    ],
+    "round-limit": [
+      "moving-window",
+      "round-error"
+    ],
+    "level-gap": [
+      "fixed-integral",
+      "layer-change"
+    ],
+    "round-mean": [
+      "near-avg",
+      "round-interval",
+      "rs-pos",
+      "scale-product"
+    ],
+    "test-round": [
+      "integral-bound",
+      "round-exact",
+      "round-interval",
+      "round-mean",
+      "rs-pos",
+      "scale-product"
+    ],
+    "test-error": [
+      "moving-window",
+      "root-error",
+      "rs-tendsto",
+      "test-round"
+    ],
+    "level-limit": [
+      "test-error",
+      "test-limit"
+    ],
+    "limit-lipschitz": [
+      "level-gap",
+      "level-limit",
+      "moving-window",
+      "round-interval",
+      "round-limit"
+    ],
+    "extension-unique": [
+      "match-by-tests"
+    ],
+    "tends-extends": [
+      "index-param",
+      "limit-lipschitz"
+    ],
+    "extract": [
+      "eligible-at",
+      "moving-window",
+      "subsequence"
+    ],
+    "extension-exists": [
+      "extension-unique",
+      "extract",
+      "index-param",
+      "tends-extends"
+    ],
+    "extend-grid": [
+      "extension-exists",
+      "extension-unique",
+      "extract",
+      "tends-extends"
+    ],
+    "line-independent": [
+      "index-param"
+    ],
+    "line-specified": [
+      "moving-window",
+      "round-limit",
+      "round-valid"
+    ],
+    "line-lipschitz": [
+      "index-param",
+      "limit-lipschitz"
+    ],
+    "mirror": [
+      "law-prob",
+      "layer-prob",
+      "window-close",
+      "window-count"
+    ],
+    "lift-limit": [
+      "mirror",
+      "moving-window",
+      "transfer"
+    ],
+    "coords-inj": [
+      "separable",
+      "sequence-map"
+    ],
+    "line-transfer": [
+      "coords-inj",
+      "index-param",
+      "lift-limit"
+    ],
+    "continuous-of-moving": [],
+    "line-continuous": [
+      "continuous-of-moving",
+      "line-independent",
+      "separable"
+    ],
+    "uniform-of-moving": [],
+    "compact-both-models": [
+      "line-continuous",
+      "line-independent",
+      "line-specified",
+      "round-valid",
+      "rs-tendsto",
+      "separable",
+      "uniform-of-moving"
+    ],
+    "upgrade": [
+      "compact-both-models",
+      "line-continuous",
+      "line-transfer"
+    ],
+    "extract-lines": [
+      "extend-grid",
+      "rational-subsequence",
+      "upgrade"
+    ],
+    "universal-lines": [
+      "extract-lines"
+    ],
+    "grid-iff-prefix": [
+      "exists-limit",
+      "inside-independent",
+      "prefix-limit"
+    ],
+    "criterion": [
+      "extend-grid",
+      "grid-iff-prefix",
+      "line-independent",
+      "upgrade"
+    ],
+    "full-criterion": [
+      "criterion"
+    ],
+    "compact-test": [
+      "extract-lines",
+      "separable"
+    ],
+    "asymptotic-equicontinuity": [
+      "compact-test"
+    ]
+  }
+}

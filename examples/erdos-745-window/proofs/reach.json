@@ -1,0 +1,4 @@
+{
+  "linked-iff": "by\n  funext u v\n  rw [← SimpleGraph.mem_edgeSet, decode, Erdos746.edgeSet_graphOfEdges]\n  simp only [Finset.mem_coe, Finset.mem_map, linked]\n  apply propext\n  constructor\n  · rintro ⟨e,⟨a,ha,rfl⟩,eq⟩\n    exact ⟨a,ha,Sym2.eq_iff.mp eq⟩\n  · rintro ⟨e,he,h⟩\n    exact ⟨pairMap n e, ⟨e,he,rfl⟩, Sym2.eq_iff.mpr h⟩",
+  "support-eq": "by\n  ext w\n  simp only [supportOf, Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_toFinset,\n    SimpleGraph.ConnectedComponent.mem_supp_iff, ← linked_iff,\n    ← SimpleGraph.reachable_iff_reflTransGen]\n  exact ⟨fun h ↦ SimpleGraph.ConnectedComponent.sound h.symm,\n    fun h ↦ (SimpleGraph.ConnectedComponent.exact h).symm⟩"
+}

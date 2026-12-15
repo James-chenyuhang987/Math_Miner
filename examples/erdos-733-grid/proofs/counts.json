@@ -1,0 +1,4 @@
+{
+  "decompose": "by\n  have h := (use_compare_counts n e).2.2.2\n  unfold missed\n  rw [Set.ncard_diff (use_cover n e).2 (use_compare_counts n e).1]\n  exact Nat.add_sub_of_le h",
+  "log-sum": "by\n  have hh : 0 < max (x:ℝ) y := by positivity\n  have hm : max (Real.log x) (Real.log y) = Real.log (max (x:ℝ) y) := by\n    rcases le_total (x:ℝ) y with h|h\n    · rw [max_eq_right h,max_eq_right (Real.log_le_log (by positivity) h)]\n    · rw [max_eq_left h,max_eq_left (Real.log_le_log (by positivity) h)]\n  rw [hm]\n  constructor\n  · exact sub_nonneg.mpr (Real.log_le_log hh (max_le (by simp) (by simp)))\n  · rw [sub_le_iff_le_add,← Real.log_mul (by norm_num) hh.ne']\n    exact Real.log_le_log (by positivity)\n      (by linarith [le_max_left (x:ℝ) (y:ℝ), le_max_right (x:ℝ) (y:ℝ)])"
+}

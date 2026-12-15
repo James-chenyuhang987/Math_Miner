@@ -1,0 +1,76 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Fixed745.binomial",
+    "Fixed745.conditional",
+    "Fixed745.mixture",
+    "Fixed745.chebyshev",
+    "Fixed745.critical_variance_bound",
+    "Fixed745.transfer",
+    "Fixed745.good_slice",
+    "Fixed745.uniform_window",
+    "Fixed745.pair_probability",
+    "Fixed745.pair_window",
+    "Fixed745.near_independent"
+  ],
+  "solution_sha256": "f0caa402db29d1a1a75168e412c0e4848608f7bcb9a6655a20949b0c2f79097c",
+  "challenge_sha256": "c97e045ddf895be9a00fbb66a0babe75d8ed32b5f5253866bb30aa261014bea4",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "c5d134eb395a5406f882114846771533d256c29ece7a09ea6509c659303347d7",
+  "target_contracts": {
+    "binomial": {
+      "spec": "WindowTarget.edgeLaw",
+      "scope": "exact"
+    },
+    "conditional": {
+      "spec": "WindowTarget.conditional",
+      "scope": "exact"
+    },
+    "mixture": {
+      "spec": "WindowTarget.mixture",
+      "scope": "exact"
+    },
+    "chebyshev": {
+      "spec": "WindowTarget.concentration",
+      "scope": "exact"
+    },
+    "transfer": {
+      "spec": "WindowTarget.transport",
+      "scope": "exact"
+    },
+    "good-slice": {
+      "spec": "WindowTarget.goodSlice",
+      "scope": "exact"
+    },
+    "critical-variance-bound": {
+      "spec": "WindowTarget.criticalVariance",
+      "scope": "exact"
+    },
+    "uniform-window": {
+      "spec": "WindowTarget.fixedWindow",
+      "scope": "exact"
+    },
+    "near-independent": {
+      "spec": "WindowTarget.independentWindow",
+      "scope": "exact"
+    },
+    "pair-probability": {
+      "spec": "WindowTarget.sameDistribution",
+      "scope": "exact"
+    },
+    "pair-window": {
+      "spec": "WindowTarget.criticalSequence",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "ceb7ae6f2a693f5e57263d4b40e5a7f30e5381d0c84c4ff23e03ab17165c332c",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "module_lock_sha256": "c88c0f5987c50da350f6e765fbec37dcd459051a749e26d2f7b0e3d905a039e8"
+}

@@ -1,0 +1,5 @@
+{
+  "shift-count": "by\n  rw [shift,lineCount,Finset.filter_image,Finset.card_image_of_injective _ (add_right_injective v)]\n  unfold lineCount\n  congr 1\n  ext x\n  simp only [Finset.mem_filter,shift_mem]",
+  "unshift-count": "by\n  have h := shift_count v P (shifted (-v) l)\n  rw [show shifted v (shifted (-v) l) = l by simpa using inverse (-v) l] at h\n  exact h",
+  "move": "by\n  obtain ⟨R,hR,rfl⟩ := h\n  let f : Line ↪ Line := ⟨shifted v,shift_inj v⟩\n  refine ⟨R.map f,fun l => ?_,?_⟩\n  · constructor\n    · intro hl\n      obtain ⟨j,hj,rfl⟩ := Finset.mem_map.mp hl\n      change 3 ≤ lineCount (shift v P) (shifted v j)\n      rw [shift_count]\n      exact (hR j).mp hj\n    · intro hl\n      rw [unshift_count] at hl\n      refine Finset.mem_map.mpr ⟨_,(hR _).mpr hl,?_⟩\n      change shifted v (shifted (-v) l) = l\n      simpa using inverse (-v) l\n  · change (R.val.map (shifted v)).map (lineCount (shift v P)) = _\n    rw [Multiset.map_map]\n    apply Multiset.map_congr rfl\n    exact fun l _ => shift_count v P l"
+}

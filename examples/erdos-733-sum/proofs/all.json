@@ -1,0 +1,4 @@
+{
+  "every-list": "by\n  exact inject_grid (n:=n) (k:=r.sqrt+1) (b:=0) (Set.Subset.refl _)\n    (fun _ _ => Nat.zero_le _) (by rw [sq]; exact (Nat.lt_succ_sqrt r).le) ht he (by omega)",
+  "quarter": "by\n  let r := N-N/4\n  have h : N/4 + r = N := by unfold r; omega\n  have hr : r.sqrt ≤ N.sqrt := Nat.sqrt_le_sqrt (by unfold r; omega)\n  have hv : t * (6*(r.sqrt+1)) < N := lt_of_le_of_lt (by gcongr) hs\n  have hh := every_list (n:=N/4) (r:=r) ht he (by omega)\n  rwa [h] at hh"
+}

@@ -1,0 +1,10 @@
+{
+  "rs-one": "by\n  have h : (1:ℝ) ≤ (rootScale r)^3 := by rw [ref_rs_cube]; exact_mod_cast hr\n  by_contra! he\n  exact h.not_gt (pow_lt_one₀ (ref_rs_pos hr).le he (by decide))",
+  "length-pos": "by\n  exact div_pos (ref_rs_pos hn) (ref_rs_pos hr)",
+  "scale-pos": "by\n  exact div_pos (criticalScale_pos hn) (criticalScale_pos hr)",
+  "length-sq": "by\n  rw [lengthScale,div_pow,ref_rs_sq,ref_rs_sq,rankScale]",
+  "mass-eq": "by\n  have hp := ref_rs_pos hr\n  rw [rankScale, ← ref_rs_sq r]\n  rw [← mul_div_assoc]\n  rw [div_eq_iff (by positivity), ← ref_rs_cube r]\n  ring",
+  "size-eq": "by\n  rw [mass_eq hr,lengthScale, ← ref_rs_sq n]\n  have hp := ref_rs_pos hr\n  field_simp\n  exact ref_rs_cube n",
+  "scale-rpow": "by\n  rw [Real.div_rpow (Nat.cast_nonneg _) (Nat.cast_nonneg _)]\n  rfl",
+  "round-scale": "by\n  constructor\n  · exact (Nat.le_floor_iff (by linarith : 0 ≤ x)).2 (by norm_num; exact h)\n  · linarith [Nat.lt_floor_add_one x]"
+}

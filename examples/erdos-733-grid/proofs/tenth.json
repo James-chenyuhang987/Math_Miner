@@ -1,0 +1,4 @@
+{
+  "tenth": "by\n  have hs : 80 ≤ n.sqrt := Nat.le_sqrt.mpr hn\n  have ht : 26 ≤ threshold n := by unfold threshold; omega\n  have hk : n.sqrt+1 ≤ 3*threshold n + 4 := by unfold threshold; omega\n  have h : n ≤ 10 * threshold n ^ 2 := by\n    refine (Nat.lt_succ_sqrt n).le.trans ((Nat.mul_le_mul hk hk).trans ?_)\n    nlinarith\n  omega",
+  "strict-tenth": "by\n  exact strict_count (by omega) (tenth hn)"
+}

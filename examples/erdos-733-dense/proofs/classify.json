@@ -1,0 +1,4 @@
+{
+  "light-split": "by\n  have hs : light n t b ⊆ boundedLists n := fun _ h => h.1\n  have ht : saturated n t b = boundedLists n \\ light n t b := by\n    ext X\n    simp only [saturated,light,Set.mem_setOf_eq,Set.mem_diff]\n    rw [← not_lt]\n    tauto\n  rw [ht,Set.ncard_diff hs ((use_sandwich n).1.subset hs)]\n  exact (Nat.add_sub_of_le (Set.ncard_le_ncard hs (use_sandwich n).1)).symm",
+  "finite-sum": "by\n  rw [light_split m t (2*m-r)]\n  exact Nat.add_le_add (light_upper ht hd) (use_transfer ht he hr)"
+}

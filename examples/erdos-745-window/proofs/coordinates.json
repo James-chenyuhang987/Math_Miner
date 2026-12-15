@@ -1,0 +1,7 @@
+{
+  "size-coordinates": "by\n  simpa only [size, graphOfEdges_edgeCoordinates] using\n    Erdos746.ncard_edgeSet_graphOfEdges (edgeCoordinates G)",
+  "capacity": "by\n  rw [size_coordinates]\n  exact (Finset.card_le_univ _).trans (Erdos746.card_edge n).le",
+  "card-fiber": "by\n  symm\n  apply Finset.card_bij (fun A _ ↦ Erdos746.FixedEdgeGraph.graph A)\n  · intro A h\n    refine Finset.mem_filter.mpr ⟨?_, (Finset.mem_filter.mp h).2⟩\n    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, Erdos746.FixedEdgeGraph.ncard_edgeSet_graph A⟩\n  · intro A _ B _ he\n    exact Erdos746.FixedEdgeGraph.graph_injective he\n  · intro G h\n    have hs : size G = m := (Finset.mem_filter.mp (Finset.mem_filter.mp h).1).2\n    let A : Erdos746.FixedEdgeGraph n m := ⟨edgeCoordinates G, (size_coordinates G).symm.trans hs⟩\n    have hg : Erdos746.FixedEdgeGraph.graph A = G := graphOfEdges_edgeCoordinates G\n    refine ⟨A, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, hg⟩\n    rw [hg]\n    exact (Finset.mem_filter.mp h).2",
+  "card-graphs": "by\n  simpa only [Finset.filter_true, Finset.card_univ, Erdos746.card_fixedEdgeGraph_choose] using\n    card_fiber n m (fun _ ↦ True)",
+  "uniform-fixed": "by\n  rw [uniform, Erdos746.uniformProbability, card_fiber, card_graphs,\n    Erdos746.card_fixedEdgeGraph_choose]"
+}

@@ -1,0 +1,7 @@
+{
+  "mem-cluster": "by\n  rw [cluster, Set.mem_toFinset, SimpleGraph.ConnectedComponent.mem_supp_iff,\n    SimpleGraph.ConnectedComponent.eq]\n  exact ⟨fun h ↦ h.symm,fun h ↦ h.symm⟩",
+  "cluster-size": "by\n  rw [cluster,rootComponentOrder,← Set.ncard_coe_finset,Set.coe_toFinset]",
+  "equal-size": "by\n  rw [rootComponentOrder,rootComponentOrder,SimpleGraph.ConnectedComponent.sound h]",
+  "closed-reach": "by\n  rw [SimpleGraph.reachable_iff_reflTransGen] at hr\n  induction hr with\n  | refl => exact hx\n  | @tail a b _ hab ih =>\n    change G.Adj a b ∨ (SimpleGraph.edge u v).Adj a b at hab\n    rcases hab with hab | hab\n    · exact h a b hab ih\n    rcases ((SimpleGraph.edge_adj u v a b).mp hab).1 with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩\n    · exact he.mp ih\n    exact he.mpr ih",
+  "connected-edge": "by\n  by_cases h : u = v\n  · rw [h]\n  have hu : (SimpleGraph.edge u v).Adj u v :=\n    (SimpleGraph.edge_adj u v u v).mpr ⟨Or.inl ⟨rfl,rfl⟩,h⟩\n  exact hu.reachable.mono le_sup_right"
+}

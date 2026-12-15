@@ -1,0 +1,61 @@
+{
+  "solution_sha256": "5c0996da94a4eaec849e4c3a76b722a48dcf1a3cc92ab48be47eed3b4bb743ba",
+  "status": "matched",
+  "targets": [
+    "ratio",
+    "cost-line",
+    "charge-once",
+    "one-step",
+    "cascade"
+  ],
+  "declarations": 17,
+  "edges": 16,
+  "reachable": 17,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "nonnegative": [],
+    "monotonicity": [],
+    "usable": [],
+    "ratio": [],
+    "supersets": [],
+    "fraction": [
+      "ratio",
+      "supersets"
+    ],
+    "scale": [],
+    "cost-edge": [
+      "fraction",
+      "scale"
+    ],
+    "cost-line": [
+      "cost-edge"
+    ],
+    "thin-free": [],
+    "local-cover": [],
+    "charge-once": [
+      "monotonicity"
+    ],
+    "total-charge": [
+      "charge-once",
+      "cost-line",
+      "local-cover",
+      "nonnegative"
+    ],
+    "halve": [
+      "total-charge"
+    ],
+    "tuning": [],
+    "one-step": [
+      "halve",
+      "thin-free",
+      "tuning",
+      "usable"
+    ],
+    "cascade": [
+      "one-step"
+    ]
+  }
+}

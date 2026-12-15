@@ -1,0 +1,6 @@
+{
+  "total-nonneg": "by\n  exact Finset.sum_nonneg (fun _ _ ↦ by positivity)",
+  "energy-ge": "by\n  exact le_add_of_nonneg_right (sq_nonneg _)",
+  "graph-signal": "by\n  have he : entry (path 2 G) r = (order G r : ℝ)/criticalScale n := by\n    cases r with\n    | zero => simp [entry,order]\n    | succ i => simpa [entry] using actual_coordinate G i\n  have hs : score (path 2 G) r = energy G r / criticalScale n^2 := by\n    rw [score,norm_total,he,abs_of_nonneg (div_nonneg (Nat.cast_nonneg _) (criticalScale_nonneg _)),\n      ← pow_two,div_pow,energy,add_div]\n  have hd := criticalScale_pos hn\n  have hg := (total_nonneg G).trans (energy_ge G r)\n  rw [signal,hs]\n  field_simp",
+  "energy-step": "by\n  by_cases h : G.Reachable u v\n  · have ht : total (joined G u v) = total G := by simp only [total,same_order h]\n    have he : order (joined G u v) r = order G r := by\n      by_cases hr : r = 0\n      · simp [hr,order]\n      exact rank_same h (Nat.pos_of_ne_zero hr)\n    simp only [energy,ht,he,sub_self,le_refl,true_and]\n    positivity\n  have hr := rank_squared (r := r) G u v\n  rw [energy,energy,total_join h]\n  have hu : 0 ≤ (rootComponentOrder G u:ℝ) * rootComponentOrder G v := by positivity\n  constructor <;> linarith [hr.1,hr.2]"
+}

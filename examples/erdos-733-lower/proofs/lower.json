@@ -1,0 +1,4 @@
+{
+  "rate-lower": "by\n  filter_upwards [eventually_ge_atTop 25, log_error.eventually\n    (gt_mem_nhds (sub_pos.mpr hc))] with n hn he\n  have h : 0 < Real.sqrt n := by positivity\n  change (4 * Real.log 4 + Real.log n) / Real.sqrt n < Real.sqrt 2 * Real.log 4 - c at he\n  rw [div_lt_iff₀ h] at he\n  rw [rate, lt_div_iff₀ h]\n  linarith [log_bound hn]",
+  "exp-lower": "by\n  filter_upwards [rate_lower hc, eventually_gt_atTop 0] with n hn hp\n  have := one_le n\n  exact (Real.lt_log_iff_exp_lt (by positivity)).mp ((lt_div_iff₀ (by positivity : 0 < Real.sqrt n)).mp hn)"
+}

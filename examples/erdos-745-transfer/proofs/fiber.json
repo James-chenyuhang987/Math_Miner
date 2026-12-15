@@ -1,0 +1,4 @@
+{
+  "graph-fiber": "by\n  symm\n  refine Finset.sum_bij' (fun A _ ↦ Erdos746.graphOfEdges A) (fun G _ ↦ edgeCoordinates G)\n    ?_ ?_ (fun _ _ ↦ edgeCoordinates_graphOfEdges _) (fun _ _ ↦ graphOfEdges_edgeCoordinates _) (fun _ _ ↦ rfl)\n  · intro A hA\n    simp only [graphs,Finset.mem_filter,Finset.mem_univ,true_and,ref_size_coordinates,\n      edgeCoordinates_graphOfEdges]\n    exact in_pool.mp hA\n  intro G hG\n  rw [in_pool,← ref_size_coordinates]\n  exact (Finset.mem_filter.mp hG).2",
+  "layer-mean": "by\n  rw [Link745.mean,graph_fiber,pool,Finset.card_powersetCard,Finset.card_univ,\n    Erdos746.card_edge,Erdos746.edgeCount,ref_card_graphs]"
+}

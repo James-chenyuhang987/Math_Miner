@@ -1,0 +1,5 @@
+{
+  "project": "by\n  choose j _ hj using use_graph_fiber a\n  refine ⟨S.image j, ⟨?_,?_⟩,Finset.card_image_le⟩\n  · intro x hx\n    exact ⟨_,Finset.mem_image_of_mem j (hs x hx),(hj _ x).mpr rfl⟩\n  · intro l hl\n    obtain ⟨b,_,rfl⟩ := Finset.mem_image.mp hl\n    exact ⟨b,hj b⟩",
+  "different": "by\n  apply Finset.disjoint_left.mpr\n  intro l hl hm\n  obtain ⟨c,hc⟩ := ha.2 l hl\n  obtain ⟨d,hd⟩ := hb.2 l hm\n  have hu : ∀ u : ℝ, slopeCoord b (!₂[u,a*u+c] : Point) = d := by\n    intro u\n    apply (hd _).mp\n    apply (hc _).mpr\n    simp [slopeCoord]\n  have h0 := hu 0\n  have h1 := hu 1\n  simp [slopeCoord] at h0 h1\n  apply he\n  linarith",
+  "family-weight": "by\n  rw [incidence_swap,show P.card = ∑ _ ∈ P, 1 by simp]\n  apply Finset.sum_le_sum\n  intro x hx\n  obtain ⟨l,hl,hi⟩ := ha.1 x hx\n  exact Finset.card_pos.mpr ⟨l,Finset.mem_filter.mpr ⟨hl,hi⟩⟩"
+}

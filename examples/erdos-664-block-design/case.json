@@ -1,0 +1,2061 @@
+{
+  "version": 1,
+  "title": "Erdős #664 · 完整设计的任意固定系数反例与显式立方根下界",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "url": "https://arxiv.org/abs/2609.07736v1"
+    },
+    {
+      "id": "refs",
+      "path": "references.md",
+      "url": "https://github.com/miraleung/formal-conjectures-proofs/tree/1c0bc1e398939d7f6bb512efbb0c844a60a33041/erdos-664-block-design"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "把所有直线都限制到同一 R 上，保留点对的唯一覆盖。",
+      "argument": "对每条线 S 要求 k|S∖R|<|S|，同时排除交每条线都在 1 到 k 点之间的击中集。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "card-pg",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "素数阶射影平面恰有 m 个点。",
+      "argument": "调用 Mira Leung 的 Proof.lean 第 72 行 card_PG，取自固定提交。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mem-linepts",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "将属于直线点集改写为点线关联。",
+      "argument": "调用 Mira Leung 的 Proof.lean 第 107 行 mem_linePts，取自固定提交。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "existsunique-line",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "任意两个不同点有唯一公共直线。",
+      "argument": "调用 Mira Leung 的 Proof.lean 第 225 行 existsUnique_line，取自固定提交。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "linepts-card",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "每条直线恰含 q+1 个点。",
+      "argument": "调用 Mira Leung 的 Proof.lean 第 253 行 linePts_card，取自固定提交。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sum-linepts-inter-card",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "任给点集 R，各线交点数之和为 (q+1)|R|。",
+      "argument": "调用 Mira Leung 的 Proof.lean 第 449 行 sum_linePts_inter_card，取自固定提交。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "containerbeta-nonneg",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "上游容器参数 β 非负。",
+      "argument": "调用 Mira Leung 的 Proof.lean 第 1600 行 containerBeta_nonneg，取自固定提交。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "iterated-containers",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "每线至多含 k 个点的集合包含在某个大小至多 6kq 的容器中，容器数至多为 (m+1)^(LE)。",
+      "argument": "调用 Mira Leung 的 Proof.lean 第 2516 行 iterated_containers，取自固定提交。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "card-powerset-hit-disjoint",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "两两不交的点集在公平样本下被全部击中的比例等于各自击中比例之积。",
+      "argument": "调用 Mira Leung 的 Proof.lean 第 2716 行 card_powerset_hit_disjoint，取自固定提交。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "exists-disjoint-light-lines",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "每个小容器 C 可选 ⌊q/(50k)⌋ 条线，各自与 C 的交集至多 12k 个点，且这些交集两两不交。",
+      "argument": "调用 Mira Leung 的 Proof.lean 第 2872 行 exists_disjoint_light_lines，取自固定提交。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "miss-sub",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "若 S 上至少遗漏 |S|/k 个点，样本避开 T 的全部标签，其中 T 是遗漏点集。",
+      "argument": "将 T 放入所有可选子集的并集界。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "miss-count",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "对任何有限集 S，坏样本数乘以 2^|S| 不超过总样本数。",
+      "argument": "固定 T 消去至少 2|S| 个自由位，T 的选择至多 2^|S| 种。零轮和空集分别检查。",
+      "proof_dependencies": [
+        "miss-sub"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "plane-exp",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "q≥6 时 m<2^q。",
+      "argument": "在 6 处验证，此后二次式的增长倍数小于 2。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "line-error",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "全平面第一类坏样本的比例严格小于一半。",
+      "argument": "对 m 条线各套用 2^(−q−1) 的比例上界。",
+      "proof_dependencies": [
+        "card-pg",
+        "linepts-card",
+        "miss-count",
+        "plane-exp"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "proj-meets",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "若投影碰到 S，则样本碰到 S 与标签集的积。",
+      "argument": "从像的成员取原像。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lift-disjoint",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "不交性在乘上同一个标签集后保持。",
+      "argument": "对所有不同下标应用乘积不交判据。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "escape-le",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "记 p=2^(−24k²)，则 0<p≤1。",
+      "argument": "这是单个小交集完全未被选中的概率下界。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "samples-hit",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "给定 |C|≤6kq，使 C∩R 击中全部直线的样本比例至多为 (1−p)^⌊q/(50k)⌋。",
+      "argument": "每个不交的轻线交集至多有 12k·2k 个标签点，使用有限乘积公式。",
+      "proof_dependencies": [
+        "card-powerset-hit-disjoint",
+        "exists-disjoint-light-lines",
+        "lift-disjoint",
+        "proj-meets"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bad-union",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "若容器数上界乘以单个容器的概率界小于 1/2，则第二类坏样本的比例小于一半。",
+      "argument": "对所有容器使用并集界，不要求不同容器之间独立。",
+      "proof_dependencies": [
+        "escape-le",
+        "samples-hit"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cap-lower",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          38,
+          38
+        ]
+      },
+      "statement": "定义 D(r,C)=2^(4r²)C，则 r≥2 且 C≥1 时 D≥8rC。",
+      "argument": "由 r≤2^r 控制一次因子。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cap-step",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          39,
+          39
+        ]
+      },
+      "statement": "从 r+1 降到 r 时，把递归更新的 C 代入 D 后，至多得到旧值的一半。",
+      "argument": "C 的倍增因子为 2(2^(r+3)(r+1)+1)，比较 2 的幂。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cap-control",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          40,
+          40
+        ]
+      },
+      "statement": "四个容器参数满足 α≥1/D，β≤D，最小 τN≤D，最大 τ≥1/D²。",
+      "argument": "以 r=2 为基，按递归定义同时归纳四条估计。",
+      "proof_dependencies": [
+        "cap-lower",
+        "cap-step"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "scale-large",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "记 W=2^(32k²)，则 W≥100k。",
+      "argument": "将 100k 控制在 2^(7+k) 之内。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "scale-pos",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "W≥100。",
+      "argument": "使用 k≥2。",
+      "proof_dependencies": [
+        "scale-large"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "control-scaled",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "容器定理取 r=k+1、C=2 时，四条界都可以用 W 代替 D。",
+      "argument": "估计 4(k+1)²+1≤32k²。",
+      "proof_dependencies": [
+        "cap-control"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "order-large",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "若 q≥2^(4096k³)，则 q≥6 且 q≥100k。",
+      "argument": "比较 q 的下界与 W。",
+      "proof_dependencies": [
+        "scale-large"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "root-power",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "记 z=q^(1/(4k))，则 z^(4k)=q 且 z⁴=q^(1/k)。",
+      "argument": "使用实数幂的乘法公式。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "root-lower",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "给定的 q 保证 z≥W³²。",
+      "argument": "两边取 4k 次幂后比较指数。",
+      "proof_dependencies": [
+        "root-power"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "root-order",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          47,
+          47
+        ]
+      },
+      "statement": "有 1≤W≤z 且 z⁵≤q。",
+      "argument": "利用 k≥2。",
+      "proof_dependencies": [
+        "root-lower",
+        "root-power",
+        "scale-pos"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "container-ready",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          48,
+          48
+        ]
+      },
+      "statement": "取 Q=6kq/z⁴，最小 τN 不超过 Q，1/z⁴ 不超过最大 τ。",
+      "argument": "分别用 W≤z≤q/z⁴ 和 W²≤z⁴。",
+      "proof_dependencies": [
+        "control-scaled",
+        "root-order",
+        "root-power"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "log-order",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          52,
+          52
+        ]
+      },
+      "statement": "log(q+1)≤8kz，log(m+1)≤12kz。",
+      "argument": "以 q² 和 q³ 界住两个对数的自变量，再用 log q=4k log z。",
+      "proof_dependencies": [
+        "order-large",
+        "root-order",
+        "root-power"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "steps-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          53,
+          53
+        ]
+      },
+      "statement": "L=⌈2 log(q+1)/α⌉≤W³z。",
+      "argument": "用 α≥1/W 和 k≤W 吸收向上取整。",
+      "proof_dependencies": [
+        "control-scaled",
+        "log-order",
+        "root-order",
+        "scale-large",
+        "scale-pos"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "digits-bound",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          54,
+          54
+        ]
+      },
+      "statement": "E=⌊βQ⌋ 满足 Ez⁴≤W³q。",
+      "argument": "用 β≤W 及 6k≤W。",
+      "proof_dependencies": [
+        "containerbeta-nonneg",
+        "control-scaled",
+        "order-large",
+        "root-power",
+        "scale-large",
+        "scale-pos"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cost-log",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          55,
+          55
+        ]
+      },
+      "statement": "令 M=(m+1)^(LE)，有 (log M)z⁴≤W⁷z²q。",
+      "argument": "对两个次数和底数的对数分别估计。",
+      "proof_dependencies": [
+        "digits-bound",
+        "log-order",
+        "root-order",
+        "scale-large",
+        "steps-bound"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cost-small",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          56,
+          56
+        ]
+      },
+      "statement": "有 (log M)W⁴≤q。",
+      "argument": "由 z≥W³² 得 W¹¹≤z²。",
+      "proof_dependencies": [
+        "cost-log",
+        "root-lower",
+        "root-order"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "light-floor",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          57,
+          57
+        ]
+      },
+      "statement": "t=⌊q/(50k)⌋ 满足 q≤tW。",
+      "argument": "q≥100k 足以吸收整除余数。",
+      "proof_dependencies": [
+        "order-large",
+        "scale-large"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "light-cost",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          58,
+          58
+        ]
+      },
+      "statement": "有 q≤tpW²。",
+      "argument": "用 pW≥1。",
+      "proof_dependencies": [
+        "light-floor",
+        "scale-pos"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "error-log",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          59,
+          59
+        ]
+      },
+      "statement": "有 log M−tp≤−1。",
+      "argument": "W≥100 且 q≥4W⁴，故 t 次试验的衰减超过容器数的代价。",
+      "proof_dependencies": [
+        "cost-small",
+        "light-cost",
+        "root-order",
+        "scale-pos"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "error-small",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          60,
+          60
+        ]
+      },
+      "statement": "有 M(1−p)^t<1/2。",
+      "argument": "使用 1−p≤exp(−p) 与 exp(−1)<1/2。",
+      "proof_dependencies": [
+        "error-log",
+        "escape-le"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "chosen-points",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          64,
+          64
+        ]
+      },
+      "statement": "存在公共点集 R，每条线只遗漏小于 1/k 的比例，且任意击中全部线的子集都与某条线相交超过 k 个点。",
+      "argument": "两类坏样本合计少于全部。若有反例击中集，它必包含在某个小容器中，导致第二类坏事件。",
+      "proof_dependencies": [
+        "bad-union",
+        "container-ready",
+        "error-small",
+        "iterated-containers",
+        "line-error",
+        "order-large"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "dense-line",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          65,
+          65
+        ]
+      },
+      "statement": "每个合格的 S 满足 (k−1)|S|<k|R∩S|。",
+      "argument": "分开交集与差集。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "dense-total",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          66,
+          66
+        ]
+      },
+      "statement": "合格 R 满足 (k−1)m<k|R|。",
+      "argument": "双计数所有保留的点线关联，约去 q+1。",
+      "proof_dependencies": [
+        "card-pg",
+        "dense-line",
+        "linepts-card",
+        "sum-linepts-inter-card"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "size-sqrt",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          67,
+          67
+        ]
+      },
+      "statement": "n≤m 时，(k−1)(q+1)<kx 推出 (1−1/k)√n<x。",
+      "argument": "利用 n<(q+1)²。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "induced",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          68,
+          68
+        ]
+      },
+      "statement": "将 R 与全部直线重编号后，每对点仍恰在一块，击中集的强制交数及各块基数均保持。",
+      "argument": "交集的像等于像与对应直线的交，单射保留基数。",
+      "proof_dependencies": [
+        "card-pg",
+        "existsunique-line",
+        "mem-linepts"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "prime-design",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          69,
+          69
+        ]
+      },
+      "statement": "每个素数 q≥2^(4096k³) 都给出所需完整设计，块大小超过 (1−1/k)√n。",
+      "argument": "取 n=|R|，m=q²+q+1。",
+      "proof_dependencies": [
+        "card-pg",
+        "chosen-points",
+        "dense-line",
+        "dense-total",
+        "induced",
+        "linepts-card",
+        "size-sqrt"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "n-lower",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          73,
+          73
+        ]
+      },
+      "statement": "有 m<2n 且 k<n。",
+      "argument": "由 2(k−1)≥k 及 q≥100k。",
+      "proof_dependencies": [
+        "order-large"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "log-plane",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          74,
+          74
+        ]
+      },
+      "statement": "若 q≤2·2^(4096k³)，则 log m<10000k³。",
+      "argument": "用 m≤(2^(4096k³+2))² 并取自然对数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "witness",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          75,
+          75
+        ]
+      },
+      "statement": "每个 k≥2 都有 k<n≤m<2n 的反例且 log n<10000k³。",
+      "argument": "用 Bertrand 定理在给定阈值与它的两倍之间取素数。",
+      "proof_dependencies": [
+        "log-plane",
+        "n-lower",
+        "prime-design"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "choose-k",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          76,
+          76
+        ]
+      },
+      "statement": "对 c<1 和 N 可选 k≥max(2,N)，使 1−1/k>c。",
+      "argument": "取 k>1/(1−c)。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "all-density",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          77,
+          77
+        ]
+      },
+      "statement": "给定 c<1 和任意 N，可取 n>N 的完整设计，每个击中集都与某块相交 x>N 个点且 log n<10000x³。",
+      "argument": "选取 k 并将上述交数下界代入立方。",
+      "proof_dependencies": [
+        "choose-k",
+        "witness"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "no-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          78,
+          78
+        ]
+      },
+      "statement": "对每个固定 c<1 都不存在统一的常数上界。",
+      "argument": "以候选上界为 N。",
+      "proof_dependencies": [
+        "all-density"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "block-design",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          79,
+          79
+        ]
+      },
+      "statement": "完整设计版本的全称命题为假。",
+      "argument": "取 c=3/5。",
+      "proof_dependencies": [
+        "no-bound"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "partial-of-balanced",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          80,
+          80
+        ]
+      },
+      "statement": "任意两个不同块至多有一个公共点。",
+      "argument": "否则该点对被覆盖两次。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "no-partial-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          81,
+          81
+        ]
+      },
+      "statement": "在部分设计中，对每个 c<1 也都不存在统一常数。",
+      "argument": "应用完整设计反例和交集限制。",
+      "proof_dependencies": [
+        "no-bound",
+        "partial-of-balanced"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "erdos-664",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          82,
+          82
+        ]
+      },
+      "statement": "部分设计的全称命题为假。",
+      "argument": "取 c=2/5 复核原题。",
+      "proof_dependencies": [
+        "no-partial-bound"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cube-bound",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          83,
+          83
+        ]
+      },
+      "statement": "对每个 c<1，有任意大的完整设计，所有击中集都与某块相交超过 (log n/10000)^(1/3) 个点。",
+      "argument": "在非负实数上比较立方。",
+      "proof_dependencies": [
+        "all-density"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "miss-count",
+    "line-error",
+    "samples-hit",
+    "cap-control",
+    "error-small",
+    "chosen-points",
+    "dense-total",
+    "prime-design",
+    "witness",
+    "all-density",
+    "no-bound",
+    "block-design",
+    "partial-of-balanced",
+    "no-partial-bound",
+    "erdos-664",
+    "cube-bound"
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "module_license": "LICENSE.upstream",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_check": "statement-check.lean",
+    "foundation": "foundation.lean",
+    "context": "open Finset Real Filter Erdos664BlockDesign Design664\nopen scoped Classical Topology",
+    "module_lock": "sources.lock.json",
+    "declarations": [
+      {
+        "id": "card-pg",
+        "name": "Design664.use_card_PG",
+        "signature": "(q : ℕ) [NeZero q] : Fintype.card (PG q) = q ^ 2 + q + 1",
+        "coverage": "reuse",
+        "reuse_from": "Erdos664BlockDesign.card_PG",
+        "term": "Erdos664BlockDesign.card_PG q",
+        "references": [
+          "Proof.lean#L72"
+        ],
+        "node": "card-pg"
+      },
+      {
+        "id": "mem-linepts",
+        "name": "Design664.use_mem_linePts",
+        "signature": "{q : ℕ} [NeZero q] {p l : PG q} :\n    p ∈ linePts l ↔ inc p l",
+        "coverage": "reuse",
+        "reuse_from": "Erdos664BlockDesign.mem_linePts",
+        "term": "Erdos664BlockDesign.mem_linePts",
+        "references": [
+          "Proof.lean#L107"
+        ],
+        "node": "mem-linepts"
+      },
+      {
+        "id": "existsunique-line",
+        "name": "Design664.use_existsUnique_line",
+        "signature": "{q : ℕ} [Fact q.Prime] {p₁ p₂ : PG q} (h : p₁ ≠ p₂) :\n    ∃! l : PG q, inc p₁ l ∧ inc p₂ l",
+        "coverage": "reuse",
+        "reuse_from": "Erdos664BlockDesign.existsUnique_line",
+        "term": "Erdos664BlockDesign.existsUnique_line h",
+        "references": [
+          "Proof.lean#L225"
+        ],
+        "node": "existsunique-line"
+      },
+      {
+        "id": "linepts-card",
+        "name": "Design664.use_linePts_card",
+        "signature": "{q : ℕ} [Fact q.Prime] (l : PG q) :\n    (linePts l).card = q + 1",
+        "coverage": "reuse",
+        "reuse_from": "Erdos664BlockDesign.linePts_card",
+        "term": "Erdos664BlockDesign.linePts_card l",
+        "references": [
+          "Proof.lean#L253"
+        ],
+        "node": "linepts-card"
+      },
+      {
+        "id": "sum-linepts-inter-card",
+        "name": "Design664.use_sum_linePts_inter_card",
+        "signature": "{q : ℕ} [Fact q.Prime] (C : Finset (PG q)) :\n    ∑ l : PG q, (C ∩ linePts l).card = C.card * (q + 1)",
+        "coverage": "reuse",
+        "reuse_from": "Erdos664BlockDesign.sum_linePts_inter_card",
+        "term": "Erdos664BlockDesign.sum_linePts_inter_card C",
+        "references": [
+          "Proof.lean#L449"
+        ],
+        "node": "sum-linepts-inter-card"
+      },
+      {
+        "id": "containerbeta-nonneg",
+        "name": "Design664.use_containerBeta_nonneg",
+        "signature": ": ∀ r C, 1 ≤ C → 0 ≤ containerBeta r C",
+        "coverage": "reuse",
+        "reuse_from": "Erdos664BlockDesign.containerBeta_nonneg",
+        "term": "Erdos664BlockDesign.containerBeta_nonneg",
+        "references": [
+          "Proof.lean#L1600"
+        ],
+        "node": "containerbeta-nonneg"
+      },
+      {
+        "id": "iterated-containers",
+        "name": "Design664.use_iterated_containers",
+        "signature": "{q : ℕ} [Fact q.Prime] {K : ℕ} (hK : 2 ≤ K)\n    (hmin : containerMinTauN (K + 1) 2 ≤\n      6 * (K : ℝ) * (q : ℝ) / (q : ℝ) ^ ((1 : ℝ) / (K : ℝ)))\n    (hmax : 1 / (q : ℝ) ^ ((1 : ℝ) / (K : ℝ)) ≤ containerMaxTau (K + 1) 2) :\n    let α := containerAlpha (K + 1) 2\n    let β := containerBeta (K + 1) 2\n    let L := ⌈2 * Real.log ((q : ℝ) + 1) / α⌉₊\n    let E := ⌊β * (6 * (K : ℝ) * (q : ℝ) / (q : ℝ) ^ ((1 : ℝ) / (K : ℝ)))⌋₊\n    ∃ 𝒞 : Finset (Finset (PG q)),\n      (∀ B : Finset (PG q), (∀ l : PG q, (B ∩ linePts l).card ≤ K) → ∃ C ∈ 𝒞, B ⊆ C) ∧\n      (∀ C ∈ 𝒞, C.card ≤ 6 * K * q) ∧\n      𝒞.card ≤ (q ^ 2 + q + 2) ^ (L * E)",
+        "coverage": "reuse",
+        "reuse_from": "Erdos664BlockDesign.iterated_containers",
+        "term": "Erdos664BlockDesign.iterated_containers hK hmin hmax",
+        "references": [
+          "Proof.lean#L2516"
+        ],
+        "node": "iterated-containers"
+      },
+      {
+        "id": "card-powerset-hit-disjoint",
+        "name": "Design664.use_card_powerset_hit_disjoint",
+        "signature": "{α ι : Type*} [DecidableEq α] [DecidableEq ι]\n    (I : Finset ι) (S : ι → Finset α) :\n    ∀ U : Finset α,\n      (∀ i ∈ I, S i ⊆ U) →\n      Set.PairwiseDisjoint (I : Set ι) S →\n      ((U.powerset.filter (fun R => ∀ i ∈ I, (R ∩ S i).Nonempty)).card : ℝ) =\n        (∏ i ∈ I, (1 - (1 / 2 : ℝ) ^ (S i).card)) * (2 : ℝ) ^ U.card",
+        "coverage": "reuse",
+        "reuse_from": "Erdos664BlockDesign.card_powerset_hit_disjoint",
+        "term": "Erdos664BlockDesign.card_powerset_hit_disjoint I S",
+        "references": [
+          "Proof.lean#L2716"
+        ],
+        "node": "card-powerset-hit-disjoint"
+      },
+      {
+        "id": "exists-disjoint-light-lines",
+        "name": "Design664.use_exists_disjoint_light_lines",
+        "signature": "{q : ℕ} [Fact q.Prime] {K : ℕ} (hK : 2 ≤ K)\n    (C : Finset (PG q)) (hC : C.card ≤ 6 * K * q) :\n    ∃ Lset : Finset (PG q),\n      Lset.card = q / (50 * K) ∧\n      (∀ l ∈ Lset, (C ∩ linePts l).card ≤ 12 * K) ∧\n      Set.PairwiseDisjoint (Lset : Set (PG q)) (fun l => C ∩ linePts l)",
+        "coverage": "reuse",
+        "reuse_from": "Erdos664BlockDesign.exists_disjoint_light_lines",
+        "term": "Erdos664BlockDesign.exists_disjoint_light_lines hK C hC",
+        "references": [
+          "Proof.lean#L2872"
+        ],
+        "node": "exists-disjoint-light-lines"
+      },
+      {
+        "id": "miss-sub",
+        "name": "Design664.miss_sub",
+        "signature": "{α : Type} [Fintype α] [DecidableEq α]\n    {k : ℕ} {S : Finset α} {X : Samples α k} (h : X ∈ badLine k S) :\n    X ∈ (S.powerset.filter (fun T => S.card ≤ k*T.card)).biUnion\n      (fun T => ((univ : Samples α k) \\ (T ×ˢ univ)).powerset)",
+        "coverage": "new",
+        "node": "miss-sub"
+      },
+      {
+        "id": "miss-count",
+        "name": "Design664.miss_count",
+        "signature": "{α : Type} [Fintype α] [DecidableEq α]\n    (k : ℕ) (S : Finset α) :\n    (badLine k S).card * 2 ^ S.card ≤ 2 ^ (univ : Samples α k).card",
+        "coverage": "new",
+        "node": "miss-count",
+        "requires": [
+          "miss-sub"
+        ]
+      },
+      {
+        "id": "plane-exp",
+        "name": "Design664.plane_exp",
+        "signature": "{q : ℕ} (hq : 6 ≤ q) : planeN q < 2 ^ q",
+        "coverage": "new",
+        "node": "plane-exp"
+      },
+      {
+        "id": "line-error",
+        "name": "Design664.line_error",
+        "signature": "{q : ℕ} [Fact q.Prime] (hq : 6 ≤ q) (k : ℕ) :\n    2 * (univ.biUnion (fun l : PG q => badLine k (linePts l))).card <\n      2 ^ (univ : Samples (PG q) k).card",
+        "coverage": "new",
+        "node": "line-error",
+        "requires": [
+          "card-pg",
+          "linepts-card",
+          "miss-count",
+          "plane-exp"
+        ]
+      },
+      {
+        "id": "proj-meets",
+        "name": "Design664.proj_meets",
+        "signature": "{α β : Type} [DecidableEq α] [DecidableEq β] [Fintype β]\n    {X : Finset (α × β)} {S : Finset α} (h : (proj X ∩ S).Nonempty) :\n    (X ∩ (S ×ˢ univ)).Nonempty",
+        "coverage": "bridge",
+        "node": "proj-meets",
+        "references": [
+          "Finset.mem_image"
+        ]
+      },
+      {
+        "id": "lift-disjoint",
+        "name": "Design664.lift_disjoint",
+        "signature": "{α ι : Type} [DecidableEq α]\n    {I : Finset ι} {S : ι → Finset α} (h : Set.PairwiseDisjoint (I : Set ι) S) (k : ℕ) :\n    Set.PairwiseDisjoint (I : Set ι) (fun i => S i ×ˢ (univ : Finset (Fin (2*k))))",
+        "coverage": "bridge",
+        "node": "lift-disjoint",
+        "references": [
+          "Finset.disjoint_product"
+        ]
+      },
+      {
+        "id": "escape-le",
+        "name": "Design664.escape_le",
+        "signature": "(k : ℕ) :\n    0 < escape k ∧ escape k ≤ 1",
+        "coverage": "new",
+        "node": "escape-le"
+      },
+      {
+        "id": "samples-hit",
+        "name": "Design664.samples_hit",
+        "signature": "{q k : ℕ} [Fact q.Prime] (hk : 2 ≤ k) (C : Finset (PG q))\n    (hC : C.card ≤ 6 * k * q) :\n    ((badCover k C).card : ℝ) ≤\n      (1 - escape k) ^ (q / (50*k)) * 2 ^ (univ : Samples (PG q) k).card",
+        "coverage": "new",
+        "node": "samples-hit",
+        "requires": [
+          "card-powerset-hit-disjoint",
+          "exists-disjoint-light-lines",
+          "lift-disjoint",
+          "proj-meets"
+        ]
+      },
+      {
+        "id": "bad-union",
+        "name": "Design664.bad_union",
+        "signature": "{q k : ℕ} [Fact q.Prime] (hk : 2 ≤ k)\n    (𝒞 : Finset (Finset (PG q))) (hsize : ∀ C ∈ 𝒞, C.card ≤ 6*k*q)\n    (hnum : 𝒞.card ≤ cost q k)\n    (hsmall : (cost q k : ℝ) * (1 - escape k) ^ (q / (50*k)) < 1 / 2) :\n    2 * (𝒞.biUnion (badCover k)).card < 2 ^ (univ : Samples (PG q) k).card",
+        "coverage": "new",
+        "node": "bad-union",
+        "requires": [
+          "escape-le",
+          "samples-hit"
+        ]
+      },
+      {
+        "id": "cap-lower",
+        "name": "Design664.cap_lower",
+        "signature": "{r : ℕ} (hr : 2 ≤ r) {C : ℝ} (hC : 1 ≤ C) :\n    8 * (r : ℝ) * C ≤ cap r C",
+        "coverage": "new",
+        "node": "cap-lower"
+      },
+      {
+        "id": "cap-step",
+        "name": "Design664.cap_step",
+        "signature": "{r : ℕ} (hr : 2 ≤ r) {C : ℝ} (hC : 1 ≤ C) :\n    2 * cap r (containerCNext (r+1) C) ≤ cap (r+1) C",
+        "coverage": "new",
+        "node": "cap-step"
+      },
+      {
+        "id": "cap-control",
+        "name": "Design664.cap_control",
+        "signature": "{r : ℕ} (hr : 2 ≤ r) {C : ℝ} (hC : 1 ≤ C) :\n    1 / cap r C ≤ containerAlpha r C ∧ containerBeta r C ≤ cap r C ∧\n    containerMinTauN r C ≤ cap r C ∧ 1 / (cap r C)^2 ≤ containerMaxTau r C",
+        "coverage": "new",
+        "node": "cap-control",
+        "requires": [
+          "cap-lower",
+          "cap-step"
+        ]
+      },
+      {
+        "id": "scale-large",
+        "name": "Design664.scale_large",
+        "signature": "{k : ℕ} (hk : 2 ≤ k) :\n    (100 : ℝ) * k ≤ scale k",
+        "coverage": "new",
+        "node": "scale-large"
+      },
+      {
+        "id": "scale-pos",
+        "name": "Design664.scale_pos",
+        "signature": "{k : ℕ} (hk : 2 ≤ k) : (100 : ℝ) ≤ scale k",
+        "coverage": "new",
+        "node": "scale-pos",
+        "requires": [
+          "scale-large"
+        ]
+      },
+      {
+        "id": "control-scaled",
+        "name": "Design664.control_scaled",
+        "signature": "{k : ℕ} (hk : 2 ≤ k) :\n    1 / scale k ≤ containerAlpha (k+1) 2 ∧ containerBeta (k+1) 2 ≤ scale k ∧\n    containerMinTauN (k+1) 2 ≤ scale k ∧\n    1 / (scale k)^2 ≤ containerMaxTau (k+1) 2",
+        "coverage": "new",
+        "node": "control-scaled",
+        "requires": [
+          "cap-control"
+        ]
+      },
+      {
+        "id": "order-large",
+        "name": "Design664.order_large",
+        "signature": "{q k : ℕ} (hk : 2 ≤ k) (hq : threshold k ≤ q) :\n    6 ≤ q ∧ 100*k ≤ q",
+        "coverage": "new",
+        "node": "order-large",
+        "requires": [
+          "scale-large"
+        ]
+      },
+      {
+        "id": "root-power",
+        "name": "Design664.root_power",
+        "signature": "{q k : ℕ} (hk : 2 ≤ k) :\n    root q k ^ (4*k) = (q : ℝ) ∧ root q k ^ 4 = (q : ℝ) ^ (1 / (k:ℝ))",
+        "coverage": "bridge",
+        "node": "root-power",
+        "references": [
+          "Real.rpow_mul"
+        ]
+      },
+      {
+        "id": "root-lower",
+        "name": "Design664.root_lower",
+        "signature": "{q k : ℕ} (hk : 2 ≤ k) (hq : threshold k ≤ q) :\n    scale k ^ 32 ≤ root q k",
+        "coverage": "new",
+        "node": "root-lower",
+        "requires": [
+          "root-power"
+        ]
+      },
+      {
+        "id": "root-order",
+        "name": "Design664.root_order",
+        "signature": "{q k : ℕ} (hk : 2 ≤ k) (hq : threshold k ≤ q) :\n    1 ≤ scale k ∧ scale k ≤ root q k ∧ root q k ^ 5 ≤ (q:ℝ)",
+        "coverage": "new",
+        "node": "root-order",
+        "requires": [
+          "root-lower",
+          "root-power",
+          "scale-pos"
+        ]
+      },
+      {
+        "id": "container-ready",
+        "name": "Design664.container_ready",
+        "signature": "{q k : ℕ} (hk : 2 ≤ k) (hq : threshold k ≤ q) :\n    containerMinTauN (k+1) 2 ≤ quota q k ∧\n    1 / (q : ℝ) ^ (1/(k:ℝ)) ≤ containerMaxTau (k+1) 2",
+        "coverage": "new",
+        "node": "container-ready",
+        "requires": [
+          "control-scaled",
+          "root-order",
+          "root-power"
+        ]
+      },
+      {
+        "id": "log-order",
+        "name": "Design664.log_order",
+        "signature": "{q k : ℕ} (hk : 2 ≤ k) (hq : threshold k ≤ q) :\n    log ((q:ℝ) + 1) ≤ 8 * k * root q k ∧ log ((planeN q : ℝ) + 1) ≤ 12 * k * root q k",
+        "coverage": "new",
+        "node": "log-order",
+        "requires": [
+          "order-large",
+          "root-order",
+          "root-power"
+        ]
+      },
+      {
+        "id": "steps-bound",
+        "name": "Design664.steps_bound",
+        "signature": "{q k : ℕ} (hk : 2 ≤ k) (hq : threshold k ≤ q) :\n    (steps q k : ℝ) ≤ scale k ^ 3 * root q k",
+        "coverage": "new",
+        "node": "steps-bound",
+        "requires": [
+          "control-scaled",
+          "log-order",
+          "root-order",
+          "scale-large",
+          "scale-pos"
+        ]
+      },
+      {
+        "id": "digits-bound",
+        "name": "Design664.digits_bound",
+        "signature": "{q k : ℕ} (hk : 2 ≤ k) (hq : threshold k ≤ q) :\n    (digits q k : ℝ) * root q k ^ 4 ≤ scale k ^ 3 * q",
+        "coverage": "new",
+        "node": "digits-bound",
+        "requires": [
+          "containerbeta-nonneg",
+          "control-scaled",
+          "order-large",
+          "root-power",
+          "scale-large",
+          "scale-pos"
+        ]
+      },
+      {
+        "id": "cost-log",
+        "name": "Design664.cost_log",
+        "signature": "{q k : ℕ} (hk : 2 ≤ k) (hq : threshold k ≤ q) :\n    log (cost q k : ℝ) * root q k ^ 4 ≤\n      scale k ^ 7 * root q k ^ 2 * (q:ℝ)",
+        "coverage": "new",
+        "node": "cost-log",
+        "requires": [
+          "digits-bound",
+          "log-order",
+          "root-order",
+          "scale-large",
+          "steps-bound"
+        ]
+      },
+      {
+        "id": "cost-small",
+        "name": "Design664.cost_small",
+        "signature": "{q k : ℕ} (hk : 2 ≤ k) (hq : threshold k ≤ q) :\n    log (cost q k : ℝ) * scale k ^ 4 ≤ q",
+        "coverage": "new",
+        "node": "cost-small",
+        "requires": [
+          "cost-log",
+          "root-lower",
+          "root-order"
+        ]
+      },
+      {
+        "id": "light-floor",
+        "name": "Design664.light_floor",
+        "signature": "{q k : ℕ} (hk : 2 ≤ k) (hq : threshold k ≤ q) :\n    (q:ℝ) ≤ ((q / (50*k) : ℕ) : ℝ) * scale k",
+        "coverage": "new",
+        "node": "light-floor",
+        "requires": [
+          "order-large",
+          "scale-large"
+        ]
+      },
+      {
+        "id": "light-cost",
+        "name": "Design664.light_cost",
+        "signature": "{q k : ℕ} (hk : 2 ≤ k) (hq : threshold k ≤ q) :\n    (q:ℝ) ≤ ((q / (50*k) : ℕ) : ℝ) * escape k * (scale k)^2",
+        "coverage": "new",
+        "node": "light-cost",
+        "requires": [
+          "light-floor",
+          "scale-pos"
+        ]
+      },
+      {
+        "id": "error-log",
+        "name": "Design664.error_log",
+        "signature": "{q k : ℕ} (hk : 2 ≤ k) (hq : threshold k ≤ q) :\n    log (cost q k : ℝ) - ((q / (50*k) : ℕ) : ℝ) * escape k ≤ -1",
+        "coverage": "new",
+        "node": "error-log",
+        "requires": [
+          "cost-small",
+          "light-cost",
+          "root-order",
+          "scale-pos"
+        ]
+      },
+      {
+        "id": "error-small",
+        "name": "Design664.error_small",
+        "signature": "{q k : ℕ} (hk : 2 ≤ k) (hq : threshold k ≤ q) :\n    (cost q k:ℝ) * (1 - escape k) ^ (q / (50*k)) < 1/2",
+        "coverage": "new",
+        "node": "error-small",
+        "requires": [
+          "error-log",
+          "escape-le"
+        ]
+      },
+      {
+        "id": "chosen-points",
+        "name": "Design664.chosen_points",
+        "signature": "{q k : ℕ} [Fact q.Prime] (hk : 2 ≤ k)\n    (hq : threshold k ≤ q) :\n    ∃ R : Finset (PG q), (∀ l, large k R (linePts l)) ∧\n      ∀ B : Finset (PG q), B ⊆ R → (∀ l, (B ∩ linePts l).Nonempty) →\n        ∃ l, k < (B ∩ linePts l).card",
+        "coverage": "new",
+        "node": "chosen-points",
+        "requires": [
+          "bad-union",
+          "container-ready",
+          "error-small",
+          "iterated-containers",
+          "line-error",
+          "order-large"
+        ]
+      },
+      {
+        "id": "dense-line",
+        "name": "Design664.dense_line",
+        "signature": "{α : Type} [DecidableEq α] {R S : Finset α}\n    {k : ℕ} (hk : 2 ≤ k) (h : large k R S) : (k-1)*S.card < k * (R ∩ S).card",
+        "coverage": "new",
+        "node": "dense-line"
+      },
+      {
+        "id": "dense-total",
+        "name": "Design664.dense_total",
+        "signature": "{q k : ℕ} [Fact q.Prime] (hk : 2 ≤ k) (R : Finset (PG q))\n    (h : ∀ l, large k R (linePts l)) :\n    (k-1) * planeN q < k * R.card",
+        "coverage": "new",
+        "node": "dense-total",
+        "requires": [
+          "card-pg",
+          "dense-line",
+          "linepts-card",
+          "sum-linepts-inter-card"
+        ]
+      },
+      {
+        "id": "size-sqrt",
+        "name": "Design664.size_sqrt",
+        "signature": "{q n x k : ℕ} (hq : 0 < q) (hk : 2 ≤ k)\n    (hn : n ≤ planeN q) (hx : (k-1)*(q+1) < k*x) :\n    (1 - 1/(k:ℝ)) * √(n:ℝ) < x",
+        "coverage": "new",
+        "node": "size-sqrt"
+      },
+      {
+        "id": "induced",
+        "name": "Design664.induced",
+        "signature": "{q k : ℕ} [Fact q.Prime] (R : Finset (PG q))\n    (hblock : ∀ B : Finset (PG q), B ⊆ R → (∀ l, (B ∩ linePts l).Nonempty) →\n        ∃ l, k < (B ∩ linePts l).card) :\n    ∃ A : Fin (planeN q) → Finset (Fin R.card), balanced A ∧ blocked A k ∧\n      ∀ i, ∃ l, (A i).card = (R ∩ linePts l).card",
+        "coverage": "new",
+        "node": "induced",
+        "requires": [
+          "card-pg",
+          "existsunique-line",
+          "mem-linepts"
+        ]
+      },
+      {
+        "id": "prime-design",
+        "name": "Design664.prime_design",
+        "signature": "{q k : ℕ} (hp : q.Prime) (hk : 2 ≤ k)\n    (hq : threshold k ≤ q) :\n    ∃ (n : ℕ) (A : Fin (planeN q) → Finset (Fin n)),\n      n ≤ planeN q ∧ (k-1)*planeN q < k*n ∧ balanced A ∧ blocked A k ∧\n      ∀ i, (1 - 1/(k:ℝ)) * √(n:ℝ) < (A i).card",
+        "coverage": "new",
+        "node": "prime-design",
+        "requires": [
+          "card-pg",
+          "chosen-points",
+          "dense-line",
+          "dense-total",
+          "induced",
+          "linepts-card",
+          "size-sqrt"
+        ]
+      },
+      {
+        "id": "n-lower",
+        "name": "Design664.n_lower",
+        "signature": "{q k n : ℕ} (hk : 2 ≤ k) (hq : threshold k ≤ q)\n    (hc : (k-1) * planeN q < k*n) :\n    planeN q < 2*n ∧ k < n",
+        "coverage": "new",
+        "node": "n-lower",
+        "requires": [
+          "order-large"
+        ]
+      },
+      {
+        "id": "log-plane",
+        "name": "Design664.log_plane",
+        "signature": "{q k : ℕ} (hk : 2 ≤ k) (hq : q ≤ 2 * threshold k) :\n    log (planeN q : ℝ) < 10000 * (k:ℝ)^3",
+        "coverage": "new",
+        "node": "log-plane"
+      },
+      {
+        "id": "witness",
+        "name": "Design664.witness",
+        "signature": "{k : ℕ} (hk : 2 ≤ k) :\n    ∃ (n m : ℕ) (A : Fin m → Finset (Fin n)),\n      k < n ∧ n ≤ m ∧ m < 2*n ∧ log (n:ℝ) < 10000*(k:ℝ)^3 ∧\n      balanced A ∧ blocked A k ∧ ∀ i, (1 - 1/(k:ℝ)) * √(n:ℝ) < (A i).card",
+        "coverage": "bridge",
+        "node": "witness",
+        "references": [
+          "Nat.exists_prime_lt_and_le_two_mul"
+        ],
+        "requires": [
+          "log-plane",
+          "n-lower",
+          "prime-design"
+        ]
+      },
+      {
+        "id": "choose-k",
+        "name": "Design664.choose_k",
+        "signature": "{c : ℝ} (hc : c < 1) (N : ℕ) :\n    ∃ k : ℕ, 2 ≤ k ∧ N ≤ k ∧ c < 1 - 1/(k:ℝ)",
+        "coverage": "new",
+        "node": "choose-k"
+      },
+      {
+        "id": "all-density",
+        "name": "Design664.all_density",
+        "signature": "{c : ℝ} (hc : c < 1) (N : ℕ) :\n    ∃ (n m : ℕ) (A : Fin m → Finset (Fin n)), N < n ∧ n ≤ m ∧ m < 2*n ∧\n      balanced A ∧ (∀ i, c * √(n:ℝ) < (A i).card) ∧\n      ∀ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) →\n        ∃ i, N < (B ∩ A i).card ∧ log (n:ℝ) < 10000 * ((B ∩ A i).card:ℝ)^3",
+        "coverage": "new",
+        "node": "all-density",
+        "requires": [
+          "choose-k",
+          "witness"
+        ]
+      },
+      {
+        "id": "no-bound",
+        "name": "Design664.no_bound",
+        "signature": "{c : ℝ} (hc : c < 1) :\n    ¬ ∃ K : ℕ, ∀ (n m : ℕ) (A : Fin m → Finset (Fin n)),\n      (∀ i, c * √(n:ℝ) < (A i).card) → (∀ x y : Fin n, x ≠ y → ∃! i, x ∈ A i ∧ y ∈ A i) →\n      ∃ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) ∧ ∀ i, (B ∩ A i).card ≤ K",
+        "coverage": "new",
+        "node": "no-bound",
+        "requires": [
+          "all-density"
+        ]
+      },
+      {
+        "id": "block-design",
+        "name": "Design664.block_design",
+        "signature": ":\n    ¬ (∀ c : ℝ, 0 < c → ∃ K : ℕ, ∀ (n m : ℕ) (A : Fin m → Finset (Fin n)),\n      (∀ i, c * √n < (A i).card) → (∀ x y : Fin n, x ≠ y → ∃! i, x ∈ A i ∧ y ∈ A i) →\n        ∃ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) ∧\n          ∀ i, (B ∩ A i).card ≤ K)",
+        "coverage": "new",
+        "node": "block-design",
+        "requires": [
+          "no-bound"
+        ]
+      },
+      {
+        "id": "partial-of-balanced",
+        "name": "Design664.partial_of_balanced",
+        "signature": "{n m : ℕ} {A : Fin m → Finset (Fin n)} (h : balanced A) :\n    ∀ i j, i ≠ j → (A i ∩ A j).card ≤ 1",
+        "coverage": "new",
+        "node": "partial-of-balanced"
+      },
+      {
+        "id": "no-partial-bound",
+        "name": "Design664.no_partial_bound",
+        "signature": "{c : ℝ} (hc : c < 1) :\n    ¬ ∃ K : ℕ, ∀ (n m : ℕ) (A : Fin m → Finset (Fin n)),\n      (∀ i, c * √n < (A i).card) → (∀ i j, i ≠ j → (A i ∩ A j).card ≤ 1) →\n      ∃ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) ∧ ∀ i, (B ∩ A i).card ≤ K",
+        "coverage": "new",
+        "node": "no-partial-bound",
+        "requires": [
+          "no-bound",
+          "partial-of-balanced"
+        ]
+      },
+      {
+        "id": "erdos-664",
+        "name": "Design664.erdos_664",
+        "signature": ":\n    ¬ ∀ c : ℝ, 0 < c → c < 1 → ∃ K : ℕ, ∀ (n m : ℕ) (A : Fin m → Finset (Fin n)),\n      (∀ i, c * √n < (A i).card) → (∀ i j, i ≠ j → (A i ∩ A j).card ≤ 1) →\n        ∃ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) ∧ ∀ i, (B ∩ A i).card ≤ K",
+        "coverage": "new",
+        "node": "erdos-664",
+        "requires": [
+          "no-partial-bound"
+        ]
+      },
+      {
+        "id": "cube-bound",
+        "name": "Design664.cube_bound",
+        "signature": "{c : ℝ} (hc : c < 1) (n₀ : ℕ) :\n    ∃ (n m : ℕ) (A : Fin m → Finset (Fin n)), n₀ < n ∧ n ≤ m ∧ m < 2*n ∧\n      (∀ x y : Fin n, x ≠ y → ∃! i, x ∈ A i ∧ y ∈ A i) ∧\n      (∀ i, c * √(n:ℝ) < (A i).card) ∧\n      ∀ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) →\n        ∃ i, (log (n:ℝ) / 10000) ^ (1 / 3 : ℝ) < (B ∩ A i).card",
+        "coverage": "new",
+        "node": "cube-bound",
+        "requires": [
+          "all-density"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "missing",
+        "declarations": [
+          "miss-sub",
+          "miss-count"
+        ],
+        "estimated_lines": 41
+      },
+      {
+        "id": "lines",
+        "declarations": [
+          "plane-exp",
+          "line-error"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "disjoint",
+        "declarations": [
+          "proj-meets",
+          "lift-disjoint",
+          "samples-hit"
+        ],
+        "estimated_lines": 39
+      },
+      {
+        "id": "escape",
+        "declarations": [
+          "escape-le"
+        ],
+        "estimated_lines": 5
+      },
+      {
+        "id": "union",
+        "declarations": [
+          "bad-union"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "cap",
+        "declarations": [
+          "cap-lower",
+          "cap-step"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "control",
+        "declarations": [
+          "cap-control"
+        ],
+        "estimated_lines": 35
+      },
+      {
+        "id": "scale",
+        "declarations": [
+          "scale-large",
+          "scale-pos",
+          "order-large"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "uniform",
+        "declarations": [
+          "control-scaled"
+        ],
+        "estimated_lines": 13
+      },
+      {
+        "id": "root",
+        "declarations": [
+          "root-power",
+          "root-lower",
+          "root-order"
+        ],
+        "estimated_lines": 30
+      },
+      {
+        "id": "ready",
+        "declarations": [
+          "container-ready"
+        ],
+        "estimated_lines": 16
+      },
+      {
+        "id": "logs",
+        "declarations": [
+          "log-order"
+        ],
+        "estimated_lines": 25
+      },
+      {
+        "id": "steps",
+        "declarations": [
+          "steps-bound"
+        ],
+        "estimated_lines": 21
+      },
+      {
+        "id": "digits",
+        "declarations": [
+          "digits-bound"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "cost",
+        "declarations": [
+          "cost-log",
+          "cost-small"
+        ],
+        "estimated_lines": 38
+      },
+      {
+        "id": "light",
+        "declarations": [
+          "light-floor",
+          "light-cost"
+        ],
+        "estimated_lines": 23
+      },
+      {
+        "id": "error",
+        "declarations": [
+          "error-log",
+          "error-small"
+        ],
+        "estimated_lines": 31
+      },
+      {
+        "id": "select",
+        "declarations": [
+          "chosen-points"
+        ],
+        "estimated_lines": 34
+      },
+      {
+        "id": "density",
+        "declarations": [
+          "dense-line",
+          "dense-total"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "sizes",
+        "declarations": [
+          "size-sqrt"
+        ],
+        "estimated_lines": 15
+      },
+      {
+        "id": "labels",
+        "declarations": [
+          "induced"
+        ],
+        "estimated_lines": 55
+      },
+      {
+        "id": "finite",
+        "declarations": [
+          "prime-design"
+        ],
+        "estimated_lines": 16
+      },
+      {
+        "id": "range",
+        "declarations": [
+          "n-lower",
+          "log-plane"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "bertrand",
+        "declarations": [
+          "witness"
+        ],
+        "estimated_lines": 13
+      },
+      {
+        "id": "choose",
+        "declarations": [
+          "choose-k"
+        ],
+        "estimated_lines": 11
+      },
+      {
+        "id": "all",
+        "declarations": [
+          "all-density"
+        ],
+        "estimated_lines": 13
+      },
+      {
+        "id": "fixed",
+        "declarations": [
+          "no-bound",
+          "block-design"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "partial",
+        "declarations": [
+          "partial-of-balanced",
+          "no-partial-bound",
+          "erdos-664"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "quantitative",
+        "declarations": [
+          "cube-bound"
+        ],
+        "estimated_lines": 21
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "miss-count": {
+          "spec": "BlockTarget.missing",
+          "scope": "exact"
+        },
+        "line-error": {
+          "spec": "BlockTarget.lines",
+          "scope": "exact"
+        },
+        "cap-control": {
+          "spec": "BlockTarget.parameters",
+          "scope": "exact"
+        },
+        "samples-hit": {
+          "spec": "BlockTarget.disjoint",
+          "scope": "exact"
+        },
+        "error-small": {
+          "spec": "BlockTarget.small",
+          "scope": "exact"
+        },
+        "chosen-points": {
+          "spec": "BlockTarget.chosen",
+          "scope": "exact"
+        },
+        "dense-total": {
+          "spec": "BlockTarget.density",
+          "scope": "exact"
+        },
+        "prime-design": {
+          "spec": "BlockTarget.finite",
+          "scope": "exact"
+        },
+        "witness": {
+          "spec": "BlockTarget.bounded",
+          "scope": "exact"
+        },
+        "all-density": {
+          "spec": "BlockTarget.allC",
+          "scope": "exact"
+        },
+        "no-bound": {
+          "spec": "BlockTarget.fixed",
+          "scope": "exact"
+        },
+        "block-design": {
+          "spec": "BlockTarget.block",
+          "scope": "exact"
+        },
+        "partial-of-balanced": {
+          "spec": "BlockTarget.relax",
+          "scope": "exact"
+        },
+        "no-partial-bound": {
+          "spec": "BlockTarget.partialFixed",
+          "scope": "exact"
+        },
+        "erdos-664": {
+          "spec": "BlockTarget.original",
+          "scope": "exact"
+        },
+        "cube-bound": {
+          "spec": "BlockTarget.quantitative",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

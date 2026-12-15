@@ -1,0 +1,4 @@
+{
+  "strict-count": "by\n  obtain ⟨X,hX,_,hm⟩ := missing hn he\n  exact Set.ncard_lt_ncard ⟨(use_cover n e).2,fun h => hm (h hX)⟩ (use_finite_both n).1",
+  "force-many": "by\n  obtain ⟨X,hX,_,hm⟩ := missing hn le_rfl\n  refine ⟨X,hX,?_⟩\n  intro P hp L hl hx\n  by_contra! h\n  apply hm\n  rw [use_bad_set]\n  exact ⟨P,hp,h,L,hl,hx⟩"
+}

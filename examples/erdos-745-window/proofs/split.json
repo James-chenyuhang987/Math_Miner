@@ -1,0 +1,4 @@
+{
+  "split": "by\n  have hbin : bin lam n m = (graphs n m).card * mass lam n m := by\n    rw [card_graphs, binomial]\n  rw [hbin, fiber_mass, uniform]\n  by_cases h : (graphs n m).card = 0\n  · have h0 := Nat.eq_zero_of_le_zero ((Finset.card_filter_le (graphs n m) P).trans h.le)\n    simp only [h0, h, Nat.cast_zero, zero_mul]\n  · have h0 : ((graphs n m).card : ℝ) ≠ 0 := by exact_mod_cast h\n    field_simp",
+  "conditional": "by\n  rw [split, mul_div_cancel_left₀ _ h.ne']"
+}

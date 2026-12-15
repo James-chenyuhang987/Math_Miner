@@ -1,0 +1,5 @@
+{
+  "seed-limit": "by\n  have h : Tendsto (fun d : ℕ => (1:ℝ) / d) atTop (𝓝 0) :=\n    tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop\n  simpa only [scale,sub_zero,Real.sqrt_one,mul_one] using (h.const_sub 1).sqrt.const_mul K",
+  "gap": "by\n  have h2 : (2:ℝ) ≤ d := by exact_mod_cast hd\n  have hp : 0 < (d:ℝ) := by linarith\n  have hx : (1:ℝ)/d ≤ 1/2 := by gcongr\n  have hC : 0 < C := by unfold C; positivity\n  have he : K = C * Real.sqrt 2 := use_evaluate.symm\n  rw [he,mul_assoc,← Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 2)]\n  refine mul_lt_mul_of_pos_left (Real.sqrt_lt_sqrt ?_ ?_) hC\n  · unfold scale\n    linarith\n  · exact sub_lt_self _ (by positivity)",
+  "pick-size": "by\n  have hv : Tendsto (fun j : ℕ => 2*scale d / j) atTop (𝓝 0) :=\n    tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop\n  have h := (hv.sqrt.const_mul C).const_add (C * Real.sqrt (2*scale d - 1/d))\n  rw [Real.sqrt_zero,mul_zero,add_zero] at h\n  exact ((eventually_gt_atTop 0).and (h.eventually (gt_mem_nhds (gap hd)))).exists"
+}

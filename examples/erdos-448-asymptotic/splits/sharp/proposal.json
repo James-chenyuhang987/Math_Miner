@@ -1,0 +1,32 @@
+{
+  "parent": "sharp-law",
+  "uses": [
+    "sharp-cdf",
+    "extend-cdf"
+  ],
+  "proof": "by\n  obtain ⟨K,hK,hu⟩ := ref_strict_uniform\n  apply Asymptotics.IsBigO.of_bound K\n  filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0:ℝ) < 1/2)] with x hx\n  have hx0 : 0 < x := hx.1\n  have hx1 : x < 1/2 := hx.2\n  have hpos : 0 ≤ law x := (cdf_positive hx0).le.trans (cdf_mono.le_rightLim le_rfl)\n  rw [Real.norm_eq_abs,abs_of_nonneg hpos,Real.norm_eq_abs]\n  refine le_trans ?_ (mul_le_mul_of_nonneg_left (le_abs_self _) hK.le)\n  exact extend_cdf K (sharp_cdf K hu) x hx0 hx1",
+  "helpers": [
+    {
+      "id": "sharp-cdf",
+      "name": "Tail448.sharp_cdf",
+      "signature": "(K : ℝ)\n    (hu : ∀ t : ℝ, 0 < t → t ≤ 1/2 → ∀ N : ℕ,\n      (OMA.HT448.bad t).partialDensity univ N ≤ K * (t * Real.log (2/t)))\n    (y : ℝ) (hy0 : 0 < y) (hy1 : y < 1/2) :\n    cdf y ≤ K * (y * Real.log (2/y))",
+      "requires": [
+        "shift-lower",
+        "density-sandwich",
+        "freq-bounds"
+      ],
+      "statement": "严格事件的前缀上界推出下分布函数在开区间上的上界。",
+      "argument": "取任意较大阈值，再让该阈值从右趋近给定点。"
+    },
+    {
+      "id": "extend-cdf",
+      "name": "Tail448.extend_cdf",
+      "signature": "(K : ℝ)\n    (hu : ∀ y : ℝ, 0 < y → y < 1/2 → cdf y ≤ K * (y * Real.log (2/y)))\n    (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1/2) :\n    law x ≤ K * (x * Real.log (2/x))",
+      "requires": [
+        "cdf-mono"
+      ],
+      "statement": "连续的上界可以传给下分布函数的右极限。",
+      "argument": "对两侧函数同时取右极限。"
+    }
+  ]
+}

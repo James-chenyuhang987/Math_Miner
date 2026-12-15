@@ -1,0 +1,132 @@
+{
+  "solution_sha256": "471ab3b98103c08b9474a35c1a0c3d3ac0fab07e905f8648b1ba85a278f06ef2",
+  "status": "matched",
+  "targets": [
+    "build",
+    "cost-bound",
+    "encode-inj",
+    "encoded-realization",
+    "characterize",
+    "image-core",
+    "pencil-count",
+    "full-lower",
+    "pencil-limit",
+    "liminf-bound",
+    "lower-exp",
+    "improvement",
+    "all-subsequences",
+    "ratio-criterion",
+    "equality-criterion"
+  ],
+  "declarations": 36,
+  "edges": 47,
+  "reachable": 36,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "all-rich-lines": [],
+    "fresh-line": [],
+    "avoid": [],
+    "count-insert": [],
+    "recover": [],
+    "finite-both": [],
+    "one-le": [],
+    "core-inj": [],
+    "bound": [],
+    "limit-interval": [],
+    "part-log-limit": [],
+    "part-one-le": [],
+    "fresh-ray": [
+      "avoid",
+      "fresh-line"
+    ],
+    "add-ray": [
+      "avoid",
+      "count-insert"
+    ],
+    "new-spoke": [
+      "add-ray",
+      "fresh-ray"
+    ],
+    "build": [
+      "new-spoke"
+    ],
+    "subset-full": [],
+    "cost-bound": [],
+    "core-bound": [
+      "cost-bound"
+    ],
+    "encode-decompose": [],
+    "encode-inj": [
+      "encode-decompose"
+    ],
+    "decode": [],
+    "encoded-realization": [
+      "all-rich-lines",
+      "build",
+      "recover"
+    ],
+    "characterize": [
+      "core-bound",
+      "core-inj",
+      "decode",
+      "encoded-realization",
+      "subset-full"
+    ],
+    "image-core": [
+      "core-bound",
+      "decode",
+      "encoded-realization"
+    ],
+    "pencil-count": [
+      "core-inj",
+      "encode-inj",
+      "finite-both",
+      "image-core",
+      "subset-full"
+    ],
+    "full-lower": [
+      "finite-both",
+      "pencil-count",
+      "subset-full"
+    ],
+    "pencil-limit": [
+      "part-log-limit",
+      "pencil-count"
+    ],
+    "pencil-rate-le": [
+      "full-lower",
+      "part-one-le",
+      "pencil-count"
+    ],
+    "liminf-bound": [
+      "bound",
+      "pencil-limit",
+      "pencil-rate-le"
+    ],
+    "lower-exp": [
+      "one-le",
+      "pencil-limit",
+      "pencil-rate-le"
+    ],
+    "improvement": [],
+    "all-subsequences": [
+      "liminf-bound",
+      "limit-interval"
+    ],
+    "log-ratio-eq": [
+      "one-le",
+      "part-one-le",
+      "pencil-count"
+    ],
+    "ratio-criterion": [
+      "log-ratio-eq",
+      "pencil-limit"
+    ],
+    "equality-criterion": [
+      "ratio-criterion"
+    ]
+  }
+}

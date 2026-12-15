@@ -1,0 +1,3 @@
+{
+  "sum-products": "by\n  rw [MathMinerDemo.mul_add, Nat.mul_one]\n  omega"
+}

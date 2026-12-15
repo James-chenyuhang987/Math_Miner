@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "title": "Nie 2026 · 定理 1.2 的原论文路线与尚未形式化的估计",
+  "sources": [
+    {
+      "id": "nie",
+      "path": "notes.md",
+      "url": "https://arxiv.org/pdf/2609.07736v1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "projective",
+      "kind": "definition",
+      "statement": "在 q 阶射影平面上研究每条线至多含 k 个所选点的点集。",
+      "argument": "任意两点决定唯一线。若选取公共点集后取各线与它的交，保留下来的点对仍有唯一所属块。",
+      "source": {
+        "id": "nie",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement_dependencies": [],
+      "proof_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "efficient",
+      "kind": "reference",
+      "statement": "高阶共度足够小的均匀超图有一族较小的容器覆盖全部独立集。",
+      "argument": "使用文中引用的 Balogh–Samotij 有效容器引理。",
+      "source": {
+        "id": "nie",
+        "lines": [
+          8,
+          8
+        ]
+      },
+      "statement_dependencies": [
+        "projective"
+      ],
+      "proof_dependencies": [],
+      "gaps": [
+        "带原文 k 依赖的有效容器定理"
+      ]
+    },
+    {
+      "id": "janson",
+      "kind": "reference",
+      "statement": "用坏事件的期望和相依对的联合概率控制无坏事件的概率。",
+      "argument": "文中分相依和大于或小于期望两种情况。",
+      "source": {
+        "id": "nie",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement_dependencies": [
+        "projective"
+      ],
+      "proof_dependencies": [],
+      "gaps": [
+        "Janson 不等式与所需概率空间"
+      ]
+    },
+    {
+      "id": "hypergraph",
+      "kind": "lemma",
+      "statement": "过大的候选点集可以缩小，同时覆盖每条线至多取 k 个点的所有子集。",
+      "argument": "每条线分成若干组，选同组共线点作超边。双计数估计度，唯一线估计高阶共度。",
+      "source": {
+        "id": "nie",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement_dependencies": [
+        "projective"
+      ],
+      "proof_dependencies": [
+        "efficient"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "containers",
+      "kind": "lemma",
+      "statement": "存在一族大小不超过 2kq 的容器，覆盖所有 k-弧。",
+      "argument": "逐层缩小容器。族的对数规模至多为 10¹² k¹¹ (log q)² q^(1−1/k)。",
+      "source": {
+        "id": "nie",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement_dependencies": [
+        "projective"
+      ],
+      "proof_dependencies": [
+        "hypergraph"
+      ],
+      "gaps": [
+        "随 k 同时成立的原文规模估计"
+      ]
+    },
+    {
+      "id": "hitting",
+      "kind": "lemma",
+      "statement": "随机保留一半点后，每个给定小容器产生击中集的概率至多为 exp(−q/(50k))。",
+      "argument": "挑出与容器交点少的线，用辅助独立点补齐长度，按公共点估算相依对。",
+      "source": {
+        "id": "nie",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement_dependencies": [
+        "projective"
+      ],
+      "proof_dependencies": [
+        "janson"
+      ],
+      "gaps": [
+        "该指数所需的相依事件估计"
+      ]
+    },
+    {
+      "id": "density",
+      "kind": "lemma",
+      "statement": "随机半集的大小在 0.49q² 和 0.51q² 之间，各块至少有 0.49q 个点，概率趋于 1。",
+      "argument": "使用 Chernoff 界和并集界。",
+      "source": {
+        "id": "nie",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement_dependencies": [
+        "projective"
+      ],
+      "proof_dependencies": [],
+      "gaps": [
+        "原文半集的两侧浓度估计"
+      ]
+    },
+    {
+      "id": "union",
+      "kind": "lemma",
+      "statement": "选 k 为 log q/(40 log log q) 的上整，出现小交数击中集的概率趋于零。",
+      "argument": "容器总数乘以单个容器产生击中集的概率趋于零。",
+      "source": {
+        "id": "nie",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement_dependencies": [
+        "projective"
+      ],
+      "proof_dependencies": [
+        "containers",
+        "hitting"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "theorem",
+      "kind": "theorem",
+      "statement": "任给 n₀，存在 n≥n₀ 的完整设计，块大小超过 0.6√n，击中集必与某个块至少相交 log n/(100 log log n) 个点。",
+      "argument": "合并浓度与排除事件，再换算 q 和 n。",
+      "source": {
+        "id": "nie",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement_dependencies": [
+        "projective"
+      ],
+      "proof_dependencies": [
+        "density",
+        "union"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "theorem"
+  ]
+}

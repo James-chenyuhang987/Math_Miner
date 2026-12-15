@@ -1,0 +1,4 @@
+{
+  "row-family": "by\n  let S := (Finset.range k).image (fun i : ℕ => (i:ℝ))\n  have hs : ∀ x ∈ P, slopeCoord 0 x ∈ S := by\n    intro x hx\n    obtain ⟨⟨i,j⟩,hij,rfl⟩ := Finset.mem_image.mp (hp hx)\n    exact Finset.mem_image.mpr ⟨j,(Finset.mem_product.mp hij).2,by simp [slopeCoord,gridMap]⟩\n  obtain ⟨L,h,hL⟩ := project hs\n  exact ⟨L,h,hL.trans (Finset.card_image_le.trans_eq (Finset.card_range _))⟩",
+  "column-family": "by\n  let S := (Finset.range k).image (fun i : ℕ => -(i:ℝ)/2)\n  have hs : ∀ x ∈ P, slopeCoord (1/2) x ∈ S := by\n    intro x hx\n    obtain ⟨⟨i,j⟩,hij,rfl⟩ := Finset.mem_image.mp (hp hx)\n    refine Finset.mem_image.mpr ⟨i,(Finset.mem_product.mp hij).1,?_⟩\n    simp [slopeCoord,gridMap]\n    ring\n  obtain ⟨L,h,hL⟩ := project hs\n  exact ⟨L,h,hL.trans (Finset.card_image_le.trans_eq (Finset.card_range _))⟩"
+}

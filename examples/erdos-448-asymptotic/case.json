@@ -1,0 +1,1867 @@
+{
+  "version": 1,
+  "title": "Erdős #448 · 尾部指数与极限概率测度",
+  "sources": [
+    {
+      "id": "notes",
+      "path": "derivation.md",
+      "locator": "逐节点推导与原理",
+      "url": "https://numdam.org/articles/10.5802/aif.815/"
+    },
+    {
+      "id": "sources",
+      "path": "references.md",
+      "url": "https://www.erdosproblems.com/448"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "kind": "definition",
+      "source": {
+        "id": "notes",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "statement": "A(x) 由 τ⁺ < xτ 定义，B(x) 由 R ≤ x 定义。",
+      "argument": "规定 R(0) = 0，因此 0 不属于 A(x)，而 x ≥ 0 时属于 B(x)。",
+      "proof_dependencies": [],
+      "statement_dependencies": [],
+      "gaps": []
+    },
+    {
+      "id": "strict-uniform",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          6,
+          6
+        ]
+      },
+      "statement": "严格事件的每个前缀都有 Kx log(2/x) 上界。",
+      "argument": "从上个案例提取，适用 0 < x ≤ 1/2。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "low-uniform",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "statement": "正整数弱乘法事件的前缀至多 Cx^(1−h)。",
+      "argument": "沿用旧案例任意 h > 0 的统一估计。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "event-eq",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          8,
+          8
+        ]
+      },
+      "statement": "两个严格事件的定义相等。",
+      "argument": "复用占据区间与二进对数像的等价。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "grid-lower",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "statement": "对 s < ρ < u，最终有 d₋A(exp(−sk)) ≥ exp(−uk)，ρ = log 2 − 1/2。",
+      "argument": "选 k 个素数的乘积，用不交的精确因子周期类作子集，以初等对称和估计其总密度。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "smooth-level-density",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "statement": "固定有限素数集，平滑部分的函数有水平集密度。",
+      "argument": "把指数截断到有限个剩余类再控制超出截断的误差。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "splitaverage-mixing",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          11,
+          11
+        ]
+      },
+      "statement": "固定截断后，分裂平均与相位均值偏差大的比例最终任意小。",
+      "argument": "使用剩余类与相位混合估计。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "all-collision-count",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "statement": "充分大尺度下，R 与分裂平均的大误差数量受控。",
+      "argument": "按分解后可能占据相同区间的因子对计数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "level-density",
+      "kind": "reference",
+      "source": {
+        "id": "notes",
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "statement": "能按密度逼近的函数在下分布函数的连续点处有水平集密度。",
+      "argument": "在阈值两侧平移，并去除误差集。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "order",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          14,
+          14
+        ]
+      },
+      "statement": "任意集合的前缀密度介于 0 与 1，下密度单调且不超过上密度。",
+      "argument": "对有界序列比较 liminf 和 limsup。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "monotone",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          15,
+          15
+        ]
+      },
+      "statement": "阈值增大时严格事件的下密度不减。",
+      "argument": "逐项比较乘积。",
+      "proof_dependencies": [
+        "order"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "round",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          16,
+          16
+        ]
+      },
+      "statement": "若单调函数在网格上有指数下界且 u < sp，就有连续阈值上的幂下界。",
+      "argument": "对 −log(x)/s 向上取整，舍入损失由 (sp−u) 的余量吸收。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "power",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          17,
+          17
+        ]
+      },
+      "statement": "对任意 p > 1，充分小的正 x 满足 x^p ≤ d₋A(x)。",
+      "argument": "在 ρ/p 与 ρ 之间选 s，再在 ρ 与 sp 之间选 u。",
+      "proof_dependencies": [
+        "round",
+        "monotone",
+        "grid-lower"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "positive",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          18,
+          18
+        ]
+      },
+      "statement": "任意正 x 都有正的严格事件下密度。",
+      "argument": "取一个更小的正阈值，应用 p = 2 的下界。",
+      "proof_dependencies": [
+        "power",
+        "monotone"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "events",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          19,
+          19
+        ]
+      },
+      "statement": "严格事件包含于比值弱事件，后者包含于正整数弱乘法事件与 {0} 之并。",
+      "argument": "正数 n 至少有因子 1，对 0 单列。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sandwich",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          20,
+          20
+        ]
+      },
+      "statement": "d₋A 同时不超过 G 与 d₊A，而后二者都不超过 d₊B。",
+      "argument": "对前缀计数用集合包含，再应用上下极限。",
+      "proof_dependencies": [
+        "order",
+        "events"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "zero",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "statement": "单点 0 的前缀贡献至多 1/N。",
+      "argument": "基数至多 1，除法也允许 N = 0。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "weak",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          22,
+          22
+        ]
+      },
+      "statement": "d₊B(x) ≤ Cx^(1−h)。",
+      "argument": "正整数部分应用旧估计，单点贡献收敛到零。",
+      "proof_dependencies": [
+        "low-uniform",
+        "zero",
+        "events",
+        "order"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "loglo",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "statement": "正值函数若满足一族幂上界，任取 a < 1，其对数商最终大于 a。",
+      "argument": "选 a 与 1 之间的 b，用负的 log(x) 吸收 log C。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "loghi",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "statement": "若函数不小于 d₋A，任给 b > 1，其对数商最终小于 b。",
+      "argument": "取 1 < p < b，下界取对数再除以负数。",
+      "proof_dependencies": [
+        "power"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "limit",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          25,
+          25
+        ]
+      },
+      "statement": "d₋A 与 d₊B 之间的任意函数都有对数指数 1。",
+      "argument": "用正下界和两侧最终不等式套用序拓扑的收敛判据。",
+      "proof_dependencies": [
+        "weak",
+        "positive",
+        "loglo",
+        "loghi"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "et",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "statement": "严格事件的上密度的对数指数为 1。",
+      "argument": "代入统一夹逼结论。",
+      "proof_dependencies": [
+        "limit",
+        "sandwich"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "strict-lower",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "statement": "严格事件的下密度的对数指数为 1。",
+      "argument": "代入统一夹逼结论。",
+      "proof_dependencies": [
+        "limit",
+        "sandwich"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "weak-upper",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "statement": "比值事件的上密度的对数指数为 1。",
+      "argument": "代入统一夹逼结论。",
+      "proof_dependencies": [
+        "limit",
+        "sandwich"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "weak-lower",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "statement": "比值事件的下密度 G的对数指数为 1。",
+      "argument": "代入统一夹逼结论。",
+      "proof_dependencies": [
+        "limit",
+        "sandwich"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "interval",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          30,
+          30
+        ]
+      },
+      "statement": "正整数区间表示的严格事件也有相同的上密度指数。",
+      "argument": "应用事件等式后化成二进对数像。",
+      "proof_dependencies": [
+        "et",
+        "event-eq"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "shift",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "statement": "正整数计数转换到半开前缀损失至多 1/N。",
+      "argument": "把非零项单射到移位计数中。",
+      "proof_dependencies": [
+        "zero"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "collision",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "statement": "选一尺度，使碰撞异常集比例最终不超过给定 δ。",
+      "argument": "先让碰撞计数至多 Nδ/2，剩余 δ/2 给零点。",
+      "proof_dependencies": [
+        "shift",
+        "all-collision-count"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "triangle",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "statement": "两段逼近各占一半容差与错误比例，就得到整体逼近。",
+      "argument": "用三角不等式与并集计数。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "approx",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          34,
+          34
+        ]
+      },
+      "statement": "R 可由具有全部水平集密度的函数按密度逼近。",
+      "argument": "先固定尺度，再将该尺度的分裂平均换成平滑部分的相位均值。",
+      "proof_dependencies": [
+        "triangle",
+        "collision",
+        "smooth-level-density",
+        "splitaverage-mixing"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "range",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          35,
+          35
+        ]
+      },
+      "statement": "R 落在 [0,1]，G 单调，在负半轴为零，从 1 开始为一。",
+      "argument": "像集基数不超过原集，再用空集和全集的自然密度。",
+      "proof_dependencies": [],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "point",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          36,
+          36
+        ]
+      },
+      "statement": "G 的每个连续点 z 都满足 dB(z) = G(z)。",
+      "argument": "对 R 实例化逼近判据。",
+      "proof_dependencies": [
+        "level-density",
+        "approx"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "distribution",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          37,
+          37
+        ]
+      },
+      "statement": "存在满足 Hall–Tenenbaum 题面要求的单调函数。",
+      "argument": "取 G，用两端常值求无穷远极限。",
+      "proof_dependencies": [
+        "range",
+        "point"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "exception",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          38,
+          38
+        ]
+      },
+      "statement": "B 的自然密度不存在的点至多可数。",
+      "argument": "它们包含在单调函数的不连续点集中。",
+      "proof_dependencies": [
+        "range",
+        "point"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "positive-cdf",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          39,
+          39
+        ]
+      },
+      "statement": "正实数上 G 严格为正。",
+      "argument": "用 d₋A 控制。",
+      "proof_dependencies": [
+        "positive",
+        "sandwich"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "at-zero",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          40,
+          40
+        ]
+      },
+      "statement": "G(0) = 0 且 G 在零点连续。",
+      "argument": "取 h = 1/2，正侧由平方根上界夹逼，负侧直接为零。",
+      "proof_dependencies": [
+        "weak",
+        "sandwich",
+        "range"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "right",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          41,
+          41
+        ]
+      },
+      "statement": "d₊B(x) ≤ F(x)。",
+      "argument": "在任意右邻域内找 G 的连续点，比较前缀密度后让邻域收缩。",
+      "proof_dependencies": [
+        "range",
+        "point",
+        "order"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "law-at",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          42,
+          42
+        ]
+      },
+      "statement": "F 的连续点处 G 也连续，且 dB = F。",
+      "argument": "用右连续化不改变左极限，得到 G 的两侧极限相等。",
+      "proof_dependencies": [
+        "range",
+        "point"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "law-ends",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          43,
+          43
+        ]
+      },
+      "statement": "F 在零点连续且取零，在两端趋向 0 与 1。",
+      "argument": "右连续化保留原连续点函数值，另用常值区间夹逼。",
+      "proof_dependencies": [
+        "range",
+        "at-zero"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "law-high",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          44,
+          44
+        ]
+      },
+      "statement": "F(x) 仍满足同一族幂上界。",
+      "argument": "对 G 的幂上界从右取极限。",
+      "proof_dependencies": [
+        "weak",
+        "sandwich",
+        "range"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "law-exp",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "statement": "F 的对数指数为 1。",
+      "argument": "用 G 控制正性，以幂估计夹逼对数商。",
+      "proof_dependencies": [
+        "loglo",
+        "loghi",
+        "law-high",
+        "right",
+        "positive-cdf",
+        "sandwich",
+        "range"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "measure",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          46,
+          46
+        ]
+      },
+      "statement": "存在概率测度，全部质量在 (0,1] 上，分布函数在零点连续且有给定尾指数。",
+      "argument": "取 F 的 Stieltjes 测度，计算区间质量与分布函数。",
+      "proof_dependencies": [
+        "law-at",
+        "law-ends",
+        "positive-cdf",
+        "law-exp",
+        "range"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "shifted",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          47,
+          47
+        ]
+      },
+      "statement": "x < y 时 G(x) ≤ d₋A(y)。",
+      "argument": "把 B(x) 覆盖在 {0} 和 A(y) 中，再用和的下极限不等式。",
+      "proof_dependencies": [
+        "zero",
+        "events",
+        "order"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bracket",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          48,
+          48
+        ]
+      },
+      "statement": "F(x−) ≤ d₋A(x) ≤ d₊A(x) ≤ d₊B(x) ≤ F(x)。",
+      "argument": "左侧从下方逼近，右侧从上方取连续点。",
+      "proof_dependencies": [
+        "shifted",
+        "range",
+        "sandwich",
+        "right"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "strict",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "statement": "F 的连续点处严格事件也有密度 F(x)。",
+      "argument": "夹逼上下密度再转为前缀收敛。",
+      "proof_dependencies": [
+        "bracket",
+        "order"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "common",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          50,
+          50
+        ]
+      },
+      "statement": "去掉同一至多可数集合后，两类事件的密度同时存在且相等。",
+      "argument": "去掉 F 的不连续点。",
+      "proof_dependencies": [
+        "strict",
+        "law-at"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sharp",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "statement": "F(x) = O(x log(2/x))。",
+      "argument": "先从右传严格前缀上界给 G，再取右极限给 F。",
+      "proof_dependencies": [
+        "strict-uniform",
+        "shifted",
+        "sandwich",
+        "order",
+        "positive-cdf",
+        "range"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "dense",
+      "kind": "lemma",
+      "source": {
+        "id": "notes",
+        "lines": [
+          52,
+          52
+        ]
+      },
+      "statement": "任意符合连续点条件的概率分布函数都等于 F。",
+      "argument": "在共同连续点上由同一前缀极限得到相等，再利用稠密性和右连续性。",
+      "proof_dependencies": [
+        "law-at"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "unique",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          53,
+          53
+        ]
+      },
+      "statement": "满足分布条件的概率测度唯一。",
+      "argument": "由分布函数确定实直线上的概率测度。",
+      "proof_dependencies": [
+        "dense",
+        "measure"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bounds",
+      "kind": "theorem",
+      "source": {
+        "id": "notes",
+        "lines": [
+          54,
+          54
+        ]
+      },
+      "statement": "该分布同时具有严格事件密度、精细大 O 上界与对数指数。",
+      "argument": "用分布函数相等传递三个结论。",
+      "proof_dependencies": [
+        "dense",
+        "sharp",
+        "strict",
+        "law-exp"
+      ],
+      "statement_dependencies": [
+        "model"
+      ],
+      "gaps": []
+    }
+  ],
+  "targets": [
+    "power",
+    "et",
+    "strict-lower",
+    "weak-upper",
+    "weak-lower",
+    "interval",
+    "distribution",
+    "exception",
+    "measure",
+    "bracket",
+    "common",
+    "unique",
+    "bounds"
+  ],
+  "lean": {
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "toolchain": "leanprover/lean4:v4.30.0",
+    "foundation": "foundation.lean",
+    "statement_check": "statement-check.lean",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "module_license": "LICENSE.upstream",
+    "modules": [
+      "Miner448.Basic",
+      "Miner448.Means",
+      "Miner448.Scales",
+      "Common448"
+    ],
+    "shared_modules": {
+      "Miner448.Basic": "erdos-448",
+      "Miner448.Means": "erdos-448",
+      "Miner448.Scales": "erdos-448"
+    },
+    "verified_modules": {
+      "PriorUpper": {
+        "case": "erdos-448",
+        "declarations": [
+          "strict-uniform",
+          "low-uniform",
+          "event-eq"
+        ],
+        "solution_sha256": "ecf2de0953f6a3b078b1afe7f18bc33e7c0d4b7a0718bcc81eb782f88087a477",
+        "sha256": "a82fbf7cdd9257d827965b06c9d9c06b89050c8e37197decd8cfcfc6753404d1"
+      }
+    },
+    "module_lock": "sources.lock.json",
+    "context": "open Filter Set Erdos448 OMA.Distribution OMA.Erdos448Bound Tail448\nopen scoped Topology Classical",
+    "blocks": [
+      {
+        "id": "order",
+        "declarations": [
+          "freq-bounds",
+          "lower-order",
+          "density-order",
+          "strict-mono"
+        ],
+        "estimated_lines": 20
+      },
+      {
+        "id": "round",
+        "declarations": [
+          "grid-continuation"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "power",
+        "declarations": [
+          "lower-power",
+          "lower-positive"
+        ],
+        "estimated_lines": 18
+      },
+      {
+        "id": "events",
+        "declarations": [
+          "den-pos",
+          "strict-weak",
+          "weak-low",
+          "density-sandwich"
+        ],
+        "estimated_lines": 22
+      },
+      {
+        "id": "zero",
+        "declarations": [
+          "zero-error"
+        ],
+        "estimated_lines": 6
+      },
+      {
+        "id": "weak",
+        "declarations": [
+          "weak-uniform"
+        ],
+        "estimated_lines": 12
+      },
+      {
+        "id": "log",
+        "declarations": [
+          "exponent-lower",
+          "exponent-upper"
+        ],
+        "estimated_lines": 29
+      },
+      {
+        "id": "limit",
+        "declarations": [
+          "exponent"
+        ],
+        "estimated_lines": 9
+      },
+      {
+        "id": "tail",
+        "declarations": [
+          "erdos-tenenbaum",
+          "strict-lower-exponent",
+          "weak-upper-exponent",
+          "cdf-exponent",
+          "interval-exponent"
+        ],
+        "estimated_lines": 27
+      },
+      {
+        "id": "shift",
+        "declarations": [
+          "shift-count-le",
+          "collision-freq"
+        ],
+        "estimated_lines": 28
+      },
+      {
+        "id": "approx",
+        "declarations": [
+          "two-stage",
+          "ratio-approximable"
+        ],
+        "estimated_lines": 22
+      },
+      {
+        "id": "ends",
+        "declarations": [
+          "ratio-range",
+          "cdf-mono",
+          "cdf-neg",
+          "cdf-one"
+        ],
+        "estimated_lines": 21
+      },
+      {
+        "id": "at",
+        "declarations": [
+          "cdf-at",
+          "hall-tenenbaum-distribution",
+          "exceptional-countable"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "origin",
+        "declarations": [
+          "cdf-positive",
+          "cdf-zero",
+          "cdf-cont-zero"
+        ],
+        "estimated_lines": 30
+      },
+      {
+        "id": "right",
+        "declarations": [
+          "weak-law",
+          "law-at-cont",
+          "law-density"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "law-ends",
+        "declarations": [
+          "law-zero",
+          "law-ends"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "law-high",
+        "declarations": [
+          "law-upper",
+          "law-exponent"
+        ],
+        "estimated_lines": 19
+      },
+      {
+        "id": "measure",
+        "declarations": [
+          "probability-limit"
+        ],
+        "estimated_lines": 17
+      },
+      {
+        "id": "shifted",
+        "declarations": [
+          "shift-lower",
+          "law-bracket"
+        ],
+        "estimated_lines": 25
+      },
+      {
+        "id": "common",
+        "declarations": [
+          "law-strict",
+          "common-density"
+        ],
+        "estimated_lines": 16
+      },
+      {
+        "id": "sharp",
+        "declarations": [
+          "sharp-law"
+        ],
+        "estimated_lines": 26
+      },
+      {
+        "id": "identify",
+        "declarations": [
+          "order-dense",
+          "identify"
+        ],
+        "estimated_lines": 24
+      },
+      {
+        "id": "unique",
+        "declarations": [
+          "unique-distribution",
+          "all-law-bounds"
+        ],
+        "estimated_lines": 21
+      }
+    ],
+    "declarations": [
+      {
+        "id": "strict-uniform",
+        "name": "Tail448.ref_strict_uniform",
+        "node": "strict-uniform",
+        "signature": ": ∃ K : ℝ, 0 < K ∧ ∀ t : ℝ, 0 < t → t ≤ 1/2 →\n    ∀ N : ℕ, (OMA.HT448.bad t).partialDensity univ N ≤ K * (t * Real.log (2/t))",
+        "coverage": "reuse",
+        "reuse_from": "Miner448.strict_uniform",
+        "term": "Miner448.strict_uniform",
+        "references": [
+          "PriorUpper.lean"
+        ]
+      },
+      {
+        "id": "low-uniform",
+        "name": "Tail448.ref_low_uniform",
+        "node": "low-uniform",
+        "signature": "(h : ℝ) (hh : 0 < h) :\n    ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 0 ≤ a → a ≤ 1 →\n      ∀ N : ℕ, (Miner448.low a).partialDensity univ N ≤ C * a ^ (1-h)",
+        "coverage": "reuse",
+        "reuse_from": "Miner448.low_uniform",
+        "term": "Miner448.low_uniform h hh",
+        "references": [
+          "PriorUpper.lean"
+        ]
+      },
+      {
+        "id": "event-eq",
+        "name": "Tail448.ref_event_eq",
+        "node": "event-eq",
+        "signature": "(t : ℝ) : Stage4.strictEvent t = OMA.HT448.bad t",
+        "coverage": "reuse",
+        "reuse_from": "Miner448.event_eq",
+        "term": "Miner448.event_eq t",
+        "references": [
+          "PriorUpper.lean"
+        ]
+      },
+      {
+        "id": "grid-lower",
+        "name": "Tail448.ref_grid_lower",
+        "node": "grid-lower",
+        "signature": "{s u : ℝ} (hs : s < rate) (hu : rate < u) :\n    ∀ᶠ k : ℕ in atTop, Real.exp (-u * k) ≤ (smallRatio (Real.exp (-s*k))).lowerDensity",
+        "coverage": "reuse",
+        "reuse_from": "OMA.Erdos448Bound.grid_lower",
+        "term": "OMA.Erdos448Bound.grid_lower hs hu",
+        "references": [
+          "DensityGrid.lean"
+        ]
+      },
+      {
+        "id": "smooth-level-density",
+        "name": "Tail448.ref_smooth_level_density",
+        "node": "smooth-level-density",
+        "signature": "(P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p) (w : ℕ → ℝ) (t : ℝ) :\n    {n | w (smoothPart P n) ≤ t}.HasDensity {n | w (smoothPart P n) ≤ t}.lowerDensity",
+        "coverage": "reuse",
+        "reuse_from": "OMA.Distribution.smooth_level_density",
+        "term": "OMA.Distribution.smooth_level_density P hp w t",
+        "references": [
+          "DensityMixing.lean"
+        ]
+      },
+      {
+        "id": "splitaverage-mixing",
+        "name": "Tail448.ref_splitAverage_mixing",
+        "node": "splitaverage-mixing",
+        "signature": "(y : ℕ) {η δ : ℝ} (hη : 0 < η) (hδ : 0 < δ) :\n    ∀ᶠ N in atTop, freq {n | η < |splitAverage y n - phaseMean (smoothPart (Nat.primesLE y) n)|} N ≤ δ",
+        "coverage": "reuse",
+        "reuse_from": "OMA.Distribution.splitAverage_mixing",
+        "term": "OMA.Distribution.splitAverage_mixing y hη hδ",
+        "references": [
+          "DensityMixing.lean"
+        ]
+      },
+      {
+        "id": "all-collision-count",
+        "name": "Tail448.ref_all_collision_count",
+        "node": "all-collision-count",
+        "signature": "{η δ : ℝ} (hη : 0 < η) (hδ : 0 < δ) :\n    ∀ᶠ J : ℕ in atTop, ∀ X : ℕ,\n      (((Finset.range X).filter fun i => η < |ratio (i+1) - splitAverage (scaleStart J) (i+1)|).card:ℝ) ≤ X*δ",
+        "coverage": "reuse",
+        "reuse_from": "OMA.Distribution.all_collision_count",
+        "term": "OMA.Distribution.all_collision_count hη hδ",
+        "references": [
+          "DensityMixing.lean"
+        ]
+      },
+      {
+        "id": "level-density",
+        "name": "Tail448.ref_level_density",
+        "node": "level-density",
+        "signature": "{f : ℕ → ℝ} (hf : Approximable f) {z : ℝ}\n    (hz : ContinuousAt (lowerCDF f) z) : {n | f n ≤ z}.HasDensity (lowerCDF f z)",
+        "coverage": "reuse",
+        "reuse_from": "OMA.Distribution.level_density",
+        "term": "OMA.Distribution.level_density hf hz",
+        "references": [
+          "DensityMixing.lean"
+        ]
+      },
+      {
+        "id": "freq-bounds",
+        "name": "Tail448.freq_bounds",
+        "node": "order",
+        "signature": "(S : Set ℕ) : (atTop : Filter ℕ).IsBoundedUnder (· ≥ ·) (freq S) ∧\n    (atTop : Filter ℕ).IsBoundedUnder (· ≤ ·) (freq S)",
+        "coverage": "new"
+      },
+      {
+        "id": "lower-order",
+        "name": "Tail448.lower_order",
+        "node": "order",
+        "signature": "{S T : Set ℕ} (h : S ⊆ T) :\n    S.lowerDensity ≤ T.lowerDensity",
+        "coverage": "new",
+        "requires": [
+          "freq-bounds"
+        ]
+      },
+      {
+        "id": "density-order",
+        "name": "Tail448.density_order",
+        "node": "order",
+        "signature": "(S : Set ℕ) : S.lowerDensity ≤ S.upperDensity",
+        "coverage": "new",
+        "requires": [
+          "freq-bounds",
+          "lower-order"
+        ]
+      },
+      {
+        "id": "strict-mono",
+        "name": "Tail448.strict_mono",
+        "node": "monotone",
+        "signature": ": Monotone strictLower",
+        "coverage": "new"
+      },
+      {
+        "id": "grid-continuation",
+        "name": "Tail448.grid_continuation",
+        "node": "round",
+        "signature": "{s u p : ℝ} (hs : 0 < s) (hu : 0 < u) (hp : u < s*p)\n    {F : ℝ → ℝ} (hF : Monotone F)\n    (hg : ∀ᶠ k : ℕ in atTop, Real.exp (-u*k) ≤ F (Real.exp (-s*k))) :\n    ∀ᶠ x : ℝ in 𝓝[>] 0, x ^ p ≤ F x",
+        "coverage": "new"
+      },
+      {
+        "id": "lower-power",
+        "name": "Tail448.lower_power",
+        "node": "power",
+        "signature": "{p : ℝ} (hp : 1 < p) :\n    ∀ᶠ x : ℝ in 𝓝[>] 0, x ^ p ≤ strictLower x",
+        "coverage": "bridge",
+        "references": [
+          "@deepqntm 的指数网格，经 liminf 强化"
+        ]
+      },
+      {
+        "id": "lower-positive",
+        "name": "Tail448.lower_positive",
+        "node": "positive",
+        "signature": "{x : ℝ} (hx : 0 < x) : 0 < strictLower x",
+        "coverage": "new"
+      },
+      {
+        "id": "den-pos",
+        "name": "Tail448.den_pos",
+        "node": "events",
+        "signature": "{n : ℕ} (hn : n ≠ 0) : 0 < (n.divisors.card : ℝ)",
+        "coverage": "new"
+      },
+      {
+        "id": "strict-weak",
+        "name": "Tail448.strict_weak",
+        "node": "events",
+        "signature": "(x : ℝ) : smallRatio x ⊆ {n | ratio n ≤ x}",
+        "coverage": "new",
+        "requires": [
+          "den-pos"
+        ]
+      },
+      {
+        "id": "weak-low",
+        "name": "Tail448.weak_low",
+        "node": "events",
+        "signature": "(x : ℝ) : {n | ratio n ≤ x} ⊆ Miner448.low x ∪ {0}",
+        "coverage": "new",
+        "requires": [
+          "den-pos",
+          "strict-weak"
+        ]
+      },
+      {
+        "id": "density-sandwich",
+        "name": "Tail448.density_sandwich",
+        "node": "sandwich",
+        "signature": "(x : ℝ) :\n    strictLower x ≤ strictUpper x ∧ strictUpper x ≤ weakUpper x ∧\n    strictLower x ≤ cdf x ∧ cdf x ≤ weakUpper x",
+        "coverage": "new"
+      },
+      {
+        "id": "zero-error",
+        "name": "Tail448.zero_error",
+        "node": "zero",
+        "signature": "(N : ℕ) : freq {0} N ≤ 1 / N",
+        "coverage": "new"
+      },
+      {
+        "id": "weak-uniform",
+        "name": "Tail448.weak_uniform",
+        "node": "weak",
+        "signature": "(h : ℝ) (hh : 0 < h) :\n    ∃ C : ℝ, 0 < C ∧ ∀ x : ℝ, 0 ≤ x → x ≤ 1 → weakUpper x ≤ C * x ^ (1-h)",
+        "coverage": "bridge",
+        "references": [
+          "从 Miner448.low_uniform 传到含零的比值事件"
+        ]
+      },
+      {
+        "id": "exponent-lower",
+        "name": "Tail448.exponent_lower",
+        "node": "loglo",
+        "signature": "{F : ℝ → ℝ} (hf : ∀ x > 0, 0 < F x)\n    (hu : ∀ h : ℝ, 0 < h → ∃ C : ℝ, 0 < C ∧ ∀ x : ℝ, 0 < x → x < 1 → F x ≤ C * x ^ (1-h))\n    {a : ℝ} (ha : a < 1) :\n    ∀ᶠ x : ℝ in 𝓝[>] 0, a < Real.log (F x) / Real.log x",
+        "coverage": "new"
+      },
+      {
+        "id": "exponent-upper",
+        "name": "Tail448.exponent_upper",
+        "node": "loghi",
+        "signature": "{F : ℝ → ℝ} (lo : ∀ x, strictLower x ≤ F x)\n    {b : ℝ} (hb : 1 < b) :\n    ∀ᶠ x : ℝ in 𝓝[>] 0, Real.log (F x) / Real.log x < b",
+        "coverage": "new"
+      },
+      {
+        "id": "exponent",
+        "name": "Tail448.exponent",
+        "node": "limit",
+        "signature": "{F : ℝ → ℝ} (lo : ∀ x, strictLower x ≤ F x)\n    (hi : ∀ x, F x ≤ weakUpper x) :\n    Tendsto (fun x : ℝ ↦ Real.log (F x) / Real.log x) (𝓝[>] 0) (𝓝 1)",
+        "coverage": "new"
+      },
+      {
+        "id": "erdos-tenenbaum",
+        "name": "Tail448.erdos_tenenbaum",
+        "node": "et",
+        "signature": ":\n    Tendsto (fun ε : ℝ ↦ Real.log ({n : ℕ | (tauPlus n : ℝ) < ε * (n.divisors.card : ℝ)}.upperDensity)\n      / Real.log ε) (𝓝[>] 0) (𝓝 1)",
+        "coverage": "new"
+      },
+      {
+        "id": "strict-lower-exponent",
+        "name": "Tail448.strict_lower_exponent",
+        "node": "strict-lower",
+        "signature": ":\n    Tendsto (fun ε : ℝ ↦ Real.log (strictLower ε) / Real.log ε) (𝓝[>] 0) (𝓝 1)",
+        "coverage": "new"
+      },
+      {
+        "id": "weak-upper-exponent",
+        "name": "Tail448.weak_upper_exponent",
+        "node": "weak-upper",
+        "signature": ":\n    Tendsto (fun ε : ℝ ↦ Real.log (weakUpper ε) / Real.log ε) (𝓝[>] 0) (𝓝 1)",
+        "coverage": "new"
+      },
+      {
+        "id": "cdf-exponent",
+        "name": "Tail448.cdf_exponent",
+        "node": "weak-lower",
+        "signature": ":\n    Tendsto (fun ε : ℝ ↦ Real.log (cdf ε) / Real.log ε) (𝓝[>] 0) (𝓝 1)",
+        "coverage": "new"
+      },
+      {
+        "id": "interval-exponent",
+        "name": "Tail448.interval_exponent",
+        "node": "interval",
+        "signature": ":\n    Tendsto (fun ε : ℝ ↦ Real.log (Stage4.strictEvent ε).upperDensity / Real.log ε)\n      (𝓝[>] 0) (𝓝 1)",
+        "coverage": "bridge",
+        "references": [
+          "Miner448.event_eq"
+        ]
+      },
+      {
+        "id": "shift-count-le",
+        "name": "Tail448.shift_count_le",
+        "node": "shift",
+        "signature": "(S : Set ℕ) [DecidablePred (· ∈ S)] (N : ℕ) :\n    freq S N ≤ (((Finset.range N).filter fun i ↦ i+1 ∈ S).card : ℝ) / N + 1/N",
+        "coverage": "new"
+      },
+      {
+        "id": "collision-freq",
+        "name": "Tail448.collision_freq",
+        "node": "collision",
+        "signature": "{η δ : ℝ} (hη : 0 < η) (hδ : 0 < δ) :\n    ∃ y : ℕ, ∀ᶠ N : ℕ in atTop, freq {n | η < |ratio n - splitAverage y n|} N ≤ δ",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar 碰撞估计的前缀换元"
+        ]
+      },
+      {
+        "id": "two-stage",
+        "name": "Tail448.two_stage",
+        "node": "triangle",
+        "signature": "{f g k : ℕ → ℝ} {η δ : ℝ}\n    (ha : ∀ᶠ N in atTop, freq {n | η/2 < |f n - g n|} N ≤ δ/2)\n    (hb : ∀ᶠ N in atTop, freq {n | η/2 < |g n - k n|} N ≤ δ/2) :\n    ∀ᶠ N in atTop, freq {n | η < |f n - k n|} N ≤ δ",
+        "coverage": "new"
+      },
+      {
+        "id": "ratio-approximable",
+        "name": "Tail448.ratio_approximable",
+        "node": "approx",
+        "signature": ": Approximable ratio",
+        "coverage": "bridge",
+        "references": [
+          "Ali Uyar 的双重逼近"
+        ]
+      },
+      {
+        "id": "ratio-range",
+        "name": "Tail448.ratio_range",
+        "node": "range",
+        "signature": "(n : ℕ) : 0 ≤ ratio n ∧ ratio n ≤ 1",
+        "coverage": "new"
+      },
+      {
+        "id": "cdf-mono",
+        "name": "Tail448.cdf_mono",
+        "node": "range",
+        "signature": ": Monotone cdf",
+        "coverage": "new",
+        "requires": [
+          "ratio-range"
+        ]
+      },
+      {
+        "id": "cdf-neg",
+        "name": "Tail448.cdf_neg",
+        "node": "range",
+        "signature": "{x : ℝ} (hx : x < 0) : cdf x = 0",
+        "coverage": "new",
+        "requires": [
+          "ratio-range",
+          "cdf-mono"
+        ]
+      },
+      {
+        "id": "cdf-one",
+        "name": "Tail448.cdf_one",
+        "node": "range",
+        "signature": "{x : ℝ} (hx : 1 ≤ x) : cdf x = 1",
+        "coverage": "new",
+        "requires": [
+          "ratio-range",
+          "cdf-mono",
+          "cdf-neg"
+        ]
+      },
+      {
+        "id": "cdf-at",
+        "name": "Tail448.cdf_at",
+        "node": "point",
+        "signature": "{z : ℝ} (hz : ContinuousAt cdf z) :\n    {n | ratio n ≤ z}.HasDensity (cdf z)",
+        "coverage": "bridge",
+        "references": [
+          "OMA.Distribution.level_density"
+        ]
+      },
+      {
+        "id": "hall-tenenbaum-distribution",
+        "name": "Tail448.hall_tenenbaum_distribution",
+        "node": "distribution",
+        "signature": ":\n    ∃ F : ℝ → ℝ, Monotone F ∧ Tendsto F atBot (𝓝 0) ∧ Tendsto F atTop (𝓝 1) ∧\n      ∀ z : ℝ, ContinuousAt F z →\n        {n : ℕ | (tauPlus n : ℝ) / (n.divisors.card : ℝ) ≤ z}.HasDensity (F z)",
+        "coverage": "bridge",
+        "references": [
+          "Formal Conjectures 的分布目标"
+        ]
+      },
+      {
+        "id": "exceptional-countable",
+        "name": "Tail448.exceptional_countable",
+        "node": "exception",
+        "signature": ":\n    {z : ℝ | ¬ ∃ d : ℝ, {n | ratio n ≤ z}.HasDensity d}.Countable",
+        "coverage": "new"
+      },
+      {
+        "id": "cdf-positive",
+        "name": "Tail448.cdf_positive",
+        "node": "positive-cdf",
+        "signature": "{x : ℝ} (hx : 0 < x) : 0 < cdf x",
+        "coverage": "new"
+      },
+      {
+        "id": "cdf-zero",
+        "name": "Tail448.cdf_zero",
+        "node": "at-zero",
+        "signature": ": cdf 0 = 0",
+        "coverage": "new"
+      },
+      {
+        "id": "cdf-cont-zero",
+        "name": "Tail448.cdf_cont_zero",
+        "node": "at-zero",
+        "signature": ": ContinuousAt cdf 0",
+        "coverage": "new",
+        "requires": [
+          "cdf-zero"
+        ]
+      },
+      {
+        "id": "weak-law",
+        "name": "Tail448.weak_law",
+        "node": "right",
+        "signature": "(x : ℝ) : weakUpper x ≤ law x",
+        "coverage": "new"
+      },
+      {
+        "id": "law-at-cont",
+        "name": "Tail448.law_at_cont",
+        "node": "law-at",
+        "signature": "{z : ℝ} (hz : ContinuousAt law z) :\n    ContinuousAt cdf z ∧ law z = cdf z",
+        "coverage": "new"
+      },
+      {
+        "id": "law-density",
+        "name": "Tail448.law_density",
+        "node": "law-at",
+        "signature": "{z : ℝ} (hz : ContinuousAt law z) :\n    {n | ratio n ≤ z}.HasDensity (law z)",
+        "coverage": "new",
+        "requires": [
+          "law-at-cont"
+        ]
+      },
+      {
+        "id": "law-zero",
+        "name": "Tail448.law_zero",
+        "node": "law-ends",
+        "signature": ": law 0 = 0 ∧ ContinuousAt law 0",
+        "coverage": "new"
+      },
+      {
+        "id": "law-ends",
+        "name": "Tail448.law_ends",
+        "node": "law-ends",
+        "signature": ": Tendsto law atBot (𝓝 0) ∧ Tendsto law atTop (𝓝 1)",
+        "coverage": "new",
+        "requires": [
+          "law-zero"
+        ]
+      },
+      {
+        "id": "law-upper",
+        "name": "Tail448.law_upper",
+        "node": "law-high",
+        "signature": "(h : ℝ) (hh : 0 < h) :\n    ∃ C : ℝ, 0 < C ∧ ∀ x : ℝ, 0 < x → x < 1 → law x ≤ C * x ^ (1-h)",
+        "coverage": "new"
+      },
+      {
+        "id": "law-exponent",
+        "name": "Tail448.law_exponent",
+        "node": "law-exp",
+        "signature": ":\n    Tendsto (fun ε : ℝ ↦ Real.log (law ε) / Real.log ε) (𝓝[>] 0) (𝓝 1)",
+        "coverage": "new"
+      },
+      {
+        "id": "probability-limit",
+        "name": "Tail448.probability_limit",
+        "node": "measure",
+        "signature": ":\n    ∃ μ : MeasureTheory.Measure ℝ, MeasureTheory.IsProbabilityMeasure μ ∧\n      μ (Ioc 0 1) = 1 ∧ ContinuousAt (ProbabilityTheory.cdf μ) 0 ∧\n      (∀ x : ℝ, 0 < x → 0 < ProbabilityTheory.cdf μ x) ∧\n      (∀ z : ℝ, ContinuousAt (ProbabilityTheory.cdf μ) z →\n        {n | ratio n ≤ z}.HasDensity (ProbabilityTheory.cdf μ z)) ∧\n      Tendsto (fun ε : ℝ ↦ Real.log (ProbabilityTheory.cdf μ ε) / Real.log ε)\n        (𝓝[>] 0) (𝓝 1)",
+        "coverage": "new"
+      },
+      {
+        "id": "shift-lower",
+        "name": "Tail448.shift_lower",
+        "node": "shifted",
+        "signature": "{x y : ℝ} (hxy : x < y) : cdf x ≤ strictLower y",
+        "coverage": "new"
+      },
+      {
+        "id": "law-bracket",
+        "name": "Tail448.law_bracket",
+        "node": "bracket",
+        "signature": "(x : ℝ) :\n    Function.leftLim law x ≤ strictLower x ∧ strictLower x ≤ strictUpper x ∧\n    strictUpper x ≤ weakUpper x ∧ weakUpper x ≤ law x",
+        "coverage": "new"
+      },
+      {
+        "id": "law-strict",
+        "name": "Tail448.law_strict",
+        "node": "strict",
+        "signature": "{z : ℝ} (hz : ContinuousAt law z) :\n    (smallRatio z).HasDensity (law z)",
+        "coverage": "new"
+      },
+      {
+        "id": "common-density",
+        "name": "Tail448.common_density",
+        "node": "common",
+        "signature": ":\n    ∃ E : Set ℝ, E.Countable ∧ ∀ z : ℝ, z ∉ E → ∃ d : ℝ,\n      (smallRatio z).HasDensity d ∧ {n | ratio n ≤ z}.HasDensity d",
+        "coverage": "new"
+      },
+      {
+        "id": "sharp-law",
+        "name": "Tail448.sharp_law",
+        "node": "sharp",
+        "signature": ":\n    (fun x : ℝ ↦ law x) =O[𝓝[>] 0] (fun x : ℝ ↦ x * Real.log (2/x))",
+        "coverage": "bridge",
+        "references": [
+          "Miner448.strict_uniform 的两次右极限"
+        ]
+      },
+      {
+        "id": "order-dense",
+        "name": "Tail448.order_dense",
+        "node": "dense",
+        "signature": "(F G : StieltjesFunction ℝ)\n    (h : ∀ z : ℝ, ContinuousAt F z → ContinuousAt G z → F z = G z) (x : ℝ) :\n    F x ≤ G x",
+        "coverage": "new"
+      },
+      {
+        "id": "identify",
+        "name": "Tail448.identify",
+        "node": "dense",
+        "signature": "(μ : MeasureTheory.Measure ℝ)\n    (hμ : ∀ z : ℝ, ContinuousAt (ProbabilityTheory.cdf μ) z →\n      {n | ratio n ≤ z}.HasDensity (ProbabilityTheory.cdf μ z)) :\n    ProbabilityTheory.cdf μ = law",
+        "coverage": "new",
+        "requires": [
+          "order-dense"
+        ]
+      },
+      {
+        "id": "unique-distribution",
+        "name": "Tail448.unique_distribution",
+        "node": "unique",
+        "signature": ":\n    ∃! μ : MeasureTheory.Measure ℝ, MeasureTheory.IsProbabilityMeasure μ ∧\n      ∀ z : ℝ, ContinuousAt (ProbabilityTheory.cdf μ) z →\n        {n | ratio n ≤ z}.HasDensity (ProbabilityTheory.cdf μ z)",
+        "coverage": "new"
+      },
+      {
+        "id": "all-law-bounds",
+        "name": "Tail448.all_law_bounds",
+        "node": "bounds",
+        "signature": "(μ : MeasureTheory.Measure ℝ)\n    (_hμ : MeasureTheory.IsProbabilityMeasure μ)\n    (h : ∀ z : ℝ, ContinuousAt (ProbabilityTheory.cdf μ) z →\n      {n | ratio n ≤ z}.HasDensity (ProbabilityTheory.cdf μ z)) :\n    (fun x : ℝ ↦ ProbabilityTheory.cdf μ x) =O[𝓝[>] 0] (fun x : ℝ ↦ x * Real.log (2/x)) ∧\n    (∀ z : ℝ, ContinuousAt (ProbabilityTheory.cdf μ) z →\n        (smallRatio z).HasDensity (ProbabilityTheory.cdf μ z)) ∧\n    Tendsto (fun ε : ℝ ↦ Real.log (ProbabilityTheory.cdf μ ε) / Real.log ε)\n        (𝓝[>] 0) (𝓝 1)",
+        "coverage": "new"
+      }
+    ],
+    "target_contract": {
+      "file": "target-spec.lean",
+      "statements": {
+        "lower-power": {
+          "spec": "AsymptoticTarget.power",
+          "scope": "exact"
+        },
+        "erdos-tenenbaum": {
+          "spec": "AsymptoticTarget.erdosTenenbaum",
+          "scope": "exact"
+        },
+        "strict-lower-exponent": {
+          "spec": "AsymptoticTarget.strictLower",
+          "scope": "exact"
+        },
+        "weak-upper-exponent": {
+          "spec": "AsymptoticTarget.weakUpper",
+          "scope": "exact"
+        },
+        "cdf-exponent": {
+          "spec": "AsymptoticTarget.weakLower",
+          "scope": "exact"
+        },
+        "interval-exponent": {
+          "spec": "AsymptoticTarget.interval",
+          "scope": "exact"
+        },
+        "hall-tenenbaum-distribution": {
+          "spec": "AsymptoticTarget.distribution",
+          "scope": "exact"
+        },
+        "exceptional-countable": {
+          "spec": "AsymptoticTarget.exceptional",
+          "scope": "exact"
+        },
+        "probability-limit": {
+          "spec": "AsymptoticTarget.probability",
+          "scope": "exact"
+        },
+        "law-bracket": {
+          "spec": "AsymptoticTarget.bracket",
+          "scope": "exact"
+        },
+        "common-density": {
+          "spec": "AsymptoticTarget.common",
+          "scope": "exact"
+        },
+        "unique-distribution": {
+          "spec": "AsymptoticTarget.uniqueLaw",
+          "scope": "exact"
+        },
+        "all-law-bounds": {
+          "spec": "AsymptoticTarget.bounds",
+          "scope": "exact"
+        }
+      }
+    }
+  }
+}

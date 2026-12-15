@@ -1,0 +1,91 @@
+{
+  "status": "verified",
+  "method": "lean-kernel-and-axiom-audit",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "targets": [
+    "Sharp732.square_mass",
+    "Sharp732.excess_mass",
+    "Sharp732.budget",
+    "Sharp732.encoded",
+    "Sharp732.radix_count",
+    "Sharp732.explicit",
+    "Sharp732.linear_upper",
+    "Sharp732.short_interval",
+    "Sharp732.plane_scale",
+    "Sharp732.from_prime",
+    "Sharp732.linear_lower",
+    "Sharp732.below",
+    "Sharp732.above",
+    "Sharp732.exact_constant"
+  ],
+  "solution_sha256": "5ce87374fd2c433b5cb2e01444069ec0c314b75d4187317471f8ac79c5fc0d59",
+  "challenge_sha256": "6f3d554c7732a0f124e7eda5e1a7570f9ef8f25796742ca252d18be5e3e82f69",
+  "checks": {
+    "proof_and_axioms": "passed",
+    "target_contract": "passed",
+    "statement_check": "passed",
+    "comparator": "not_run"
+  },
+  "target_spec_sha256": "7e85ae0cebae2aacd7917c5fe26d94f75bb855dc37077775f48d34027e793fa2",
+  "target_contracts": {
+    "square-mass": {
+      "spec": "SharpTarget.squares",
+      "scope": "exact"
+    },
+    "excess-mass": {
+      "spec": "SharpTarget.overflow",
+      "scope": "exact"
+    },
+    "budget": {
+      "spec": "SharpTarget.packet",
+      "scope": "exact"
+    },
+    "encoded": {
+      "spec": "SharpTarget.code",
+      "scope": "exact"
+    },
+    "radix-count": {
+      "spec": "SharpTarget.product",
+      "scope": "exact"
+    },
+    "explicit": {
+      "spec": "SharpTarget.rawBound",
+      "scope": "exact"
+    },
+    "short-interval": {
+      "spec": "SharpTarget.interval",
+      "scope": "exact"
+    },
+    "plane-scale": {
+      "spec": "SharpTarget.plane",
+      "scope": "exact"
+    },
+    "from-prime": {
+      "spec": "SharpTarget.powerBound",
+      "scope": "exact"
+    },
+    "linear-lower": {
+      "spec": "SharpTarget.parameterLower",
+      "scope": "exact"
+    },
+    "below": {
+      "spec": "SharpTarget.lower",
+      "scope": "exact"
+    },
+    "linear-upper": {
+      "spec": "SharpTarget.upperFinite",
+      "scope": "exact"
+    },
+    "above": {
+      "spec": "SharpTarget.upper",
+      "scope": "exact"
+    },
+    "exact-constant": {
+      "spec": "SharpTarget.limit",
+      "scope": "exact"
+    }
+  },
+  "statement_check_sha256": "07a31db40648db1b450c880b6c464275f8186289dfc21fb617b07c8a920a82cc",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "module_lock_sha256": "649fe807e4497619661cc35cfcec42e6ce3db81ecda62465cb1ac2b5934683b8"
+}

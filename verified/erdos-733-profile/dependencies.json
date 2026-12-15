@@ -1,0 +1,143 @@
+{
+  "solution_sha256": "1cf0f4643c46f870e1d8bcbfb8ec86350cadc8245b24fd20eecac52d4fec8ade",
+  "status": "matched",
+  "targets": [
+    "pair-total",
+    "reconstruct",
+    "core-inj",
+    "core-count",
+    "nested",
+    "increasing",
+    "strict",
+    "pad",
+    "small",
+    "drop-bound",
+    "transfer-limit",
+    "sample-interval",
+    "power-limit",
+    "power-interval",
+    "limit-interval",
+    "closed-interval"
+  ],
+  "declarations": 37,
+  "edges": 52,
+  "reachable": 37,
+  "unreachable": [],
+  "unplanned": {},
+  "unconfirmed_reuse": {},
+  "type_dependencies": {},
+  "dependencies": {
+    "all-rich-lines": [],
+    "erdos-733": [],
+    "subset-all": [],
+    "finite-both": [],
+    "recover": [],
+    "one-le": [],
+    "extend": [],
+    "full-profile": [],
+    "envelope": [],
+    "line-pairs": [],
+    "pair-line": [],
+    "pair-total": [
+      "line-pairs",
+      "pair-line"
+    ],
+    "split-core": [
+      "subset-all"
+    ],
+    "reconstruct": [
+      "pair-total",
+      "split-core"
+    ],
+    "core-inj": [
+      "reconstruct",
+      "subset-all"
+    ],
+    "core-count": [
+      "core-inj",
+      "finite-both"
+    ],
+    "core-iff": [
+      "all-rich-lines",
+      "recover"
+    ],
+    "core-step": [
+      "core-iff",
+      "extend"
+    ],
+    "nested": [
+      "core-step"
+    ],
+    "increasing": [
+      "core-count",
+      "nested"
+    ],
+    "strict": [
+      "core-count",
+      "full-profile",
+      "nested",
+      "subset-all"
+    ],
+    "pad": [
+      "nested",
+      "pair-total",
+      "split-core"
+    ],
+    "small": [
+      "core-count",
+      "one-le",
+      "strict",
+      "subset-all"
+    ],
+    "log-mono": [
+      "increasing",
+      "one-le"
+    ],
+    "bound": [
+      "erdos-733",
+      "finite-both",
+      "one-le"
+    ],
+    "distance-down": [
+      "log-mono",
+      "one-le"
+    ],
+    "drop-bound": [
+      "bound",
+      "distance-down"
+    ],
+    "bracket": [],
+    "transfer-limit": [
+      "bracket",
+      "drop-bound"
+    ],
+    "recurrent": [
+      "bound",
+      "bracket",
+      "drop-bound"
+    ],
+    "crossings": [],
+    "sample-interval": [
+      "bound",
+      "crossings",
+      "drop-bound",
+      "recurrent"
+    ],
+    "power-samples": [],
+    "power-limit": [
+      "power-samples",
+      "transfer-limit"
+    ],
+    "power-interval": [
+      "power-samples",
+      "sample-interval"
+    ],
+    "limit-interval": [
+      "power-interval"
+    ],
+    "closed-interval": [
+      "envelope",
+      "sample-interval"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+{
+  "scaled-rich": "by\n  by_cases h : R.Nonempty\n  · obtain ⟨l,hl,hmin⟩ := R.exists_min_image (lineCount E) h\n    have ht := use_rich_lines E R (lineCount E l) (hr l hl).1 hmin\n    apply scale_le (hr l hl).2\n    rcases le_total ((lineCount E l)^2) E.card with h|h\n    · exact Or.inl ((ht.1 h).trans (by gcongr))\n    · exact Or.inr ((ht.2 h).trans (by gcongr))\n  · simp [Finset.not_nonempty_iff_eq_empty.mp h]"
+}

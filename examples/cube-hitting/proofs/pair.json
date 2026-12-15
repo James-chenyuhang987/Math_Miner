@@ -1,0 +1,4 @@
+{
+  "pair-value": "by\n  unfold miss\n  simp only [Finset.disjoint_union_right]\n  by_cases a : Disjoint X F <;> by_cases b : Disjoint X G <;> simp [a,b]\n  have e := congrArg (fun n : ℕ => (2 : ℝ) ^ n) (card_union_add_card_inter F G)\n  simp only [pow_add] at e\n  linear_combination -p^2 * e",
+  "pair-mean": "by\n  simp_rw [pair_value]\n  exact mean_le (by positivity) (union_subset hF hG) hf"
+}

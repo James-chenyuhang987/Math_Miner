@@ -1,0 +1,4 @@
+{
+  "limit-interval": "by\n  simpa only [pow_one, Function.comp_def] using power_interval (k := 1) (by decide) x",
+  "closed-interval": "by\n  obtain ⟨_, _, h, h', _⟩ := use_envelope\n  exact ⟨_, _, h, h', fun _ hs hg x => sample_interval hs hg x⟩"
+}

@@ -1,0 +1,3 @@
+{
+  "pair-window": "by\n  let A := |lam| + 1\n  obtain ⟨c,C,hc,hcC,N,hN⟩ := uniform_window A (by unfold A; positivity) ε he\n  have ht := hlim.abs.eventually (gt_mem_nhds (show |lam| < A by unfold A; linarith))\n  refine ⟨c,C,hc,hcC,?_⟩\n  filter_upwards [ht,hfeas,eventually_ge_atTop N,eventually_gt_atTop (0:ℕ)] with n hn hm hn' hpos\n  have hs := criticalScale_pos hpos\n  change |(2 * (M n:ℝ) - n) / criticalScale n| < A at hn\n  rw [abs_div,abs_of_pos hs,div_lt_iff₀ hs,abs_lt] at hn\n  have hw : |(M n:ℝ) - n / 2| ≤ A * criticalScale n := by\n    rw [abs_le]\n    constructor <;> linarith\n  let P := fun k : ℕ ↦ c * (n:ℝ)^(2/3:ℝ) ≤ (k:ℝ) ∧ (k:ℝ) ≤ C * (n:ℝ)^(2/3:ℝ)\n  exact (hN n hn' (M n) hm hw).trans_eq (pair_probability n (M n) P).symm"
+}

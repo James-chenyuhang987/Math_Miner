@@ -1,0 +1,6 @@
+{
+  "rs-pos": "by\n  exact Real.sqrt_pos.mpr (criticalScale_pos hn)",
+  "rs-sq": "by\n  exact Real.sq_sqrt (criticalScale_nonneg n)",
+  "rs-cube": "by\n  rw [pow_succ, rs_sq]\n  exact criticalScale_mul_sqrt n",
+  "rs-tendsto": "by\n  exact Real.tendsto_sqrt_atTop.comp criticalScale_tendsto"
+}

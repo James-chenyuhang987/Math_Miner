@@ -1,0 +1,5 @@
+{
+  "project-cont": "by\n  exact ProbabilityMeasure.continuous_map (f := fun x : Seq p ↦ fun i : J ↦ x i)\n    (continuous_pi fun i : J ↦ ref_coord_continuous p i)",
+  "prefix-cont": "by\n  exact project_cont _",
+  "project-measure": "by\n  exact ProbabilityMeasure.toMeasure_map _ _"
+}

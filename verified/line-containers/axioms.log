@@ -1,0 +1,5 @@
+'LineBox.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineBox.cost_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineBox.charge_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineBox.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineBox.cascade' depends on axioms: [propext, Classical.choice, Quot.sound]

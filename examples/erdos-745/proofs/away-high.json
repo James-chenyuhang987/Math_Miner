@@ -1,0 +1,3 @@
+{
+  "away-upper": "by\n  refine ref_logarithmic_upper_of_macroscopic_uniqueness_of_ne_one hp hne ?_ ha\n  rcases lt_or_gt_of_ne hne with h | h\n  · exact ref_subcritical_macroscopic_uniqueness hp.le h\n  · exact ref_supercritical_macroscopic_uniqueness h"
+}

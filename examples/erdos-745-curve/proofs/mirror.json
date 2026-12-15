@@ -1,0 +1,4 @@
+{
+  "mirror": "by\n  rcases h with ⟨l,hl,hμ⟩|⟨m,hc,hm,hμ⟩\n  · exact ⟨⟨pathLaw 2 l n,use_law_prob _ _ _⟩,Or.inl ⟨l,hl,rfl⟩,\n      Or.inl ⟨l,window_close hn hx hl,rfl,hμ⟩⟩\n  exact ⟨⟨fixedLaw 2 n m,use_layer_prob 2 hc⟩,Or.inr ⟨m,hc,hm,rfl⟩,\n    Or.inr ⟨m,hc,window_count hn hx hm,rfl,hμ⟩⟩",
+  "lift-limit": "by\n  let P := fun i ν ↦ atParam 2 (φ (s i)) (x i) ν ∧ paired 2 p (|t|+1) (φ (s i)) ν (μ i)\n  let ν := fun i ↦ if hv : ∃ a, P i a then Classical.choose hv else independent 2 0 0\n  have he : ∀ᶠ i in atTop, P i (ν i) := by\n    filter_upwards [moving_window (hφ.comp hs) hx,(hφ.comp hs).eventually_ge_atTop 1,h] with i hi hn hh\n    have ha : ∃ a, P i a := mirror hn hi.1 hh\n    simp only [ν,dif_pos ha]\n    exact Classical.choose_spec ha\n  have ht := hρ s hs _ _ hx _ (he.mono fun _ hn ↦ hn.1)\n  exact use_transfer hp (by positivity) (s := φ ∘ s) (he.mono fun _ hn ↦ hn.2) ht"
+}

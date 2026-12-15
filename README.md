@@ -1,6 +1,16 @@
 # Math Miner · 数学挖矿
 
+[星图控制台](docs/console/README.md) · [更新日志](CHANGELOG.md) · [按批次查看详细记录](updates/README.md) · [Lean 成品与验收回执](verified/README.md)
+
 Math Miner 将已有数学论文的定义、定理和证明形式化为可编译、可复核的 Lean 4 项目。输入是目标定理、给出证明的原论文及必要的引用文献。输出包括与原文对应的 Lean 声明、完整的证明，以及能追溯每个结果来源和依赖的证明蓝图。早期实验以已有数学解答的 Erdős 问题为切入点。
+
+## 星图控制台
+
+用浏览器打开本地 [docs/console/index.html](docs/console/index.html)。左侧展示当前定理的条件、结论与证据，右侧给出下一条定理和推荐理由。首次打开显示 [Erdős #732 的已验收结果](verified/erdos-732-sharp/receipt.json)。下一条推荐 [Erdős #607](https://www.erdosproblems.com/607)，可以从 #733 已证明的直线点数列表上界出发，研究去重后得到的集合数。
+
+在「选题库」按题号、关键词或原题链接查找题目，也可以点「添加定理」录入自己的命题和子目标。计划保存在当前浏览器，可调整顺序、备份和导出 Math Miner 数学蓝图。查看已有运行的任务进度时，用 `python3 -m scripts.console .math-miner/odd-sum-run` 连接本机队列。详见[控制台说明和截图](docs/console/README.md)。原来的[四款调度演练](docs/console/designs.html)独立保留。
+
+打开「成果」可按题号、命题或 Lean 声明搜索已通过整案验收的定理。展开案例即可打开 Lean 成品和验收回执。 [成果页](docs/console/index.html#results)
 
 ## 运行框架
 
@@ -14,15 +24,29 @@ python3 -m math_miner demo .math-miner/odd-sum-run
 
 示例用归纳法证明前 `n` 个正奇数之和为 `n²`。`Nat.mul_add` 在准备阶段通过 Lean 检查并复用。平方展开和递归展开可以同时开始，二者验收后才解锁归纳任务。`demo` 使用随例提供的证明项，便于复现流程。
 
-[查看四个案例的 Lean 成品与验收回执](verified/README.md) · [更新日志](updates/README.md)
-
 第一个论文案例是 [Erdős #732 的双边计数估计](examples/erdos-732/README.md)。案例包含 Alon 的下界与上界、[证明依赖图](examples/erdos-732/PROOF_GRAPH.md)、Lean 模块来源和可复现的证明任务。
 
-第二个论文案例是 [Erdős #664 的部分设计反例与显式对数下界](examples/erdos-664/README.md)。它共享 #732 的射影平面源码，将 Alon 定理 2.1 的随机取样、排除小击中集和平均相交数落实为可验收的 Lean 任务。
+[精确计数后续](examples/erdos-732-sharp/README.md)复用 #732 的平面构造和整数分拆上界，证明 $\log F(n)/(\sqrt n\log n)\to 1/2$，并把上界中的对数误差控制为 $O(\sqrt n)$。
 
-第三个论文案例是 [Erdős #733 的线相容序列上界](examples/erdos-733/README.md)。从[五节点草稿](examples/erdos-733/draft/PROOF_GRAPH.md)扩展到[完整证明图](examples/erdos-733/PROOF_GRAPH.md)，覆盖欧氏平面富点直线、二进分桶和组合数乘积。
+第二个论文案例是 [Erdős #664 的部分设计反例与显式对数下界](examples/erdos-664/README.md)。它共享 #732 的射影平面源码，将 Alon 定理 2.1 的随机取样、排除小击中集和平均相交数落实为可验收的 Lean 任务。[完整设计版本](examples/erdos-664-block-design/README.md)还要求每对点恰在一个块里。对每个固定的 $0<c<1$，均可构造任意大的反例，交数下界超过 $(\ln n/10000)^{1/3}$。
 
-第四个论文案例是 [Erdős #448 的因子分布与否定结论](examples/erdos-448/README.md)。[原论文依赖图](examples/erdos-448/paper/PROOF_GRAPH.md)和 [Lean 执行图](examples/erdos-448/PROOF_GRAPH.md)分别记录原文证明和实际移植的有限计数证明。已验证严格事件的固定阈值界、原文 C4 的否定及两项上密度估计。
+在[更强的完整设计下界](examples/erdos-664-loglog/README.md)中，同样的块大小条件可以保证某个交数超过 $\ln n/(50\ln\ln n)$，从而得到 [Nie 定理 1.2](https://arxiv.org/pdf/2609.07736v1#page=1)。
+
+第三个论文案例是 [Erdős #733 的线相容序列上界](examples/erdos-733/README.md)。从[五节点草稿](examples/erdos-733/draft/PROOF_GRAPH.md)扩展到[完整证明图](examples/erdos-733/PROOF_GRAPH.md)，覆盖欧氏平面富点直线、二进分桶和组合数乘积。后续[全直线计数案例](examples/erdos-733-lower/README.md)补齐构造下界，得到原文与可选线两种版本的严格双边估计。[点对计数与抽样判据](examples/erdos-733-profile/README.md)进一步证明，沿任意固定正整数次幂抽样保留全部子列极限。[共点列表的精确计数](examples/erdos-733-pencil/README.md)证明 $f(n+1)\ge p(n)$，其中 $p(n)$ 是整数分拆数。[交点构造](examples/erdos-733-crossings/README.md)证明 $n\ge12$ 时 $f(n)>p(n-1)$，并给出每个配置点至多属于两条大直线的子族上界。[同组分拆配对](examples/erdos-733-degree-two/README.md)将该子族的精确增长常数确定为 $2\pi/\sqrt 3$，因而全体列表的归一化对数下极限至少为该值。[稀少例外点的计数](examples/erdos-733-sparse/README.md)允许 $o(n)$ 个点属于三条或更多大直线，仍得到相同的精确增长常数。[四方向网格](examples/erdos-733-grid/README.md)证明 $n\ge6400$ 时，即使允许 $\lfloor n/10\rfloor$ 个例外点，仍有完整列表无法实现。[平移拼接](examples/erdos-733-sum/README.md)进一步给出遗漏列表的指数下界。[删去低例外点子族](examples/erdos-733-dense/README.md)后，剩余列表与全体列表的归一化对数之差趋于零。
+
+第四个论文案例是 [Erdős #448 的因子分布与否定结论](examples/erdos-448/README.md)。[原论文依赖图](examples/erdos-448/paper/PROOF_GRAPH.md)和 [Lean 执行图](examples/erdos-448/PROOF_GRAPH.md)分别记录原文证明和实际移植的有限计数证明。已验证严格事件的固定阈值界、原文 C4 的否定及两项上密度估计。进一步的[量化与分布案例](examples/erdos-448-asymptotic/README.md)有 13 个验收目标，包括对数渐近与极限分布唯一性。
+
+第五个论文案例是 [Erdős #745 的临界与非临界随机图](examples/erdos-745/README.md)。临界点的第二大分量具有 $n^{2/3}$ 概率阶，任何固定对数上界的概率都趋于零。另有精确的非临界对数常数、有限界和 [8 个已验收目标](verified/erdos-745/receipt.json)。[临界窗转换](examples/erdos-745-window/README.md)与[全排名案例](examples/erdos-745-ranks/README.md)将它推进至两种模型的整列联合估计。[紧性与极限样本](examples/erdos-745-tightness/README.md)给出有限 $p\ge1$ 时的精确紧性条件 $p>3/2$。[弱收敛判据](examples/erdos-745-weak/README.md)给出前缀联合分布的等价条件。[模型比较](examples/erdos-745-transfer/README.md)证明临界参数匹配时两模型的整列分布距离趋零。[全实参数扩展](examples/erdos-745-curve/README.md)给出公共子列、紧集一致收敛与有理参数判据。
+
+第六篇论文案例是 [Erdős 1942 年的整数分拆估计](examples/partition-growth/README.md)。从分拆计数递推式出发，校对空分拆初值，补齐严格下界的尾项估计，得到 $\log p(n)/\sqrt n\to\pi\sqrt{2/3}$。
+
+[有限布尔立方上的击中集估计](examples/cube-hitting/README.md)用于控制相交集合同时被击中的概率，提供局部相关量和最大邻居数两种条件。
+
+[Campos–Samotij 超图容器定理 A](examples/hypergraph-containers/README.md)给出小指纹、覆盖权重和容器总数的显式上界。
+
+[有限点线系统的容器计数](examples/line-containers/README.md)证明大容器每轮至少缩小一半，并给出多轮后的总数上界。
+
+[拆分预检与实际依赖追踪](docs/voirilean.md)说明如何在不改动原队列的情况下试拆困难引理，用临时假设先检验组合，再重放候选证明并对照 Lean 的实际引用。
 
 运行目录生成 `blueprint.json`、`plan.json`、`tasks/<任务>/README.md` 和持久任务状态库。`lean/Challenge.lean` 保存冻结接口，`lean/Solution.lean` 保存验收后的证明。`verification-lean-kernel-and-axiom-audit.json` 记录验收方式、目标声明、工具链和文件摘要。
 
@@ -82,6 +106,21 @@ python3 -m math_miner carry .math-miner/my-paper-v2 .math-miner/my-paper
 `verify` 在本地编译所有交付声明并审计传递公理。发布级检查可在支持 Comparator 的工具链与平台上运行 `verify RUN --comparator`，它复用生成的 `comparator.json` 和冻结的 `Challenge.lean`。本地模式读取由操作者审核的 Lean 输入和 Worker 证明项。新论文的公式提取、模型调用与 Lean LSP 实时交互目前可由外部工具负责，命令行通过案例文件、任务包和证明项 JSON 与它们交接。 [Lean 验证手册](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) · [Lean LSP MCP](https://github.com/oOo0oOo/lean-lsp-mcp)
 
 运行框架的回归检查使用 `python3 -m unittest discover -s tests -v`。
+
+### 外部模块、错误恢复与归档
+
+- 带 `lean.module_lock` 的案例先执行 `python3 -m math_miner fetch CASE`。离线可用 `--from-dir UPSTREAM` 读取源码目录，或用 `--from-tar FILE.tar.gz` 直接读取固定提交的 GitHub 源码包。涉及多个仓库时可以重复提供 `--from-tar`。详见 [#732 源码恢复示例](examples/erdos-732-sharp/README.md#从-github-源码包恢复模块)与 [#745 锁文件](examples/erdos-745/sources.lock.json)。取回时核对原文和移植后的摘要，不执行源码。请在编译前核对来源。
+- `discover RUN PROOFS` 对完整候选证明试编译两次，找出漏列的 Lean 依赖。可用 `--prepare NEW_RUN` 建立待重放的新队列。[用法与缺边实验](docs/voirilean.md)
+- `replay RUN PROOFS --keep-going` 在一个块失败后继续验证独立分支，返回失败和受阻列表，退出码为非零。可选 `--jobs 2` 并发检查独立块，默认一次一个。修正证明项后重复同一命令，已通过的分支保留。若题面或基础模块发生变化，另建运行目录并使用 `carry`。
+- `schedule CASE ARCHIVE --jobs 2` 用归档里的成功检查耗时模拟两种重放顺序。`replay` 默认沿用计划顺序，可加 `--order depth` 在就绪块中优先选择后续依赖链较长的任务。见[历史模拟与实测](docs/scheduling.md)。
+- `prepare CASE RUN --reuse-build TRUSTED_RUN` 可从有构建索引的可信运行取回未变的支持模块。[对照测试](updates/2026-12-14-17-build-reuse.md)记录了缓存命中和上游变更的处理。
+- `export CASE RUN ARCHIVE --leanchecker` 从已验收队列导出到新目录，重新编译、审计和追踪，写入输入及产物摘要。可省略 `--leanchecker` 跳过额外的逐模块重放。[归档说明](updates/2026-12-14-16-checked-export.md)
+- `check-archive CASE ARCHIVE` 离线核对题面、证明项、依赖图和验收回执。加 `--run RUN` 比较冻结输入、队列和运行成品。指定 `--require-manifest` 可要求完整清单。该命令不编译 Lean。
+- `replay-imports CASE RUN ARCHIVE` 对已验收成品运行 `leanchecker --fresh Solution`，在空环境中重放成品及其导入的声明。复核前后比对归档和运行，结果输出为 JSON。[检查范围与复现](docs/replay-imports.md)
+
+使用 `python3 -m math_miner import-spec examples/erdos-448 strict-uniform low-uniform event-eq` 可生成本地归档的引用清单，放入消费案例的 `lean.verified_modules`。新工程会重新编译从归档提取的声明闭包。执行 `python3 -m math_miner trace RUN --strict` 可核对已验收声明的实际引用、目标可达性和复用来源。
+
+多条路径引用同一组声明时，每次加载计划只核对和提取一次对应归档内容。每处引用仍单独核对工具链、路径和摘要。下一次加载会重读上游文件。[跨案例导入的计时与复现](docs/imports.md)
 
 ## 项目思路
 
@@ -189,21 +228,25 @@ MathMiner Ops 的 **Block Watch** 已展示 Stage 7 的 Worker × Block 视图�
 
 已按 Alon 原稿第 3 节证明对每个 $n\ge2$ 有 $F(n)\le\exp(21\sqrt n\log n)$，并与已有下界合成 $F(n)=\exp(\Theta(\sqrt n\log n))$。完成条件仍包括用具备 Comparator 的工具链独立复跑，作为发布验收。 [Alon 原稿第 3 节](https://web.math.princeton.edu/~nalon/PDFS/remark191.pdf#page=4) · [本项目 #732 案例](examples/erdos-732/README.md) · [Lean 验证手册](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
 
+[精确首项常数](examples/erdos-732-sharp/README.md)复用同一构造，以素数定理选阶。上界用点度的二次矩控制大块超额，再用不同基数的余数与整数分拆编码。已证明 $\log F(n)\sim\tfrac12\sqrt n\log n$。一般的可实现性刻画仍未完成。
+
 ### 第 1–2 个月 · #664 部分设计的击中集反例
 
 案例包含 $c=2/5$ 时逐 $K$ 的固定常数反例和 Alon 定理 2.1 的显式对数下界。对所有充分大的素数幂阶 $q$，取 $n=q^2+q+1$，每个击中全部块的集合都与某个块相交至少 $(1/10)\log_2 n$ 个点。证明沿用射影平面与独立逐线取样，并控制随 $n$ 增长的候选击中集数量。 [本项目 #664 案例](examples/erdos-664/README.md) · [Alon 原稿 Theorem 2.1](https://web.math.princeton.edu/~nalon/PDFS/remark191.pdf#page=2) · [Formal Conjectures 题面](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/664.lean)
 
+[完整设计后续](examples/erdos-664-block-design/README.md)结合 [Nie 的论文](https://arxiv.org/abs/2609.07736v1)与 [Mira Leung 的容器证明](https://github.com/miraleung/formal-conjectures-proofs/tree/1c0bc1e398939d7f6bb512efbb0c844a60a33041/erdos-664-block-design)，用多轮抽样把块大小系数推进到任意固定 $c<1$。已在 Lean 中核对完整设计与部分设计的否定结论。在[二重对数案例](examples/erdos-664-loglog/README.md)中，结合高效超图容器、有限点线计数和相交事件概率界，已得到 Nie 定理 1.2 及 $c<1$ 的加强版。原文和本地替代引理的对应关系见[来源说明](examples/erdos-664-loglog/references.md)。
+
 ### 第 2–3 个月 · #733 平面直线大小列表的上界
 
-已完成 [#733 的 Lean 验收](examples/erdos-733/README.md)。对所有 $n\ge1$，线相容非降列表总数严格小于 $2^{C\sqrt n}$。同时证明了所有自然数上的集合有限性与 $\exp(D\sqrt n)$ 上界。几何端以交叉数方法证明两段富点直线界，计数端用补位编码保留桶长度与重数。原题另问的归一化极限未纳入本次目标。 [Szemerédi–Trotter 原论文](https://doi.org/10.1007/BF02579194) · [Formal Conjectures 题面](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/733.lean) · [已有 Lean 证明](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos733.lean#L41)
+已完成 [#733 的 Lean 验收](examples/erdos-733/README.md)。对所有 $n\ge1$，线相容非降列表总数严格小于 $2^{C\sqrt n}$。同时证明了所有自然数上的集合有限性与 $\exp(D\sqrt n)$ 上界。几何端以交叉数方法证明两段富点直线界，计数端用补位编码保留桶长度与重数。[构造下界](examples/erdos-733-lower/README.md)先给出 $\sqrt 2\log 4$ 的下界常数。[共点构造](examples/erdos-733-pencil/README.md)再结合整数分拆的对数渐近，将原文全直线计数 $f(n)$ 的估计提高到 $\liminf \log f(n)/\sqrt n\ge\pi\sqrt{2/3}$。[每点至多属于两条大直线的子族](examples/erdos-733-degree-two/README.md)把下界进一步提高到 $2\pi/\sqrt 3$，排除了全体列表以共点常数增长的可能。[列表扩张与抽样](examples/erdos-733-profile/README.md)将极限存在性化为平方数上收敛的问题，平方数上的收敛仍待证明。 [Szemerédi–Trotter 原论文](https://doi.org/10.1007/BF02579194) · [Formal Conjectures 题面](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/733.lean) · [已有 Lean 证明](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos733.lean#L41)
 
 ### 第 3–4 个月 · #448 二进区间中的因子分布
 
-已完成 [#448 的 Lean 验收](examples/erdos-448/README.md)。对同一个正阈值，每个自然数前缀中满足 $\tau^+(n)<\varepsilon\tau(n)$ 的比例都不超过 $1/2$。同时验证了原文 C4 的否定、Erdős–Tenenbaum 定理 1 与 Hall–Tenenbaum 的 $O(\varepsilon\log(2/\varepsilon))$ 上界。后续若推进上密度的双边对数渐近，需补齐匹配的下界。 [Erdős–Tenenbaum 1981，Théorème 1](https://numdam.org/articles/10.5802/aif.815/) · [Hall–Tenenbaum《Divisors》§4.6](https://doi.org/10.1017/CBO9780511566004) · [SpringSense Lean 工程](https://github.com/SpringSense-Innovation-Institute/ai-for-math-lean/tree/main/erdos-problems/erdos448) · [Uyar 的 Lean 源码和说明](https://aliuyar.dev/math/hall-tenenbaum-erdos-448-lean4/)
+已完成 [#448 的 Lean 验收](examples/erdos-448/README.md)。对同一个正阈值，每个自然数前缀中满足 $\tau^+(n)<\varepsilon\tau(n)$ 的比例都不超过 $1/2$。同时验证了原文 C4 的否定、Erdős–Tenenbaum 定理 1 与 Hall–Tenenbaum 的 $O(\varepsilon\log(2/\varepsilon))$ 上界。[后续案例](examples/erdos-448-asymptotic/README.md)已证明严格与非严格事件的上下密度对数指数均为 1，构造了唯一极限概率测度，并证明分布在零点连续。 [Erdős–Tenenbaum 1981，Théorème 1](https://numdam.org/articles/10.5802/aif.815/) · [Hall–Tenenbaum《Divisors》§4.6](https://doi.org/10.1017/CBO9780511566004) · [SpringSense Lean 工程](https://github.com/SpringSense-Innovation-Institute/ai-for-math-lean/tree/main/erdos-problems/erdos448) · [Uyar 的 Lean 源码和说明](https://aliuyar.dev/math/hall-tenenbaum-erdos-448-lean4/)
 
 ### 第 4–6 个月 · #745 临界随机图的第二大分量
 
-先验收精确的 $G(n,1/n)$ 题面。对每个误差容限 $\varepsilon>0$，找只依赖于 $\varepsilon$ 的正数 $c,C$，使充分大时第二大分量大小落在 $[cn^{2/3},Cn^{2/3}]$ 的概率至少为 $1-\varepsilon$。Aldous 的临界窗口极限定理给出数学来源，`plby` 的 `CriticalLower`、`CriticalUpper` 等模块给出直接证明的重放基线。随后研究可独立复用的模型转换定理：对 $G(n,p)$ 按总边数条件化得到 $G(n,M)$，再补齐边数集中和临界窗口内的统一概率估计，从而对接 SpringSense 的固定边数五区间结果。超临界对数界作为独立目标记录。 [Aldous 1997，Corollary 2](https://doi.org/10.1214/aop/1024404421) · [Formal Conjectures 题面](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/745.lean) · [直接 Lean 证明](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos745.lean) · [SpringSense 固定边数模型](https://github.com/SpringSense-Innovation-Institute/ai-for-math-lean/tree/main/erdos-problems/erdos745)
+已通过 [独立边模型的八项验收](examples/erdos-745/README.md)，包括临界主命题、超临界对数上界和非临界渐近常数。[临界窗案例](examples/erdos-745-window/README.md) 又验证了按边数条件化、集中界、固定边数和独立边临界窗内的一致估计，并对齐端点对表示的第二名。[全排名扩展](examples/erdos-745-ranks/README.md)进一步证明同一次抽图中所有存在的排名同时满足 $(n/r)^{2/3}$ 量级的双边界。[序列紧性](examples/erdos-745-tightness/README.md)还证明了子序列弱极限的可求和指数。[有限维判据](examples/erdos-745-weak/README.md)把整列收敛归结为各前缀的联合分布收敛，并对所有有限 $q>3/2$ 选出共同子列。[两模型比较](examples/erdos-745-transfer/README.md)进一步把同一条子列推广到趋于同一个临界参数的配对图模型。[连续分布族](examples/erdos-745-curve/README.md)把全序列问题归约到有理参数下的有限前缀收敛。[Aldous 1997，Corollary 2](https://doi.org/10.1214/aop/1024404421) · [Formal Conjectures 题面](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/745.lean) · [直接 Lean 证明](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos745.lean) · [SpringSense 固定边数模型](https://github.com/SpringSense-Innovation-Institute/ai-for-math-lean/tree/main/erdos-problems/erdos745)
 
 ### 每轮产物与进入下一轮的条件
 

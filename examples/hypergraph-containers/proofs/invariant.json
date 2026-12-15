@@ -1,0 +1,4 @@
+{
+  "link-sub": "by\n  intro E he\n  obtain ⟨hE,he⟩ := mem_filter.mp he\n  rcases mem_union.mp hE with eh|ef\n  · exact mem_union_left _ (mem_filter.mpr ⟨(mem_filter.mp eh).1,he⟩)\n  exact mem_union_right _ (mem_filter.mpr ⟨ef,he⟩)",
+  "light-move": "by\n  intro j hj M hm hMj\n  have hle := (mass_mono hp.le (link_sub H F j M)).trans (mass_union hp.le _ _)\n  by_cases e : j = u\n  · subst j\n    exact hle.trans (by linarith [h.2.1 u hu M hm hMj,hF M hm hMj])\n  have emp : layer F j M = ∅ := by\n    apply eq_empty_iff_forall_notMem.mpr\n    intro E he\n    obtain ⟨hef,hej,_⟩ := mem_filter.mp he\n    exact e (hej.symm.trans (hf.2.2 E hef).1)\n  rw [emp,show mass p (∅ : Fam α) = 0 by simp [mass],add_zero] at hle\n  exact hle.trans (hl j hj M hm hMj)"
+}

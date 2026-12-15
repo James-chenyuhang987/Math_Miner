@@ -1,0 +1,3 @@
+{
+  "obstruction": "by\n  obtain ⟨P,hp,rfl⟩ := place hn\n  have hf := (use_all_rich_lines P 2 (by decide)).1\n  let L := hf.toFinset\n  have hl : ∀ l : Line, l ∈ L ↔ 2 ≤ lineCount P l := fun _ => hf.mem_toFinset\n  have hm := grid_mass ht hp hl\n  have hx : 2 * P.card < mass (lineSizeSequence P L) t := by linarith\n  exact ⟨_,⟨P,rfl,L,hl,rfl⟩,hx,fun hh => hx.not_ge (mass_upper ht le_rfl hh)⟩"
+}

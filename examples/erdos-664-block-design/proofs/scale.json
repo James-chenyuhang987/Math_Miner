@@ -1,0 +1,5 @@
+{
+  "scale-large": "by\n  have h : 100 * k ≤ 2^(32*k^2) := calc\n    _ ≤ 2^7 * 2^k := Nat.mul_le_mul (by decide) Nat.lt_two_pow_self.le\n    _ = 2^(7+k) := (pow_add _ _ _).symm\n    _ ≤ _ := pow_le_pow_right₀ (by decide) (by nlinarith)\n  unfold scale\n  exact_mod_cast h",
+  "scale-pos": "by\n  have : (2:ℝ) ≤ k := by exact_mod_cast hk\n  linarith [scale_large hk]",
+  "order-large": "by\n  have h : 100*k ≤ 2^(32*k^2) := by exact_mod_cast (show (100:ℝ)*k ≤ 2^(32*k^2) from scale_large hk)\n  have h1 : 2^(32*k^2) ≤ threshold k :=\n    pow_le_pow_right₀ (by decide) (by nlinarith [Nat.mul_le_mul_right (k^2) hk])\n  omega"
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "inputs": {
+    "case.json": "4cff20ee438dabe0cb0a7c06ede6f7fd3359ab8568d11f5adbc27d5e98e5f73b",
+    "derivation.md": "413fcdb6e37b8b9afc7e018a17df66fbf3def13740fb6b932b9d7348d656e909",
+    "foundation.lean": "23b3edd7319c0a1e664d6672bd64feab317b98f1c9f10a0e7f8f24927286c178",
+    "references.md": "e30e86bb15d6b99a95846a177a902c7bf68148103631a80464edb7e3398cd431",
+    "statement-check.lean": "6673768375700965d75a0747f33e36bce647566295f243ba79ffed116dd81dec",
+    "target-spec.lean": "d3eb3d96797c07f9e27e1ec0a9d0c8ea83bad34562dff70d998eeb43195209db"
+  },
+  "artifacts": {
+    "Solution.lean": "c76b3750ff1ddc8de4ae4c0ebe1629d15988a95beb677b73ea03090cd6fb47ba",
+    "receipt.json": "1f824eaee5f0f191cf4dc67224ba07b11cd22e8188e12c1c053e319e0b967c36",
+    "history.json": "4f99d91f3da3a40f335de152514964fcff0cc5a8ab833980f0a94e37a10c238e",
+    "consistency.log": "c490377de0439e8fb93f5e72ce8892c90d6a1999f5bd34b983683ea381cc7e01",
+    "dependencies.json": "6e6174e22106e7d77ed6e24270ac875d6031617daf6401560fc30b1d1e3ed3d7",
+    "axioms.log": "b78bac604db5f0f91afa557baa1987a667407ec7a3f59e8e21805e718795e0ad",
+    "leanchecker-modules.log": "c72a1c74ee6db08f87b587b2f3c3996ae313d288f6800a081d99d39e3b871758"
+  },
+  "leanchecker": [
+    "Solution",
+    "TargetSpec",
+    "Reuse",
+    "Foundation"
+  ]
+}

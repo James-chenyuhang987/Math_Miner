@@ -1,0 +1,26 @@
+{
+  "consistency": "passed",
+  "legacy_receipt": false,
+  "compilation": "passed",
+  "targets": 7,
+  "blocks": 12,
+  "coverage": {
+    "bridge": 3,
+    "new": 15
+  },
+  "proof_terms": 18,
+  "graphs": [
+    "PROOF_GRAPH.md"
+  ],
+  "run_checked": true,
+  "manifest": "passed",
+  "missing_locked_sources": 0,
+  "attempts": 12,
+  "elapsed_check_span": 33.51,
+  "cumulative_check_seconds": 46.14,
+  "peak_checks": 2,
+  "dependencies": "matched",
+  "edges": 23,
+  "leanchecker": "passed",
+  "replayed_modules": 4
+}

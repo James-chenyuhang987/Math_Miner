@@ -1,0 +1,6 @@
+{
+  "cover": "by\n  constructor\n  · rintro X ⟨P,hP,hc,h⟩\n    exact ⟨P,∅,hP,Finset.empty_subset _,by simp,by simpa using hc,h⟩\n  · rintro X ⟨P,_,hP,_,_,_,h⟩\n    exact ⟨P,hP,h⟩",
+  "zero-family": "by\n  refine Set.Subset.antisymm ?_ (cover n 0).1\n  rintro X ⟨P,E,hP,_,he,hc,h⟩\n  have h0 : E = ∅ := Finset.card_eq_zero.mp (by omega)\n  exact ⟨P,hP,by simpa [h0] using hc,h⟩",
+  "full-family": "by\n  refine Set.Subset.antisymm (cover n n).2 ?_\n  rintro X ⟨P,hP,h⟩\n  exact ⟨P,P,hP,Finset.Subset.refl _,hP.le,by simp,h⟩",
+  "compare-counts": "by\n  obtain ⟨h1,h2⟩ := cover n e\n  have hf := (use_finite_both n).1\n  have hg := hf.subset h2\n  have hr : g n ≤ countLists n e := Set.ncard_le_ncard h1 hg\n  exact ⟨hg,(use_sandwich n).2.1.trans hr,hr,Set.ncard_le_ncard h2 hf⟩"
+}
